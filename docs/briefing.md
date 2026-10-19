@@ -1,5 +1,10 @@
 # Briefing for supervisor consultation
 
+> **Superseded for orientation.** This briefing was prepared on 2026-10-14, before the paper and
+> before the 2026-10-16 review round. For the current state start with
+> [`../HANDOVER.md`](../HANDOVER.md). This file is kept because it records **what was asked of the
+> supervisor and why**, which the handover does not replace.
+
 **Project:** passive stereo cloud-base-height (CBH) retrieval from a pair of ground-based
 fisheye cameras
 **Status:** instrument characterised; retrieval **not** demonstrated, and the reason is

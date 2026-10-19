@@ -1,0 +1,311 @@
+# Handover — passive stereo cloud-base-height programme
+
+**Prepared:** 2026-10-16 · **Branch:** `dev` · **HEAD:** `b59d948` (the paper)
+**Working tree:** not clean — the paper rebuild, this round's results and this handover are
+uncommitted (at writing: 10 modified, 44 untracked; `git status --short` is authoritative).
+Nothing has been committed since `b59d948`.
+
+Read this first. It orients you, states what is and is not established, names the traps that have
+already cost time, and lists the decisions you inherit. It does **not** restate the science: the
+authority for that is [`paper/main.pdf`](paper/main.pdf) (LaTeX at `paper/main.tex`) and the
+evidence index [`docs/results/README.md`](docs/results/README.md). Where this document and a code
+comment disagree, the code comment wins; where this document and an artefact disagree, the
+artefact wins.
+
+---
+
+## 1. What this is, in one paragraph
+
+Two zenith-pointing 180° fisheye cameras, 45 m apart, photograph the sky every ~10 s. The goal is
+a **passive geometric cloud-base height (CBH)**: intersect the two lines of sight to the same cloud
+feature. It is validated against a co-located **DOL-2 laser ceilometer**, which measures an
+*optical* base, so the two are expected to differ and must not be tuned to agree. The project built
+and validated the optical front end **by construction** on a gated synthetic renderer, and then
+found that on real data the estimator does **not** recover cloud base height. The contribution is
+the instrument's capability, a measured anomaly with a specific signature, ten pre-registered
+refutations of candidate mechanisms, and an honest statistical boundary.
+
+**Status in one line:** instrument sound and validated to 0.072 px on known ground truth;
+retrieval on real data fails with a *level inversion* whose cause is unattributed; the dynamic
+signal, if present, is at or below what the available session can detect.
+
+---
+
+## 2. What is established
+
+Each item is traceable to a script and a JSON; the R-numbers are the rows of
+[`docs/results/README.md`](docs/results/README.md).
+
+1. **The front end works.** On a renderer whose rig geometry is derived from the shipped
+   calibration and whose gate passes exactly, RoMa + the fisheye model + exact triangulation
+   recover a known cloud height with **ρ = +1.000 and median |bias| 0.072 px** (R-35, R-37).
+2. **The shipped selection rule was a major defect.** `lowest` errs by 325–1471 m on synthetic
+   ground truth; `lowest_mode` errs by ≤ 64 m and is now the default (R-36, R-18).
+3. **The residual static field is a horizontal scale, not a radial law.** A linear-in-`u` term
+   carries 42–66 % of its variance against radius's 25 %, and it largely cancels when converted to
+   height (R-16, R-45, R-15).
+4. **Every one of ten candidate mechanisms is refuted** with a pre-registered criterion (paper §7;
+   `docs/review/refutation-audit.md` re-scores them after two observables were found defective).
+5. **The surviving anomaly signature is two different effects**, not one: a skewness collapse
+   carried by the **top 1 % of matches**, and a **near-rigid +0.6 px bulk displacement** of the
+   whole disparity distribution (R-63, R-65). The mode/median "divergence" in earlier drafts was a
+   sign-convention and unit defect (R-61, R-62).
+6. **The reference changes layer identity.** Across 12:00–17:00 MSK the DOL-2's `H1` alternates
+   44 times between a ~2410 m and a ~3880 m layer; the stereo's high-regime level (2016 m) is
+   1774 m below anything the reference reports there. The estimator does not switch layers; the
+   reference does (R-55, R-71).
+
+## 3. What is **not** established — the open question
+
+- **The cause of the inversion is unattributed.** No tested mechanism reproduces the core +1.5 px
+  / tail ×2.2 / near-rigid 0.6 px + 0.31 px `dv` signature.
+- **Whether the dynamic signal exists.** It is below the session's detection floor: `n_eff = 18`
+  and a critical `|ρ|` of 0.466 at p = 0.05. That is a statement about the experiment, not the
+  atmosphere.
+- **Level agreement beyond the low regime.** The low-regime level agrees to ~48–111 m; the
+  dynamics *within* that regime are wrong-signed.
+- **Whether the anomaly is specific to a disparity-starved rig.** Untested on a longer baseline.
+- **The dominant static term's provenance.** The horizontal scale is measured but not attributed
+  to (a) focal-length mismatch, (b) principal-point error, or (c) a cloud-occupancy confound.
+  This is the project's own gating measurement ([`docs/plan/research-workplan.md`](docs/plan/research-workplan.md), lines 1130–1134).
+
+---
+
+## 4. The data, and the traps
+
+Measurement data lives **outside the checkout**, at `~/clouds_data/` (images, DOL-2 logs, archives,
+run logs). It is not versioned and must not be.
+
+### 4.1 Facts
+
+| item | value |
+|---|---|
+| Session | **2025-05-23**, imagery present 24 h at ~10 s cadence; 359–360 devID1 frames per hour |
+| Clear control | **2025-05-22** (single-digit correspondences/hour; used only as a hallucination control) |
+| Cameras | two 1920×1920, 180° fisheye, 45 m baseline, zenith-pointing |
+| Analysis crop | central **640×640** of the rectified frame |
+| Reference | DOL-2 ceilometer, 15 s, four fields per slot: `H1`, `H2`, `L`, `Q` |
+| Calibration | `configs/calib/2025-05-22_affine_old.json`, frozen matrix, `f = 654 px/rad`, measured roll −1.57° (applied +1.5°), cubic `a = −0.30` |
+| Meteorology | **none for 2025**; auxiliary instruments cover 2023–2024 |
+| Site coordinates | **conflict** — see §9.2 |
+
+### 4.2 Traps already paid for
+
+- **Two clocks.** Filenames are **UTC**; the DOL-2 log is **MSK**, offset exactly **+3 h**,
+  confirmed twice (brightness envelope, solar ephemeris to <0.5° over 14 h). Getting it wrong
+  destroys every correlation silently.
+- **Two cameras, two timestamps.** devID1/devID2 differ by ~1 s; pair by nearest timestamp, not by
+  name.
+- **One directory, several days.** Always filter by date.
+- **Ground-truth leakage is fatal.** No selection rule, cluster choice, calibration or matcher
+  parameter may consult the ceilometer (guardrail G1). The removed `parse_algorithm_logs` did, and
+  inflated windowed agreement from 0.24 to 0.76.
+- **Resolution.** The written work and the analysis use 640×640; an older `config.py` shipped
+  320×320.
+- **The analysis window was a script argument.** `experiments/w4/dump_matches.py` selects
+  `names[::stride][:limit]`; `limit=400, stride=2` is exactly the 2.22 h / 386-frame basis. The
+  archive is much longer. Do not assume a stated window is a data limit — check the script.
+- **`.npz` object arrays re-decompress on every `__getitem__`.** Hoist them out of loops (the fix
+  took a 386-frame load from 258 s to 1.4 s).
+- **`n_eff` is not duration.** Doubling the window from 2.22 h to 4.42 h *lowered* `n_eff`
+  (18.0 → 16.1) because the longer reference is more autocorrelated. See §7.
+- **The epipolar residual is blind to horizontal rectification errors.** A 5.2 px yaw moves it
+  0.09 %; pitch moves it 30 %. Do not use coplanarity to diagnose the static `u`-gradient. See §7.
+
+---
+
+## 5. How to run it
+
+```bash
+conda env create -f environment.yml      # or use the existing `clouds` env
+conda activate clouds
+pip install -e .
+```
+
+The `clouds` env has Python 3.12, torch with CUDA, kornia, OpenCV, scikit-learn and `romatch`.
+GPU is an RTX 3090, but it is **shared** — a co-tenant can take 14 GiB and break a RoMa run; see
+§9.4.
+
+```bash
+# Resolved config + provenance, without running anything
+python tools/run_info.py --config configs/paper_dlcp2026.yaml
+
+# Smoke-test first: a 30-frame correlation is noise, and --stride invalidates correlation numbers
+python tools/evaluate.py --config configs/paper_dlcp2026_roll.yaml --limit 30
+
+# Honest evaluation of the session against the ceilometer (writes a manifest + run log)
+python tools/evaluate.py --config configs/paper_dlcp2026_roll.yaml
+
+# Score against the published claims
+python experiments/reproduce_paper.py --config configs/paper_dlcp2026.yaml
+
+# Compare two calibrations on the same data
+python tools/compare_calibrations.py --config configs/paper_dlcp2026_roll.yaml
+```
+
+Read [`docs/runbooks/evaluate.md`](docs/runbooks/evaluate.md) **before** a full run.
+
+Every run writes `run_manifest.json` (git revision and dirty state, resolved config + sha256,
+calibration identity, dataset sha256, argv, counts, timings) and `run.log` (JSON-lines, flushed
+per event). A number without a manifest is a recollection (G11).
+
+---
+
+## 6. Where everything lives
+
+```
+paper/                 main.pdf + main.tex (the science), figures/
+docs/
+  results/README.md      paper-usable results index, R-1 … R-75, each with its artefact + command
+  results/negative-results.md  every failed test, kept deliberately
+  plan/                  guardrails, evaluation design, workplan, calibration, temporal alignment
+  review/                answers to external review (2026-10, 2026-10-16), refutation audit
+  report/                rendered reports and every figure
+  repro/                 which published numbers reproduce, and which do not
+  data/                  instruments, dataset notes
+  runbooks/              how to run it, and what to expect
+experiments/w1 … w30     one directory per pre-registered round; each has PREREGISTRATION.md,
+                         the script, the JSON result, a RESULT.md, and a figure
+src/clouds/              the importable package (config, provenance, geometry, matching,
+                         clustering, temporal, sources, metrics, pipeline, validation, viz)
+configs/                 default.yaml, the paper configs, calib/*.json
+tools/                   CLI entry points
+```
+
+The evidence chain in order of usefulness to a new reader:
+[`docs/results/README.md`](docs/results/README.md) → [`paper/main.pdf`](paper/main.pdf) →
+[`docs/plan/guardrails.md`](docs/plan/guardrails.md) →
+[`docs/plan/evaluation.md`](docs/plan/evaluation.md) → [`docs/review/`](docs/review/).
+
+---
+
+## 7. The current round (2026-10-16): what changed
+
+Three supervisor pivots were pre-registered and run (`experiments/w28`, `w29`, `w30`); two more and
+two out-of-domain proposals were audited and not run. The full account is
+[`docs/review/supervisor-proposals-2026-10-16.md`](docs/review/supervisor-proposals-2026-10-16.md).
+The four results that matter:
+
+- **R-72 — extending the window does not raise `n_eff`.** Over 4.42 h (2× the paper's basis) the
+  binned reference became more autocorrelated and `n_eff` **fell** 18.0 → 16.1. No dynamic
+  statistic reaches threshold. The level inversion grew (median `du` ρ +0.542 → +0.741) and is
+  significant at `n_eff` on the declared-window arm (+0.791, p_eff = 0.0005). *The paper's
+  "~7.5 h for a decisive session" is a duration-scaling argument that the measurement contradicts.*
+- **R-73 — the zenith corridor is a real selection but tracks worse**, and a lower-envelope (p10 /
+  min) reference is *more* inverted and collapses `n_eff` to ~8. The "gap-shoot-through" mechanism
+  holds in only 13 % of divergent bins.
+- **R-74 — a spherical rotation fit does not beat the shipped geometry** out of sample.
+- **R-75 — and it cannot, structurally**: the epipolar residual is blind to yaw and horizontal
+  scale, which is what the static field is made of.
+
+**What this means for the paper.** The paper has not been edited (deliberately). Three statements
+now need a correction when it is revised: the §11 power model (`n_eff ∝ duration`, and the
+"~7.5 h for a decisive session" that follows from it); the "27 bins of 300 s" figure (the current
+artefact scores 24 after the provenance-corrected binning); and Figure 3, which spans the 5 h
+configured window while the scored anomaly series is the 2.22 h of raw matches — two different
+spans on one page.
+
+---
+
+## 8. Rules that govern the work
+
+They are stated in [`docs/plan/guardrails.md`](docs/plan/guardrails.md) — read them, they are short
+and every one has been violated once. The ones that bite:
+
+- **G1** ground truth never participates in producing an estimate; the ceilometer is used only
+  afterwards, to compare.
+- **G2** pre-register: metric, period, config and failure condition in writing **before** the run.
+  `experiments/*/PREREGISTRATION.md` are the record.
+- **G3** no tuning on the data used to report. Tune on one period, report on another.
+- **G4** baselines first, and they must be beaten.
+- **G7** state the observation that would refute each claim.
+- **G10** negative and null results are results; keep them.
+- **G11** nothing is claimed without a run manifest.
+
+Two conventions you will see everywhere and should keep:
+
+- **Provenance assertions** (`src/clouds/validation/provenance.py`): `assert_bin_reference`,
+  `assert_disjoint_with_embargo`, `autocorrelation_report`. They check **where a value came from**,
+  not what it is worth. Nine harness defects in this project all shared that mechanism.
+- **Every result is pre-registered, run, and written up as `PREREGISTRATION.md` + script + JSON +
+  `RESULT.md` + figure.** Do not add a result that skips a step.
+
+---
+
+## 9. Decisions and contradictions you inherit
+
+### 9.1 The working tree is dirty
+
+10 files are modified (including `paper/main.tex`, `main.pdf`, `README.md`, `docs/README.md`,
+`docs/briefing.md`, `docs/results/README.md`, `docs/results/negative-results.md`) and 44 paths are
+untracked (`experiments/w11`–`w30`, `docs/review/`, `HANDOVER.md`, several figures). They are the
+previous round's and this round's work, uncommitted. **Decide the commit shape before doing
+anything else**, so the next round starts from a clean base. Nothing here was committed on
+purpose.
+
+### 9.2 Site-coordinate provenance is contradictory
+
+`experiments/w1/sun_reference.py:38` hardcodes `SITE_LAT, SITE_LON = 55.70, 36.80` with a comment
+that the ephemeris was *validated against* them. Three documents state that **no site coordinates
+exist** for the session (`docs/results/README.md:105`,
+`docs/plan/temporal-alignment.md:168,256-258`, `docs/plan/research-workplan.md:681`). No code fits
+them. This is a one-line question to the instrument owner and it gates ERA5, the Dolgoprudny
+sounding and any independent wind check. Resolve it before building on either answer.
+
+### 9.3 The 8 h dump is incomplete
+
+The pre-registered 08:00–16:00 UTC dump reached **4.42 h** (1544 frames, 08:00:00–12:26:42) before a
+co-tenant GPU OOM. The sidecar `experiments/w28/w28_dump_full.json` marks it `partial: true`, and
+the checkpoint `.w28_ckpt.npz` is retained. To finish:
+
+```bash
+python experiments/w28/w28_dump_full.py      # resumes from the checkpoint
+python experiments/w28/w28_finalize_ckpt.py  # writes the npz + sidecar
+python experiments/w28/w28_detection_floor.py
+python experiments/w29/w29_corridor_envelope.py
+```
+
+**Re-run both analyses if the dump changes.** An analysis left pointing at a superseded dump is a
+provenance defect of exactly the kind §8 exists to prevent.
+
+### 9.4 The GPU is shared
+
+A RoMa run at 640×640 costs ~0.75–1.0 s/pair on the 3090 and needs ~1–2 GiB free. When a co-tenant
+holds 14 GiB, model loading itself fails (`cuDevicePrimaryCtxRetain` OOM). The dump script retries
+transient per-frame OOM and checkpoints every 400 frames. **CPU is not a fallback**: 52.7 s/pair,
+i.e. ~19.5 h for 1300 frames.
+
+### 9.5 The default config does not reproduce the published analysis
+
+`configs/default.yaml` ships `certainty_threshold: 0.05`, a hard filter that retains 19.8 % of
+interior matches against 89.8 % of edge matches — the opposite of its annotation. The anomaly
+analyses rest on dumps made with `certainty_threshold: 0.0`. This is recorded as a defect of the
+delivered artefact in paper §4; do not "fix" it without re-running the affected numbers.
+
+---
+
+## 10. First day: what to do next
+
+1. **Read** `docs/results/README.md` (the index), `paper/main.pdf` §1–§7, and
+   `docs/plan/guardrails.md`. Do not start by reading the code.
+2. **Resolve the commit shape** (§9.1) and get a clean tree.
+3. **Resolve the coordinates** (§9.2) — one question, unblocks the only external check on motion
+   and layer identity.
+4. **Finish the 8 h dump and re-run W28/W29** (§9.3), then decide whether to correct the paper's
+   §11 power model with the measured `n_eff` result.
+5. **Do not** re-run the matcher comparison, the calibration sweeps or the correction search
+   without their pre-registered metrics — those are settled, and re-opening them without a new
+   criterion is how the earlier inflated numbers happened.
+6. **The one structural lever left** is a footprint-matched reference (scanning lidar or radar).
+   No analysis on this dataset substitutes for it; the 200:1 footprint ratio is why a level
+   comparison between a 10 m column and a 2 km disc is hard to interpret at all.
+
+---
+
+## 11. If you remember only one thing
+
+The project's value is not the estimator — it does not work on this data. The value is that the
+**instrument's capability is proven by construction**, the **failure is measured rather than
+asserted**, every mechanism that was ruled out was ruled out **before** the measurement that ruled
+it out, and every number carries the manifest that produced it. Keep that discipline and the
+project stays useful even while the retrieval fails.

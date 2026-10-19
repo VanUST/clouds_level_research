@@ -16,6 +16,7 @@ Four kinds of document, kept separate because they answer different questions.
 | [`runbooks/`](runbooks/) | How do I run this, and what should I expect to see? | whoever operates it |
 | [`data/`](data/) | What are these instruments, what is the calibration history, what does the data actually contain? | whoever collects it |
 | [`repro/`](repro/) | Which published numbers are reproducible, on what configuration, and which are not? | whoever checks them |
+| [`review/`](review/) | **Answers to external review** — each proposal checked against the record, with the verdict and the new measurement that decided it, for example the [2026-10-16 response](review/supervisor-proposals-2026-10-16.md). | whoever is reviewed |
 
 The [deprecation map](deprecation-map.md) lists every module with its status.
 
@@ -25,4 +26,7 @@ procedure — they are not a prose copy of the implementation, and they should b
 updated when a decision changes, not when a line of code changes.
 
 **Handing this project to someone else?** Start with
-[`briefing.md`](briefing.md): it is written to be read cold, with no prior context.
+[`../HANDOVER.md`](../HANDOVER.md): one self-contained file covering what is established, what is
+not, how to run it, and the decisions a successor inherits. [`briefing.md`](briefing.md) is the
+earlier (2026-10-14) consultation briefing and is kept for its record of what was asked of the
+supervisor.

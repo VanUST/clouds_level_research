@@ -5,6 +5,9 @@ from two fisheye cameras on a 45 m baseline. Results are validated against a
 co-located **DOL-2 laser ceilometer**, which measures an **optical** cloud base.
 The two quantities differ systematically; that difference is a result, not a bug.
 
+**New to this project? Start with [HANDOVER.md](HANDOVER.md)** — one self-contained file: what is
+established, what is not, the traps already paid for, and the decisions you inherit.
+
 ## Layout
 
 ```
