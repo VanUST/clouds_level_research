@@ -30,7 +30,7 @@
 \newcommand{\rhoS}{\ensuremath{\rho}}
 
 \title{\bfseries A passive stereo cloud-base-height estimator:\\
-a validated instrument, twelve refutations, and a bounded null result}
+a validated instrument, ten refutations, and a bounded null result}
 
 \author[1]{Cloud Base Height Project}
 \affil[1]{\small Stereo fisheye CBH programme --- \texttt{github.com/VanUST/clouds\_level\_research}, branch \texttt{dev}}
@@ -54,20 +54,29 @@ a median absolute error of \SI{0.072}{px}. Through the same renderer we found th
 while the replacement \texttt{lowest\_mode} estimator errs by at most \SI{64}{\metre}.
 
 On real data the estimator does \emph{not} recover cloud base height. We tested and refuted
-\textbf{twelve} distinct explanations with pre-registered discriminating criteria, spanning
+\textbf{ten} distinct explanations with pre-registered discriminating criteria, spanning
 image certainty, spatial coherence, calibration geometry, matched-population size, epipolar
 geometry, matcher identity, target-identity layering, camera desynchronisation, harness
-artefacts, non-Lambertian photometry, photometric superposition and phase aliasing.
+artefacts, non-Lambertian photometry, photometric superposition and phase aliasing. A
+subsequent audit against two observables later shown to be defective found that a
+\emph{twelfth} candidate (photometric superposition) was scored against a pooling artifact and
+is void, and that a \emph{thirteenth} (phase aliasing) requires re-derivation; one of the
+original twelve (target-identity layering) was re-derived on a per-frame level basis and
+strengthened.
 
 Three findings then bound the problem. First, the residual static field is dominated by a
 \emph{linear gradient in image $u$} (66\% of its variance) rather than by a radial law (25\%),
 and it largely cancels once the field is converted to height. Second, a cross-validated search
 over six correction families and three estimators removes part of the static field and
-recovers \emph{none} of the dynamics. Third, the estimator-dependence of the reported
-``inversion'' is explained by a change in the disparity distribution's \emph{shape}: between
-regimes the standard deviation is nearly unchanged while the skewness collapses by 84\%, so
-the median (which tracks cumulative mass) is strongly wrong-signed while the mode (which
-tracks the bulk) is weak.
+recovers \emph{none} of the dynamics. Third, the apparent estimator-dependence of the reported
+``inversion'' \emph{did not survive audit}: the mode statistic that appeared immune was
+computed with a metre-floored kernel bandwidth applied to pixels and with a sign convention
+inconsistent with the median's, and on the corrected per-frame basis the mode moves
+\SI{+23}{\percent} (not \SI{+1.5}{\percent}) and is \textbf{inverted like the median}. What
+survives is different in kind: the skewness collapse is carried by the top \SI{1}{\percent} of
+matches, and the bulk inversion is a near-rigid \SI{+0.6}{px} displacement of the whole
+distribution that no mechanism tested --- sampling, texture, coverage, timing or geometry ---
+reproduces.
 
 We close with the statistical boundary. The reference decorrelates over $\sim$\SI{267}{\second},
 so the binned series holds \neff\ $=18.0$ independent samples and the smallest detectable
@@ -75,9 +84,9 @@ $|\rhoS|$ at $p=0.05$ is $0.466$; no statistic of the disparity field yields a s
 dynamic correlation. The dynamic signal, if present, is \emph{at or below what this session can
 detect}, and a decisive session needs roughly \SI{7.5}{\hour} of data.
 
-Finally we report, as a first-class result, the six methodological defects found in our own
-harness. All six shared one mechanism---\emph{a quantity read from somewhere other than where
-it was claimed to come from}---none raised an exception, and two made the results look
+Finally we report, as a first-class result, the \textbf{nine} methodological defects found in our
+own harness. All nine shared one mechanism---\emph{a quantity read from somewhere other than
+where it was claimed to come from}---none raised an exception, and three made the results look
 \emph{more} significant than the truth. We propose and implement \emph{provenance assertions}
 as a guardrail for computational remote sensing.
 
@@ -113,10 +122,23 @@ construction, the real-world product does not work, and the contribution is a
 \emph{boundary} --- a validated instrument, a measured anomaly with a specific distributional
 signature, and a definitive list of what the anomaly is not. Section~\ref{sec:method}
 describes the instrument; Section~\ref{sec:synthetic} validates it on synthetic ground truth;
-Section~\ref{sec:real} reports the anomaly; Section~\ref{sec:refutations} lists the twelve
-refuted explanations; Sections~\ref{sec:static}--\ref{sec:floor} bound the problem
+Section~\ref{sec:real} reports the anomaly; Section~\ref{sec:refutations} lists the ten
+refuted explanations that survive a later audit of their criteria; Sections~\ref{sec:static}--\ref{sec:floor} bound the problem
 quantitatively; Section~\ref{sec:provenance} reports the harness failures; and
 Section~\ref{sec:conclusion} states the conclusion and what would settle the question.
+
+\paragraph{The task, stated plainly.} The objective was to determine whether a passive stereo
+pair can report cloud base height to within a few hundred metres, using one session of
+simultaneous stereo and ceilometer data and \emph{no} tuning on the scored data. That objective
+is a single question with two admissible answers, and the work is organised so that either
+answer is reportable: if the estimator tracks the reference, the instrument is characterised
+and its accuracy bounded; if it does not, the failure must be attributed --- to the
+instrument, to the analysis, to the reference, or to the scene --- and the boundary of what
+the data can decide must be quantified rather than asserted. The reader should therefore read
+every negative result below as a deliberate half of a two-sided design, not as an incomplete
+success, and should read the audit in Section~\ref{sec:refutations} and the corrected record in
+Section~\ref{sec:subsequent} as part of the same obligation: a claim that cannot be traced to
+where it came from is not a result.
 
 % =====================================================================================
 \section{Instruments and data}
@@ -135,11 +157,15 @@ cadence. Its log is stamped in Moscow time; the image filenames are UTC; the off
 brightness envelope and once by a solar ephemeris matching the Sun's image azimuth to better
 than \ang{0.5} across \SI{14}{\hour}.
 
-\paragraph{The session.} 2025-05-23, approximately \SI{5}{\hour} of usable daylight, spanning
-a transition from a low, thick, overcast regime to high broken cloud. A second day (2025-05-22)
-was clear all day and is used as a cloudless control. \textbf{There is exactly one usable
-session in this dataset}, which is the binding constraint throughout
-Section~\ref{sec:floor}.
+\paragraph{The session.} 2025-05-23, recorded at a site in the Moscow region. Three hundred and
+eighty-six image pairs were captured across \SI{2.22}{\hour} of daylight
+(08:00--10:13~UTC, 11:00--13:13 local); 372 of them have a ceilometer sample within
+\SI{120}{\second} and form the analysis basis used throughout, and they span a transition from
+a low, thick, overcast regime to high broken cloud. The logged daylight window is longer, but
+this is the analysed span, and it is the number the detection floor in
+Section~\ref{sec:floor} uses. A second day (2025-05-22) was clear and is used as a cloudless
+control. \textbf{There is exactly one usable session in this dataset}, which is the binding
+constraint throughout Section~\ref{sec:floor}.
 
 % =====================================================================================
 \section{Method}
@@ -491,18 +517,29 @@ to whether there is cloud, which means the pipeline is measuring \emph{something
 that something is not the cloud base height.
 
 % =====================================================================================
-\section{Twelve refutations}
+\section{Refutations, and an audit of their criteria}
 \label{sec:refutations}
 % =====================================================================================
 
 We formulated twelve candidate explanations, each with a \emph{pre-registered} discriminating
 measurement --- that is, the criterion for refutation was fixed before the measurement was
-made. All twelve were refuted.
+made. All twelve were refuted at the time. A later audit
+(\texttt{docs/review/refutation-audit.md}) re-read each criterion against two observables that
+subsequent rounds showed to be defective, and the count in this section's title reflects its
+result: \textbf{ten} criteria are clean of both defects.
+
+The two defective observables are: (i) the \emph{pooled} \SIrange{1}{99} disparity span, whose
+growth is a pooling artifact --- the per-frame basis gives $\times 1.126$, not $\times 2.207$,
+and pooling reverses a skewness sign; and (ii) the \emph{mode/median divergence}, which defect
+8 below invalidates. No refutation's stated criterion names (ii); (i) reaches the table through
+hypothesis 11 alone.
 
 \begin{table}[t]
 \centering
 \caption{Twelve hypotheses and the measurement that refuted each. A hypothesis is listed as
-refuted only where the discriminating measurement had been fixed in advance.}
+refuted only where the discriminating measurement had been fixed in advance. The audit of
+these criteria is summarised in the text below and in
+\texttt{docs/review/refutation-audit.md}.}
 \label{tab:refutations}
 \scriptsize
 \begin{tabular}{@{}p{0.05\textwidth}p{0.25\textwidth}p{0.60\textwidth}@{}}
@@ -538,8 +575,28 @@ refuted only where the discriminating measurement had been fixed in advance.}
 \end{tabular}
 \end{table}
 
+\paragraph{Audit of these criteria.} Re-reading each criterion against the two observables
+later shown to be defective gives: hypotheses 1--6 and 8--10 have criteria that do not depend
+on either, and stand as written. Hypothesis \textbf{7} (target-identity layering) was scored on
+the \emph{sign} of the correlation \emph{within} a layer --- a test that cannot see the
+near-rigid \SI{+0.6}{px} displacement that is the surviving effect --- and its notion of ``a
+single layer'' came from the reference whose layer identity is itself in question. It has since
+been re-derived on a per-frame level basis with the layers identified from the stereo's own
+measurements, and it is \emph{strengthened}: the estimator's low-regime level
+(\SI{2298}{\metre}) matches the reported base (\SI{2250}{\metre}) to \SI{48}{\metre}, while its
+high-regime level (\SI{2016}{\metre}) lies within \SI{300}{\metre} of \emph{no} layer the
+reference reports there (nearest \SI{3790}{\metre}, off by \SI{1774}{\metre}). The estimator
+does not switch layers; the \emph{reference} does. Hypothesis \textbf{11} (photometric
+superposition) is \textbf{void}: its pre-registered trigger was the \emph{pooled} span
+$\times \ge 1.8$, a factor $1.6\times$ larger than the per-frame basis supports. Hypothesis
+\textbf{12} (phase aliasing) \textbf{requires re-derivation}: its stated target is ``the
+anomaly'' without a specified statistic. Two further precisions: hypotheses 1 and 6 keep their
+arithmetic but not their interpretation, since both are scored against an inversion whose
+reference is now known to change layer identity; and hypotheses 1, 6 and 7 were all scored
+against a \emph{correlation sign}, which is insensitive to the displacement the later rounds
+measured.
 
-\subsection*{The sharpest refutation: a quantitative prediction the reference makes}
+
 
 Hypotheses 5--8 all predict the \emph{same} thing, and the reference supplies the number. If
 the cloud genuinely moved from the low to the high regime, the parallax must fall from
@@ -572,7 +629,6 @@ cleaner, higher cloud should produce.
 
 None of the twelve accounts for the observed signature. \textbf{The cause of the inversion
 remains unattributed.}
-
 % =====================================================================================
 \section{The residual static field}
 \label{sec:static}
@@ -673,11 +729,21 @@ height-ordered, so a positive bar is the correct sign.}
 \paragraph{Result.} Two findings.
 
 \begin{enumerate}
-\item \textbf{The sign depends on the estimator.} The \emph{mode} is correctly signed out of
-sample ($+0.053$ uncorrected, $+0.217$ with the best correction). The \emph{median} is
-\textbf{inverted}, at $-0.347$ to $-0.246$ across corrections. The project's ``inversion''
-was measured on median-like statistics, and it is a property of \emph{those} statistics rather
-than of the disparity field as a whole.
+\item \textbf{The apparent estimator-dependence does not survive audit.} As first computed, the
+\emph{mode} appeared correctly signed out of sample ($+0.053$ uncorrected, $+0.217$ with the
+best correction) while the \emph{median} was \textbf{inverted} at $-0.347$ to $-0.246$. That
+divergence is a defect, not a finding. The estimator negated its median and $p_{25}$ statistics
+to put them in height order --- as its own documented contract requires, so that a positive
+correlation means the correct sign --- and returned the mode \emph{un-negated}, so the two were
+never on the same scale; and the mode's kernel bandwidth floor is \texttt{25.0} in a parameter
+named \texttt{bandwidth\_m}, correct for the production use on heights in metres but applied
+here to disparity in \emph{pixels}, where 25\,px all but erases a \SI{37}{px}-wide
+distribution. Re-running the identical cross-validation with only the estimator corrected gives
+a blocked+embargo mode level correlation of $-0.229$ (negation and an explicit
+\SI{0.75}{px} bandwidth) or $-0.053$ (negation alone). \textbf{On the corrected statistic the
+mode is inverted like the median and the $p_{25}$}, and no correction family rescues a positive
+sign. The project's ``inversion'' is therefore \emph{not} a property of median-like statistics
+alone; it is a property of the disparity field's bulk, whatever statistic is applied to it.
 \item \textbf{No correction recovers the dynamics.} Across all eighteen combinations and all
 three schemes the first-difference correlation stays within $\pm 0.11$ with no consistent
 sign. The most expressive family tested --- a free offset per $20\times20$~px cell
@@ -694,14 +760,18 @@ the dynamics.}
 \label{sec:shape}
 % =====================================================================================
 
-The estimator-dependence is not a defect of any statistic. It is a change in the disparity
-distribution's \emph{shape}, and it is directly measurable.
+The estimator-dependence \emph{appeared} to be a change in the disparity distribution's
+\emph{shape}. It is not: the mode row below is an artifact of a unit defect, and the surviving
+shape change is a different quantity.
 
 \begin{table}[t]
 \centering
-\caption{The disparity distribution by regime. The dispersion is nearly unchanged while the
-skewness collapses by \SI{84}{\percent}. The median and the mode respond to that change by
-factors differing elevenfold in magnitude.}
+\caption{The disparity distribution by regime, on the \emph{pooled} \SI{300}{\second}-bin
+basis on which it was first computed. The mode row is \textbf{not valid}: its kernel bandwidth
+floor is \SI{25}{} units in a parameter named \texttt{bandwidth\_m} and was applied to pixels.
+On any sane bandwidth the mode moves \SI{+23}{\percent}, not \SI{+1.5}{\percent}, and the
+``elevenfold'' contrast with the median disappears. The dispersion row moves in the opposite
+direction on the correct per-frame basis (see the corrected table).}
 \label{tab:shape}
 \small
 \begin{tabular}{@{}lS[table-format=2.3]S[table-format=2.3]S[table-format=+3.1]@{}}
@@ -709,10 +779,33 @@ factors differing elevenfold in magnitude.}
 quantity & {low regime} & {high regime} & {change (\si{\percent})} \\
 \midrule
 median              & 12.340 & 14.500 & \textbf{+17.5} \\
-mode                & 12.828 & 13.017 & +1.5 \\
-\textbf{skewness}   & \textbf{2.583} & \textbf{0.421} & \textbf{-83.7} \\
+mode (INVALID)      & 12.828 & 13.017 & +1.5 \\
+skewness            & 2.583 & 0.421 & -83.7 \\
 kurtosis            & 45.887 & 30.095 & -34.4 \\
 standard deviation  & 4.427 & 4.041 & -8.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{The same comparison on the \textbf{per-frame} basis, which is the one that does not
+pool. The skewness collapse is \SI{-71}{\percent} rather than \SI{-84}{\percent}, and the
+dispersion \emph{rises} by \SI{14.1}{\percent} where the pooled row reported a fall. The
+skewness collapse is carried by the top \SI{1}{\percent} of matches, whose share of the third
+moment falls from \SI{110}{\percent} to \SI{31}{\percent} while the winsorised bulk skewness
+stays near $-2.3$ in both regimes.}
+\label{tab:shape-corrected}
+\small
+\begin{tabular}{@{}lS[table-format=2.3]S[table-format=2.3]S[table-format=+3.1]@{}}
+\toprule
+quantity & {low regime} & {high regime} & {change (\si{\percent})} \\
+\midrule
+median              & 12.402 & 14.186 & +14.4 \\
+skewness            & 1.669 & 0.483 & -71.1 \\
+standard deviation  & 4.032 & 4.601 & \textbf{+14.1} \\
+top-\SI{1}{\percent} share of $\mu_3$ & 1.10 & 0.31 & -71.8 \\
+winsorised skewness (p99) & -2.300 & -2.670 & -16.1 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -725,19 +818,25 @@ binning. No statistic survives correction. Right: the distribution's shape by re
 \label{fig:signal}
 \end{figure}
 
-Between regimes the \textbf{skewness collapses by \SI{84}{\percent}} while the dispersion is
-nearly unchanged. A statistic that tracks the \emph{bulk} (the mode) and one that tracks
-\emph{cumulative mass} (the median) must diverge when skewness changes: here the median moves
-\SI{+17.5}{\percent} while the mode moves \SI{+1.5}{\percent}, an elevenfold difference in
-response to the same physical change.
+The skewness does collapse --- by \SI{71}{\percent} on the per-frame basis --- but it does not
+explain the inversion, and the mode does not respond differently from the median once it is
+computed correctly. Two measurements separate the two observables. First, the collapse is an
+\textbf{extreme-tail} effect: the top \SI{1}{\percent} of matches carries more than the whole
+third moment in the low regime, and its share falls by \SI{78.6}{} percentage points between
+regimes while the winsorised bulk skewness is nearly unchanged. Second, the \emph{bulk}
+displacement is a \textbf{near-rigid shift}: the quantile shift function
+$\Delta(q) = Q_{\text{high}}(q) - Q_{\text{low}}(q)$ moves \SI{+1.4}{} to \SI{+1.9}{px} across
+the mid-quantiles with a shape component of only \SI{0.20}{px} RMS, i.e. about
+\SI{11}{\percent} of the shift. The skewness collapse and the inversion are therefore different
+observables, and neither is the estimator artefact this section originally described.
 
-\paragraph{This unifies the synthetic and real results.} In the synthetic control the
-disparity distribution has a \emph{fixed shape} across heights, so no statistic is biased by a
-shape change and only the tail-sensitive rule fails --- which is exactly what was observed
-(\texttt{lowest} errs by up to \SI{1471}{\metre} while \texttt{lowest\_mode} errs by at most
-\SI{64}{\metre}). In the real atmosphere the shape \emph{does} change between regimes, so the
-median and the mode diverge. One mechanism explains both, and the direction of the failure is
-set by the sign of the skewness change.
+\paragraph{What the shape change does \emph{not} do.} It does not unify the synthetic and real
+results by a single mechanism. In the synthetic control the shape is fixed, so only the
+tail-sensitive selection rule fails; in the atmosphere the shape changes, but the change is
+confined to the extreme tail and the \emph{bulk} moves rigidly in a way no synthetic experiment
+reproduces --- a full-coverage renderer recovers a known height to better than \SI{0.1}{px},
+and lowering its coverage biases the estimate in the \emph{opposite} direction to the observed
+step.
 
 % =====================================================================================
 \section{The detection floor}
@@ -821,12 +920,12 @@ Section~\ref{sec:matcher}.
 \label{sec:provenance}
 % =====================================================================================
 
-We report six defects found in our own harness as a first-class result, because they are the
+We report nine defects found in our own harness as a first-class result, because they are the
 most transferable finding in this work.
 
 \begin{table}[t]
 \centering
-\caption{Six harness defects. None raised an exception. Two made the results look
+\caption{Nine harness defects. None raised an exception. Three made the results look
 \emph{more} significant than the truth, which is what allowed them to survive a review round.}
 \label{tab:harness}
 \scriptsize
@@ -850,16 +949,31 @@ most transferable finding in this work.
 6 & A binned reference read from the sample nearest the bin's \emph{edge} rather than the median
   \emph{over} the bin & Manufactured a dynamic signal ($\rhoS=-0.37$, $p=0.038$) that vanished
   ($+0.095$, $p=0.667$) once corrected. Caught by asserting the reference's provenance. \\
+7 & An embargo applied to the \emph{wrong side} of a cross-validation split & The fold contained
+  both the held-out block and the frames that should have trained it. Caught immediately by
+  \texttt{assert\_disjoint\_with\_embargo} on its first execution. \\
+8 & A statistic negated for two of three estimators and returned un-negated for the third, under
+  a contract that prints \emph{``positive $\rhoS$ is the correct sign''} & The mode's
+  out-of-sample level correlation was reported as $+0.217$ (correctly signed) when the same
+  quantity on the same scale is $-0.229$. \textbf{Inverted a headline sign.} Caught by reading
+  the sign convention against the branch that computed it. \\
+9 & A kernel bandwidth floor of \texttt{25.0} in a parameter named \texttt{bandwidth\_m}
+  (metres) applied to disparity in \emph{pixels} & 25\,px all but erases a \SI{37}{px}-wide
+  distribution, manufacturing the claim that the mode moves \SI{+1.5}{\percent} between regimes
+  where a \SI{0.75}{px} bandwidth gives \SI{+23.0}{\percent}. Caught by checking the unit the
+  function's own name implies against the unit it was given. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{The meta-finding.} All six share a single mechanism:
+\paragraph{The meta-finding.} All nine share a single mechanism:
 \textbf{a quantity read from somewhere other than where it was claimed to come from.} They are
 not arithmetic errors, and no unit test of a function's return value would have caught them,
-because each individual value was correct; it was simply the \emph{wrong} value. Two of them
-made the results look better, and defect~6 in particular produced a physically plausible,
-correctly-signed signal that did not exist.
+because each individual value was correct; it was simply the \emph{wrong} value. Three of them
+made the results look better --- defect~6 produced a physically plausible, correctly-signed
+signal that did not exist, and defects~8 and~9 together produced the paper's most elegant
+claimed mechanism, a median/mode divergence that was entirely an artifact of a missing minus
+sign and a unit mismatch.
 
 \paragraph{Provenance assertions.} We propose, implement and demonstrate a guardrail for this
 class of defect: assertions that check \emph{where a value came from} rather than what it is
@@ -945,6 +1059,81 @@ a sign inversion, but it would bias the level comparison.
 available, so no independent check on cloud motion or layer identity was possible.
 
 % =====================================================================================
+\section{Subsequent measurements, and the corrected record}
+\label{sec:subsequent}
+% =====================================================================================
+
+After the results above were written, sixteen further pre-registered experiments were run on
+the same session and are recorded in full in \texttt{docs/results/README.md}. They change four
+claims in this paper and add two that were not made. Each is listed with the result it
+established.
+
+\begin{table}[t]
+\centering
+\caption{Follow-up measurements bearing on claims made above. ``Verdict'' is the
+pre-registered reading, not an interpretation.}
+\label{tab:subsequent}
+\scriptsize
+\begin{tabular}{@{}p{0.05\textwidth}p{0.34\textwidth}p{0.55\textwidth}@{}}
+\toprule
+id & measurement & result \\
+\midrule
+R-56 & is the shape change texture-coupled? & The earlier $+123\%$ ``reversal'' is a
+  \emph{pooling artifact}; against normalised FFT high-frequency power the within-regime
+  correlations are nil. The pooled span $\times 2.207$ is not the per-frame statistic. \\
+R-57 & does cycle-consistency filter the tail? & Unusable on a dense grid: RoMa's forward grid
+  has a \SI{5.93}{px} nearest-neighbour pitch, so a \SI{1}{px} tolerance retains 3 of 11\,650
+  matches. Retention is set by grid pitch, not by correspondence error. \\
+R-58 & does local geometry drive it? & The per-match shape depends on gradient magnitude and
+  aperture at every scale (\SI{21.6}{} and \SI{29.9}{px} against nulls of $0.92$/$0.97$), but
+  the change in stratum \emph{fractions} predicts $\le \SI{1}{\percent}$ of the regime span
+  change against a \SI{50}{\percent} threshold. \\
+R-59 & is the widening slant-path extinction? & Gate FAIL: the radial growth is real and large
+  ($\times 6.3$ to $\times 12.7$ outer/inner) but present in the \emph{low} regime too and
+  surviving static subtraction, so it is a regime-independent outer-field effect. \\
+R-60 & is it a disparity-magnitude effect? & No: at matched disparity the error proxy is only
+  \SIrange{6}{14}{\percent} larger in the high regime against a $\times 3$ span difference. \\
+R-61, R-62 & is the estimator-dependence real? & \textbf{No --- defects 8 and 9}. The mode is
+  inverted like the median ($-0.229$ vs $+0.217$), and its \SI{+1.5}{\percent} movement is the
+  bandwidth floor (\SI{+23.0}{\percent} at \SI{0.75}{px}). \\
+R-63 & what is the skewness collapse? & Extreme-tail dominance: the top \SI{1}{\percent} carries
+  \SI{110}{\percent} of the third moment in the low regime against \SI{31}{\percent} in the
+  high, while the winsorised bulk skewness is stable near $-2.3$. The tail is a
+  \SIrange{500}{1600}{\metre} mismatch-like population, not a layer. \\
+R-64 & is the tail filterable? & No: no matcher-internal score recalls more than
+  \SI{6}{\percent} of it at a \SI{1}{\percent} budget. The inversion is a \emph{bulk} effect
+  (median \SI{12.40}{} to \SI{14.19}{px}) that a \SI{50}{th}-percentile shift cannot be. \\
+R-65 & is the inversion spatially sampled? & No: the matched points' mean $u$ differs by
+  \SI{+0.02}{px} between regimes, so the $u$-gradient carries $\le \SI{4.5}{\percent}$ of the
+  shift. The quantile shift function is near-rigid. \\
+R-66 & is it a scene-dependent matcher bias? & \textbf{Wrong sign}: at fixed known height,
+  lowering coverage moves the recovered disparity \emph{down} (by $\le \SI{0.5}{px}$) while the
+  observed step is \emph{up}. Full coverage recovers a known height to $<\SI{0.1}{px}$. \\
+R-67, R-68 & is it a session-long instrument drift? & \textbf{No}, and the earlier yes is
+  retracted: the alias-free first-difference contrast gives step fractions of
+  \SIrange{98}{100}{\percent} of the regime difference, and the apparent drift was carried by
+  early-session outliers. \\
+R-69 & and vertical disparity? & A separate \textbf{matcher offset}: $+\SI{0.31}{px}$ at
+  matched disparity with an unchanged slope. The rectification leaves a static vertical
+  residual of $+\SI{1.69}{px}$ mean. \\
+R-70 & are the high-regime matches shadows? & Falsified on its sharp prediction: the mechanism
+  requires sunlit cloud tops at the \SI{3.9}{\kilo\metre} parallax (\SI{7.6}{px}) and the
+  brightest intensity quartile sits at \SI{13.49}{px}. \\
+R-71 & does the estimator switch layers? & \textbf{No --- the reference does.} The stereo's
+  low-regime level matches the reported base to \SI{48}{\metre}; its high-regime level is
+  \SI{1774}{\metre} below anything the reference reports. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What this changes.} Defects 8 and 9 in the table above, R-61 and R-62. The pooled
+basis of R-56, which retires hypothesis 11. The layer finding of R-71, which re-derives
+hypothesis 7 and \emph{strengthens} it. And the two new facts the paper did not have: the
+skewness collapse is an extreme-tail effect (R-63/R-64), and the bulk inversion is a near-rigid
+\SI{+0.6}{px} step with a companion \SI{+0.31}{px} step in vertical disparity
+(R-65/R-68/R-69) that no tested mechanism reproduces.
+
+% =====================================================================================
 \section{Conclusion}
 \label{sec:conclusion}
 % =====================================================================================
@@ -954,13 +1143,17 @@ We built a passive stereo cloud-base-height estimator, validated it by construct
 costing up to \SI{1471}{\metre}, and then discovered that on real data the instrument does not
 recover cloud base height.
 
-We tested twelve explanations with pre-registered criteria and refuted all twelve. We
-characterised the residual static field, showed that it is a $u$-gradient rather than a radial
-law, and showed by cross-validated search that removing it does not recover the dynamics. We
-identified the estimator-dependence of the reported inversion as a skewness-collapse effect
-that unifies the synthetic and real results. And we established that the instrument's dynamic
-capability is bounded by the detection floor of the experimental design --- not by an absence
-of signal, but by an absence of \emph{samples}.
+We tested twelve explanations with pre-registered criteria; an audit of those criteria against
+two observables later shown to be defective leaves \textbf{ten} standing, one void and one
+requiring re-derivation. We characterised the residual static field, showed that it is a
+$u$-gradient rather than a radial law, and showed by cross-validated search that removing it
+does not recover the dynamics. We showed that the \emph{apparent} estimator-dependence of the
+reported inversion was an artifact of a missing minus sign and a unit mismatch, and that what
+survives is different in kind: a skewness collapse carried by the top \SI{1}{\percent} of
+matches, and a near-rigid \SI{+0.6}{px} bulk displacement that no mechanism we tested ---
+sampling, texture, coverage, timing, geometry or scene-dependent matching bias --- reproduces.
+And we established that the instrument's dynamic capability is bounded by the detection floor
+of the experimental design --- not by an absence of signal, but by an absence of \emph{samples}.
 
 The cause of the inversion remains unattributed. The honest statement of the boundary is that
 the dynamic signal, if present, is at or below what this session can detect.
@@ -1005,10 +1198,14 @@ synthetic renderer and its gate & \texttt{experiments/w7/w7\_renderer.py}, \text
 matcher recovery on ground truth & \texttt{experiments/w7/w7\_control.json} \\
 selection-rule defect & \texttt{experiments/w7/W7\_RESULT\_FINAL.md} \\
 cross-validated correction search & \texttt{experiments/w9/w9\_cv.py}, \texttt{w9\_cv.json} \\
-signal existence and shape mechanism & \texttt{experiments/w10/w10\_signal.py}, \texttt{w10\_signal.json} \\
+signal existence and the corrected shape record & \texttt{experiments/w10/w10\_signal.py},
+  \texttt{w10\_signal.json}; \texttt{experiments/w19}--\texttt{w27} \\
 provenance guards & \texttt{src/clouds/validation/provenance.py} \\
 full record and all refutations & \texttt{docs/plan/research-workplan.md} \\
-the twelve refutations in full & \texttt{docs/results/negative-results.md} \\
+the refutations, their audit and the full record & \texttt{docs/results/negative-results.md},
+  \texttt{docs/review/refutation-audit.md} \\
+the follow-up measurements (R-56 to R-71) & \texttt{docs/results/README.md},
+  \texttt{experiments/w11}--\texttt{w27} \\
 harness post-mortem & \texttt{experiments/w10/CODE\_REVIEW.md} \\
 \bottomrule
 \end{tabular}
