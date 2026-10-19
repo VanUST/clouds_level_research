@@ -272,7 +272,9 @@ them, and **W31 shows the imagery cannot settle it**: a prior-free solar fit ret
 fit, and the elevation route is unusable because the cubic coefficient the shipped model needs
 varies by 0.15 across the field. The hardcoded pair is **neither confirmed nor refuted**; the
 answer is set by the principal point, not by the site. It is a one-line question to the instrument
-owner and it gates ERA5, the Dolgoprudny sounding and any independent wind check.
+owner and it gates ERA5, the Dolgoprudny sounding and any independent wind check. A ready-to-send
+query, with the W31 numbers and the branch for each possible answer, is in
+[`docs/review/instrument-owner-query.md`](docs/review/instrument-owner-query.md).
 
 ### 9.3 The 8 h dump is complete
 

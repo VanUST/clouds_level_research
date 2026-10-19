@@ -492,7 +492,10 @@ It is a systematic \emph{inversion}: a higher cloud produces a \emph{lower} repo
 \centering
 \includegraphics[width=0.85\textwidth]{figures/comparison_timeseries.pdf}
 \caption{The anomaly. Over the session the ceilometer reference rises by \SI{1540}{\metre}
-while the reported height falls by \SI{297}{\metre}.}
+while the reported height falls by \SI{297}{\metre}. The figure spans the configured
+\SI{5}{\hour} window (12:00--17:00 MSK); the statistical tests that score the inversion
+(\S\ref{sec:real}, \S\ref{sec:correction}, \S\ref{sec:floor}) use the \SI{2.22}{\hour} core
+series of raw matches, the interval over which both instruments overlap continuously.}
 \label{fig:anomaly}
 \end{figure}
 
@@ -873,18 +876,18 @@ detect, so the experimental result is ``not detectable'', not ``absent''.}
 \toprule
 quantity & value \\
 \midrule
-binned series & 27 bins of \SI{300}{\second} $=$ \SI{2.25}{\hour} \\
-effective sample size & $\neff = \mathbf{18.0}$ (one independent sample per \SI{449}{\second}) \\
+binned series & 24 scorable bins of \SI{300}{\second} $=$ \SI{2.0}{\hour} \\
+effective sample size & $\neff = \mathbf{18.0}$ (one independent sample per \SI{399}{\second}) \\
 \textbf{critical $|\rhoS|$ for significance} at $p = 0.05$ & \textbf{0.466} \\
 $|\rhoS|$ detectable with \SI{80}{\percent} power at $\neff = 18.0$ & 0.731 \\
 \textbf{$\neff$ needed for $\rhoS = 0.37$ at \SI{80}{\percent} power} & \textbf{60.3} \\
-duration for a decisive session & $2.25~\text{h} \times (60.3/18.0) \approx 7.5~\text{h}$, naive; \textbf{measured} in \S\ref{sec:subsequent} \\
+duration for a decisive session & $2.22~\text{h} \times (60.3/18.0) \approx 7.4~\text{h}$, naive; \textbf{measured} in \S\ref{sec:subsequent} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The reference decorrelates over $\sim$\SI{267}{\second}, so 27 bins of \SI{300}{\second} hold
-only \textbf{18 independent samples}, and the smallest detectable $|\rhoS|$ at $p=0.05$ is
+The reference decorrelates over $\sim$\SI{267}{\second}, so the 24 scorable bins of
+\SI{300}{\second} hold only \textbf{18 independent samples}, and the smallest detectable $|\rhoS|$ at $p=0.05$ is
 \textbf{0.466}. \textbf{The dynamic signal, if it is present, lies at or below what this
 session can detect} --- it is neither demonstrated nor excluded.
 
