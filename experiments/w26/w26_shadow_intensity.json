@@ -1,0 +1,36 @@
+{
+ "by_regime": {
+  "low": {
+   "quartile_median_du": {
+    "Q1_dark": 12.745361328125,
+    "Q2": 11.859123229980469,
+    "Q3": 12.218124389648438,
+    "Q4_bright": 12.33587646484375
+   },
+   "n_frames": 215,
+   "delta_dark_minus_bright": 0.40948486328125,
+   "r_du_intensity": -0.16691986724180122
+  },
+  "high": {
+   "quartile_median_du": {
+    "Q1_dark": 15.734016418457031,
+    "Q2": 14.852592468261719,
+    "Q3": 14.075336456298828,
+    "Q4_bright": 13.492918014526367
+   },
+   "n_frames": 120,
+   "delta_dark_minus_bright": 2.241098403930664,
+   "r_du_intensity": -0.21387585849646862
+  }
+ },
+ "git": "b59d948",
+ "prediction": {
+  "dark_du_px": 14.0,
+  "bright_du_px": 7.6
+ },
+ "thresholds": {
+  "delta_support": 3.0,
+  "delta_low_max": 1.5
+ },
+ "verdict": "MIXED \u2014 high regime +2.24 px, low regime +0.41 px"
+}

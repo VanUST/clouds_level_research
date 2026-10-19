@@ -1,0 +1,214 @@
+{
+ "git": "b59d948",
+ "dump": "experiments/w4/matches_roma_20250522.npz",
+ "n_frames": 244,
+ "n_blocks": 6,
+ "block_min": 15,
+ "n_null": 4000,
+ "f_px_per_rad": 654.0,
+ "distortion_a": -0.3,
+ "affine": "2025-05-22_affine_old",
+ "clear_field_du_px": {
+  "p1": -151.37513427734376,
+  "median": 31.155426025390625,
+  "p99": 357.1801574707021
+ },
+ "circular_corr_phi_psi": 0.6982252461205892,
+ "circular_corr_p": 0.12925,
+ "axis_corr_2phi_2psi": 0.695585931466602,
+ "axis_corr_p": 0.1305,
+ "median_axis_diff_deg": 8.939230575974562,
+ "null_95_abs_r": 0.8716571309925194,
+ "circular_std_phi_deg": 19.237343057359386,
+ "psi_sweep_deg": 29.017920749956744,
+ "median_abs_phi_minus_psi_deg": 171.06076942402544,
+ "median_r2_free": 0.6527205309543296,
+ "median_dr2_free_minus_sun": 0.016535579599159633,
+ "rho_block_phi": -0.8285714285714287,
+ "rho_block_psi": -1.0,
+ "dr2_sign_note": "a Sun-locked field predicts dR2 ~ 0; forcing the gradient to the Sun's azimuth costs nothing. The pre-registration stated this test with the wrong sign; corrected in the addendum.",
+ "per_block": [
+  {
+   "block": 0,
+   "t": "2025-05-22T08:07:32",
+   "n_matches": 466386,
+   "n_cells": 256,
+   "sun_psi_deg": 167.46374085808216,
+   "sun_zenith_deg": 38.43241666149646,
+   "phi_deg": 355.5029742059537,
+   "magnitude_px_per_px": 0.35626893440745283,
+   "r2_free": 0.6661951229888368,
+   "r2_sunforced": 0.6531754926601618,
+   "dphi_minus_psi_deg": -171.96076665212843,
+   "dr2_free_minus_sun": 0.013019630328674925,
+   "zenith_deg": 38.43241666149646,
+   "azimuth_deg": 31.84514605083894,
+   "radius_raw_px": 565.5830978997344,
+   "raw_uv": [
+    1081.9794634428242,
+    1512.2728049868663
+   ],
+   "warped_crop_uv": [
+    -177.9972830351578,
+    447.79784845405857
+   ],
+   "principal_in_crop": [
+    374.10165755382593,
+    325.03384546302493
+   ],
+   "psi_deg": 167.46374085808216
+  },
+  {
+   "block": 1,
+   "t": "2025-05-22T08:22:32",
+   "n_matches": 512827,
+   "n_cells": 256,
+   "sun_psi_deg": 161.99647733065075,
+   "sun_zenith_deg": 37.40224190416744,
+   "phi_deg": 351.8357051347283,
+   "magnitude_px_per_px": 0.40388506735256674,
+   "r2_free": 0.6873079139925395,
+   "r2_sunforced": 0.6672563851228952,
+   "dphi_minus_psi_deg": -170.16077219592245,
+   "dr2_free_minus_sun": 0.02005152886964434,
+   "zenith_deg": 37.40224190416744,
+   "azimuth_deg": 26.377882523407507,
+   "radius_raw_px": 533.3278222604836,
+   "raw_uv": [
+    1124.1177345195756,
+    1467.4484557206497
+   ],
+   "warped_crop_uv": [
+    -133.1131094542643,
+    489.87239109492134
+   ],
+   "principal_in_crop": [
+    374.10165755382593,
+    325.03384546302493
+   ],
+   "psi_deg": 161.99647733065075
+  },
+  {
+   "block": 2,
+   "t": "2025-05-22T08:37:32",
+   "n_matches": 512836,
+   "n_cells": 256,
+   "sun_psi_deg": 156.32631922437614,
+   "sun_zenith_deg": 36.556034495702264,
+   "phi_deg": 323.13022593560777,
+   "magnitude_px_per_px": 0.21667161198799378,
+   "r2_free": 0.5876576851389383,
+   "r2_sunforced": 0.5570175994578861,
+   "dphi_minus_psi_deg": 166.80390671123166,
+   "dr2_free_minus_sun": 0.030640085681052254,
+   "zenith_deg": 36.556034495702264,
+   "azimuth_deg": 20.70772441713292,
+   "radius_raw_px": 510.6827072815218,
+   "raw_uv": [
+    1164.388235782037,
+    1427.9981587466887
+   ],
+   "warped_crop_uv": [
+    -93.60563644673289,
+    530.0868011965604
+   ],
+   "principal_in_crop": [
+    374.10165755382593,
+    325.03384546302493
+   ],
+   "psi_deg": 156.32631922437614
+  },
+  {
+   "block": 3,
+   "t": "2025-05-22T08:52:32",
+   "n_matches": 523824,
+   "n_cells": 256,
+   "sun_psi_deg": 150.4826985138944,
+   "sun_zenith_deg": 35.90839478490735,
+   "phi_deg": 0.5017139010315785,
+   "magnitude_px_per_px": 0.21164354491347495,
+   "r2_free": 0.6392981325585725,
+   "r2_sunforced": 0.47987920753693214,
+   "dphi_minus_psi_deg": -149.98098461286284,
+   "dr2_free_minus_sun": 0.15941892502164035,
+   "zenith_deg": 35.90839478490735,
+   "azimuth_deg": 14.864103706651164,
+   "radius_raw_px": 494.88785083892924,
+   "raw_uv": [
+    1203.212377003357,
+    1391.000840579634
+   ],
+   "warped_crop_uv": [
+    -56.55319474149428,
+    568.8583378801529
+   ],
+   "principal_in_crop": [
+    374.10165755382593,
+    325.03384546302493
+   ],
+   "psi_deg": 150.4826985138944
+  },
+  {
+   "block": 4,
+   "t": "2025-05-22T09:07:32",
+   "n_matches": 454434,
+   "n_cells": 256,
+   "sun_psi_deg": 144.50596922123557,
+   "sun_zenith_deg": 35.47139467096638,
+   "phi_deg": 321.28187095092017,
+   "magnitude_px_per_px": 0.1784211102187449,
+   "r2_free": 0.48528404373757206,
+   "r2_sunforced": 0.4837491294471228,
+   "dphi_minus_psi_deg": 176.77590172968462,
+   "dr2_free_minus_sun": 0.001534914290449274,
+   "zenith_deg": 35.47139467096638,
+   "azimuth_deg": 8.887374413992328,
+   "radius_raw_px": 484.81232918977787,
+   "raw_uv": [
+    1240.929729575138,
+    1355.122109701871
+   ],
+   "warped_crop_uv": [
+    -20.620911708748054,
+    606.5246763068913
+   ],
+   "principal_in_crop": [
+    374.10165755382593,
+    325.03384546302493
+   ],
+   "psi_deg": 144.50596922123557
+  },
+  {
+   "block": 5,
+   "t": "2025-05-22T09:22:32",
+   "n_matches": 373114,
+   "n_cells": 256,
+   "sun_psi_deg": 138.44582010812542,
+   "sun_zenith_deg": 35.25365579926748,
+   "phi_deg": 311.9000183811434,
+   "magnitude_px_per_px": 0.26429353851842424,
+   "r2_free": 0.6661429293500866,
+   "r2_sunforced": 0.6574840862504658,
+   "dphi_minus_psi_deg": 173.454198273018,
+   "dr2_free_minus_sun": 0.008658843099620728,
+   "zenith_deg": 35.25365579926748,
+   "azimuth_deg": 2.8272253008822146,
+   "radius_raw_px": 479.9426225205389,
+   "raw_uv": [
+    1277.8487647699103,
+    1319.6068459389153
+   ],
+   "warped_crop_uv": [
+    14.946770336165628,
+    643.3932145721533
+   ],
+   "principal_in_crop": [
+    374.10165755382593,
+    325.03384546302493
+   ],
+   "psi_deg": 138.44582010812542
+  }
+ ],
+ "verdict": "INCONCLUSIVE / suggestive, NOT significant \u2014 the block-mean clear-day field is strongly planar (median R2 0.65) and its gradient axis sits a median 9 deg from the Sun's image azimuth, co-varying over the window (axis r = +0.696) but not significantly (p = 0.131, 6 blocks, 29 deg sweep). The window is too short and the Sun's azimuth is collinear with time (rho = -1.00), so a slow drift is not separable from a solar dependence. Extending the clear-day dump to 08:00-12:00 UTC would break the collinearity and raise the sweep to ~90 deg.",
+ "power_limit": "the dump spans 08:00-09:26 UTC; the solar azimuth sweep over it bounds the test, so a null is 'not detectable at this sweep', not 'absent'"
+}

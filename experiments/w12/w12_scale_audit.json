@@ -1,0 +1,116 @@
+{
+ "git": "b59d948",
+ "role": "replication/audit of the recorded scale-error separation, not a new separation",
+ "n_frames": 372,
+ "n_matches": 4335993,
+ "test_A": {
+  "mean_slope": 0.012407789069229723,
+  "std_slope": 0.025474830189000344,
+  "cv": 2.053132112970536,
+  "n_frames": 372,
+  "mean_slope_low": 0.00821439152355952,
+  "mean_slope_high": 0.020772594906197584,
+  "supervisor_rule": "CV<5% => time-stable"
+ },
+ "test_B": {
+  "a0": 0.012432513720499245,
+  "se_a0": 2.5408839393018646e-05,
+  "a1": -0.0020891471543998965,
+  "se_a1": 2.5412910909417543e-05,
+  "a2": 0.0017488456280815756,
+  "se_a2": 5.151847201113345e-05,
+  "a3": 7.650117235151447e-35,
+  "se_a3": 0.004691166460108697,
+  "r2": 0.05386847110432058,
+  "n": 4335993,
+  "supervisor_branch": "distortion_or_mixed"
+ },
+ "static_field_r8": {
+  "coef_px_per_px": 0.003942888909870357,
+  "se": 9.24472990918299e-05,
+  "pct_across_crop": 16.583593935290498,
+  "r2": 0.6629049539917655,
+  "n_cells": 927
+ },
+ "estimator_note": "the supervisor's Test B pools frame-demeaned per-match disparity; R8 fits the per-cell median static field. They are different estimators and give different signs here, which is itself a finding about the branch rule's robustness.",
+ "test_C": {
+  "median_conf": 0.008439570665359497,
+  "a1_high": -0.0021516953306305246,
+  "a1_low": -0.002111435775219239,
+  "ratio_high_over_low": 1.019067383381389,
+  "quality_correlated": false
+ },
+ "adjudication": {
+  "crop_centre|distortion": {
+   "r_halves": 0.9728894344583473,
+   "spread_m": 98.08579681854667,
+   "n_cells": 928
+  },
+  "crop_centre|no_distortion": {
+   "r_halves": 0.9942923503276369,
+   "spread_m": 176.98172846492167,
+   "n_cells": 928
+  },
+  "c2|distortion": {
+   "r_halves": 0.982604915129614,
+   "spread_m": 119.40275109092984,
+   "n_cells": 928
+  },
+  "c2|no_distortion": {
+   "r_halves": 0.9939692297638387,
+   "spread_m": 172.58178758756026,
+   "n_cells": 928
+  }
+ },
+ "adjudication_fix_improves": false,
+ "dv_depth": {
+  "pooled": {
+   "r": 0.26323178745829157,
+   "slope": 0.1791393171405088,
+   "n": 4335993,
+   "mean_du": 13.318689911241933,
+   "mean_absdv": 2.8606546605118854,
+   "median_signed_dv": 1.2516250610351562
+  },
+  "low": {
+   "r": 0.2579819453550657,
+   "slope": 0.1982054511735816,
+   "n": 2505848,
+   "mean_du": 12.456428566055912,
+   "mean_absdv": 2.150204940686669,
+   "median_signed_dv": 0.86602783203125
+  },
+  "high": {
+   "r": 0.2561722444125302,
+   "slope": 0.1685954948817692,
+   "n": 1398695,
+   "mean_du": 14.682747889864805,
+   "mean_absdv": 4.398803832832609,
+   "median_signed_dv": 1.8845062255859375
+  },
+  "regime_demeaned": {
+   "r": 0.2663660688007198,
+   "n": 4335993
+  }
+ },
+ "dv_within_both_regimes": true,
+ "expectations": {
+  "crop_centre|distortion": {
+   "r": 0.912,
+   "spread_m": 92
+  },
+  "c2|distortion": {
+   "r": 0.939,
+   "spread_m": 115
+  },
+  "crop_centre|no_distortion": {
+   "r": 0.981,
+   "spread_m": 173
+  },
+  "c2|no_distortion": {
+   "r": 0.982,
+   "spread_m": 169
+  },
+  "linear_u_px_per_px": 0.00394
+ }
+}

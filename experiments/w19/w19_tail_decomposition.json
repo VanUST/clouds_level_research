@@ -1,0 +1,120 @@
+{
+ "git": "b59d948",
+ "n_frames": 372,
+ "n_low": 215,
+ "n_high": 120,
+ "f_px": 654.0,
+ "baseline_m": 45.0,
+ "height_conversion": "paraxial f*B/du (approximate)",
+ "tail_rs": [
+  0.5,
+  1.0,
+  2.0,
+  5.0
+ ],
+ "bandwidths_px": [
+  0.5,
+  0.75,
+  1.0,
+  1.5,
+  null
+ ],
+ "by_regime": {
+  "low": {
+   "tail_share_0.5": 1.0513092279434204,
+   "tail_share_1": 1.098188877105713,
+   "tail_share_2": 1.1391994953155518,
+   "tail_share_5": 1.1937296390533447,
+   "skew_raw": 1.6687053442001343,
+   "skew_clip_p99": -2.300325870513916,
+   "skew_clip_p95": -2.5820720195770264,
+   "skew_clip_p90": -2.869065999984741,
+   "p99_du": 18.298595428466797,
+   "p999_du": 55.05220413208008,
+   "median_du": 12.401618957519531,
+   "p99_height_m": 1608.3201639736938,
+   "p999_height_m": 534.5835005877725
+  },
+  "high": {
+   "tail_share_0.5": 0.20654669404029846,
+   "tail_share_1": 0.31202884018421173,
+   "tail_share_2": 0.48227761685848236,
+   "tail_share_5": 0.8263989090919495,
+   "skew_raw": 0.48327456414699554,
+   "skew_clip_p99": -2.670129418373108,
+   "skew_clip_p95": -2.982440948486328,
+   "skew_clip_p90": -3.1305254697799683,
+   "p99_du": 19.901485443115234,
+   "p999_du": 57.11897659301758,
+   "median_du": 14.186439514160156,
+   "p99_height_m": 1478.7840879576695,
+   "p999_height_m": 515.2403238890947
+  }
+ },
+ "delta_tail_share_1pp": -78.61600369215012,
+ "delta_clipped_skew": -0.3698035478591919,
+ "verdict": "EXTREME-TAIL DOMINANCE CHANGE \u2014 the top-1 % share of the third moment falls -78.6 pp between regimes while the clipped (bulk) skewness is stable (-0.37)",
+ "layering_branch": false,
+ "mode_secondary": {
+  "0.5px": {
+   "low": {
+    "frac_frames_ge2": 0.14418604651162792,
+    "median_n_modes": 1.0,
+    "n_frames": 215
+   },
+   "high": {
+    "frac_frames_ge2": 0.15,
+    "median_n_modes": 1.0,
+    "n_frames": 120
+   }
+  },
+  "0.75px": {
+   "low": {
+    "frac_frames_ge2": 0.06976744186046512,
+    "median_n_modes": 1.0,
+    "n_frames": 215
+   },
+   "high": {
+    "frac_frames_ge2": 0.058333333333333334,
+    "median_n_modes": 1.0,
+    "n_frames": 120
+   }
+  },
+  "1px": {
+   "low": {
+    "frac_frames_ge2": 0.03255813953488372,
+    "median_n_modes": 1.0,
+    "n_frames": 215
+   },
+   "high": {
+    "frac_frames_ge2": 0.041666666666666664,
+    "median_n_modes": 1.0,
+    "n_frames": 120
+   }
+  },
+  "1.5px": {
+   "low": {
+    "frac_frames_ge2": 0.0,
+    "median_n_modes": 1.0,
+    "n_frames": 215
+   },
+   "high": {
+    "frac_frames_ge2": 0.016666666666666666,
+    "median_n_modes": 1.0,
+    "n_frames": 120
+   }
+  },
+  "silverman": {
+   "low": {
+    "frac_frames_ge2": 0.0,
+    "median_n_modes": 0.0,
+    "n_frames": 215
+   },
+   "high": {
+    "frac_frames_ge2": 0.0,
+    "median_n_modes": 1.0,
+    "n_frames": 120
+   }
+  }
+ }
+}

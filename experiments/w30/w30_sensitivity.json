@@ -1,0 +1,41 @@
+{
+ "baseline_rms_m": 0.5115450798904322,
+ "n_residuals": 308800,
+ "nsub": 800,
+ "seed": 0,
+ "note": "one-sided perturbation of each parameter with all others at the shipped value; a parameter the objective is blind to leaves the RMS unchanged",
+ "cases": {
+  "yaw_0.008rad_5.2px": {
+   "rms_m": 0.5110752046453504,
+   "delta_pct": -0.09185412264788848
+  },
+  "yaw_0.002rad_1.3px": {
+   "rms_m": 0.5113422090876569,
+   "delta_pct": -0.03965844081986082
+  },
+  "pitch_0.008rad": {
+   "rms_m": 0.6645220233355427,
+   "delta_pct": 29.904880226367652
+  },
+  "roll_0.008rad": {
+   "rms_m": 0.5168668134788857,
+   "delta_pct": 1.040325437123434
+  },
+  "scale_1.006_R16": {
+   "rms_m": 0.5113630538727213,
+   "delta_pct": -0.035583573152512434
+  },
+  "scale_1.02": {
+   "rms_m": 0.5109456672631111,
+   "delta_pct": -0.11717689229842529
+  },
+  "azimuth_0.05rad": {
+   "rms_m": 0.5024221205049628,
+   "delta_pct": -1.7834125953128923
+  },
+  "baseline_azimuth_0.5rad": {
+   "rms_m": 0.6038375619050296,
+   "delta_pct": 18.04190591264518
+  }
+ }
+}

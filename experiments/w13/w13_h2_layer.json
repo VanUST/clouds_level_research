@@ -1,0 +1,40 @@
+{
+ "git": "b59d948",
+ "role": "R6 population half; reference-only, builds no stereo estimate (G1)",
+ "n_slots": 906,
+ "h2_present_total": 267,
+ "population_by_regime": {
+  "low": [
+   367,
+   185
+  ],
+  "mid": [
+   47,
+   27
+  ],
+  "high": [
+   492,
+   55
+  ]
+ },
+ "low_regime_h2": {
+  "p10": 2980.0,
+  "p25": 3230.0,
+  "median": 3880.0,
+  "p75": 4720.0,
+  "p90": 6140.0
+ },
+ "high_regime_h1": {
+  "p10": 3670.0,
+  "p25": 3780.0,
+  "median": 3900.0,
+  "p75": 3980.0,
+  "p90": 4019.0000000000005
+ },
+ "overlap_frac_highH1_in_lowH2_p10_p90": 0.9939024390243902,
+ "verdict": "LAYER-SWITCH CANDIDATE \u2014 the high-regime reported base lies inside the low-regime upper-layer IQR, so the 'rise' may be the reference re-locking onto the layer previously reported as H2",
+ "track_continuity": {
+  "low_precedes_high": false
+ },
+ "recording_note": "H2 is already recorded (workplan R6, 29 %; measured by ceilometer_layers.py); this is the population half of R6, and its R5 dependency is not needed because no stereo estimate is built"
+}

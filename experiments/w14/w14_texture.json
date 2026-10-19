@@ -1,0 +1,69 @@
+{
+ "git": "b59d948",
+ "hf_thresh_cyc_per_px": 0.1,
+ "n_frames": 372,
+ "shape_per_frame_basis": {
+  "low": {
+   "skew_median": 1.6687061375282317,
+   "skew_mean": 1.4197401863173063,
+   "span_median": 20.141129875183122,
+   "hf_frac_median": 0.08981185829256087,
+   "n": 215
+  },
+  "high": {
+   "skew_median": 0.48327442776134166,
+   "skew_mean": 0.028551130443794086,
+   "span_median": 22.685608768463155,
+   "hf_frac_median": 0.09738706959625176,
+   "n": 120
+  }
+ },
+ "shape_w10_bin_basis": {
+  "low": {
+   "median_skew": 2.583313123150528,
+   "n_bins": 15
+  },
+  "high": {
+   "median_skew": 0.42130479769383744,
+   "n_bins": 7
+  }
+ },
+ "skew_vs_hf_frac": {
+  "pooled_pearson_r": -0.05485977280636721,
+  "pooled_pearson_p": 0.2912739944047507,
+  "pooled_spearman_r": -0.07598453380787729,
+  "partial_r_controlling_regime": 0.021517764393012548,
+  "low_r": -0.00925846154913227,
+  "low_p": 0.8926378154287603,
+  "low_n": 215,
+  "high_r": 0.07427587297938061,
+  "high_p": 0.42009899840479475,
+  "high_n": 120
+ },
+ "span_vs_hf_frac": {
+  "pooled_pearson_r": 0.019621763656273553,
+  "pooled_pearson_p": 0.7060149151190119,
+  "pooled_spearman_r": 0.2557688770739833,
+  "partial_r_controlling_regime": -0.06852622585396943,
+  "low_r": 0.10584947056998448,
+  "low_p": 0.1217764090816573,
+  "low_n": 215,
+  "high_r": -0.1852731700634369,
+  "high_p": 0.04277529142820375,
+  "high_n": 120
+ },
+ "skew_vs_hf_abs_secondary": {
+  "pooled_pearson_r": -0.002570669557087866,
+  "pooled_pearson_p": 0.9605889741285202,
+  "pooled_spearman_r": -0.03655865803020276,
+  "partial_r_controlling_regime": -0.00026719998825512804,
+  "low_r": 0.02560701796997495,
+  "low_p": 0.7088917036368219,
+  "low_n": 215,
+  "high_r": -0.05260426008864536,
+  "high_p": 0.5682609709635787,
+  "high_n": 120
+ },
+ "verdict": "PHYSICAL / BETWEEN-REGIME \u2014 the shape does not move with normalised texture inside either regime, while the regime medians differ",
+ "note": "hf_frac is the primary texture metric because absolute HF power is a contrast proxy (addendum A2); the W10 bin-median basis is reported for comparability because the per-frame and pooled bases disagree in sign (addendum A3)"
+}

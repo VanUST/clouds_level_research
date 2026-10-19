@@ -1,0 +1,190 @@
+{
+ "git": "b59d948",
+ "dump": "experiments/w4/matches_roma_20250523.npz",
+ "n_frames": 372,
+ "n_null": 200,
+ "regime_low_max": 2750.0,
+ "regime_high_min": 3500.0,
+ "regime_basis": "per-frame nearest reference within 120 s; 300 s-bin basis rejected because it gives span_ratio 0.71 instead of the published 2.21",
+ "cloudless_null_du_px": 44.9,
+ "cloudless_null_source": "W5.1; the disparity RoMa invents on the clear day, used to test whether a colour mask is selecting the infinity sky",
+ "n_low_frames": 215,
+ "n_high_frames": 120,
+ "baseline": {
+  "median_shift_px": 1.7975692749023438,
+  "span_ratio": 2.2071440127777024,
+  "low": {
+   "mean": 12.456428566055912,
+   "median": 12.2728271484375,
+   "mode": 12.21785598336841,
+   "p1": -1.8791490554809571,
+   "p99": 35.15637435913069,
+   "std": 6.071516448731482,
+   "skew": 4.642448556675079,
+   "kurtosis": 62.463702229459514,
+   "span99": 37.035523414611646,
+   "iqr_span_ratio": 0.35742478285584456
+  },
+  "high": {
+   "mean": 14.682747889864805,
+   "median": 14.070396423339844,
+   "mode": 13.379786232129184,
+   "p1": -9.071634521484375,
+   "p99": 72.67109924316414,
+   "std": 16.86719835909272,
+   "skew": 10.370346665381414,
+   "kurtosis": 197.20394542211645,
+   "span99": 81.7427337646485,
+   "iqr_span_ratio": 0.21135763505993768
+  },
+  "n_low": 2505848,
+  "n_high": 1398695
+ },
+ "rules": {
+  "M1_blue_dominance": {
+   "sky_fraction_low": 0.9283018867924528,
+   "sky_fraction_high": 0.9451548500898256,
+   "removed_frac_total": 0.9280950421086411,
+   "certainty_removed_median": 0.004862485220655799,
+   "certainty_kept_median": 0.40332646667957306,
+   "removed_median_du_low": 12.304611206054688,
+   "removed_median_du_high": 14.060422897338867,
+   "kept_median_du_low": 11.74273681640625,
+   "kept_median_du_high": 14.15155029296875,
+   "median_shift_px": 1.7558116912841797,
+   "span_ratio": 2.2349461357628626,
+   "low": {
+    "mean": 12.499831839409026,
+    "median": 12.304611206054688,
+    "mode": 12.226599684862645,
+    "p1": -1.9013504028320314,
+    "p99": 36.085881347656226,
+    "std": 6.199106012694699,
+    "skew": 4.571080967816946,
+    "kurtosis": 59.89706235881226,
+    "span99": 37.987231750488256,
+    "iqr_span_ratio": 0.34267378119064573
+   },
+   "high": {
+    "mean": 14.775928128092707,
+    "median": 14.060422897338867,
+    "mode": 13.437218381280779,
+    "p1": -9.37128662109375,
+    "p99": 75.52813018798831,
+    "std": 17.347795860912278,
+    "skew": 10.157545927123,
+    "kurtosis": 187.41573413706323,
+    "span99": 84.89941680908206,
+    "iqr_span_ratio": 0.20546785125721403
+   },
+   "null_median_shift_px": [
+    2.384234380722046,
+    2.425421047210693
+   ],
+   "null_span_ratio": [
+    1.5122391118606675,
+    1.6673581701580358
+   ],
+   "span_removed": false,
+   "shift_removed": true,
+   "verdict": "span:persists shift:reduced"
+  },
+  "M2_relative_blue_red": {
+   "sky_fraction_low": 0.5,
+   "sky_fraction_high": 0.5,
+   "removed_frac_total": 0.4999560768059156,
+   "certainty_removed_median": 0.0008477251685690135,
+   "certainty_kept_median": 0.10667784884572029,
+   "removed_median_du_low": 12.461402893066406,
+   "removed_median_du_high": 14.4747314453125,
+   "kept_median_du_low": 12.071075439453125,
+   "kept_median_du_high": 13.766571044921875,
+   "median_shift_px": 2.0133285522460938,
+   "span_ratio": 2.6622881074679494,
+   "low": {
+    "mean": 12.828520527442535,
+    "median": 12.461402893066406,
+    "mode": 12.459500761685455,
+    "p1": -1.5119766235351562,
+    "p99": 40.373129272460844,
+    "std": 6.66002330893218,
+    "skew": 4.058724861846139,
+    "kurtosis": 44.2558167659883,
+    "span99": 41.885105895996,
+    "iqr_span_ratio": 0.3122525789679475
+   },
+   "high": {
+    "mean": 16.43185090530444,
+    "median": 14.4747314453125,
+    "mode": 14.153915469175153,
+    "p1": -12.468359870910644,
+    "p99": 99.04185943603518,
+    "std": 21.268259912089558,
+    "skew": 8.257793470104975,
+    "kurtosis": 120.42373596686139,
+    "span99": 111.51021930694583,
+    "iqr_span_ratio": 0.13416160577539146
+   },
+   "null_median_shift_px": [
+    1.7915523529052735,
+    1.8042062759399413
+   ],
+   "null_span_ratio": [
+    2.1850550411873524,
+    2.2345795332458867
+   ],
+   "span_removed": false,
+   "shift_removed": false,
+   "verdict": "span:persists shift:persists"
+  },
+  "M3_otsu_blue_dominance": {
+   "sky_fraction_low": 0.3604561433593415,
+   "sky_fraction_high": 0.57515986426254,
+   "removed_frac_total": 0.4533321825371113,
+   "certainty_removed_median": 0.00220605346839875,
+   "certainty_kept_median": 0.11650282144546509,
+   "removed_median_du_low": 12.432640075683594,
+   "removed_median_du_high": 13.86810302734375,
+   "kept_median_du_low": 12.204673767089844,
+   "kept_median_du_high": 14.176918029785156,
+   "median_shift_px": 1.4354629516601562,
+   "span_ratio": 2.477877743166009,
+   "low": {
+    "mean": 12.85004409493354,
+    "median": 12.432640075683594,
+    "mode": 12.378435138247092,
+    "p1": -2.555550956726074,
+    "p99": 43.58432617187498,
+    "std": 7.354051489470947,
+    "skew": 3.0744176486160693,
+    "kurtosis": 25.71261696495359,
+    "span99": 46.13987712860105,
+    "iqr_span_ratio": 0.29967672113241006
+   },
+   "high": {
+    "mean": 15.72992743161316,
+    "median": 13.86810302734375,
+    "mode": 13.411937050417858,
+    "p1": -13.418436279296875,
+    "p99": 100.91053833007805,
+    "std": 22.138296829477135,
+    "skew": 8.162810583223708,
+    "kurtosis": 116.82338785644647,
+    "span99": 114.32897460937492,
+    "iqr_span_ratio": 0.18325117311999486
+   },
+   "null_median_shift_px": [
+    1.874011468887329,
+    1.8827677249908448
+   ],
+   "null_span_ratio": [
+    1.333370946046069,
+    1.3705979883423418
+   ],
+   "span_removed": false,
+   "shift_removed": true,
+   "verdict": "span:persists shift:reduced"
+  }
+ },
+ "verdict": "REFUTED for the tail-growth mechanism \u2014 under all three per-frame colour rules the 1-99 span ratio persists at or above the count-matched null (the mask does not remove the distribution's reshape). Any median-shift reduction is confounded: the removed matches carry near-zero RoMa certainty and the removed fraction differs between regimes."
+}

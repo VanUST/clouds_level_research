@@ -1,0 +1,80 @@
+{
+ "git": "b59d948",
+ "r_raw": {
+  "low": {
+   "r": 0.2579819453550657,
+   "n": 2505848
+  },
+  "high": {
+   "r": 0.2561722444125302,
+   "n": 1398695
+  },
+  "pooled": {
+   "r": 0.26323178745829157,
+   "n": 4335993
+  }
+ },
+ "r_partial": {
+  "low": {
+   "r": 0.25271112595425793,
+   "n": 2505848
+  },
+  "high": {
+   "r": 0.2409213183366159,
+   "n": 1398695
+  },
+  "pooled": {
+   "r": 0.25361121485879956,
+   "n": 4335993
+  }
+ },
+ "r_res": {
+  "low": {
+   "r": 0.21899841292712344,
+   "n": 2505848
+  },
+  "high": {
+   "r": 0.21871673899496888,
+   "n": 1398695
+  },
+  "pooled": {
+   "r": 0.22720909434393494,
+   "n": 4335993
+  }
+ },
+ "r_res_fit": [
+  {
+   "cells_fitted": 1024,
+   "train_frames": 186
+  },
+  {
+   "cells_fitted": 1024,
+   "train_frames": 186
+  }
+ ],
+ "verdict_by_regime": {
+  "low": "depth_dependent_geometric_candidate",
+  "high": "depth_dependent_geometric_candidate"
+ },
+ "slope_homogeneity": {
+  "n_cells": 64,
+  "median_slope": 0.16020411588987304,
+  "iqr": 0.278983908641151,
+  "rho_slope_u": -0.13031030151782913,
+  "rho_slope_v": 0.38834684758287885,
+  "position_dependent": true
+ },
+ "amendment_B": {
+  "cross_half_r": -0.10530596255348966,
+  "stable": false,
+  "regime_mix_half1": {
+   "low_frac": 0.7849462365591398,
+   "high_frac": 0.1827956989247312
+  },
+  "regime_mix_half2": {
+   "low_frac": 0.3709677419354839,
+   "high_frac": 0.46236559139784944
+  }
+ },
+ "note": "a positive residual result is a CANDIDATE, not a cause; a vertical-baseline explanation additionally requires Bz > 0, which no measurement here can establish without the site fact"
+}

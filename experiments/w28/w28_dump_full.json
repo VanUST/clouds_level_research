@@ -1,0 +1,18 @@
+{
+ "git": "b59d948",
+ "config_sha256": "98a83e11e2f4e181241aa6bae2a47e1f21905b751653eb736528bf4ace2c9046",
+ "preregistered_window_utc": [
+  "2025-05-23T08:00:00",
+  "2025-05-23T16:00:00"
+ ],
+ "stride": 1,
+ "calibration": "2025-05-22_affine_old",
+ "n_frames": 1544,
+ "n_matches": 17998678,
+ "median_matches_per_frame": 11663.0,
+ "first_stamp": "img-2025-05-23T08-00-00",
+ "last_stamp": "img-2025-05-23T12-26-42",
+ "partial": true,
+ "partial_reason": "GPU OOM from a co-tenant process at ~frame 1950; checkpoint holds every frame matched before the failure",
+ "npz": "matches_roma_full_20250523.npz"
+}

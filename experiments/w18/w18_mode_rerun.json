@@ -1,0 +1,60 @@
+{
+ "defects": {
+  "D1": "w9_cv.estimate mode branch omits the negation applied to median/p25; the module banner states positive rho is the correct sign",
+  "D2": "lowest_prominent_mode bandwidth floor is 25.0 in `bandwidth_m` (metres); W9/W10 pass disparity in pixels"
+ },
+ "variants": {
+  "v2_sign_and_bandwidth": {
+   "bandwidth_px": 0.75,
+   "verdict": "NO CORRECTION PRODUCES POSITIVE OUT-OF-SAMPLE DYNAMICS under blocked+embargo validation; every operation leaves the series anti-correlated or uncorrelated with the reference once the autocorrelation leakage is removed",
+   "by_scheme": {
+    "random (leaks)": {
+     "mode_best_level_rho": -0.3098027934521531,
+     "mode_best_correction": "per-radius",
+     "median_min": -0.4224203861982863,
+     "median_max": -0.40310275043249977
+    },
+    "blocked": {
+     "mode_best_level_rho": -0.22839835173549913,
+     "mode_best_correction": "per-radius",
+     "median_min": -0.3465964314425756,
+     "median_max": -0.24579881394395212
+    },
+    "blocked+embargo": {
+     "mode_best_level_rho": -0.22922345093635998,
+     "mode_best_correction": "none",
+     "median_min": -0.347165395553281,
+     "median_max": -0.24579881394395212
+    }
+   }
+  },
+  "v1_sign_only_default_bandwidth": {
+   "bandwidth_px": null,
+   "verdict": "NO CORRECTION PRODUCES POSITIVE OUT-OF-SAMPLE DYNAMICS under blocked+embargo validation; every operation leaves the series anti-correlated or uncorrelated with the reference once the autocorrelation leakage is removed",
+   "by_scheme": {
+    "random (leaks)": {
+     "mode_best_level_rho": -0.15322339449939243,
+     "mode_best_correction": "per-radius",
+     "median_min": -0.4224203861982863,
+     "median_max": -0.40310275043249977
+    },
+    "blocked": {
+     "mode_best_level_rho": -0.0528660965962652,
+     "mode_best_correction": "none",
+     "median_min": -0.3465964314425756,
+     "median_max": -0.24579881394395212
+    },
+    "blocked+embargo": {
+     "mode_best_level_rho": -0.0528660965962652,
+     "mode_best_correction": "none",
+     "median_min": -0.347165395553281,
+     "median_max": -0.24579881394395212
+    }
+   }
+  }
+ },
+ "r47_test": {
+  "v2": "convention_artifact",
+  "v1": "convention_artifact"
+ }
+}
