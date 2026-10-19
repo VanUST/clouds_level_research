@@ -1,9 +1,8 @@
 # Handover — passive stereo cloud-base-height programme
 
 **Prepared:** 2026-10-16 · **Branch:** `dev` · **HEAD:** `b59d948` (the paper)
-**Working tree:** not clean — the paper rebuild, this round's results and this handover are
-uncommitted (at writing: 10 modified, 44 untracked; `git status --short` is authoritative).
-Nothing has been committed since `b59d948`.
+**Working tree:** **clean** at `7ff760c`. The W11–W30 chain, the documentation synchronisation and
+the paper amendments are committed (§9.1); `git status --short` is authoritative.
 
 Read this first. It orients you, states what is and is not established, names the traps that have
 already cost time, and lists the decisions you inherit. It does **not** restate the science: the
@@ -198,8 +197,9 @@ The four results that matter:
 - **R-75 — and it cannot, structurally**: the epipolar residual is blind to yaw and horizontal
   scale, which is what the static field is made of.
 
-**What this means for the paper.** The paper has not been edited (deliberately). Three statements
-now need a correction when it is revised: the §11 power model (`n_eff ∝ duration`, and the
+**What this means for the paper.** This round's results are **not** in the paper (deliberately); the
+paper changes committed in `7ff760c` are the earlier W11–W27 amendment round. Three statements now
+need a correction when it is revised: the §11 power model (`n_eff ∝ duration`, and the
 "~7.5 h for a decisive session" that follows from it); the "27 bins of 300 s" figure (the current
 artefact scores 24 after the provenance-corrected binning); and Figure 3, which spans the 5 h
 configured window while the scored anomaly series is the 2.22 h of raw matches — two different
@@ -234,14 +234,18 @@ Two conventions you will see everywhere and should keep:
 
 ## 9. Decisions and contradictions you inherit
 
-### 9.1 The working tree is dirty
+### 9.1 The baseline is committed (it was dirty at handover)
 
-10 files are modified (including `paper/main.tex`, `main.pdf`, `README.md`, `docs/README.md`,
-`docs/briefing.md`, `docs/results/README.md`, `docs/results/negative-results.md`) and 44 paths are
-untracked (`experiments/w11`–`w30`, `docs/review/`, `HANDOVER.md`, several figures). They are the
-previous round's and this round's work, uncommitted. **Decide the commit shape before doing
-anything else**, so the next round starts from a clean base. Nothing here was committed on
-purpose.
+At handover the tree held 10 modified and 44 untracked paths — the W11–W30 rounds, the review
+responses and the paper amendments, nothing committed since `b59d948`. They are now locked in three
+commits: `5477d74` (the W11–W30 empirical chain plus 22 figures), `a234858` (results index, negative
+results, review responses, this handover), `7ff760c` (the paper's W11–W27 amendments). `git status`
+is clean; start the next round from there.
+
+Two things to keep together if history is ever re-shaped: **`experiments/w27`** (R-71, the strongest
+result, on which paper §7 and §15 depend) was omitted from an earlier draft of the commit plan, and
+the 22 `docs/report/w*.png` figures belong with the experiment directories that produce them,
+because every R-row's artefact link points at one.
 
 ### 9.2 Site-coordinate provenance is contradictory
 
