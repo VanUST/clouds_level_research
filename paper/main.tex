@@ -678,6 +678,59 @@ $\mathrm{corr}(\text{radius},\text{height}) = -0.146$, and the median height var
 (Figure~\ref{fig:radius}). Disparity and height are not the same quantity, and the radial
 dependence lives mostly in the former.
 
+\subsection{What produces the measured height}
+\label{sec:decomp}
+
+The \SI{66}{\percent} above is the fraction of the \emph{static map's} variance explained by the
+$u$-ramp --- not of the field, and not of the level. The static map is itself a small part of
+the report. To state what the estimate is made of, write the frame-demeaned field as
+
+\begin{equation}
+d(u,v,t) \;=\; \mu \;+\; \beta(u,v) \;+\; \alpha(t) \;+\; \varepsilon(u,v,t),
+\label{eq:decomp}
+\end{equation}
+
+\noindent
+with $\mu$ the level, $\beta$ the static spatial map, $\alpha$ the temporal effect and
+$\varepsilon$ the within-cell scatter. All four are read as medians or IQRs, because the
+per-match disparity is heavy-tailed and a second moment is dominated by mismatches
+(\S\ref{sec:shape}).
+
+\begin{table}[t]
+\centering
+\caption{The terms of (\ref{eq:decomp}), in pixels and in metres at each population's measured
+level. The static map's amplitude depends on which matches it is measured on, so both are
+reported: the clustered pipeline output (the basis of the \SI{66}{\percent} above) and the raw
+RoMa grid (the basis of the refutations). Frames: 161, 386 and 933.}
+\label{tab:decomp}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & clustered & raw grid, \SI{2.22}{\hour} & raw grid, \SI{8}{\hour} \\
+\midrule
+level $\mu$                 & 14.74 px / 1865 m & 13.04 px / 2258 m & 14.68 px / 2005 m \\
+static $\beta$ sd           & 0.85 px / 108 m   & 1.87 px / 325 m   & 2.23 px / 304 m \\
+\quad of which $u$-ramp     & 2.55 px / 323 m   & 4.35 px / 753 m   & 4.80 px / 656 m \\
+\quad $u$-ramp $R^2$ in $\beta$ & 0.633         & 0.448             & 0.387 \\
+temporal $\alpha$ sd        & 0.76 px / 96 m    & 2.23 px / 386 m   & 1.71 px / 233 m \\
+scatter $\varepsilon$ IQR   & 0.90 px / 114 m   & 2.11 px / 365 m   & 1.69 px / 231 m \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three things follow. The \emph{level} is a measurement: it is $fB/\mu$, it responds to cloud
+presence (\SI{655}{\metre} clear against \SI{2242}{\metre} cloudy, \S\ref{sec:real}), and a
+\SI{0.6}{\percent} calibration scale moves it by about \SI{12}{\metre}. The \emph{spatial
+structure} is calibration: a $u$-ramp of \SIrange{2.6}{4.8}{px} across the crop, i.e.\ roughly
+\SIrange{300}{750}{\metre}, and it is the largest single spatial term. The \emph{temporal} term
+is the cloud, and it is not absent --- it is \emph{suppressed}: the reported height moves
+\SI{297}{\metre} while the reference rises \SI{1540}{\metre}, a response ratio of $0.19$, against
+$0.24$ raw and $0.12$ delivered in the variance decomposition (results index R-13).
+
+The three perturbation terms are of the same order; the level is an order of magnitude above all
+of them. The retrieval therefore fails not because calibration manufactures the height, but
+because calibration is as large as the cloud signal it has to be separated from.
+
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.55\textwidth]{figures/height_by_radius.pdf}

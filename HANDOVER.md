@@ -210,10 +210,11 @@ The four results that matter:
   0.55° but a ±20 px principal-point shift moves it by 3.5°/5.4° with a better fit; the elevation
   route is unusable (the required cubic coefficient varies by 0.15 across the field).
 
-**The paper has been revised (2026-10-19) and rebuilt at 19 pages.** §11 now labels the 7.5 h
+**The paper has been revised (2026-10-19) and rebuilt at 20 pages.** §11 now labels the 7.5 h
 figure as a naive scaling and reports the measured 28.5; §15 carries R-72–R-76 and a "what the
-extension settles" paragraph; the abstract, §14.1 and the conclusion state the decisive *level*
-inversion and the ~25 h (multiple days) requirement. Two smaller corrections remain open and are
+extension settles" paragraph; §8.1 and Table 9 now give the level/static/temporal/scatter decomposition (W32);
+the abstract, §14.1 and the conclusion state the decisive *level* inversion and the ~25 h
+(multiple days) requirement. Two smaller corrections remain open and are
 recorded here: the "27 bins of 300 s" figure (the current artefact scores 24 after the
 provenance-corrected binning), and Figure 3, which spans the 5 h configured window while the scored
 anomaly series was the 2.22 h of raw matches.

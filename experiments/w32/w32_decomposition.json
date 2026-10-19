@@ -1,0 +1,84 @@
+{
+ "terms": {
+  "level": "mu = median per-frame median disparity",
+  "static": "beta(cell) = median over frames of (du - frame median)",
+  "temporal": "alpha(frame) = median du per frame",
+  "scatter": "eps = IQR of (du - frame median) inside a cell"
+ },
+ "populations": [
+  {
+   "population": "clustered pipeline output (R-16 basis)",
+   "n_frames": 161,
+   "n_cells": 863,
+   "level_du_px": 14.74493408203125,
+   "level_height_m": 1865.1812217861652,
+   "static_sd_px": 0.8509939534812996,
+   "static_u_r2_within_beta": 0.6329047655293044,
+   "static_u_span_px_across_crop": 2.5531680166097748,
+   "temporal_robust_sd_px": 0.7618479237369116,
+   "scatter_median_iqr_px": 0.9009418487548828,
+   "height_equivalent_m": {
+    "static_sd": 107.64767974250788,
+    "static_u_span_across_crop": 322.9665873141397,
+    "temporal_robust_sd": 96.37102704599627,
+    "scatter_iqr": 113.96590916379503
+   },
+   "shares_of_robust_width": {
+    "static": 0.4136722910075017,
+    "temporal": 0.3315431500720507,
+    "scatter": 0.25478455892044766
+   },
+   "note": "167 frames, the basis of the paper's 66 % figure"
+  },
+  {
+   "population": "raw RoMa grid, 2.22 h",
+   "n_frames": 386,
+   "n_cells": 1024,
+   "level_du_px": 13.036294937133789,
+   "level_height_m": 2257.543277589468,
+   "static_sd_px": 1.8742249799772115,
+   "static_u_r2_within_beta": 0.44763304309442997,
+   "static_u_span_px_across_crop": 4.345958502935872,
+   "temporal_robust_sd_px": 2.2309305404538664,
+   "scatter_median_iqr_px": 2.1090235710144043,
+   "height_equivalent_m": {
+    "static_sd": 324.5664527108409,
+    "static_u_span_across_crop": 752.605663672012,
+    "temporal_robust_sd": 386.33847029837085,
+    "scatter_iqr": 365.2273907564813
+   },
+   "shares_of_robust_width": {
+    "static": 0.32126621292060675,
+    "temporal": 0.4551910429976434,
+    "scatter": 0.2235427440817498
+   },
+   "note": "386 frames, the basis of the refutations"
+  },
+  {
+   "population": "raw RoMa grid, 8 h",
+   "n_frames": 933,
+   "n_cells": 1024,
+   "level_du_px": 14.675971984863281,
+   "level_height_m": 2005.318627642104,
+   "static_sd_px": 2.2256005163569514,
+   "static_u_r2_within_beta": 0.3871154995853717,
+   "static_u_span_px_across_crop": 4.799215792211269,
+   "temporal_robust_sd_px": 1.7079098123899648,
+   "scatter_median_iqr_px": 1.6930603981018066,
+   "height_equivalent_m": {
+    "static_sd": 304.10511669984334,
+    "static_u_span_across_crop": 655.7628234860024,
+    "temporal_robust_sd": 233.3680770616593,
+    "scatter_iqr": 231.3390593507826
+   },
+   "shares_of_robust_width": {
+    "static": 0.5244137375572683,
+    "temporal": 0.30882290255794964,
+    "scatter": 0.1667633598847821
+   },
+   "note": "W28 dump, stride 3"
+  }
+ ],
+ "caveat": "the second moment of the per-match disparity is tail-dominated (R-63), so no variance decomposition is reported; all terms are medians or IQRs",
+ "git": "ce6c0a1"
+}

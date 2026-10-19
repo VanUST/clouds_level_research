@@ -76,62 +76,67 @@
 \newlabel{sec:static}{{8}{9}{The residual static field}{section.8}{}}
 \@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces What the static disparity field depends on. The pattern is \emph  {not} primarily radial: a linear gradient in image $u$ carries two and a half times the variance that radius does.\relax }}{10}{table.caption.21}\protected@file@percent }
 \newlabel{tab:staticfield}{{8}{10}{What the static disparity field depends on. The pattern is \emph {not} primarily radial: a linear gradient in image $u$ carries two and a half times the variance that radius does.\relax }{table.caption.21}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Height against image radius after the measured corrections. The strong radial dependence in disparity largely cancels in height.\relax }}{10}{figure.caption.22}\protected@file@percent }
-\newlabel{fig:radius}{{4}{10}{Height against image radius after the measured corrections. The strong radial dependence in disparity largely cancels in height.\relax }{figure.caption.22}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {9}Cross-validated search for a correction}{10}{section.9}\protected@file@percent }
-\newlabel{sec:correction}{{9}{10}{Cross-validated search for a correction}{section.9}{}}
-\@writefile{toc}{\contentsline {paragraph}{Design.}{10}{section*.23}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Result.}{10}{section*.26}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Best out-of-sample level and dynamics correlation by cross-validation scheme, across all six corrections and three estimators. Drawing folds at random from a series with lag-1 autocorrelation \SI {0.934}{} inflates the level result by $+0.070$; the honest figure is $+0.217$. No scheme produces dynamics.\relax }}{11}{table.caption.24}\protected@file@percent }
-\newlabel{tab:cv}{{9}{11}{Best out-of-sample level and dynamics correlation by cross-validation scheme, across all six corrections and three estimators. Drawing folds at random from a series with lag-1 autocorrelation \SI {0.934}{} inflates the level result by $+0.070$; the honest figure is $+0.217$. No scheme produces dynamics.\relax }{table.caption.24}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Out-of-sample level and dynamics correlations for every correction and estimator, under all three cross-validation schemes. Blue is level, red is dynamics. The statistic is height-ordered, so a positive bar is the correct sign.\relax }}{11}{figure.caption.25}\protected@file@percent }
-\newlabel{fig:cv}{{5}{11}{Out-of-sample level and dynamics correlations for every correction and estimator, under all three cross-validation schemes. Blue is level, red is dynamics. The statistic is height-ordered, so a positive bar is the correct sign.\relax }{figure.caption.25}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {10}The shape mechanism}{11}{section.10}\protected@file@percent }
-\newlabel{sec:shape}{{10}{11}{The shape mechanism}{section.10}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces The disparity distribution by regime, on the \emph  {pooled} \SI {300}{\second }-bin basis on which it was first computed. The mode row is \textbf  {not valid}: its kernel bandwidth floor is \SI {25}{} units in a parameter named \texttt  {bandwidth\_m} and was applied to pixels. On any sane bandwidth the mode moves \SI {+23}{\percent }, not \SI {+1.5}{\percent }, and the ``elevenfold'' contrast with the median disappears. The dispersion row moves in the opposite direction on the correct per-frame basis (see the corrected table).\relax }}{12}{table.caption.27}\protected@file@percent }
-\newlabel{tab:shape}{{10}{12}{The disparity distribution by regime, on the \emph {pooled} \SI {300}{\second }-bin basis on which it was first computed. The mode row is \textbf {not valid}: its kernel bandwidth floor is \SI {25}{} units in a parameter named \texttt {bandwidth\_m} and was applied to pixels. On any sane bandwidth the mode moves \SI {+23}{\percent }, not \SI {+1.5}{\percent }, and the ``elevenfold'' contrast with the median disappears. The dispersion row moves in the opposite direction on the correct per-frame basis (see the corrected table).\relax }{table.caption.27}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces The same comparison on the \textbf  {per-frame} basis, which is the one that does not pool. The skewness collapse is \SI {-71}{\percent } rather than \SI {-84}{\percent }, and the dispersion \emph  {rises} by \SI {14.1}{\percent } where the pooled row reported a fall. The skewness collapse is carried by the top \SI {1}{\percent } of matches, whose share of the third moment falls from \SI {110}{\percent } to \SI {31}{\percent } while the winsorised bulk skewness stays near $-2.3$ in both regimes.\relax }}{12}{table.caption.28}\protected@file@percent }
-\newlabel{tab:shape-corrected}{{11}{12}{The same comparison on the \textbf {per-frame} basis, which is the one that does not pool. The skewness collapse is \SI {-71}{\percent } rather than \SI {-84}{\percent }, and the dispersion \emph {rises} by \SI {14.1}{\percent } where the pooled row reported a fall. The skewness collapse is carried by the top \SI {1}{\percent } of matches, whose share of the third moment falls from \SI {110}{\percent } to \SI {31}{\percent } while the winsorised bulk skewness stays near $-2.3$ in both regimes.\relax }{table.caption.28}{}}
-\@writefile{toc}{\contentsline {paragraph}{What the shape change does \emph  {not} do.}{12}{section*.30}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {11}The detection floor}{12}{section.11}\protected@file@percent }
-\newlabel{sec:floor}{{11}{12}{The detection floor}{section.11}{}}
-\@writefile{toc}{\contentsline {paragraph}{Design.}{12}{section*.31}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Result.}{12}{section*.32}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Left: every statistic of the disparity field against the reference, at \SI {300}{\second } binning. No statistic survives correction. Right: the distribution's shape by regime.\relax }}{13}{figure.caption.29}\protected@file@percent }
-\newlabel{fig:signal}{{6}{13}{Left: every statistic of the disparity field against the reference, at \SI {300}{\second } binning. No statistic survives correction. Right: the distribution's shape by regime.\relax }{figure.caption.29}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces The detection floor. The observed correlations sit below what this session can detect, so the experimental result is ``not detectable'', not ``absent''.\relax }}{13}{table.caption.33}\protected@file@percent }
-\newlabel{tab:floor}{{12}{13}{The detection floor. The observed correlations sit below what this session can detect, so the experimental result is ``not detectable'', not ``absent''.\relax }{table.caption.33}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {12}Supporting measurements}{13}{section.12}\protected@file@percent }
-\newlabel{sec:supporting}{{12}{13}{Supporting measurements}{section.12}{}}
-\@writefile{toc}{\contentsline {paragraph}{Temporal alignment.}{13}{section*.34}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{The static map.}{13}{section*.35}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces Nine harness defects. None raised an exception. Three made the results look \emph  {more} significant than the truth, which is what allowed them to survive a review round.\relax }}{14}{table.caption.38}\protected@file@percent }
-\newlabel{tab:harness}{{13}{14}{Nine harness defects. None raised an exception. Three made the results look \emph {more} significant than the truth, which is what allowed them to survive a review round.\relax }{table.caption.38}{}}
-\@writefile{toc}{\contentsline {paragraph}{Texture and sampling scale.}{14}{section*.36}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{The cloudless control.}{14}{section*.37}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces The terms of (\ref  {eq:decomp}), in pixels and in metres at each population's measured level. The static map's amplitude depends on which matches it is measured on, so both are reported: the clustered pipeline output (the basis of the \SI {66}{\percent } above) and the raw RoMa grid (the basis of the refutations). Frames: 161, 386 and 933.\relax }}{10}{table.caption.22}\protected@file@percent }
+\newlabel{tab:decomp}{{9}{10}{The terms of (\ref {eq:decomp}), in pixels and in metres at each population's measured level. The static map's amplitude depends on which matches it is measured on, so both are reported: the clustered pipeline output (the basis of the \SI {66}{\percent } above) and the raw RoMa grid (the basis of the refutations). Frames: 161, 386 and 933.\relax }{table.caption.22}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {8.1}What produces the measured height}{10}{subsection.8.1}\protected@file@percent }
+\newlabel{sec:decomp}{{8.1}{10}{What produces the measured height}{subsection.8.1}{}}
+\newlabel{eq:decomp}{{5}{10}{What produces the measured height}{equation.8.5}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Height against image radius after the measured corrections. The strong radial dependence in disparity largely cancels in height.\relax }}{11}{figure.caption.23}\protected@file@percent }
+\newlabel{fig:radius}{{4}{11}{Height against image radius after the measured corrections. The strong radial dependence in disparity largely cancels in height.\relax }{figure.caption.23}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Best out-of-sample level and dynamics correlation by cross-validation scheme, across all six corrections and three estimators. Drawing folds at random from a series with lag-1 autocorrelation \SI {0.934}{} inflates the level result by $+0.070$; the honest figure is $+0.217$. No scheme produces dynamics.\relax }}{11}{table.caption.25}\protected@file@percent }
+\newlabel{tab:cv}{{10}{11}{Best out-of-sample level and dynamics correlation by cross-validation scheme, across all six corrections and three estimators. Drawing folds at random from a series with lag-1 autocorrelation \SI {0.934}{} inflates the level result by $+0.070$; the honest figure is $+0.217$. No scheme produces dynamics.\relax }{table.caption.25}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {9}Cross-validated search for a correction}{11}{section.9}\protected@file@percent }
+\newlabel{sec:correction}{{9}{11}{Cross-validated search for a correction}{section.9}{}}
+\@writefile{toc}{\contentsline {paragraph}{Design.}{11}{section*.24}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Result.}{11}{section*.27}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Out-of-sample level and dynamics correlations for every correction and estimator, under all three cross-validation schemes. Blue is level, red is dynamics. The statistic is height-ordered, so a positive bar is the correct sign.\relax }}{12}{figure.caption.26}\protected@file@percent }
+\newlabel{fig:cv}{{5}{12}{Out-of-sample level and dynamics correlations for every correction and estimator, under all three cross-validation schemes. Blue is level, red is dynamics. The statistic is height-ordered, so a positive bar is the correct sign.\relax }{figure.caption.26}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces The disparity distribution by regime, on the \emph  {pooled} \SI {300}{\second }-bin basis on which it was first computed. The mode row is \textbf  {not valid}: its kernel bandwidth floor is \SI {25}{} units in a parameter named \texttt  {bandwidth\_m} and was applied to pixels. On any sane bandwidth the mode moves \SI {+23}{\percent }, not \SI {+1.5}{\percent }, and the ``elevenfold'' contrast with the median disappears. The dispersion row moves in the opposite direction on the correct per-frame basis (see the corrected table).\relax }}{12}{table.caption.28}\protected@file@percent }
+\newlabel{tab:shape}{{11}{12}{The disparity distribution by regime, on the \emph {pooled} \SI {300}{\second }-bin basis on which it was first computed. The mode row is \textbf {not valid}: its kernel bandwidth floor is \SI {25}{} units in a parameter named \texttt {bandwidth\_m} and was applied to pixels. On any sane bandwidth the mode moves \SI {+23}{\percent }, not \SI {+1.5}{\percent }, and the ``elevenfold'' contrast with the median disappears. The dispersion row moves in the opposite direction on the correct per-frame basis (see the corrected table).\relax }{table.caption.28}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {10}The shape mechanism}{12}{section.10}\protected@file@percent }
+\newlabel{sec:shape}{{10}{12}{The shape mechanism}{section.10}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces The same comparison on the \textbf  {per-frame} basis, which is the one that does not pool. The skewness collapse is \SI {-71}{\percent } rather than \SI {-84}{\percent }, and the dispersion \emph  {rises} by \SI {14.1}{\percent } where the pooled row reported a fall. The skewness collapse is carried by the top \SI {1}{\percent } of matches, whose share of the third moment falls from \SI {110}{\percent } to \SI {31}{\percent } while the winsorised bulk skewness stays near $-2.3$ in both regimes.\relax }}{13}{table.caption.29}\protected@file@percent }
+\newlabel{tab:shape-corrected}{{12}{13}{The same comparison on the \textbf {per-frame} basis, which is the one that does not pool. The skewness collapse is \SI {-71}{\percent } rather than \SI {-84}{\percent }, and the dispersion \emph {rises} by \SI {14.1}{\percent } where the pooled row reported a fall. The skewness collapse is carried by the top \SI {1}{\percent } of matches, whose share of the third moment falls from \SI {110}{\percent } to \SI {31}{\percent } while the winsorised bulk skewness stays near $-2.3$ in both regimes.\relax }{table.caption.29}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Left: every statistic of the disparity field against the reference, at \SI {300}{\second } binning. No statistic survives correction. Right: the distribution's shape by regime.\relax }}{13}{figure.caption.30}\protected@file@percent }
+\newlabel{fig:signal}{{6}{13}{Left: every statistic of the disparity field against the reference, at \SI {300}{\second } binning. No statistic survives correction. Right: the distribution's shape by regime.\relax }{figure.caption.30}{}}
+\@writefile{toc}{\contentsline {paragraph}{What the shape change does \emph  {not} do.}{13}{section*.31}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {11}The detection floor}{13}{section.11}\protected@file@percent }
+\newlabel{sec:floor}{{11}{13}{The detection floor}{section.11}{}}
+\@writefile{toc}{\contentsline {paragraph}{Design.}{13}{section*.32}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces The detection floor. The observed correlations sit below what this session can detect, so the experimental result is ``not detectable'', not ``absent''.\relax }}{14}{table.caption.34}\protected@file@percent }
+\newlabel{tab:floor}{{13}{14}{The detection floor. The observed correlations sit below what this session can detect, so the experimental result is ``not detectable'', not ``absent''.\relax }{table.caption.34}{}}
+\@writefile{toc}{\contentsline {paragraph}{Result.}{14}{section*.33}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {12}Supporting measurements}{14}{section.12}\protected@file@percent }
+\newlabel{sec:supporting}{{12}{14}{Supporting measurements}{section.12}{}}
+\@writefile{toc}{\contentsline {paragraph}{Temporal alignment.}{14}{section*.35}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The static map.}{14}{section*.36}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Texture and sampling scale.}{14}{section*.37}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The cloudless control.}{14}{section*.38}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {13}Methodological failures, and provenance assertions}{14}{section.13}\protected@file@percent }
 \newlabel{sec:provenance}{{13}{14}{Methodological failures, and provenance assertions}{section.13}{}}
-\@writefile{toc}{\contentsline {paragraph}{The meta-finding.}{14}{section*.39}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Provenance assertions.}{15}{section*.40}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {14}Discussion}{15}{section.14}\protected@file@percent }
-\newlabel{sec:discussion}{{14}{15}{Discussion}{section.14}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {14.1}What is established}{15}{subsection.14.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {14.2}What is not established}{15}{subsection.14.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {14.3}Why this is a contribution}{15}{subsection.14.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {14}{\ignorespaces Nine harness defects. None raised an exception. Three made the results look \emph  {more} significant than the truth, which is what allowed them to survive a review round.\relax }}{15}{table.caption.39}\protected@file@percent }
+\newlabel{tab:harness}{{14}{15}{Nine harness defects. None raised an exception. Three made the results look \emph {more} significant than the truth, which is what allowed them to survive a review round.\relax }{table.caption.39}{}}
+\@writefile{toc}{\contentsline {paragraph}{The meta-finding.}{15}{section*.40}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Provenance assertions.}{15}{section*.41}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {14}Discussion}{16}{section.14}\protected@file@percent }
+\newlabel{sec:discussion}{{14}{16}{Discussion}{section.14}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {14.1}What is established}{16}{subsection.14.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {14.2}What is not established}{16}{subsection.14.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {14.3}Why this is a contribution}{16}{subsection.14.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {14.4}Threats to validity}{16}{subsection.14.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{One session.}{16}{section*.41}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Footprint mismatch.}{16}{section*.42}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Assumed baseline.}{16}{section*.43}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Absence of meteorology.}{16}{section*.44}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {15}Subsequent measurements, and the corrected record}{16}{section.15}\protected@file@percent }
-\newlabel{sec:subsequent}{{15}{16}{Subsequent measurements, and the corrected record}{section.15}{}}
-\@writefile{toc}{\contentsline {paragraph}{What this changes.}{16}{section*.46}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{What the extension settles.}{16}{section*.47}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {16}Conclusion}{16}{section.16}\protected@file@percent }
-\newlabel{sec:conclusion}{{16}{16}{Conclusion}{section.16}{}}
-\@writefile{toc}{\contentsline {paragraph}{What would settle it.}{17}{section*.48}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{A methodological recommendation.}{17}{section*.49}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{Reproducibility}{17}{section*.50}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {14}{\ignorespaces Follow-up measurements bearing on claims made above. ``Verdict'' is the pre-registered reading, not an interpretation.\relax }}{18}{table.caption.45}\protected@file@percent }
-\newlabel{tab:subsequent}{{14}{18}{Follow-up measurements bearing on claims made above. ``Verdict'' is the pre-registered reading, not an interpretation.\relax }{table.caption.45}{}}
-\gdef \@abspage@last{19}
+\@writefile{toc}{\contentsline {paragraph}{One session.}{16}{section*.42}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Footprint mismatch.}{16}{section*.43}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Assumed baseline.}{16}{section*.44}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Absence of meteorology.}{17}{section*.45}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {15}Subsequent measurements, and the corrected record}{17}{section.15}\protected@file@percent }
+\newlabel{sec:subsequent}{{15}{17}{Subsequent measurements, and the corrected record}{section.15}{}}
+\@writefile{toc}{\contentsline {paragraph}{What this changes.}{17}{section*.47}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What the extension settles.}{17}{section*.48}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {16}Conclusion}{17}{section.16}\protected@file@percent }
+\newlabel{sec:conclusion}{{16}{17}{Conclusion}{section.16}{}}
+\@writefile{toc}{\contentsline {paragraph}{What would settle it.}{17}{section*.49}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{A methodological recommendation.}{18}{section*.50}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{Reproducibility}{18}{section*.51}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {15}{\ignorespaces Follow-up measurements bearing on claims made above. ``Verdict'' is the pre-registered reading, not an interpretation.\relax }}{19}{table.caption.46}\protected@file@percent }
+\newlabel{tab:subsequent}{{15}{19}{Follow-up measurements bearing on claims made above. ``Verdict'' is the pre-registered reading, not an interpretation.\relax }{table.caption.46}{}}
+\gdef \@abspage@last{20}
