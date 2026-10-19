@@ -16,7 +16,7 @@ audited.
 | # | Proposal | Premise | Action | Outcome |
 |---|---|---|---|---|
 | 3 | Extend to the full daylight log | **True, and the cause is a script argument** | **ran W28** | `n_eff` 18.0 → **28.5** (sub-linear); **inversion confirmed** at `n_eff` and survives detrending; dynamics absent — §1 |
-| 2 | Zenith streamline + lower-envelope reference | **Half-true** — the lower-envelope half is untested; the corridor half is new | **ran W29** | **REFUTED** on both arms; the corridor is real but tracks worse, and gap-shoot-through holds in 13 % of bins — §2 |
+| 2 | Zenith streamline + lower-envelope reference | **Half-true** — the lower-envelope half is untested; the corridor half is new | **ran W29** | **REFUTED** on both arms; the corridor is real but tracks worse, and gap-shoot-through holds in 10.5 % of bins — §2 |
 | 4 | 3D spherical rotation instead of the affine | **False** — the objective is blind to the term it targets | **ran W30** | **REFUTED** — §3 |
 | 1 | Virtual baseline via temporal optical flow / ERA5 | **False** — the motion was measured and its use rejected | audited | §4 |
 | 5 | Time-lagged cross-camera stereo | **False** — the model and the desync premise are refuted | audited | §5 |
@@ -329,7 +329,7 @@ itself part of why §1 matters: the extension brings the figure and the scored s
 | item | file | reproduce |
 |---|---|---|
 | W28 pre-registration (+ A1, A2) | [`experiments/w28/PREREGISTRATION.md`](../../experiments/w28/PREREGISTRATION.md) | — |
-| W28 dump (partial: 4.42 h of 8 h) | `experiments/w28/matches_roma_full_20250523.npz` | `python experiments/w28/w28_dump_full.py`, then `python experiments/w28/w28_finalize_ckpt.py` |
+| W28 dump (7.92 h, complete) | `experiments/w28/matches_roma_full_20250523.npz` | `python experiments/w28/w28_dump_full.py` (resumes from a checkpoint) |
 | W28 detection floor | `experiments/w28/w28_detection_floor.json` | `python experiments/w28/w28_detection_floor.py` |
 | W29 pre-registration | [`experiments/w29/PREREGISTRATION.md`](../../experiments/w29/PREREGISTRATION.md) | — |
 | W29 corridor + envelope | `experiments/w29/w29_corridor_envelope.json` | `python experiments/w29/w29_corridor_envelope.py` |
