@@ -15,7 +15,7 @@ audited.
 
 | # | Proposal | Premise | Action | Outcome |
 |---|---|---|---|---|
-| 3 | Extend to the full daylight log | **True, and the cause is a script argument** | **ran W28** | `n_eff` **fell** as bins doubled; dynamics absent; level inversion large and `n_eff`-significant in the declared-window arm — §1 |
+| 3 | Extend to the full daylight log | **True, and the cause is a script argument** | **ran W28** | `n_eff` 18.0 → **28.5** (sub-linear); **inversion confirmed** at `n_eff` and survives detrending; dynamics absent — §1 |
 | 2 | Zenith streamline + lower-envelope reference | **Half-true** — the lower-envelope half is untested; the corridor half is new | **ran W29** | **REFUTED** on both arms; the corridor is real but tracks worse, and gap-shoot-through holds in 13 % of bins — §2 |
 | 4 | 3D spherical rotation instead of the affine | **False** — the objective is blind to the term it targets | **ran W30** | **REFUTED** — §3 |
 | 1 | Virtual baseline via temporal optical flow / ERA5 | **False** — the motion was measured and its use rejected | audited | §4 |
@@ -37,42 +37,46 @@ physical limit at all but **two arguments of the dump script**:
 image archive holds **359–360 devID1 frames in every hour of 2025-05-23** and the ceilometer log
 holds valid `H1` in every hour of daylight.
 
-**What ran.** The pre-registered window was 08:00–16:00 UTC (8 h) at stride 1. The dump was
-interrupted at frame ~1950 by a co-tenant process taking 14 GiB of the shared GPU. The checkpoint
-holds **1544 frames, 08:00:00–12:26:42 UTC = 4.42 h** — 2.0× the paper's basis — and that is what
-was analysed. The dump sidecar marks it `partial: true`; the checkpoint is retained and a resume
-job is parked. A CPU fallback was measured and rejected (52.7 s/pair, 19.5 h for the remainder).
+**What ran.** The pre-registered window was 08:00–16:00 UTC (8 h) at stride 1. The first attempt
+was interrupted at frame ~1950 by a co-tenant process taking 14 GiB of the shared GPU and was
+checkpointed at 4.42 h. When the GPU freed, the run resumed and **completed**: **2799 frames,
+08:00:00–15:59:53 UTC = 7.92 h**, 32.6 M matches, sidecar `partial: false`. (The 79-frame
+difference from 2878 is pairs dropped for a missing or unreadable `devID2`, logged as `skip`
+events.) The partial window gave `n_eff = 16.1` and a *below-the-floor* verdict; **that reading is
+superseded**, and the difference is the lesson in finding 1.
 
-**Nothing dynamic appeared, and the paper's power model is falsified.** The statistics are on
-**disparity**, the reference is a **height**, so a **positive** `ρ` is the inversion.
-`p_eff` = p at the effective sample size (the project's own rule, Addendum A2); Bonferroni
-threshold 0.00227.
+**The inversion is confirmed; the dynamics are not.** The statistics are on **disparity**, the
+reference is a **height**, so a **positive** `ρ` is the inversion. `p_eff` = p at the effective
+sample size (the project's own rule, Addendum A2); Bonferroni threshold 0.00227.
 
-| statistic | 2.17 h (shipped) | **4.42 h (full)** | 3.42 h (09:00–12:26) |
+| statistic | 2.17 h (shipped) | **7.92 h (full, primary)** | 4.92 h (09:00–14:00) |
 |---|---|---|---|
-| median `du`, level ρ | +0.542 | **+0.741** | **+0.791** |
-| median `du`, p / p_eff | 0.0063 / 0.441 | 1.7e−9 / **0.0075** | 5.7e−9 / **0.0005** |
-| mean `du`, level ρ | +0.308 | +0.541 | +0.614 |
-| `n_eff` | 18.0 | **16.1** | **13.3** |
-| `|ρ|_crit` | 0.468 | 0.496 | 0.546 |
+| bins | 24 | **85** | 55 |
+| `n_eff` | 18.0 | **28.5** | 17.0 |
+| `\|ρ\|_crit` at p=0.05 | 0.468 | **0.370** | 0.482 |
+| median `du`, level ρ | +0.542 | **+0.663** | **+0.774** |
+| median `du`, p_eff | 0.441 | **0.0019** | **0.0001** |
+| mean `du`, level ρ | +0.308 | **+0.545** | **+0.685** |
+| mean `du`, p_eff | 0.148 | **0.0012** | **0.0010** |
+| median `du`, **detrended** | — | **+0.722 (p 6e−15)** | +0.736 (p 2e−10) |
 | any dynamics statistic | none | none | none |
-| verdict at `n_eff` | below the floor | below the floor | **INVERSION CONFIRMED (`median`)** |
+| verdict at `n_eff` | below the floor | **INVERSION CONFIRMED (`mean`, `median`)** | **INVERSION CONFIRMED (`mean`, `median`)** |
 
 Three findings matter:
 
-1. **`n_eff` does not grow with duration.** The paper's §11 extrapolates `n_eff = 18` over 2.22 h
-   to "~7.5 h". Measured, the longer window is *more* autocorrelated (lag-1 of the binned
-   reference 0.14 → 0.50) and `n_eff` **falls**: 18.0 → 16.1 over 4.42 h, even as bins rise
-   24 → 48. Duration is not the currency; independent excursions of the reference are.
-2. **No dynamic signal appears in any arm.** No first-difference correlation reaches the
-   Bonferroni threshold anywhere; the largest are the mode (+0.25, p = 0.09) and kurtosis
-   (−0.27, p = 0.06), with no consistent sign. The extension did not find what the pivot hoped
-   for.
-3. **The level inversion is large, stable in sign, and significant once `n_eff` is accounted for**
-   — `median` ρ = +0.791, p_eff = 0.0005 in the declared-window arm. The full arm misses the
-   Bonferroni line (p_eff = 0.0075) while its effect size is 37 % larger than at 2.22 h. The
-   effect is not marginal in magnitude; it is marginal in independent samples. Both arms are
-   reported, and the pre-registered primary arm (full window) reads `below the floor`.
+1. **`n_eff` grows with duration — sub-linearly, and the paper's projection is optimistic by more
+   than 2×.** §11 scales linearly: `2.25 h × (60.3/18) ≈ 7.5 h`. Measured, 7.92 h delivers
+   **`n_eff = 28.5`, not 60**; the effective-sample rate falls from 8.3 h⁻¹ at 2.17 h to 3.6 h⁻¹ at
+   7.92 h. A two-point extrapolation reaches `n_eff = 60` at roughly **25 h** — more than one
+   daylight day, so a decisive session needs multiple days, not a longer day.
+2. **No dynamic signal appears in any arm.** The largest first-difference correlation is the
+   median's +0.240, nominal p = 0.028 — but at `n_eff = 28.5` that is p_eff = 0.32 against a
+   Bonferroni threshold of 0.00227. p75 (+0.234) behaves the same. The extension made the *level*
+   anomaly decisive, not the dynamics.
+3. **The level inversion is decisive and is not a time trend.** `median` ρ = +0.663 with
+   p_eff = 0.0019, and it **strengthens** under a linear detrend (+0.722, p = 6e−15); the
+   pre-registered "TIME-CONFOUNDED" rule does not fire. The physically correct sign is negative and
+   nothing reaches it: the inversion is the result.
 
 **The proposed solar-aureole mask is a no-op for this crop** (Addendum A1): measured, the Sun is
 never inside the 640×640 central crop in 08:00–16:00 UTC; its minimum distance to the crop centre
@@ -88,21 +92,21 @@ rests on is not distorting the level result.
 the corridor is a real selection, but it tracks the reference *worse*.**
 
 **Control.** The motion direction was measured independently in the *rectified* frame (phase
-correlation between consecutive camera-1 crops, 60 pairs): **124.1°**. q2's raw-frame 213.3°
-rotated by the affine's 89.92° gives **123.2°** — a 0.9° agreement, so the corridor is not
+correlation between consecutive camera-1 crops, 59 pairs): **119.4°**. q2's raw-frame 213.3°
+rotated by the affine's 89.92° gives **123.2°** — a 3.8° agreement, so the corridor is not
 misplaced.
 
-**The corridor is real, and it does not help.** The zenith corridor (40 px wide) shifts the
-median `du` by **0.347 px** (p90 ≈ 1.05 px) against the pre-registered 0.2 px no-op line, so it
+**The corridor is real, and it does not help.** The pre-registered 20 px corridor shifts the
+median `du` by **0.326 px** (p90 1.09 px) against the pre-registered 0.2 px no-op line, so it
 genuinely selects a different population. But every correlation moves *away* from the correct
 sign:
 
 | reference | whole field | corridor 20 px |
 |---|---|---|
-| median height ρ vs `median H1` | **−0.631** | −0.600 |
-| median `du` ρ vs `median H1` | **+0.742** | +0.594 |
-| median height ρ vs `p10 H1` | **−0.697** | −0.655 |
-| median `du` ρ vs `p10 H1` | **+0.810** | +0.649 |
+| median height ρ vs `median H1` | **−0.581** | −0.519 |
+| median `du` ρ vs `median H1` | **+0.674** | +0.537 |
+| median height ρ vs `p10 H1` | **−0.638** | −0.568 |
+| median `du` ρ vs `p10 H1` | **+0.729** | +0.585 |
 
 The pre-registered "CORRIDOR HELPS" rule (magnitude larger by ≥ 0.15) fails in every width and
 reference; the reading is **CORRIDOR DOES NOT HELP**. The corridor sits on the axis of *least*
@@ -112,18 +116,18 @@ static leverage (R-16/R-45), not the axis of the signal.
 
 | reference rule | median height ρ | `n_eff` |
 |---|---|---|
-| median `H1` | −0.631 | 16.1 |
-| p10 `H1` | **−0.697** | 8.2 |
-| min `H1` | **−0.703** | 8.3 |
+| median `H1` | −0.581 | **28.5** |
+| p10 `H1` | **−0.638** | 16.3 |
+| min `H1` | **−0.621** | 15.6 |
 
 A running minimum is a monotone envelope, hence maximally autocorrelated: the arm that was meant
-to remove the disagreement both enlarges it and collapses `n_eff` from 16.1 to 8.2. The
+to remove the disagreement both enlarges it and cuts `n_eff` from 28.5 to ~16. The
 pre-registered rule required a **positive** height correlation; the measured sign is the opposite.
 **Not supported.**
 
-**Gap-shoot-through is present in 13 % of divergent bins.** In the 23 bins where the reference
-median exceeds 3500 m while the stereo is below 3000 m, the reference's own **p10 is 3717 m** — it
-is high too — and only **13 %** have a lower deck (<2750 m) in the reference at all. So the
+**Gap-shoot-through is present in 10.5 % of divergent bins.** In the 38 bins where the reference
+median exceeds 3500 m while the stereo is below 3000 m, the reference's own **p10 is 3685 m** — it
+is high too — and only **10.5 %** have a lower deck (<2750 m) in the reference at all. So the
 divergence is not the point sensor missing a low cloud the stereo sees; the two instruments are
 reporting **different physical layers**, exactly as **R-55** (H1 alternates between 2410 m and
 3880 m) and **R-70** (no 3.9 km population in the camera's field) already found. The one part of
@@ -132,7 +136,7 @@ the pivot with a concrete physical prediction is falsified on its own numbers.
 **A correction to the 2026-10-15 response.** That response judged the corridor pre-empted by
 R-25/R-65 ("fixed grid", "mean `u` differs by 0.02 px"). That was too strong: those results
 concern sampling bias of the *whole field* and do not prevent a spatial subset from being
-selected — the measured 0.35 px shift shows it is. The measured statement, which the earlier
+selected — the measured 0.33 px shift shows it is. The measured statement, which the earlier
 audit could not make, is that the subset is real but **not better**.
 
 ## 3. Pivot 4 — the spherical fit is blind to the static field
@@ -306,12 +310,11 @@ itself part of why §1 matters: the extension brings the figure and the scored s
 
 ## 9. What would move the needle now, ranked
 
-1. **The extended window (§1, started here)** — still the right first move, but for a different
-   reason than the paper gives. Duration did not raise `n_eff`; a **longer, less monotonically
-   trending reference excursion** is what would. The 8 h dump should be finished from the
-   retained checkpoint and the analysis re-run deliberately (never re-run silently against a
-   changed dump), and any future session should be chosen for reference variability (regime
-   changes), not length.
+1. **Multiple sessions, not a longer day (§1)** — done for one day, and it converts the inversion
+   from "below the floor" to decisive while finding no dynamics. But `n_eff` grows at about 0.4 of
+   the linear rate: 7.92 h gives 28.5, and 60 needs ≈25 h. The next session should be chosen for
+   reference variability (regime changes), and several days are needed; another single day buys
+   little.
 2. **Resolve the coordinate-provenance conflict** (`sun_reference.py:38` vs three documents that
    deny coordinates exist). This is a one-line question to the instrument owner, and it unblocks
    ERA5, the Dolgoprudny sounding, and Pivot 1's independent wind — the only external check on

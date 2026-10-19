@@ -1,18 +1,21 @@
 {
- "git": "b59d948",
+ "git": "2007082",
  "config_sha256": "98a83e11e2f4e181241aa6bae2a47e1f21905b751653eb736528bf4ace2c9046",
  "preregistered_window_utc": [
-  "2025-05-23T08:00:00",
-  "2025-05-23T16:00:00"
+  "2025-05-23 08:00:00",
+  "2025-05-23 16:00:00"
  ],
  "stride": 1,
  "calibration": "2025-05-22_affine_old",
- "n_frames": 1544,
- "n_matches": 17998678,
- "median_matches_per_frame": 11663.0,
+ "n_names_in_window": 2878,
+ "n_frames": 2799,
+ "n_matches": 32624203,
  "first_stamp": "img-2025-05-23T08-00-00",
- "last_stamp": "img-2025-05-23T12-26-42",
- "partial": true,
- "partial_reason": "GPU OOM from a co-tenant process at ~frame 1950; checkpoint holds every frame matched before the failure",
+ "last_stamp": "img-2025-05-23T15-59-53",
+ "window_covered_hours": 8.0,
+ "partial": false,
+ "partial_reason": null,
+ "median_matches_per_frame": 11663.0,
+ "elapsed_s": 973.9,
  "npz": "matches_roma_full_20250523.npz"
 }

@@ -1,8 +1,8 @@
 # Handover — passive stereo cloud-base-height programme
 
 **Prepared:** 2026-10-16 · **Branch:** `dev` · **HEAD:** `b59d948` (the paper)
-**Working tree:** **clean** at `7ff760c`. The W11–W30 chain, the documentation synchronisation and
-the paper amendments are committed (§9.1); `git status --short` is authoritative.
+**Working tree:** **clean**. The W11–W30 chain, the documentation synchronisation and the paper
+amendments are committed (§9.1); `git status --short` is authoritative.
 
 Read this first. It orients you, states what is and is not established, names the traps that have
 already cost time, and lists the decisions you inherit. It does **not** restate the science: the
@@ -58,9 +58,9 @@ Each item is traceable to a script and a JSON; the R-numbers are the rows of
 
 - **The cause of the inversion is unattributed.** No tested mechanism reproduces the core +1.5 px
   / tail ×2.2 / near-rigid 0.6 px + 0.31 px `dv` signature.
-- **Whether the dynamic signal exists.** It is below the session's detection floor: `n_eff = 18`
-  and a critical `|ρ|` of 0.466 at p = 0.05. That is a statement about the experiment, not the
-  atmosphere.
+- **Whether the dynamic signal exists.** It is below the floor of the full 7.92 h session:
+  `n_eff = 28.5` and a critical `|ρ|` of 0.370 at p = 0.05. That is a statement about the
+  experiment, not the atmosphere — and the *level* inversion now clears that floor (R-72).
 - **Level agreement beyond the low regime.** The low-regime level agrees to ~48–111 m; the
   dynamics *within* that regime are wrong-signed.
 - **Whether the anomaly is specific to a disparity-starved rig.** Untested on a longer baseline.
@@ -106,8 +106,9 @@ run logs). It is not versioned and must not be.
   archive is much longer. Do not assume a stated window is a data limit — check the script.
 - **`.npz` object arrays re-decompress on every `__getitem__`.** Hoist them out of loops (the fix
   took a 386-frame load from 258 s to 1.4 s).
-- **`n_eff` is not duration.** Doubling the window from 2.22 h to 4.42 h *lowered* `n_eff`
-  (18.0 → 16.1) because the longer reference is more autocorrelated. See §7.
+- **`n_eff` grows sub-linearly with duration, and a short window can mislead.** 2.17 h → 18.0,
+  4.42 h → 16.1 (that window stopped inside a monotone segment), 7.92 h → 28.5. Never infer `n_eff`
+  from hours; measure it on the series you have. See §7.
 - **The epipolar residual is blind to horizontal rectification errors.** A 5.2 px yaw moves it
   0.09 %; pitch moves it 30 %. Do not use coplanarity to diagnose the static `u`-gradient. See §7.
 
@@ -185,14 +186,14 @@ two out-of-domain proposals were audited and not run. The full account is
 [`docs/review/supervisor-proposals-2026-10-16.md`](docs/review/supervisor-proposals-2026-10-16.md).
 The four results that matter:
 
-- **R-72 — extending the window does not raise `n_eff`.** Over 4.42 h (2× the paper's basis) the
-  binned reference became more autocorrelated and `n_eff` **fell** 18.0 → 16.1. No dynamic
-  statistic reaches threshold. The level inversion grew (median `du` ρ +0.542 → +0.741) and is
-  significant at `n_eff` on the declared-window arm (+0.791, p_eff = 0.0005). *The paper's
-  "~7.5 h for a decisive session" is a duration-scaling argument that the measurement contradicts.*
+- **R-72 — the full window confirms the inversion, finds no dynamics, and `n_eff` grows
+  sub-linearly.** Over **7.92 h** (2799 frames) `n_eff` rose 18.0 → **28.5** (rate 8.3 → 3.6 h⁻¹),
+  so the paper's "~7.5 h for `n_eff = 60`" is optimistic by >2× and ~25 h — multiple days — is
+  needed. `median du` ρ = **+0.663** (p_eff 0.0019; detrended +0.722, p 6e−15) passes the
+  Bonferroni threshold at `n_eff`; no first-difference statistic survives (best p_eff 0.25).
 - **R-73 — the zenith corridor is a real selection but tracks worse**, and a lower-envelope (p10 /
-  min) reference is *more* inverted and collapses `n_eff` to ~8. The "gap-shoot-through" mechanism
-  holds in only 13 % of divergent bins.
+  min) reference is *more* inverted and cuts `n_eff` from 28.5 to ~16. The "gap-shoot-through"
+  mechanism holds in only 10.5 % of divergent bins.
 - **R-74 — a spherical rotation fit does not beat the shipped geometry** out of sample.
 - **R-75 — and it cannot, structurally**: the epipolar residual is blind to yaw and horizontal
   scale, which is what the static field is made of.
@@ -256,21 +257,16 @@ exist** for the session (`docs/results/README.md:105`,
 them. This is a one-line question to the instrument owner and it gates ERA5, the Dolgoprudny
 sounding and any independent wind check. Resolve it before building on either answer.
 
-### 9.3 The 8 h dump is incomplete
+### 9.3 The 8 h dump is complete
 
-The pre-registered 08:00–16:00 UTC dump reached **4.42 h** (1544 frames, 08:00:00–12:26:42) before a
-co-tenant GPU OOM. The sidecar `experiments/w28/w28_dump_full.json` marks it `partial: true`, and
-the checkpoint `.w28_ckpt.npz` is retained. To finish:
+The pre-registered 08:00–16:00 UTC dump was completed on a free GPU: **2799 frames,
+08:00:00–15:59:53 UTC = 7.92 h**, 32.6 M matches, sidecar `partial: false`. The 79-frame difference
+from 2878 is pairs dropped for a missing or unreadable `devID2` (logged as `skip` events), not
+missing hours. `experiments/w28` and `w29` were re-run against it.
 
-```bash
-python experiments/w28/w28_dump_full.py      # resumes from the checkpoint
-python experiments/w28/w28_finalize_ckpt.py  # writes the npz + sidecar
-python experiments/w28/w28_detection_floor.py
-python experiments/w29/w29_corridor_envelope.py
-```
-
-**Re-run both analyses if the dump changes.** An analysis left pointing at a superseded dump is a
-provenance defect of exactly the kind §8 exists to prevent.
+The lesson to carry: an earlier 4.42 h partial window gave `n_eff = 16.1` and a *below-the-floor*
+verdict, and the completed run superseded it (`n_eff = 28.5`, inversion confirmed). **Do not close a
+longer pre-registered window on a shorter run's result.**
 
 ### 9.4 The GPU is shared
 
@@ -295,8 +291,8 @@ delivered artefact in paper §4; do not "fix" it without re-running the affected
 2. **Resolve the commit shape** (§9.1) and get a clean tree.
 3. **Resolve the coordinates** (§9.2) — one question, unblocks the only external check on motion
    and layer identity.
-4. **Finish the 8 h dump and re-run W28/W29** (§9.3), then decide whether to correct the paper's
-   §11 power model with the measured `n_eff` result.
+4. **Correct the paper's §11 with the measured growth curve** (§7, §9.3): `n_eff` 18.0 → 28.5 over
+   2.17 → 7.92 h, the inversion now significant, and ~25 h (multiple days) for `n_eff = 60`.
 5. **Do not** re-run the matcher comparison, the calibration sweeps or the correction search
    without their pre-registered metrics — those are settled, and re-opening them without a new
    criterion is how the earlier inflated numbers happened.

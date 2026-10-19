@@ -166,10 +166,26 @@ def main():
                         conf=np.array(conf, dtype=object))
     if os.path.exists(CKPT):
         os.remove(CKPT)
+    # COVERAGE, not frame count. Individual pairs are dropped when devID2 is missing or
+    # unreadable (`skip` events), so `n_frames < len(names)` even on a complete run. What
+    # says whether the pre-registered WINDOW was reached is the last stamp: a run that ends
+    # before 15:59 UTC is partial, whatever its frame count.
+    def _base_stamp(b):
+        return dt.datetime.strptime(str(b)[4:23], "%Y-%m-%dT%H-%M-%S")
+
+    first, last = _base_stamp(stamps[0]), _base_stamp(stamps[-1])
+    partial = last < dt.datetime(2025, 5, 23, 15, 59, 0)
     json.dump({"git": git, "config_sha256": cfg_hash,
-               "window_utc": [str(WIN_START), str(WIN_END)], "stride": STRIDE,
+               "preregistered_window_utc": [str(WIN_START), str(WIN_END)], "stride": STRIDE,
                "calibration": cfg.camera.calibration,
+               "n_names_in_window": len(names),
                "n_frames": len(stamps), "n_matches": int(tot),
+               "first_stamp": str(stamps[0]), "last_stamp": str(stamps[-1]),
+               "window_covered_hours": round((last - first).total_seconds() / 3600.0, 2),
+               "partial": bool(partial),
+               "partial_reason": (None if not partial else
+                                  "run ended before the pre-registered 16:00 UTC boundary; "
+                                  "see w28_dump_full.jsonl for skip/oom events"),
                "median_matches_per_frame": float(np.median([len(x) for x in uv])),
                "elapsed_s": round(time.perf_counter() - t_all, 1),
                "npz": os.path.basename(OUT_NPZ)}, open(OUT_JSON, "w"), indent=1)
