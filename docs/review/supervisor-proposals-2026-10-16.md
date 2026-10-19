@@ -18,7 +18,7 @@ audited.
 | 3 | Extend to the full daylight log | **True, and the cause is a script argument** | **ran W28** | `n_eff` 18.0 → **28.5** (sub-linear); **inversion confirmed** at `n_eff` and survives detrending; dynamics absent — §1 |
 | 2 | Zenith streamline + lower-envelope reference | **Half-true** — the lower-envelope half is untested; the corridor half is new | **ran W29** | **REFUTED** on both arms; the corridor is real but tracks worse, and gap-shoot-through holds in 10.5 % of bins — §2 |
 | 4 | 3D spherical rotation instead of the affine | **False** — the objective is blind to the term it targets | **ran W30** | **REFUTED** — §3 |
-| 1 | Virtual baseline via temporal optical flow / ERA5 | **False** — the motion was measured and its use rejected | audited | §4 |
+| 1 | Virtual baseline via temporal optical flow / ERA5 | **False** — the motion was measured and its use rejected | **W31** on the coordinates, rest audited | coordinates **not identifiable**; motion refuted — §4 |
 | 5 | Time-lagged cross-camera stereo | **False** — the model and the desync premise are refuted | audited | §5 |
 | A | Physics-informed multimodal estimator | Open as a combination, but every input already has a null | audited | §6 |
 | B | Pivot to zenith-hit / irradiance nowcasting | Open as a target, but its stated targets are contradicted | audited | §7 |
@@ -203,14 +203,21 @@ is untested here.
 - Calibrating wind against the low-regime stereo height rests on an agreement (111 m, **R-29**)
   whose within-regime correlation is still **−0.473**.
 
-**The lat/lon inversion is moot and its premise is contradicted.** The proposal says to invert the
-solar ephemeris to recover the site coordinates. No such fit exists anywhere in the repository:
-the ephemeris **assumes** the coordinates, hardcoded with no provenance source at
-`experiments/w1/sun_reference.py:38` (`SITE_LAT, SITE_LON = 55.70, 36.80`), while three documents
-assert the opposite — `docs/results/README.md:105`, `docs/plan/temporal-alignment.md:168,256-258`
-and `docs/plan/research-workplan.md:681` all state that **no site coordinates exist** for the
-session. Which is authoritative cannot be decided from the repository, and the forward ephemeris
-is already validated to <0.5° over 14 h (**R-12**).
+**The lat/lon inversion was tested (W31) and is not identifiable.** The proposal says to invert
+the solar curve; W31 did exactly that on the clear day, with a **prior-free** detection (35 slots,
+no ephemeris prior). The azimuth curve fits to **0.55° rms** and returns **(56.32 N, 35.20 E)** —
+but a **±20 px** shift of the image centre, a conservative fraction of the **54 px**
+principal-point residual the paper already measures, moves the answer by **3.5° latitude and 5.4°
+longitude** with a *better* fit (the full 54 px gives 6.5°/11.9°). The elevation route is unusable:
+the cubic coefficient the shipped model would need varies by **0.15** across the field, so no
+single value fits both the crop and the frame (`experiments/w31/`).
+
+So the coordinates cannot be recovered to 10 km — the nominal bootstrap is already ±0.3°/±0.7°
+(≈33/43 km) *before* systematics — and the hardcoded `(55.70, 36.80)` is **neither confirmed nor
+refuted** by the imagery: it lies 0.3°/0.9° outside the nominal CI, inside the method's own
+systematic floor. The contradiction with the three documents that deny coordinates exist
+(`docs/results/README.md:105`, `docs/plan/temporal-alignment.md:168,256-258`,
+`docs/plan/research-workplan.md:681`) therefore stands, and it is a **metadata** question.
 
 **ERA5 is the one genuinely useful half, and it is a data-acquisition task.** It would supply an
 independent wind profile and break the wind–height ambiguity that Pivot 1's self-contained
@@ -315,8 +322,9 @@ itself part of why §1 matters: the extension brings the figure and the scored s
    the linear rate: 7.92 h gives 28.5, and 60 needs ≈25 h. The next session should be chosen for
    reference variability (regime changes), and several days are needed; another single day buys
    little.
-2. **Resolve the coordinate-provenance conflict** (`sun_reference.py:38` vs three documents that
-   deny coordinates exist). This is a one-line question to the instrument owner, and it unblocks
+2. **Resolve the coordinate-provenance conflict externally** (`sun_reference.py:38` vs three
+   documents that deny coordinates exist). W31 shows the imagery cannot settle it: the answer is
+   set by the principal point, not by the site. One question to the instrument owner unblocks
    ERA5, the Dolgoprudny sounding, and Pivot 1's independent wind — the only external check on
    cloud motion and layer identity the paper lists as missing.
 3. **A footprint-matched reference** (scanning lidar or radar) — unchanged from the 2026-10-15

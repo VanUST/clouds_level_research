@@ -79,10 +79,14 @@ distribution that no mechanism tested --- sampling, texture, coverage, timing or
 reproduces.
 
 We close with the statistical boundary. The reference decorrelates over $\sim$\SI{267}{\second},
-so the binned series holds \neff\ $=18.0$ independent samples and the smallest detectable
-$|\rhoS|$ at $p=0.05$ is $0.466$; no statistic of the disparity field yields a significant
-dynamic correlation. The dynamic signal, if present, is \emph{at or below what this session can
-detect}, and a decisive session needs roughly \SI{7.5}{\hour} of data.
+so the \SI{2.22}{\hour} binned series holds \neff\ $=18.0$ independent samples and the smallest
+detectable $|\rhoS|$ at $p=0.05$ is $0.466$; no statistic of the disparity field yields a
+significant dynamic correlation. Extending the analysed window to the full \SI{7.92}{\hour}
+day raises \neff\ to $28.5$ --- sub-linearly, at about $0.4$ of the rate a duration scaling
+assumes --- and at that power the \emph{level} inversion becomes decisive (median
+$\rhoS = +0.663$, $p=0.002$ at \neff) while no dynamic statistic survives. The dynamic signal,
+if present, is \emph{at or below what this session can detect}; a decisive session needs
+roughly \SI{25}{\hour}, i.e. several days rather than a longer day.
 
 Finally we report, as a first-class result, the \textbf{nine} methodological defects found in our
 own harness. All nine shared one mechanism---\emph{a quantity read from somewhere other than
@@ -874,7 +878,7 @@ effective sample size & $\neff = \mathbf{18.0}$ (one independent sample per \SI{
 \textbf{critical $|\rhoS|$ for significance} at $p = 0.05$ & \textbf{0.466} \\
 $|\rhoS|$ detectable with \SI{80}{\percent} power at $\neff = 18.0$ & 0.731 \\
 \textbf{$\neff$ needed for $\rhoS = 0.37$ at \SI{80}{\percent} power} & \textbf{60.3} \\
-duration for a decisive session & $2.25~\text{h} \times (60.3/18.0) \approx \mathbf{7.5~\text{h}}$ \\
+duration for a decisive session & $2.25~\text{h} \times (60.3/18.0) \approx 7.5~\text{h}$, naive; \textbf{measured} in \S\ref{sec:subsequent} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -883,6 +887,11 @@ The reference decorrelates over $\sim$\SI{267}{\second}, so 27 bins of \SI{300}{
 only \textbf{18 independent samples}, and the smallest detectable $|\rhoS|$ at $p=0.05$ is
 \textbf{0.466}. \textbf{The dynamic signal, if it is present, lies at or below what this
 session can detect} --- it is neither demonstrated nor excluded.
+
+The last row is a \emph{scaling assumption}, not a measurement. \S\ref{sec:subsequent} measures
+it on the same day: over \SI{7.92}{\hour} the observed $\neff$ is $28.5$, not $60$, so the linear
+estimate is optimistic by more than a factor of two and a decisive session needs roughly
+\SI{25}{\hour} --- several days, not a longer day.
 
 
 % =====================================================================================
@@ -1012,7 +1021,9 @@ distribution's shape: skewness collapses by \SI{84}{\percent} while the dispersi
 fixed.
 \item No additive correction, over six families and three estimators, recovers the dynamics.
 \item The instrument's dynamic capability is bounded by the detection floor: $\neff = 18$, a
-critical $|\rhoS|$ of $0.466$, and \SI{7.5}{\hour} of data needed for a decisive test.
+critical $|\rhoS|$ of $0.466$ at the shipped window. Extending to the full \SI{7.92}{\hour} day
+raises $\neff$ to $28.5$ and makes the \emph{level} inversion decisive, while the dynamics stay
+below the floor (\S\ref{sec:subsequent}).
 \end{enumerate}
 
 \subsection{What is not established}
@@ -1063,9 +1074,9 @@ available, so no independent check on cloud motion or layer identity was possibl
 \label{sec:subsequent}
 % =====================================================================================
 
-After the results above were written, sixteen further pre-registered experiments were run on
+After the results above were written, twenty-one further pre-registered experiments were run on
 the same session and are recorded in full in \texttt{docs/results/README.md}. They change four
-claims in this paper and add two that were not made. Each is listed with the result it
+claims in this paper, add two that were not made, and settle the boundary of \S\ref{sec:floor}. Each is listed with the result it
 established.
 
 \begin{table}[t]
@@ -1122,6 +1133,27 @@ R-70 & are the high-regime matches shadows? & Falsified on its sharp prediction:
 R-71 & does the estimator switch layers? & \textbf{No --- the reference does.} The stereo's
   low-regime level matches the reported base to \SI{48}{\metre}; its high-regime level is
   \SI{1774}{\metre} below anything the reference reports. \\
+R-72 & does extending the window raise the power? & \textbf{Sub-linearly.} Over \SI{7.92}{\hour}
+  (2799 frames) $\neff$ rises $18.0\to28.5$ (rate \SI{8.3}{} to \SI{3.6}{h^{-1}}), so the
+  \SI{7.5}{\hour} scaling is optimistic by $>2\times$. At that power the level inversion is
+  \textbf{decisive} (median $\rhoS=+0.663$, $p=0.0019$; detrended $+0.722$) and \textbf{no
+  dynamic statistic survives} (best $p=0.25$). \\
+R-73 & does a zenith corridor or a lower-envelope reference help? & \textbf{No.} The corridor is
+  a real selection (median $u$-disparity shift \SI{0.326}{px}) but tracks the reference
+  \emph{worse} ($\rhoS$ $+0.674\to+0.537$); a $p_{10}$ reference is \emph{more} inverted
+  ($-0.638$ against $-0.581$) and cuts $\neff$ to $16.3$. Gap-shoot-through holds in only
+  \SI{10.5}{\percent} of divergent bins. \\
+R-74 & does a 3-D spherical rotation beat the affine? & \textbf{No.} Held-out epipolar RMS is
+  worse under every fitted rotation/scale model in three of four splits, and the parameters are
+  consistent with their shipped values. \\
+R-75 & can the epipolar residual see the static field? & \textbf{No.} A \SI{5.2}{px} yaw moves it
+  \SI{0.09}{\percent} and the measured \SI{+0.6}{\percent} scale \SI{0.04}{\percent}, while pitch
+  moves it \SI{+29.9}{\percent}: the objective is blind to the term it was proposed to remove. \\
+R-76 & can the site coordinates be recovered from the Sun? & \textbf{No.} The azimuth curve fits
+  to \SI{0.55}{\degree} and gives $(56.3,\,35.2)$, but a $\pm\SI{20}{px}$ principal-point shift
+  moves it by \SI{3.5}{\degree}/\SI{5.4}{\degree} with a better fit; the elevation route is
+  unusable because the required cubic coefficient varies by $0.15$ across the field. The
+  hardcoded $(55.70,\,36.80)$ is neither confirmed nor refuted. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1132,6 +1164,15 @@ hypothesis 7 and \emph{strengthens} it. And the two new facts the paper did not 
 skewness collapse is an extreme-tail effect (R-63/R-64), and the bulk inversion is a near-rigid
 \SI{+0.6}{px} step with a companion \SI{+0.31}{px} step in vertical disparity
 (R-65/R-68/R-69) that no tested mechanism reproduces.
+
+\paragraph{What the extension settles.} R-72 changes the boundary of \S\ref{sec:floor} in both
+directions. The \emph{level} inversion, which the shipped window could only call suggestive, is
+decisive once $\neff$ reaches $28.5$: median $\rhoS = +0.663$ at $p=0.0019$, strengthening to
+$+0.722$ under a linear detrend. The \emph{dynamics} remain absent, and the linear duration
+scaling is optimistic by more than a factor of two. R-73--R-76 close the three mechanism families
+that remained open --- colocation and the reference's lower envelope, a full spherical
+re-optimisation of the relative orientation, and the recovery of the site coordinates from the
+Sun --- each with a measurement that rules it out for this rig.
 
 % =====================================================================================
 \section{Conclusion}
@@ -1155,16 +1196,20 @@ sampling, texture, coverage, timing, geometry or scene-dependent matching bias -
 And we established that the instrument's dynamic capability is bounded by the detection floor
 of the experimental design --- not by an absence of signal, but by an absence of \emph{samples}.
 
-The cause of the inversion remains unattributed. The honest statement of the boundary is that
-the dynamic signal, if present, is at or below what this session can detect.
+The cause of the inversion remains unattributed, but its \emph{level} component is now
+decisive: over the full \SI{7.92}{\hour} day the inversion is significant at the effective
+sample size and survives detrending. The honest statement of the boundary is that the
+\emph{dynamic} signal, if present, is at or below what this session can detect.
 
 \paragraph{What would settle it.} Three experiments, in increasing cost:
 
 \begin{enumerate}
-\item \textbf{A session long enough to detect $\rhoS = 0.37$.} The question is sample-limited:
-$\neff = 18$ against a requirement of $60$, i.e. about \SI{7.5}{\hour} of binned data roughly
-three times the present duration. This is the cheapest decisive experiment remaining, and it
-converts ``below the detection floor'' into either a detection or a genuine absence.
+\item \textbf{Several sessions, not a longer one.} The question is sample-limited, but the
+scaling is not linear: \SI{7.92}{\hour} of the same day raises $\neff$ from $18.0$ to $28.5$,
+about $0.4$ of the rate a duration scaling assumes, and reaching $60$ would take roughly
+\SI{25}{\hour}. A decisive session therefore needs \emph{several days} chosen for reference
+variability, not a longer single day. The extension already performed converts the \emph{level}
+inversion from ``below the floor'' to decisive while leaving the dynamics absent.
 \item \textbf{A footprint-matched reference.} A co-located radar or scanning lidar would remove
 the $200{:}1$ sampling mismatch that makes a level comparison between a point column and a
 \SI{2}{\km} area difficult to interpret at all.

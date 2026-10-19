@@ -1,6 +1,6 @@
 # Handover — passive stereo cloud-base-height programme
 
-**Prepared:** 2026-10-16 · **Branch:** `dev` · **HEAD:** `b59d948` (the paper)
+**Prepared:** 2026-10-16 · **Revised:** 2026-10-19 · **Branch:** `dev`
 **Working tree:** **clean**. The W11–W30 chain, the documentation synchronisation and the paper
 amendments are committed (§9.1); `git status --short` is authoritative.
 
@@ -25,8 +25,9 @@ the instrument's capability, a measured anomaly with a specific signature, ten p
 refutations of candidate mechanisms, and an honest statistical boundary.
 
 **Status in one line:** instrument sound and validated to 0.072 px on known ground truth;
-retrieval on real data fails with a *level inversion* whose cause is unattributed; the dynamic
-signal, if present, is at or below what the available session can detect.
+retrieval on real data fails with a *level inversion* that is now **statistically decisive**
+(confirmed over the full 7.92 h day at the effective sample size) but whose cause is unattributed;
+the **dynamic** signal, if present, is at or below what the session can detect.
 
 ---
 
@@ -53,6 +54,11 @@ Each item is traceable to a script and a JSON; the R-numbers are the rows of
    44 times between a ~2410 m and a ~3880 m layer; the stereo's high-regime level (2016 m) is
    1774 m below anything the reference reports there. The estimator does not switch layers; the
    reference does (R-55, R-71).
+7. **The level inversion is decisive over the full day.** Extending the window from 2.22 h to
+   7.92 h raises `n_eff` 18.0 → 28.5 and brings the median disparity correlation to
+   **ρ = +0.663 at p = 0.0019** (detrended +0.722), while **no dynamic statistic survives**
+   (best p 0.25). The inversion is a *level* fact, not a dynamics fact — and the paper now says so
+   (R-72, paper §11, §15).
 
 ## 3. What is **not** established — the open question
 
@@ -67,6 +73,8 @@ Each item is traceable to a script and a JSON; the R-numbers are the rows of
 - **The dominant static term's provenance.** The horizontal scale is measured but not attributed
   to (a) focal-length mismatch, (b) principal-point error, or (c) a cloud-occupancy confound.
   This is the project's own gating measurement ([`docs/plan/research-workplan.md`](docs/plan/research-workplan.md), lines 1130–1134).
+- **The site coordinates.** They cannot be recovered from the imagery: the answer is set by the
+  principal point, not by the site (W31, §9.2).
 
 ---
 
@@ -197,14 +205,17 @@ The four results that matter:
 - **R-74 — a spherical rotation fit does not beat the shipped geometry** out of sample.
 - **R-75 — and it cannot, structurally**: the epipolar residual is blind to yaw and horizontal
   scale, which is what the static field is made of.
+- **R-76 — the site coordinates cannot be recovered from the Sun.** The azimuth curve fits to
+  0.55° but a ±20 px principal-point shift moves it by 3.5°/5.4° with a better fit; the elevation
+  route is unusable (the required cubic coefficient varies by 0.15 across the field).
 
-**What this means for the paper.** This round's results are **not** in the paper (deliberately); the
-paper changes committed in `7ff760c` are the earlier W11–W27 amendment round. Three statements now
-need a correction when it is revised: the §11 power model (`n_eff ∝ duration`, and the
-"~7.5 h for a decisive session" that follows from it); the "27 bins of 300 s" figure (the current
-artefact scores 24 after the provenance-corrected binning); and Figure 3, which spans the 5 h
-configured window while the scored anomaly series is the 2.22 h of raw matches — two different
-spans on one page.
+**The paper has been revised (2026-10-19) and rebuilt at 19 pages.** §11 now labels the 7.5 h
+figure as a naive scaling and reports the measured 28.5; §15 carries R-72–R-76 and a "what the
+extension settles" paragraph; the abstract, §14.1 and the conclusion state the decisive *level*
+inversion and the ~25 h (multiple days) requirement. Two smaller corrections remain open and are
+recorded here: the "27 bins of 300 s" figure (the current artefact scores 24 after the
+provenance-corrected binning), and Figure 3, which spans the 5 h configured window while the scored
+anomaly series was the 2.22 h of raw matches.
 
 ---
 
@@ -239,9 +250,10 @@ Two conventions you will see everywhere and should keep:
 
 At handover the tree held 10 modified and 44 untracked paths — the W11–W30 rounds, the review
 responses and the paper amendments, nothing committed since `b59d948`. They are now locked in three
-commits: `5477d74` (the W11–W30 empirical chain plus 22 figures), `a234858` (results index, negative
-results, review responses, this handover), `7ff760c` (the paper's W11–W27 amendments). `git status`
-is clean; start the next round from there.
+commits: `5477d74` (the W11–W30 empirical chain plus figures), `a234858` (results index, negative
+results, review responses, this handover), `7ff760c` (the paper's W11–W27 amendments), then the
+completed-window and W31 rounds and the 2026-10-19 paper revision. `git status` is clean; start the
+next round from there.
 
 Two things to keep together if history is ever re-shaped: **`experiments/w27`** (R-71, the strongest
 result, on which paper §7 and §15 depend) was omitted from an earlier draft of the commit plan, and
@@ -254,8 +266,12 @@ because every R-row's artefact link points at one.
 that the ephemeris was *validated against* them. Three documents state that **no site coordinates
 exist** for the session (`docs/results/README.md:105`,
 `docs/plan/temporal-alignment.md:168,256-258`, `docs/plan/research-workplan.md:681`). No code fits
-them. This is a one-line question to the instrument owner and it gates ERA5, the Dolgoprudny
-sounding and any independent wind check. Resolve it before building on either answer.
+them, and **W31 shows the imagery cannot settle it**: a prior-free solar fit returns (56.32 N,
+35.20 E) at 0.55° rms, but a ±20 px principal-point shift moves that by 3.5°/5.4° with a *better*
+fit, and the elevation route is unusable because the cubic coefficient the shipped model needs
+varies by 0.15 across the field. The hardcoded pair is **neither confirmed nor refuted**; the
+answer is set by the principal point, not by the site. It is a one-line question to the instrument
+owner and it gates ERA5, the Dolgoprudny sounding and any independent wind check.
 
 ### 9.3 The 8 h dump is complete
 
@@ -288,11 +304,12 @@ delivered artefact in paper §4; do not "fix" it without re-running the affected
 
 1. **Read** `docs/results/README.md` (the index), `paper/main.pdf` §1–§7, and
    `docs/plan/guardrails.md`. Do not start by reading the code.
-2. **Resolve the commit shape** (§9.1) and get a clean tree.
-3. **Resolve the coordinates** (§9.2) — one question, unblocks the only external check on motion
-   and layer identity.
-4. **Correct the paper's §11 with the measured growth curve** (§7, §9.3): `n_eff` 18.0 → 28.5 over
-   2.17 → 7.92 h, the inversion now significant, and ~25 h (multiple days) for `n_eff = 60`.
+2. **Read the revised paper's §11 and §15** — they now carry the measured `n_eff` growth
+   (18.0 → 28.5), the decisive level inversion and R-72–R-76.
+3. **Resolve the coordinates** (§9.2) — one question to the instrument owner; the imagery cannot
+   settle it (W31), and it unblocks the only external check on motion and layer identity.
+4. **Two small paper corrections remain** (§7): the "27 bins" figure and Figure 3's 5 h span
+   against the scored series.
 5. **Do not** re-run the matcher comparison, the calibration sweeps or the correction search
    without their pre-registered metrics — those are settled, and re-opening them without a new
    criterion is how the earlier inflated numbers happened.
