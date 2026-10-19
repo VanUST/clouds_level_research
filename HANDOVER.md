@@ -189,8 +189,9 @@ The evidence chain in order of usefulness to a new reader:
 
 ## 7. The current round (2026-10-16): what changed
 
-Three supervisor pivots were pre-registered and run (`experiments/w28`, `w29`, `w30`); two more and
-two out-of-domain proposals were audited and not run. The full account is
+Three supervisor pivots were pre-registered and run (`experiments/w28`, `w29`, `w30`), plus the
+coordinate inversion the review proposed (`experiments/w31`); two further pivots and two
+out-of-domain proposals were audited and not run. The full account is
 [`docs/review/supervisor-proposals-2026-10-16.md`](docs/review/supervisor-proposals-2026-10-16.md).
 The four results that matter:
 
