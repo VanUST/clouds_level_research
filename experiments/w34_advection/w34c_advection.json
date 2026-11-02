@@ -1,0 +1,405 @@
+{
+ "round": "W34C",
+ "question": "does advecting the DOL-2 with the image wind produce a space-time reference the stereo follows?",
+ "timestamp_utc": "2026-10-19T10:41:17.615252+00:00",
+ "preregistration": "experiments/w34/PREREGISTRATION.md (package C + A2)",
+ "method": {
+  "metric": "two-way fixed-effects residual (cell + 300 s bin)",
+  "control": "rotated wind (dx,dy)->(-dy,dx)",
+  "bootstrap": "200 block draws over contiguous 10-min blocks",
+  "cell_px": 20.0,
+  "bin_s": 300.0,
+  "min_cell": 20,
+  "max_matches_per_frame": 4000
+ },
+ "windows": {
+  "09-11": {
+   "point_baseline": {
+    "n_bins": 22,
+    "rho": 0.5372882213425683
+   },
+   "variants": {
+    "physical": {
+     "n_cellbins": 24576,
+     "n_cells": 1024,
+     "n_bins": 24,
+     "rho": 0.09059613508445656,
+     "within_bin_rho": 0.11074175443458978,
+     "n_within": 24,
+     "ci95": {
+      "lo": -0.05537434365292358,
+      "hi": 0.22200330437280266,
+      "median": 0.08219420385253881,
+      "n": 200
+     },
+     "n_match": 8124551,
+     "n_valid": 2785627,
+     "valid_fraction": 0.3428653472665751
+    },
+    "anti": {
+     "n_cellbins": 24576,
+     "n_cells": 1024,
+     "n_bins": 24,
+     "rho": -0.09933009494483123,
+     "within_bin_rho": -0.09670669634608277,
+     "n_within": 24,
+     "ci95": {
+      "lo": -0.23388107821683446,
+      "hi": 0.0891885706849931,
+      "median": -0.0917019747047261,
+      "n": 200
+     },
+     "n_match": 8124551,
+     "n_valid": 2785632,
+     "valid_fraction": 0.3428659626851995
+    },
+    "rotated": {
+     "n_cellbins": 24576,
+     "n_cells": 1024,
+     "n_bins": 24,
+     "rho": 0.0245289458085085,
+     "within_bin_rho": -0.014588514751418596,
+     "n_within": 24,
+     "ci95": {
+      "lo": -0.11944921481388052,
+      "hi": 0.2379683871426821,
+      "median": 0.04336877838196852,
+      "n": 200
+     },
+     "n_match": 8124551,
+     "n_valid": 2785644,
+     "valid_fraction": 0.3428674396898979
+    },
+    "rotated_anti": {
+     "n_cellbins": 24576,
+     "n_cells": 1024,
+     "n_bins": 24,
+     "rho": -0.004159937174149633,
+     "within_bin_rho": 0.04364798143090026,
+     "n_within": 24,
+     "ci95": {
+      "lo": -0.16930560693044794,
+      "hi": 0.1258422355060108,
+      "median": -0.020910226739877073,
+      "n": 200
+     },
+     "n_match": 8124551,
+     "n_valid": 2785668,
+     "valid_fraction": 0.3428703936992949
+    }
+   },
+   "gate": {
+    "real_rho": 0.09059613508445656,
+    "real_ci95": {
+     "lo": -0.05537434365292358,
+     "hi": 0.22200330437280266,
+     "median": 0.08219420385253881,
+     "n": 200
+    },
+    "rotated_rho": 0.0245289458085085,
+    "rotated_ci95": {
+     "lo": -0.11944921481388052,
+     "hi": 0.2379683871426821,
+     "median": 0.04336877838196852,
+     "n": 200
+    },
+    "negative": false,
+    "ci_excludes_zero": false,
+    "beats_control_by_0p05": true,
+    "pass": false,
+    "verdict": "NULL: the physical advection does not produce the negative spatial correlation; the positive/rotated-control comparison is in the JSON"
+   }
+  },
+  "11-13": {
+   "point_baseline": {
+    "n_bins": 24,
+    "rho": 0.7510881869837733
+   },
+   "variants": {
+    "physical": {
+     "n_cellbins": 24576,
+     "n_cells": 1024,
+     "n_bins": 24,
+     "rho": 0.07057244585187328,
+     "within_bin_rho": 0.06425638942447527,
+     "n_within": 24,
+     "ci95": {
+      "lo": -0.04936109544883226,
+      "hi": 0.22638030200250953,
+      "median": 0.07219648986975097,
+      "n": 200
+     },
+     "n_match": 8710700,
+     "n_valid": 2987988,
+     "valid_fraction": 0.34302501521117706
+    },
+    "anti": {
+     "n_cellbins": 24576,
+     "n_cells": 1024,
+     "n_bins": 24,
+     "rho": -0.06389665143384246,
+     "within_bin_rho": -0.04070629226471877,
+     "n_within": 24,
+     "ci95": {
+      "lo": -0.2788334312994867,
+      "hi": 0.09468064614899296,
+      "median": -0.04504357554262302,
+      "n": 200
+     },
+     "n_match": 8710700,
+     "n_valid": 2987985,
+     "valid_fraction": 0.3430246708071682
+    },
+    "rotated": {
+     "n_cellbins": 24576,
+     "n_cells": 1024,
+     "n_bins": 24,
+     "rho": 0.08514459872330409,
+     "within_bin_rho": 0.0692033461978404,
+     "n_within": 24,
+     "ci95": {
+      "lo": -0.022869773279328754,
+      "hi": 0.16439375066238618,
+      "median": 0.07930453382225455,
+      "n": 200
+     },
+     "n_match": 8710700,
+     "n_valid": 2987982,
+     "valid_fraction": 0.34302432640315933
+    },
+    "rotated_anti": {
+     "n_cellbins": 24576,
+     "n_cells": 1024,
+     "n_bins": 24,
+     "rho": -0.10810578237736763,
+     "within_bin_rho": -0.1285046577517285,
+     "n_within": 24,
+     "ci95": {
+      "lo": -0.16021325338289064,
+      "hi": -0.037817067382042574,
+      "median": -0.09878999406036207,
+      "n": 200
+     },
+     "n_match": 8710700,
+     "n_valid": 2987984,
+     "valid_fraction": 0.3430245560058319
+    }
+   },
+   "gate": {
+    "real_rho": 0.07057244585187328,
+    "real_ci95": {
+     "lo": -0.04936109544883226,
+     "hi": 0.22638030200250953,
+     "median": 0.07219648986975097,
+     "n": 200
+    },
+    "rotated_rho": 0.08514459872330409,
+    "rotated_ci95": {
+     "lo": -0.022869773279328754,
+     "hi": 0.16439375066238618,
+     "median": 0.07930453382225455,
+     "n": 200
+    },
+    "negative": false,
+    "ci_excludes_zero": false,
+    "beats_control_by_0p05": false,
+    "pass": false,
+    "verdict": "NULL: the physical advection does not produce the negative spatial correlation; the positive/rotated-control comparison is in the JSON"
+   }
+  },
+  "13-14": {
+   "point_baseline": {
+    "n_bins": 12,
+    "rho": 0.6771971511187164
+   },
+   "variants": {
+    "physical": {
+     "n_cellbins": 12287,
+     "n_cells": 1024,
+     "n_bins": 12,
+     "rho": 0.12617628155232688,
+     "within_bin_rho": 0.14614637948073095,
+     "n_within": 12,
+     "ci95": {
+      "lo": -0.079636422915595,
+      "hi": 0.273645595375438,
+      "median": 0.08047623773901078,
+      "n": 200
+     },
+     "n_match": 3938779,
+     "n_valid": 1352000,
+     "valid_fraction": 0.34325358188413213
+    },
+    "anti": {
+     "n_cellbins": 12287,
+     "n_cells": 1024,
+     "n_bins": 12,
+     "rho": -0.13094739965576588,
+     "within_bin_rho": -0.1550778727288961,
+     "n_within": 12,
+     "ci95": {
+      "lo": -0.2983424605908072,
+      "hi": 0.1193624869470748,
+      "median": -0.09137529035845093,
+      "n": 200
+     },
+     "n_match": 3938779,
+     "n_valid": 1352000,
+     "valid_fraction": 0.34325358188413213
+    },
+    "rotated": {
+     "n_cellbins": 12287,
+     "n_cells": 1024,
+     "n_bins": 12,
+     "rho": 0.1922341804254972,
+     "within_bin_rho": 0.1677787735487634,
+     "n_within": 12,
+     "ci95": {
+      "lo": 0.038429151959775094,
+      "hi": 0.4204260613301966,
+      "median": 0.19141643494628688,
+      "n": 200
+     },
+     "n_match": 3938779,
+     "n_valid": 1352000,
+     "valid_fraction": 0.34325358188413213
+    },
+    "rotated_anti": {
+     "n_cellbins": 12287,
+     "n_cells": 1024,
+     "n_bins": 12,
+     "rho": -0.09688425885391234,
+     "within_bin_rho": -0.11598712428672797,
+     "n_within": 12,
+     "ci95": {
+      "lo": -0.2791390511508974,
+      "hi": 0.05329120757512506,
+      "median": -0.08574018653011525,
+      "n": 200
+     },
+     "n_match": 3938779,
+     "n_valid": 1352000,
+     "valid_fraction": 0.34325358188413213
+    }
+   },
+   "gate": {
+    "real_rho": 0.12617628155232688,
+    "real_ci95": {
+     "lo": -0.079636422915595,
+     "hi": 0.273645595375438,
+     "median": 0.08047623773901078,
+     "n": 200
+    },
+    "rotated_rho": 0.1922341804254972,
+    "rotated_ci95": {
+     "lo": 0.038429151959775094,
+     "hi": 0.4204260613301966,
+     "median": 0.19141643494628688,
+     "n": 200
+    },
+    "negative": false,
+    "ci_excludes_zero": false,
+    "beats_control_by_0p05": false,
+    "pass": false,
+    "verdict": "NULL: the physical advection does not produce the negative spatial correlation; the positive/rotated-control comparison is in the JSON"
+   }
+  },
+  "09-14": {
+   "point_baseline": {
+    "n_bins": 58,
+    "rho": 0.7509037595773203
+   },
+   "variants": {
+    "physical": {
+     "n_cellbins": 61439,
+     "n_cells": 1024,
+     "n_bins": 60,
+     "rho": 0.09063848533117834,
+     "within_bin_rho": 0.06981815516843407,
+     "n_within": 60,
+     "ci95": {
+      "lo": -0.0011026386516987136,
+      "hi": 0.1684488979995329,
+      "median": 0.08575036853946684,
+      "n": 200
+     },
+     "n_match": 20774030,
+     "n_valid": 7125615,
+     "valid_fraction": 0.34300590689432914
+    },
+    "anti": {
+     "n_cellbins": 61439,
+     "n_cells": 1024,
+     "n_bins": 60,
+     "rho": -0.0848121182451892,
+     "within_bin_rho": -0.01409465135582407,
+     "n_within": 60,
+     "ci95": {
+      "lo": -0.17692693563130113,
+      "hi": 0.0222865673439866,
+      "median": -0.08662755376675266,
+      "n": 200
+     },
+     "n_match": 20774030,
+     "n_valid": 7125617,
+     "valid_fraction": 0.343006003168379
+    },
+    "rotated": {
+     "n_cellbins": 61439,
+     "n_cells": 1024,
+     "n_bins": 60,
+     "rho": 0.0711983640786964,
+     "within_bin_rho": 0.04036968758917377,
+     "n_within": 60,
+     "ci95": {
+      "lo": -0.05846945519603008,
+      "hi": 0.15894914115436307,
+      "median": 0.07927122912953094,
+      "n": 200
+     },
+     "n_match": 20774030,
+     "n_valid": 7125626,
+     "valid_fraction": 0.34300643640160333
+    },
+    "rotated_anti": {
+     "n_cellbins": 61439,
+     "n_cells": 1024,
+     "n_bins": 60,
+     "rho": -0.04752924328094157,
+     "within_bin_rho": -0.02351528868706875,
+     "n_within": 60,
+     "ci95": {
+      "lo": -0.13619575314659035,
+      "hi": 0.06457613783241634,
+      "median": -0.05230030338527357,
+      "n": 200
+     },
+     "n_match": 20774030,
+     "n_valid": 7125652,
+     "valid_fraction": 0.3430076879642515
+    }
+   },
+   "gate": {
+    "real_rho": 0.09063848533117834,
+    "real_ci95": {
+     "lo": -0.0011026386516987136,
+     "hi": 0.1684488979995329,
+     "median": 0.08575036853946684,
+     "n": 200
+    },
+    "rotated_rho": 0.0711983640786964,
+    "rotated_ci95": {
+     "lo": -0.05846945519603008,
+     "hi": 0.15894914115436307,
+     "median": 0.07927122912953094,
+     "n": 200
+    },
+    "negative": false,
+    "ci_excludes_zero": false,
+    "beats_control_by_0p05": false,
+    "pass": false,
+    "verdict": "NULL: the physical advection does not produce the negative spatial correlation; the positive/rotated-control comparison is in the JSON"
+   }
+  }
+ }
+}

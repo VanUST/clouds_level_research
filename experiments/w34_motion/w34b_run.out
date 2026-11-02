@@ -1,0 +1,83 @@
+W7 renderer gate:
+        H   du(zenith)   dv(zenith)  f*atan(B/H)   du-offset
+     1000       29.428        0.000       29.410      29.428
+     2000       14.715        0.000       14.713      14.715
+     4000        7.357        0.000        7.357       7.357
+  gate: du positive PASS; parallax falls as 1/H PASS
+  cast_rays vs R.cast_camera1: max |dP| = 0.000e+00 m, max |dr| = 0.000e+00 px -> PASS
+  static error: k* = -0.008382 (-0.838 %), |M_err - A@M| = 0.00e+00
+2026-10-19 13:43:59.401 | INFO     | romatch.models.model_zoo.roma_models:roma_model:61 - Using coarse resolution (560, 560), and upsample res (864, 864)
+  texture (1024, 1024) extent 4000 m, matcher roma {'grid_stride': 8, 'certainty_threshold': 0.0}
+
+36 cells x 4 lags = 144 rendered pairs
+[1/36] H1500_x_W5_err0: n=40995 (88%) bias -0.11 px b_gt -0.0002 [-0.0019,+0.0016] H_fixedW     nan m ( +nan%) W_fixedH -0.000 ( +nan%) static H    1494 m  9.4s
+[2/36] H1500_x_W5_err1: n=40875 (88%) bias -0.05 px b_gt -0.0001 [-0.0018,+0.0017] H_fixedW     nan m ( +nan%) W_fixedH -0.000 ( +nan%) static H    1509 m  7.8s
+[3/36] H1500_y_W5_err0: n=40556 (87%) bias +0.18 px b_gt +2.1987 [+2.1963,+2.2014] H_fixedW    1487 m ( -0.8%) W_fixedH  5.043 ( +0.9%) static H    1494 m  8.3s
+[4/36] H1500_y_W5_err1: n=40420 (87%) bias +0.23 px b_gt +2.1986 [+2.1961,+2.2014] H_fixedW    1487 m ( -0.8%) W_fixedH  5.043 ( +0.9%) static H    1509 m  7.0s
+[5/36] H1500_diag_W5_err0: n=40022 (86%) bias +0.14 px b_gt +1.5542 [+1.5520,+1.5565] H_fixedW    1488 m ( -0.8%) W_fixedH  3.565 ( +0.8%) static H    1494 m  7.1s
+[6/36] H1500_diag_W5_err1: n=39881 (86%) bias +0.14 px b_gt +1.5543 [+1.5520,+1.5565] H_fixedW    1488 m ( -0.8%) W_fixedH  3.565 ( +0.8%) static H    1509 m  7.4s
+[7/36] H1500_x_W10_err0: n=38705 (83%) bias -0.06 px b_gt +0.0004 [-0.0024,+0.0038] H_fixedW       0 m (-100.0%) W_fixedH  0.001 ( +nan%) static H    1494 m  8.3s
+[8/36] H1500_x_W10_err1: n=38579 (83%) bias -0.02 px b_gt +0.0004 [-0.0025,+0.0038] H_fixedW       0 m (-100.0%) W_fixedH  0.001 ( +nan%) static H    1509 m  7.3s
+[9/36] H1500_y_W10_err0: n=38138 (82%) bias +0.11 px b_gt +4.3907 [+4.3866,+4.3940] H_fixedW    1490 m ( -0.7%) W_fixedH 10.070 ( +0.7%) static H    1494 m  6.8s
+[10/36] H1500_y_W10_err1: n=38020 (81%) bias +0.15 px b_gt +4.3906 [+4.3866,+4.3939] H_fixedW    1490 m ( -0.7%) W_fixedH 10.070 ( +0.7%) static H    1509 m  7.7s
+[11/36] H1500_diag_W10_err0: n=36987 (79%) bias +0.04 px b_gt +3.1041 [+3.1011,+3.1074] H_fixedW    1490 m ( -0.7%) W_fixedH  7.119 ( +0.7%) static H    1494 m  8.9s
+[12/36] H1500_diag_W10_err1: n=36857 (79%) bias +0.12 px b_gt +3.1042 [+3.1012,+3.1074] H_fixedW    1490 m ( -0.7%) W_fixedH  7.120 ( +0.7%) static H    1509 m  7.3s
+[13/36] H2000_x_W5_err0: n=41992 (90%) bias +0.04 px b_gt -0.0002 [-0.0015,+0.0011] H_fixedW     nan m ( +nan%) W_fixedH -0.001 ( +nan%) static H    1991 m  7.6s
+[14/36] H2000_x_W5_err1: n=41789 (90%) bias +0.06 px b_gt -0.0002 [-0.0015,+0.0012] H_fixedW     nan m ( +nan%) W_fixedH -0.000 ( +nan%) static H    2014 m  9.4s
+[15/36] H2000_y_W5_err0: n=41562 (89%) bias +0.04 px b_gt +1.6500 [+1.6480,+1.6522] H_fixedW    1982 m ( -0.9%) W_fixedH  5.046 ( +0.9%) static H    1991 m  7.6s
+[16/36] H2000_y_W5_err1: n=41385 (89%) bias +0.02 px b_gt +1.6500 [+1.6480,+1.6521] H_fixedW    1982 m ( -0.9%) W_fixedH  5.046 ( +0.9%) static H    2014 m  8.7s
+[17/36] H2000_diag_W5_err0: n=41118 (88%) bias +0.03 px b_gt +1.1665 [+1.1648,+1.1682] H_fixedW    1982 m ( -0.9%) W_fixedH  3.567 ( +0.9%) static H    1991 m  8.2s
+[18/36] H2000_diag_W5_err1: n=40787 (88%) bias +0.03 px b_gt +1.1663 [+1.1647,+1.1680] H_fixedW    1982 m ( -0.9%) W_fixedH  3.567 ( +0.9%) static H    2014 m  8.5s
+[19/36] H2000_x_W10_err0: n=40232 (86%) bias +0.04 px b_gt +0.0001 [-0.0021,+0.0028] H_fixedW       0 m (-100.0%) W_fixedH  0.000 ( +nan%) static H    1991 m  8.0s
+[20/36] H2000_x_W10_err1: n=40028 (86%) bias +0.05 px b_gt +0.0001 [-0.0021,+0.0029] H_fixedW       0 m (-100.0%) W_fixedH  0.000 ( +nan%) static H    2014 m  8.3s
+[21/36] H2000_y_W10_err0: n=39733 (85%) bias +0.02 px b_gt +3.2957 [+3.2923,+3.2987] H_fixedW    1984 m ( -0.8%) W_fixedH 10.079 ( +0.8%) static H    1991 m  8.2s
+[22/36] H2000_y_W10_err1: n=39554 (85%) bias +0.04 px b_gt +3.2956 [+3.2922,+3.2986] H_fixedW    1984 m ( -0.8%) W_fixedH 10.078 ( +0.8%) static H    2014 m  7.9s
+[23/36] H2000_diag_W10_err0: n=38841 (83%) bias +0.10 px b_gt +2.3300 [+2.3275,+2.3329] H_fixedW    1985 m ( -0.8%) W_fixedH  7.125 ( +0.8%) static H    1991 m  8.6s
+[24/36] H2000_diag_W10_err1: n=38594 (83%) bias +0.11 px b_gt +2.3298 [+2.3274,+2.3328] H_fixedW    1985 m ( -0.8%) W_fixedH  7.125 ( +0.8%) static H    2014 m  7.5s
+[25/36] H3000_x_W5_err0: n=43009 (92%) bias -0.08 px b_gt -0.0002 [-0.0012,+0.0007] H_fixedW     nan m ( +nan%) W_fixedH -0.001 ( +nan%) static H    2984 m  9.5s
+[26/36] H3000_x_W5_err1: n=42692 (92%) bias -0.06 px b_gt -0.0002 [-0.0012,+0.0008] H_fixedW     nan m ( +nan%) W_fixedH -0.001 ( +nan%) static H    3024 m  7.0s
+[27/36] H3000_y_W5_err0: n=42617 (91%) bias +0.06 px b_gt +1.1008 [+1.0994,+1.1023] H_fixedW    2970 m ( -1.0%) W_fixedH  5.050 ( +1.0%) static H    2984 m  9.3s
+[28/36] H3000_y_W5_err1: n=42312 (91%) bias +0.03 px b_gt +1.1007 [+1.0993,+1.1021] H_fixedW    2971 m ( -1.0%) W_fixedH  5.049 ( +1.0%) static H    3024 m  7.7s
+[29/36] H3000_diag_W5_err0: n=42351 (91%) bias +0.02 px b_gt +0.7782 [+0.7769,+0.7793] H_fixedW    2971 m ( -1.0%) W_fixedH  3.570 ( +1.0%) static H    2984 m  9.1s
+[30/36] H3000_diag_W5_err1: n=42145 (91%) bias +0.02 px b_gt +0.7781 [+0.7768,+0.7792] H_fixedW    2972 m ( -0.9%) W_fixedH  3.569 ( +1.0%) static H    3024 m  7.6s
+[31/36] H3000_x_W10_err0: n=41786 (90%) bias -0.07 px b_gt -0.0001 [-0.0016,+0.0018] H_fixedW     nan m ( +nan%) W_fixedH -0.001 ( +nan%) static H    2984 m  8.9s
+[32/36] H3000_x_W10_err1: n=41524 (89%) bias -0.06 px b_gt -0.0000 [-0.0016,+0.0017] H_fixedW     nan m ( +nan%) W_fixedH -0.000 ( +nan%) static H    3024 m  7.6s
+[33/36] H3000_y_W10_err0: n=41333 (89%) bias +0.06 px b_gt +2.1993 [+2.1968,+2.2020] H_fixedW    2974 m ( -0.9%) W_fixedH 10.089 ( +0.9%) static H    2984 m  9.3s
+[34/36] H3000_y_W10_err1: n=41124 (88%) bias +0.04 px b_gt +2.1993 [+2.1968,+2.2020] H_fixedW    2974 m ( -0.9%) W_fixedH 10.088 ( +0.9%) static H    3024 m  7.5s
+[35/36] H3000_diag_W10_err0: n=40742 (87%) bias +0.01 px b_gt +1.5549 [+1.5528,+1.5571] H_fixedW    2974 m ( -0.9%) W_fixedH  7.133 ( +0.9%) static H    2984 m  9.1s
+[36/36] H3000_diag_W10_err1: n=40531 (87%) bias +0.04 px b_gt +1.5547 [+1.5526,+1.5569] H_fixedW    2975 m ( -0.8%) W_fixedH  7.132 ( +0.9%) static H    3024 m  7.1s
+
+static cancellation: d(tau=10) - d(tau=0), with and without the static error
+  H1500_y: median |diff| 0.0031 px, rms 0.0731 px, max 0.5077 px, span off 14.61 / on 14.63 px
+  H1500_diag: median |diff| 0.0031 px, rms 0.0731 px, max 0.5077 px, span off 14.61 / on 14.63 px
+  H2000_y: median |diff| 0.0024 px, rms 0.0478 px, max 0.3676 px, span off 10.70 / on 11.07 px
+  H2000_diag: median |diff| 0.0024 px, rms 0.0478 px, max 0.3676 px, span off 10.70 / on 11.07 px
+  H3000_y: median |diff| 0.0016 px, rms 0.0271 px, max 0.1932 px, span off 6.02 / on 6.22 px
+  H3000_diag: median |diff| 0.0016 px, rms 0.0271 px, max 0.1932 px, span off 6.02 / on 6.22 px
+
+VERDICT: DEGENERATE
+  gt_n_signal_cells: 24
+  gt_free_profile_all_flat: True
+  gt_free_profile_width_rel_median: inf
+  gt_fixed_w_abs_err_pct_max: 0.983415640842198
+  gt_fixed_w_abs_err_pct_median: 0.8489407285592809
+  gt_fixed_h_abs_err_pct_max: 0.9931827554009587
+  gt_fixed_h_abs_err_pct_median: 0.8562094411339631
+  gt_fixed_w_profile_width_rel_median: 0.0
+  gt_fixed_w_within_10pct_all: True
+  gt_fixed_h_within_10pct_all: True
+  gt_free_within_10pct_all: False
+  gt_free_within_20pct_all: False
+  gt_fixed_within_20pct_all: True
+  static_cancellation_median_abs_px: 0.0030535712753589905
+  static_cancellation_rms_px: 0.07305861612160451
+  static_cancellation_pass: True
+  note: null-wind control (wind across the baseline, W_y = 0): 12 cells, max |b_gt| = 0.00040 px/s, so H is undefined there by geometry, not by estimator failure
+
+  fixed-W H recovery (exact GT): median |err| 0.85 %, max 0.98 %
+  fixed-W H recovery (RoMa)    : median |err| 1.06 %, max 2.56 %
+  fixed-H W recovery (exact GT): median |err| 0.86 %, max 0.99 %
+
+wrote /home/iustimov/clouds/experiments/w34_motion/w34b_motion.json
+FIGURE FAILED: KeyError('rss_norm')
+run manifest: /home/iustimov/clouds/experiments/w34_motion/20261019T104333Z_w34b-motion_605f90/run_manifest.json

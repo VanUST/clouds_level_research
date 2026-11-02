@@ -1,0 +1,148 @@
+{
+  "run_id": "20261019T104111Z_w34c-advection_8a6908",
+  "started_utc": "2026-10-19T10:41:11.996453+00:00",
+  "entry_point": "w34c_advection.py",
+  "argv": [
+    "experiments/w34_advection/w34c_advection.py"
+  ],
+  "run_dir": "/home/iustimov/clouds/experiments/w34_advection/20261019T104111Z_w34c-advection_8a6908",
+  "git": {
+    "commit": "59b78388a9e5c38d9f98472421da4cf7dfd42fbe",
+    "branch": "dev",
+    "dirty": true,
+    "dirty_files": 11,
+    "describe": "59b7838-dirty"
+  },
+  "python": {
+    "version": "3.12.15",
+    "executable": "/home/iustimov/miniconda3/envs/clouds/bin/python",
+    "platform": "Linux-5.15.0-191-generic-x86_64-with-glibc2.35",
+    "cwd": "/home/iustimov/clouds"
+  },
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "torch": "2.14.1",
+    "torchvision": "0.29.1",
+    "kornia": "0.8.3",
+    "opencv-contrib-python": "5.0.0.93",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.6",
+    "matplotlib": "3.11.2",
+    "pillow": "12.3.0",
+    "dtw-python": "1.9.0",
+    "PyYAML": "6.0.3"
+  },
+  "counts": {},
+  "timings": {},
+  "results": {
+    "windows": {
+      "09-11": {
+        "real_rho": 0.09059613508445656,
+        "real_ci95": {
+          "lo": -0.05537434365292358,
+          "hi": 0.22200330437280266,
+          "median": 0.08219420385253881,
+          "n": 200
+        },
+        "rotated_rho": 0.0245289458085085,
+        "rotated_ci95": {
+          "lo": -0.11944921481388052,
+          "hi": 0.2379683871426821,
+          "median": 0.04336877838196852,
+          "n": 200
+        },
+        "negative": false,
+        "ci_excludes_zero": false,
+        "beats_control_by_0p05": true,
+        "pass": false,
+        "verdict": "NULL: the physical advection does not produce the negative spatial correlation; the positive/rotated-control comparison is in the JSON"
+      },
+      "11-13": {
+        "real_rho": 0.07057244585187328,
+        "real_ci95": {
+          "lo": -0.04936109544883226,
+          "hi": 0.22638030200250953,
+          "median": 0.07219648986975097,
+          "n": 200
+        },
+        "rotated_rho": 0.08514459872330409,
+        "rotated_ci95": {
+          "lo": -0.022869773279328754,
+          "hi": 0.16439375066238618,
+          "median": 0.07930453382225455,
+          "n": 200
+        },
+        "negative": false,
+        "ci_excludes_zero": false,
+        "beats_control_by_0p05": false,
+        "pass": false,
+        "verdict": "NULL: the physical advection does not produce the negative spatial correlation; the positive/rotated-control comparison is in the JSON"
+      },
+      "13-14": {
+        "real_rho": 0.12617628155232688,
+        "real_ci95": {
+          "lo": -0.079636422915595,
+          "hi": 0.273645595375438,
+          "median": 0.08047623773901078,
+          "n": 200
+        },
+        "rotated_rho": 0.1922341804254972,
+        "rotated_ci95": {
+          "lo": 0.038429151959775094,
+          "hi": 0.4204260613301966,
+          "median": 0.19141643494628688,
+          "n": 200
+        },
+        "negative": false,
+        "ci_excludes_zero": false,
+        "beats_control_by_0p05": false,
+        "pass": false,
+        "verdict": "NULL: the physical advection does not produce the negative spatial correlation; the positive/rotated-control comparison is in the JSON"
+      },
+      "09-14": {
+        "real_rho": 0.09063848533117834,
+        "real_ci95": {
+          "lo": -0.0011026386516987136,
+          "hi": 0.1684488979995329,
+          "median": 0.08575036853946684,
+          "n": 200
+        },
+        "rotated_rho": 0.0711983640786964,
+        "rotated_ci95": {
+          "lo": -0.05846945519603008,
+          "hi": 0.15894914115436307,
+          "median": 0.07927122912953094,
+          "n": 200
+        },
+        "negative": false,
+        "ci_excludes_zero": false,
+        "beats_control_by_0p05": false,
+        "pass": false,
+        "verdict": "NULL: the physical advection does not produce the negative spatial correlation; the positive/rotated-control comparison is in the JSON"
+      }
+    }
+  },
+  "inputs": {
+    "match_dump": {
+      "path": "/home/iustimov/clouds/experiments/w28/matches_roma_full_20250523.npz",
+      "exists": true,
+      "sha256": "b52ca8cbbb02693521ea5c3fca102b24798499d7cab5631117252d47657f6838",
+      "size_bytes": 444155506
+    },
+    "ceilometer": {
+      "path": "/home/iustimov/clouds_data/\u0417\u0432\u0435\u043d\u0438\u0433\u043e\u0440\u043e\u0434/scilometer/Zve_Sci_250523.txt",
+      "exists": true,
+      "sha256": "e3363084836b99cdfc887ea121d3796d244f2e41aa85db8155a72650fdcc0e69",
+      "size_bytes": 374335
+    },
+    "motion": {
+      "path": "/home/iustimov/clouds/experiments/temporal_alignment/q2_cloud_motion.json",
+      "exists": true,
+      "sha256": "de2a4d07e264d04fd22ee77411fe4facdf177681e0458703a1fc3e55624980c7",
+      "size_bytes": 1201480
+    }
+  },
+  "finished_utc": "2026-10-19T10:45:27.041868+00:00",
+  "status": "ok"
+}

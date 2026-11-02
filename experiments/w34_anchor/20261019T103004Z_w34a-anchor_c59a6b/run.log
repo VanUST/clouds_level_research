@@ -1,0 +1,16 @@
+{"ts_utc": "2026-10-19T10:30:04.354269+00:00", "event": "run_opened", "entry_point": "w34a_anchor.py", "run_id": "20261019T103004Z_w34a-anchor_c59a6b"}
+{"ts_utc": "2026-10-19T10:30:10.558633+00:00", "event": "dump_loaded", "n_frames": 2799, "first": "img-2025-05-23T08-00-00", "last": "img-2025-05-23T15-59-53", "has_conf": true}
+{"ts_utc": "2026-10-19T10:30:15.329920+00:00", "event": "a1_done", "n_low": 1222, "rho": 0.4045171711737508, "anchored_bias_m": 5.3872509755306055}
+{"ts_utc": "2026-10-19T10:30:19.186153+00:00", "event": "a2_done", "arms": {"all frames": 0.6630346122787406, "Q >= 68": 0.6895806006701505, "Q < 68": 0.6296947938355374, "H2 present": 0.5970651804798365, "H2 absent": 0.643437511130245}}
+{"ts_utc": "2026-10-19T10:30:41.493455+00:00", "event": "a3_progress", "done": 10, "of": 100, "matches": 11664}
+{"ts_utc": "2026-10-19T10:30:49.027021+00:00", "event": "a3_progress", "done": 20, "of": 100, "matches": 11646}
+{"ts_utc": "2026-10-19T10:30:56.909997+00:00", "event": "a3_progress", "done": 30, "of": 100, "matches": 11664}
+{"ts_utc": "2026-10-19T10:31:04.607574+00:00", "event": "a3_progress", "done": 40, "of": 100, "matches": 11664}
+{"ts_utc": "2026-10-19T10:31:13.046252+00:00", "event": "a3_progress", "done": 50, "of": 100, "matches": 11664}
+{"ts_utc": "2026-10-19T10:31:20.867908+00:00", "event": "a3_progress", "done": 60, "of": 100, "matches": 11664}
+{"ts_utc": "2026-10-19T10:31:28.695352+00:00", "event": "a3_progress", "done": 70, "of": 100, "matches": 11664}
+{"ts_utc": "2026-10-19T10:31:36.531444+00:00", "event": "a3_progress", "done": 80, "of": 100, "matches": 11660}
+{"ts_utc": "2026-10-19T10:31:45.123360+00:00", "event": "a3_progress", "done": 90, "of": 100, "matches": 11659}
+{"ts_utc": "2026-10-19T10:31:52.615471+00:00", "event": "a3_progress", "done": 100, "of": 100, "matches": 11657}
+{"ts_utc": "2026-10-19T10:31:53.176701+00:00", "event": "a3_done", "n": 100, "error": null}
+{"ts_utc": "2026-10-19T10:31:54.559279+00:00", "event": "run_closed", "status": "ok", "error": null}

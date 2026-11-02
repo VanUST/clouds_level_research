@@ -1,0 +1,66 @@
+{
+ "id": "2025-05-22_affine_old_u_null_w33",
+ "status": "synthetic_experiment_not_for_production",
+ "base_calibration": "2025-05-22_affine_old",
+ "k_u": -0.008381858703629442,
+ "purpose": "Synthetic horizontal scale applied to camera 1's rectified frame to null the static linear u-gradient fitted on the 8 h RoMa dump. This is a counterfactual, not a re-calibration: it is not fitted against the ceilometer and it is not claimed to be the true calibration.",
+ "matrix_2x3": [
+  [
+   0.0014088793181794815,
+   -0.9916171404363358,
+   1964.2481157780078
+  ],
+  [
+   0.9999989906799874,
+   0.0014207881638163794,
+   3.6708577729732
+  ]
+ ],
+ "matrix_3x3": [
+  [
+   0.0014088793181794815,
+   -0.9916171404363358,
+   1964.2481157780078
+  ],
+  [
+   0.9999989906799874,
+   0.0014207881638163794,
+   3.6708577729732
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "A_full": [
+  [
+   0.9916181412963706,
+   0.0,
+   8.046584355484264
+  ],
+  [
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "base_matrix_2x3": [
+  [
+   0.0014207881638163794,
+   -0.9999989906799874,
+   1972.73673196935
+  ],
+  [
+   0.9999989906799874,
+   0.0014207881638163794,
+   3.6708577729732
+  ]
+ ],
+ "provenance": "experiments/w33/w33_synthetic_calibration.py"
+}

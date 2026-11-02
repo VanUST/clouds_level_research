@@ -1,0 +1,265 @@
+{
+  "run_id": "20261019T103211Z_w34a-anchor_c2d164",
+  "started_utc": "2026-10-19T10:32:11.627669+00:00",
+  "entry_point": "w34a_anchor.py",
+  "argv": [
+    "experiments/w34_anchor/w34a_anchor.py"
+  ],
+  "run_dir": "/home/iustimov/clouds/experiments/w34_anchor/20261019T103211Z_w34a-anchor_c2d164",
+  "git": {
+    "commit": "59b78388a9e5c38d9f98472421da4cf7dfd42fbe",
+    "branch": "dev",
+    "dirty": true,
+    "dirty_files": 9,
+    "describe": "59b7838-dirty"
+  },
+  "python": {
+    "version": "3.12.15",
+    "executable": "/home/iustimov/miniconda3/envs/clouds/bin/python",
+    "platform": "Linux-5.15.0-191-generic-x86_64-with-glibc2.35",
+    "cwd": "/home/iustimov/clouds"
+  },
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "torch": "2.14.1",
+    "torchvision": "0.29.1",
+    "kornia": "0.8.3",
+    "opencv-contrib-python": "5.0.0.93",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.0.6",
+    "matplotlib": "3.11.2",
+    "pillow": "12.3.0",
+    "dtw-python": "1.9.0",
+    "PyYAML": "6.0.3"
+  },
+  "counts": {},
+  "timings": {},
+  "results": {
+    "verdicts": {
+      "a1": {
+        "prediction": "the anchor does not fix the wrong sign",
+        "measured_rho": 0.4045171711737508,
+        "baseline_rho": 0.4045171711737508,
+        "verdict": "CONFIRMED \u2014 and vacuous for the correlation: the anchor is a location shift, rho is invariant, so the sign cannot move. A1 establishes only that the low-regime LEVEL bias is removable (-184.5 m -> +5.4 m) and that the inversion is not an additive offset.",
+        "level_only": true
+      },
+      "a2": {
+        "prediction": "the inversion (positive level rho) persists in every subset",
+        "level_rho_by_arm": {
+          "all frames": 0.6630346122787406,
+          "Q >= 68": 0.6895806006701505,
+          "Q < 68": 0.6296947938355374,
+          "H2 present": 0.5970651804798365,
+          "H2 absent": 0.643437511130245
+        },
+        "verdict": "CONFIRMED \u2014 positive in all 5 arms",
+        "min_abs_rho": 0.5970651804798365
+      },
+      "a3": {
+        "prediction": "the inversion persists and the static ramp may grow at the wider crop",
+        "level_rho_640": 0.5388057650305892,
+        "level_rho_960": 0.43455217265113955,
+        "static_u_span_px": {
+          "640_all": 4.84807138446489,
+          "960_all": 5.740001581515431,
+          "960_common640": 4.178900258631997
+        },
+        "verdict": "CONFIRMED \u2014 both crops keep a positive level rho"
+      }
+    },
+    "json": "/home/iustimov/clouds/experiments/w34_anchor/w34a_anchor.json",
+    "figure": "/home/iustimov/clouds/docs/report/w34a_anchor.png"
+  },
+  "config": {
+    "path": "/home/iustimov/clouds/configs/paper_dlcp2026_roll.yaml",
+    "sha256": "98a83e11e2f4e181241aa6bae2a47e1f21905b751653eb736528bf4ace2c9046",
+    "resolved": {
+      "calibration_dir": "calib",
+      "project": {
+        "name": "clouds",
+        "purpose": "DLCP2026 submission reproduction (2025-05-23 validation sequence)"
+      },
+      "dataset": {
+        "images_dir": "/home/iustimov/clouds_data/images",
+        "date": "2025-05-23",
+        "window_start": "12:00:00",
+        "window_end": "17:00:00",
+        "image_clock": "UTC",
+        "ceilometer_clock": "MSK",
+        "clock_offset_h": 3.0,
+        "ceilometer_log": "/home/iustimov/clouds_data/\u0417\u0432\u0435\u043d\u0438\u0433\u043e\u0440\u043e\u0434/scilometer/Zve_Sci_250523.txt",
+        "pair_tolerance_s": 2.0
+      },
+      "camera": {
+        "model": "fisheye",
+        "stereo_base_m": 45.0,
+        "angle_of_view_deg": 180.0,
+        "image_width_px": 1920,
+        "original_size": [
+          1920,
+          1920
+        ],
+        "roll_correction_deg": 1.5,
+        "f_px_per_rad": 654.0,
+        "field_radius_px": 300.0,
+        "distortion_a": -0.3,
+        "exact_triangulation": true,
+        "target_size": [
+          640,
+          640
+        ],
+        "calibration": "2025-05-22_affine_old"
+      },
+      "matching": {
+        "backend": "roma",
+        "params": {
+          "grid_stride": 8,
+          "certainty_threshold": 0.05
+        },
+        "match_threshold": 0.6,
+        "filter": null
+      },
+      "clustering": {
+        "min_cluster_size": 3,
+        "min_samples": 3,
+        "allow_single_cluster": true
+      },
+      "temporal": {
+        "mode": "simple",
+        "cbh_strategy": "lowest_mode",
+        "sigma_h_accel": 5.0,
+        "measurement_noise_scale": 50.0,
+        "cluster_merge_height_tol_m": 300.0,
+        "min_cluster_size_for_tracking": 8
+      },
+      "processing": {
+        "task": "evaluate",
+        "stride": 1,
+        "visualize": false,
+        "log_results": true
+      },
+      "ablation": {
+        "max_noise_theta": 15.0,
+        "steps": 10
+      },
+      "metrics": {
+        "window_min": 30,
+        "hop_min": 15,
+        "shift_search_s": 300,
+        "tolerance_s": 10.0
+      },
+      "output": {
+        "logs_dir": "/home/iustimov/clouds_data/logs",
+        "assets_dir": "/home/iustimov/clouds_data/report_assets"
+      }
+    }
+  },
+  "calibration": {
+    "id": "2025-05-22_affine_old",
+    "status": "active",
+    "matrix_2x3": [
+      [
+        0.0014207881638163794,
+        -0.9999989906799874,
+        1972.73673196935
+      ],
+      [
+        0.9999989906799874,
+        0.0014207881638163794,
+        3.6708577729732
+      ]
+    ],
+    "matrix_3x3": [
+      [
+        0.0014207881638163794,
+        -0.9999989906799874,
+        1972.73673196935
+      ],
+      [
+        0.9999989906799874,
+        0.0014207881638163794,
+        3.6708577729732
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "calibrated_on": "2025-05-22",
+    "calibrated_on_source": "inferred_from_artifact_filename",
+    "calibrated_on_verified": false,
+    "method": "sun position; cv2.estimateAffine2D (RANSAC initialisation)",
+    "applies_to_sessions": [
+      "2025-05-22",
+      "2025-05-23"
+    ],
+    "applies_to_sessions_verified": false,
+    "source_artifact": "/home/iustimov/clouds_data/matrix_2025-05-22.npy",
+    "source_artifact_sha256": "ff670a99faef85c7a78c4112b727781d2e3648ad04c8f1a2e1d062ee6a8b4adc",
+    "notes": [
+      "Byte-identical to config.AFFINE_OLD, so this is the matrix the shipped pipeline used.",
+      "The 2025-05-23 session has NO calibration of its own; this 2025-05-22 matrix is applied to it.",
+      "Calibration drift between sessions is documented in the article as up to 30 px (~900 m of height error), so applying a 2025-05-22 matrix to 2025-05-23 data is a known, unquantified error source.",
+      "No calibration log, no source images and no RANSAC residuals were preserved. Date is inferred from the artifact filename only."
+    ]
+  },
+  "dataset": {
+    "date": "2025-05-23",
+    "images_dir": "/home/iustimov/clouds_data/images",
+    "window_start": "12:00:00",
+    "window_end": "17:00:00",
+    "image_clock": "UTC",
+    "ceilometer_clock": "MSK",
+    "clock_offset_h": 3.0,
+    "ceilometer_log": "/home/iustimov/clouds_data/\u0417\u0432\u0435\u043d\u0438\u0433\u043e\u0440\u043e\u0434/scilometer/Zve_Sci_250523.txt",
+    "ceilometer_log_sha256": "e3363084836b99cdfc887ea121d3796d244f2e41aa85db8155a72650fdcc0e69",
+    "pair_tolerance_s": 2.0
+  },
+  "inputs": {
+    "match_dump": {
+      "path": "/home/iustimov/clouds/experiments/w28/matches_roma_full_20250523.npz",
+      "exists": true,
+      "sha256": "b52ca8cbbb02693521ea5c3fca102b24798499d7cab5631117252d47657f6838",
+      "size_bytes": 444155506
+    },
+    "ceilometer": {
+      "path": "/home/iustimov/clouds_data/\u0417\u0432\u0435\u043d\u0438\u0433\u043e\u0440\u043e\u0434/scilometer/Zve_Sci_250523.txt",
+      "exists": true,
+      "sha256": "e3363084836b99cdfc887ea121d3796d244f2e41aa85db8155a72650fdcc0e69",
+      "size_bytes": 374335
+    },
+    "w4_dump": {
+      "path": "/home/iustimov/clouds/experiments/w4/matches_roma_20250523.npz",
+      "exists": true,
+      "sha256": "e109e45fbd4c055b2d224693581348972c5e6cfebe8c1d7eec79911381c5353b",
+      "size_bytes": 61364027
+    },
+    "config": {
+      "path": "/home/iustimov/clouds/configs/paper_dlcp2026_roll.yaml",
+      "exists": true,
+      "sha256": "98a83e11e2f4e181241aa6bae2a47e1f21905b751653eb736528bf4ace2c9046",
+      "size_bytes": 4579
+    }
+  },
+  "purpose": {
+    "package": "A",
+    "round": "W34",
+    "a1_anchor_fraction": 0.1,
+    "a1_low_regime_m": 3000.0,
+    "a1_block_s": 600.0,
+    "a2_bin_s": 300.0,
+    "a2_min_matches": 100,
+    "a2_min_ref": 3,
+    "a3_crop": 960,
+    "a3_n": 100,
+    "a3_stride": 28,
+    "masks_px": [
+      450.0,
+      300.0
+    ]
+  },
+  "finished_utc": "2026-10-19T10:33:52.780080+00:00",
+  "status": "ok"
+}

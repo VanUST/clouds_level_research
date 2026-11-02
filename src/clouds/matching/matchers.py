@@ -493,6 +493,114 @@ def _make_roma(config, device="cpu"):
 
 
 # ---------------------------------------------------------------------------
+# RoMa-Ω (romaomega) — VGGT-Ω backbone, released 2026-09 (opt-in)
+# ---------------------------------------------------------------------------
+
+# PURPOSE: Create the RoMa-Ω dense matcher (RoMa v2 architecture with the DINOv3
+#          backbone replaced by VGGT-Ω) and expose the same callable the pipeline
+#          uses for RoMa v1. The released model is a separate project and lives in
+#          a separate Python environment; this backend imports it lazily, so the
+#          clouds package keeps working when it is absent.
+# INPUTS: config keys: repo_dir (or ROMA_OMEGA_DIR), vggt_checkpoint (or
+#         VGGT_OMEGA_CHECKPOINT), checkpoint, setting, grid_stride,
+#         certainty_threshold; device.
+# OUTPUTS: callable (img0, img1, visualize=False, return_conf=False) ->
+#          (kp0, kp1) or (kp0, kp1, confidence).
+# KEYWORDS: roma_omega, vggt_omega, dense, zero_shot, factory, opt_in
+@register_backend("roma_omega")
+def _make_roma_omega(config, device="cpu"):
+    import os
+    import sys
+
+    import cv2
+    import torch
+    from PIL import Image
+
+    repo = Path(config.get("repo_dir")
+                or os.environ.get("ROMA_OMEGA_DIR",
+                                  "/home/iustimov/tasks/3d/third_party/RoMa-Omega"))
+    vggt_ckpt = Path(config.get("vggt_checkpoint")
+                     or os.environ.get("VGGT_OMEGA_CHECKPOINT",
+                                       "/home/iustimov/tasks/3d/weights/vggt_omega/vggt_omega_1b_512.pt"))
+    if not (repo / "src" / "romaomega").is_dir():
+        raise RuntimeError(
+            f"RoMa-Omega source not found under {repo}; clone "
+            "https://github.com/davnords/RoMa-Omega and set ROMA_OMEGA_DIR")
+    if not vggt_ckpt.is_file():
+        raise RuntimeError(
+            f"VGGT-Omega checkpoint not found at {vggt_ckpt}; set "
+            "VGGT_OMEGA_CHECKPOINT or pass vggt_checkpoint in the backend config")
+    sys.path.insert(0, str(repo / "src"))
+
+    torch.set_float32_matmul_precision("highest")
+    from romaomega.matcher import Matcher
+    from romaomega.geometry import get_normalized_grid
+    from romaomega.vggtroma import (
+        ROMAOMEGA_CHECKPOINT_URL,
+        VGGTRoMa,
+        _strip_module_prefix,
+    )
+
+    cfg = VGGTRoMa.Cfg(
+        matcher=Matcher.Cfg(vggt_checkpoint=str(vggt_ckpt)),
+        compile=False,
+    )
+    model = VGGTRoMa(cfg)
+    local_ckpt = config.get("checkpoint")
+    if local_ckpt:
+        state = torch.load(local_ckpt, map_location="cpu")
+    else:
+        state = torch.hub.load_state_dict_from_url(
+            ROMAOMEGA_CHECKPOINT_URL, map_location="cpu")
+    state = _strip_module_prefix(state)
+    missing, unexpected = model.load_state_dict(state, strict=False)
+    if missing or unexpected:
+        raise RuntimeError(
+            f"RoMa-Omega weights did not fit the model: "
+            f"missing={len(missing)} unexpected={len(unexpected)}")
+    model.apply_setting(config.get("setting", "precise"))
+    model.to(torch.device(device)).eval()
+
+    stride = int(config.get("grid_stride", 8))
+    cert_thresh = float(config.get("certainty_threshold", 0.5))
+
+    @torch.inference_mode()
+    def _match(img1, img2, visualize=False, return_conf=False):
+        rgb1 = (cv2.cvtColor(img1, cv2.COLOR_BGR2RGB)
+                if img1.ndim == 3 else cv2.cvtColor(img1, cv2.COLOR_GRAY2RGB))
+        rgb2 = (cv2.cvtColor(img2, cv2.COLOR_BGR2RGB)
+                if img2.ndim == 3 else cv2.cvtColor(img2, cv2.COLOR_GRAY2RGB))
+        h, w = rgb1.shape[:2]
+        preds = model.match(Image.fromarray(rgb1), Image.fromarray(rgb2))
+        warp = preds["warp_AB"][0]                  # (H, W, 2) normalized
+        overlap = preds["overlap_AB"][0, ..., 0]    # (H, W) overlap probability
+        grid = get_normalized_grid(1, warp.shape[0], warp.shape[1],
+                                   overload_device=warp.device)[0]
+        matches = torch.cat((grid, warp), dim=-1)
+        sub = matches[::stride, ::stride].reshape(-1, 4)
+        conf = overlap[::stride, ::stride].reshape(-1)
+        k0, k1 = VGGTRoMa.to_pixel_coordinates(sub, H_A=h, W_A=w, H_B=h, W_B=w)
+        k0 = k0.detach().cpu().numpy().astype(float)
+        k1 = k1.detach().cpu().numpy().astype(float)
+        conf = conf.detach().cpu().numpy().astype(float)
+        inside = ((k0[:, 0] >= 0) & (k0[:, 0] < w) & (k0[:, 1] >= 0) & (k0[:, 1] < h)
+                  & (k1[:, 0] >= 0) & (k1[:, 0] < w) & (k1[:, 1] >= 0) & (k1[:, 1] < h)
+                  & np.isfinite(k0).all(axis=1) & np.isfinite(k1).all(axis=1))
+        keep = inside & (conf >= cert_thresh)
+        k0, k1, conf = k0[keep], k1[keep], conf[keep]
+        if visualize and len(k0) > 0:
+            from ..viz.plots import visualize_loftr_matches
+            visualize_loftr_matches(img1, img2, k0, k1)
+        if return_conf:
+            return k0, k1, conf
+        return k0, k1
+
+    _match.match_batch = lambda gray_pairs, batch_size=8: [
+        _match(a, b)[:2] for a, b in gray_pairs]
+    return _match
+
+
+# ---------------------------------------------------------------------------
 # Sparse-detector control (DISK + LightGlue)
 # ---------------------------------------------------------------------------
 

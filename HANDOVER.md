@@ -73,6 +73,13 @@ Each item is traceable to a script and a JSON; the R-numbers are the rows of
 - **The dominant static term's provenance.** The horizontal scale is measured but not attributed
   to (a) focal-length mismatch, (b) principal-point error, or (c) a cloud-occupancy confound.
   This is the project's own gating measurement ([`docs/plan/research-workplan.md`](docs/plan/research-workplan.md), lines 1130–1134).
+- **The static term's consequence is bounded; its provenance is not (R-78).** A synthetic **0.838 %** horizontal
+  scale nulls the 4.80 px `u`-ramp and collapses the 714 m height-field tilt to 17 m, but the
+  out-of-fold level inversion stays at **ρ = +0.673** (baseline +0.663), the dynamics stay absent,
+  and the low-regime level moves by **−0.3 m**. Doubling the gradient *weakens* the inversion
+  (0.642), the opposite of the causal prediction. The gradient is a static β term; the inversion
+  is a temporal α term. The 0.838 % is inside the 1.7 % focal uncertainty, so the provenance is
+  still unattributed; its consequence is now bounded.
 - **The site coordinates.** They cannot be recovered from the imagery: the answer is set by the
   principal point, not by the site (W31, §9.2).
 
@@ -218,6 +225,19 @@ the abstract, §14.1 and the conclusion state the decisive *level* inversion and
 recorded here: the "27 bins of 300 s" figure (the current artefact scores 24 after the
 provenance-corrected binning), and Figure 3, which spans the 5 h configured window while the scored
 anomaly series was the 2.22 h of raw matches.
+
+### 7.1 W33 (2026-10-19) — the synthetic-calibration test
+
+**The static `u`-gradient is what a 0.838 % relative horizontal scale produces**, inside the
+1.7 % focal uncertainty. Removing it by that scale flattens the height field (**714 → 17 m**
+edge-to-edge) and moves the scalar level by **−13 m** out of fold (**−10 m** in the
+full-session profile), but leaves the level inversion at
+**ρ = +0.673** (baseline +0.663) with no dynamics; the anti-correction (doubling the gradient)
+*weakens* it to 0.642. The correction is stable out of fold (five folds, k IQR 2.4 % of k*; two
+half-splits give +0.606 and +0.715) and was validated on 140 re-rectified frames (static slope
+0.007407 → 0.000228 px/px; level ρ +0.008). This closes the "fix the static field first" lever:
+the gradient is a static β term, the failure is the temporal α term. See
+`experiments/w33/W33_RESULT.md` (R-78).
 
 ---
 

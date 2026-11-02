@@ -1,0 +1,2 @@
+{"ts_utc": "2026-10-19T09:31:59.777987+00:00", "event": "run_opened", "entry_point": "w33_synthetic_calibration.py", "run_id": "20261019T093159Z_w33-synthetic-calibration_1e5f86"}
+{"ts_utc": "2026-10-19T09:34:57.073229+00:00", "event": "run_closed", "status": "ok", "error": null}
