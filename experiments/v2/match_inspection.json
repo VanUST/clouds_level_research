@@ -1,0 +1,35 @@
+{
+ "day": "2025-05-19",
+ "stamp": "img-2025-05-19T15-20-57",
+ "matches": 2382,
+ "peak_group": {
+  "n": 1465,
+  "mean_gray": 119.6,
+  "local_std": 0.49,
+  "edge_magnitude": 2.7,
+  "conf": 0.824
+ },
+ "background_group": {
+  "n": 319,
+  "mean_gray": 117.2,
+  "local_std": 0.48,
+  "edge_magnitude": 2.6,
+  "conf": 0.783
+ },
+ "all_group": {
+  "n": 2382,
+  "mean_gray": 119.2,
+  "local_std": 0.49,
+  "edge_magnitude": 2.7,
+  "conf": 0.79
+ },
+ "densest_region_xy": [
+  1056,
+  960
+ ],
+ "figures": {
+  "overlay": "docs/research/figures/match_points_2025-05-19_camera2.png",
+  "crop": "docs/research/figures/densest_peak_region_2025-05-19.png",
+  "both_cameras": "docs/research/figures/same_place_both_cameras_2025-05-19.png"
+ }
+}
