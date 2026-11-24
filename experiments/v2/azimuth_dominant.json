@@ -1,0 +1,1282 @@
+{
+ "sectors": 8,
+ "ring_px": [
+  60.0,
+  320.0
+ ],
+ "days": {
+  "2025-05-15": {
+   "peak_du_px": 15.5,
+   "H_peak_m": 1648.0,
+   "peak_matches": 209372,
+   "background_matches": 2240,
+   "sector_du_peak_px": [
+    14.65,
+    15.05,
+    14.87,
+    14.53,
+    15.05,
+    15.97,
+    16.19,
+    15.93
+   ],
+   "sector_du_background_px": [
+    null,
+    1.0,
+    1.2,
+    0.71,
+    null,
+    null,
+    null,
+    null
+   ],
+   "sector_du_model_at_H_peak_px": [
+    14.89,
+    16.5,
+    16.37,
+    15.01,
+    14.86,
+    15.94,
+    15.93,
+    14.83
+   ],
+   "cosine_peak": {
+    "offset_px": 15.28,
+    "amp_px": 0.74,
+    "phase_deg": 268.75,
+    "r2": 0.74,
+    "spread_px": 1.66
+   },
+   "cosine_background": null,
+   "cosine_model": {
+    "offset_px": 15.54,
+    "amp_px": 0.25,
+    "phase_deg": 72.59,
+    "r2": 0.07,
+    "spread_px": 1.68
+   }
+  },
+  "2025-05-16": {
+   "peak_du_px": 8.5,
+   "H_peak_m": 3047.0,
+   "peak_matches": 220326,
+   "background_matches": 41970,
+   "sector_du_peak_px": [
+    8.58,
+    8.11,
+    8.47,
+    8.13,
+    8.85,
+    9.32,
+    9.26,
+    9.28
+   ],
+   "sector_du_background_px": [
+    1.23,
+    0.86,
+    0.92,
+    1.01,
+    0.51,
+    null,
+    null,
+    -0.03
+   ],
+   "sector_du_model_at_H_peak_px": [
+    8.04,
+    9.06,
+    8.99,
+    8.21,
+    8.01,
+    8.46,
+    8.37,
+    7.68
+   ],
+   "cosine_peak": {
+    "offset_px": 8.75,
+    "amp_px": 0.62,
+    "phase_deg": 262.71,
+    "r2": 0.86,
+    "spread_px": 1.22
+   },
+   "cosine_background": {
+    "offset_px": 0.58,
+    "amp_px": 0.54,
+    "phase_deg": 76.61,
+    "r2": 0.52,
+    "spread_px": 1.26
+   },
+   "cosine_model": {
+    "offset_px": 8.35,
+    "amp_px": 0.35,
+    "phase_deg": 87.0,
+    "r2": 0.31,
+    "spread_px": 1.38
+   }
+  },
+  "2025-05-17": {
+   "peak_du_px": 15.5,
+   "H_peak_m": 1648.0,
+   "peak_matches": 127027,
+   "background_matches": 11810,
+   "sector_du_peak_px": [
+    14.76,
+    14.37,
+    14.62,
+    14.79,
+    15.02,
+    15.7,
+    15.96,
+    15.68
+   ],
+   "sector_du_background_px": [
+    0.91,
+    0.98,
+    0.8,
+    0.96,
+    0.41,
+    null,
+    null,
+    null
+   ],
+   "sector_du_model_at_H_peak_px": [
+    14.93,
+    16.45,
+    16.32,
+    15.15,
+    14.99,
+    15.89,
+    15.87,
+    14.58
+   ],
+   "cosine_peak": {
+    "offset_px": 15.11,
+    "amp_px": 0.74,
+    "phase_deg": 258.96,
+    "r2": 0.91,
+    "spread_px": 1.59
+   },
+   "cosine_background": null,
+   "cosine_model": {
+    "offset_px": 15.52,
+    "amp_px": 0.31,
+    "phase_deg": 92.62,
+    "r2": 0.11,
+    "spread_px": 1.87
+   }
+  },
+  "2025-05-18": {
+   "peak_du_px": 8.5,
+   "H_peak_m": 3120.0,
+   "peak_matches": 147889,
+   "background_matches": 41960,
+   "sector_du_peak_px": [
+    8.51,
+    7.86,
+    8.01,
+    8.11,
+    8.67,
+    8.74,
+    8.45,
+    8.72
+   ],
+   "sector_du_background_px": [
+    0.51,
+    0.55,
+    0.6,
+    0.3,
+    0.37,
+    0.52,
+    0.41,
+    0.52
+   ],
+   "sector_du_model_at_H_peak_px": [
+    7.98,
+    8.75,
+    8.74,
+    8.11,
+    7.97,
+    8.25,
+    8.14,
+    7.53
+   ],
+   "cosine_peak": {
+    "offset_px": 8.38,
+    "amp_px": 0.38,
+    "phase_deg": 257.23,
+    "r2": 0.71,
+    "spread_px": 0.88
+   },
+   "cosine_background": {
+    "offset_px": 0.47,
+    "amp_px": 0.08,
+    "phase_deg": 11.23,
+    "r2": 0.34,
+    "spread_px": 0.3
+   },
+   "cosine_model": {
+    "offset_px": 8.18,
+    "amp_px": 0.34,
+    "phase_deg": 91.95,
+    "r2": 0.4,
+    "spread_px": 1.22
+   }
+  },
+  "2025-05-19": {
+   "peak_du_px": 7.5,
+   "H_peak_m": 3399.0,
+   "peak_matches": 75508,
+   "background_matches": 71084,
+   "sector_du_peak_px": [
+    7.68,
+    6.36,
+    6.58,
+    6.81,
+    7.82,
+    7.63,
+    7.54,
+    7.99
+   ],
+   "sector_du_background_px": [
+    -0.06,
+    -0.11,
+    0.5,
+    -0.26,
+    0.07,
+    0.42,
+    0.13,
+    -0.01
+   ],
+   "sector_du_model_at_H_peak_px": [
+    7.18,
+    8.16,
+    8.07,
+    7.11,
+    7.06,
+    7.61,
+    7.52,
+    6.91
+   ],
+   "cosine_peak": {
+    "offset_px": 7.3,
+    "amp_px": 0.68,
+    "phase_deg": 265.67,
+    "r2": 0.68,
+    "spread_px": 1.62
+   },
+   "cosine_background": {
+    "offset_px": 0.09,
+    "amp_px": 0.09,
+    "phase_deg": 209.54,
+    "r2": 0.07,
+    "spread_px": 0.76
+   },
+   "cosine_model": {
+    "offset_px": 7.45,
+    "amp_px": 0.29,
+    "phase_deg": 70.72,
+    "r2": 0.21,
+    "spread_px": 1.25
+   }
+  },
+  "2025-05-20": {
+   "peak_du_px": 8.5,
+   "H_peak_m": 3059.0,
+   "peak_matches": 217369,
+   "background_matches": 51739,
+   "sector_du_peak_px": [
+    8.48,
+    8.18,
+    7.91,
+    8.13,
+    8.63,
+    9.16,
+    9.1,
+    9.19
+   ],
+   "sector_du_background_px": [
+    1.12,
+    0.83,
+    0.64,
+    0.88,
+    1.19,
+    1.34,
+    0.5,
+    1.03
+   ],
+   "sector_du_model_at_H_peak_px": [
+    7.99,
+    8.99,
+    9.01,
+    8.24,
+    8.05,
+    8.49,
+    8.4,
+    7.7
+   ],
+   "cosine_peak": {
+    "offset_px": 8.6,
+    "amp_px": 0.66,
+    "phase_deg": 268.0,
+    "r2": 0.96,
+    "spread_px": 1.29
+   },
+   "cosine_background": {
+    "offset_px": 0.94,
+    "amp_px": 0.12,
+    "phase_deg": 226.06,
+    "r2": 0.09,
+    "spread_px": 0.84
+   },
+   "cosine_model": {
+    "offset_px": 8.36,
+    "amp_px": 0.34,
+    "phase_deg": 93.77,
+    "r2": 0.3,
+    "spread_px": 1.31
+   }
+  },
+  "2025-05-21": {
+   "peak_du_px": 8.5,
+   "H_peak_m": 3088.0,
+   "peak_matches": 245467,
+   "background_matches": 52102,
+   "sector_du_peak_px": [
+    8.72,
+    8.54,
+    7.92,
+    8.6,
+    8.88,
+    8.9,
+    8.59,
+    8.96
+   ],
+   "sector_du_background_px": [
+    0.64,
+    0.33,
+    0.55,
+    0.2,
+    0.5,
+    0.83,
+    1.12,
+    0.71
+   ],
+   "sector_du_model_at_H_peak_px": [
+    7.94,
+    8.89,
+    8.93,
+    8.09,
+    7.9,
+    8.41,
+    8.34,
+    7.73
+   ],
+   "cosine_peak": {
+    "offset_px": 8.64,
+    "amp_px": 0.3,
+    "phase_deg": 262.22,
+    "r2": 0.46,
+    "spread_px": 1.04
+   },
+   "cosine_background": {
+    "offset_px": 0.61,
+    "amp_px": 0.32,
+    "phase_deg": 276.02,
+    "r2": 0.71,
+    "spread_px": 0.92
+   },
+   "cosine_model": {
+    "offset_px": 8.28,
+    "amp_px": 0.3,
+    "phase_deg": 83.82,
+    "r2": 0.25,
+    "spread_px": 1.2
+   }
+  },
+  "2025-05-22": {
+   "peak_du_px": 15.5,
+   "H_peak_m": 1641.0,
+   "peak_matches": 2569,
+   "background_matches": 151,
+   "sector_du_peak_px": [
+    14.58,
+    14.86,
+    15.64,
+    14.25,
+    null,
+    null,
+    16.83,
+    16.17
+   ],
+   "sector_du_background_px": [
+    null,
+    null,
+    null,
+    0.13,
+    null,
+    null,
+    null,
+    null
+   ],
+   "sector_du_model_at_H_peak_px": [
+    15.25,
+    16.31,
+    16.11,
+    15.28,
+    14.32,
+    16.3,
+    16.64,
+    14.6
+   ],
+   "cosine_peak": {
+    "offset_px": 15.56,
+    "amp_px": 0.93,
+    "phase_deg": 255.75,
+    "r2": 0.52,
+    "spread_px": 2.58
+   },
+   "cosine_background": null,
+   "cosine_model": {
+    "offset_px": 15.6,
+    "amp_px": 0.11,
+    "phase_deg": 355.66,
+    "r2": 0.01,
+    "spread_px": 2.32
+   }
+  },
+  "2025-05-23": {
+   "peak_du_px": 15.5,
+   "H_peak_m": 1658.0,
+   "peak_matches": 305499,
+   "background_matches": 3234,
+   "sector_du_peak_px": [
+    15.0,
+    14.18,
+    14.35,
+    14.21,
+    15.67,
+    16.22,
+    16.37,
+    16.08
+   ],
+   "sector_du_background_px": [
+    -0.32,
+    1.1,
+    1.27,
+    0.52,
+    0.41,
+    null,
+    null,
+    null
+   ],
+   "sector_du_model_at_H_peak_px": [
+    15.04,
+    16.42,
+    16.21,
+    14.92,
+    14.82,
+    15.73,
+    15.63,
+    14.83
+   ],
+   "cosine_peak": {
+    "offset_px": 15.26,
+    "amp_px": 1.21,
+    "phase_deg": 260.54,
+    "r2": 0.95,
+    "spread_px": 2.19
+   },
+   "cosine_background": null,
+   "cosine_model": {
+    "offset_px": 15.45,
+    "amp_px": 0.33,
+    "phase_deg": 60.42,
+    "r2": 0.15,
+    "spread_px": 1.6
+   }
+  },
+  "2025-05-24": {
+   "peak_du_px": 15.5,
+   "H_peak_m": 1662.0,
+   "peak_matches": 248680,
+   "background_matches": 1906,
+   "sector_du_peak_px": [
+    14.92,
+    13.96,
+    14.02,
+    14.02,
+    15.56,
+    16.26,
+    16.38,
+    16.19
+   ],
+   "sector_du_background_px": [
+    null,
+    1.03,
+    1.33,
+    0.43,
+    -0.56,
+    null,
+    null,
+    null
+   ],
+   "sector_du_model_at_H_peak_px": [
+    14.82,
+    16.29,
+    16.16,
+    15.0,
+    14.83,
+    15.81,
+    15.55,
+    14.77
+   ],
+   "cosine_peak": {
+    "offset_px": 15.16,
+    "amp_px": 1.39,
+    "phase_deg": 262.4,
+    "r2": 0.97,
+    "spread_px": 2.41
+   },
+   "cosine_background": null,
+   "cosine_model": {
+    "offset_px": 15.41,
+    "amp_px": 0.28,
+    "phase_deg": 81.0,
+    "r2": 0.11,
+    "spread_px": 1.52
+   }
+  },
+  "2025-05-28": {
+   "peak_du_px": 15.5,
+   "H_peak_m": 1707.0,
+   "peak_matches": 136,
+   "background_matches": 109,
+   "sector_du_peak_px": [
+    null,
+    16.05,
+    15.24,
+    15.75,
+    null,
+    null,
+    null,
+    null
+   ],
+   "sector_du_background_px": [
+    null,
+    -0.12,
+    -0.21,
+    -0.49,
+    null,
+    null,
+    null,
+    null
+   ],
+   "sector_du_model_at_H_peak_px": [
+    15.17,
+    16.19,
+    15.84,
+    14.9,
+    14.23,
+    15.49,
+    16.08,
+    15.29
+   ],
+   "cosine_peak": null,
+   "cosine_background": null,
+   "cosine_model": {
+    "offset_px": 15.4,
+    "amp_px": 0.43,
+    "phase_deg": 359.39,
+    "r2": 0.25,
+    "spread_px": 1.96
+   }
+  },
+  "2025-05-29": {
+   "peak_du_px": 15.5,
+   "H_peak_m": 1654.0,
+   "peak_matches": 144303,
+   "background_matches": 428,
+   "sector_du_peak_px": [
+    14.98,
+    15.51,
+    15.13,
+    15.56,
+    15.39,
+    16.24,
+    16.35,
+    16.0
+   ],
+   "sector_du_background_px": [
+    0.1,
+    0.04,
+    0.18,
+    -0.45,
+    0.3,
+    null,
+    null,
+    null
+   ],
+   "sector_du_model_at_H_peak_px": [
+    14.84,
+    16.33,
+    16.28,
+    14.87,
+    14.75,
+    16.0,
+    16.03,
+    14.95
+   ],
+   "cosine_peak": {
+    "offset_px": 15.65,
+    "amp_px": 0.53,
+    "phase_deg": 253.32,
+    "r2": 0.64,
+    "spread_px": 1.38
+   },
+   "cosine_background": null,
+   "cosine_model": {
+    "offset_px": 15.51,
+    "amp_px": 0.14,
+    "phase_deg": 48.66,
+    "r2": 0.02,
+    "spread_px": 1.58
+   }
+  },
+  "2025-05-30": {
+   "peak_du_px": 8.5,
+   "H_peak_m": 3082.0,
+   "peak_matches": 134468,
+   "background_matches": 327,
+   "sector_du_peak_px": [
+    9.5,
+    8.87,
+    8.26,
+    9.21,
+    8.91,
+    9.28,
+    null,
+    8.59
+   ],
+   "sector_du_background_px": [
+    null,
+    0.4,
+    0.61,
+    1.22,
+    null,
+    null,
+    null,
+    null
+   ],
+   "sector_du_model_at_H_peak_px": [
+    7.96,
+    8.91,
+    8.77,
+    8.27,
+    7.9,
+    8.48,
+    8.29,
+    8.14
+   ],
+   "cosine_peak": {
+    "offset_px": 8.97,
+    "amp_px": 0.19,
+    "phase_deg": 259.4,
+    "r2": 0.1,
+    "spread_px": 1.24
+   },
+   "cosine_background": null,
+   "cosine_model": {
+    "offset_px": 8.34,
+    "amp_px": 0.23,
+    "phase_deg": 72.7,
+    "r2": 0.23,
+    "spread_px": 1.01
+   }
+  },
+  "2025-05-31": {
+   "peak_du_px": 15.5,
+   "H_peak_m": 1662.0,
+   "peak_matches": 209420,
+   "background_matches": 26737,
+   "sector_du_peak_px": [
+    15.02,
+    14.07,
+    14.17,
+    14.25,
+    15.6,
+    16.23,
+    16.14,
+    16.18
+   ],
+   "sector_du_background_px": [
+    0.77,
+    0.18,
+    -0.12,
+    0.28,
+    1.24,
+    1.12,
+    1.24,
+    1.15
+   ],
+   "sector_du_model_at_H_peak_px": [
+    14.76,
+    16.38,
+    16.15,
+    14.84,
+    14.59,
+    15.86,
+    15.64,
+    14.83
+   ],
+   "cosine_peak": {
+    "offset_px": 15.21,
+    "amp_px": 1.23,
+    "phase_deg": 261.26,
+    "r2": 0.96,
+    "spread_px": 2.16
+   },
+   "cosine_background": {
+    "offset_px": 0.73,
+    "amp_px": 0.67,
+    "phase_deg": 259.06,
+    "r2": 0.87,
+    "spread_px": 1.37
+   },
+   "cosine_model": {
+    "offset_px": 15.38,
+    "amp_px": 0.26,
+    "phase_deg": 59.21,
+    "r2": 0.08,
+    "spread_px": 1.79
+   }
+  },
+  "2025-06-01": {
+   "peak_du_px": 8.5,
+   "H_peak_m": 3078.0,
+   "peak_matches": 176498,
+   "background_matches": 64643,
+   "sector_du_peak_px": [
+    8.52,
+    8.42,
+    7.82,
+    8.58,
+    8.51,
+    8.72,
+    8.5,
+    8.67
+   ],
+   "sector_du_background_px": [
+    0.31,
+    0.21,
+    0.35,
+    0.1,
+    0.69,
+    0.9,
+    1.0,
+    0.82
+   ],
+   "sector_du_model_at_H_peak_px": [
+    7.93,
+    8.95,
+    8.94,
+    8.1,
+    7.88,
+    8.47,
+    8.38,
+    7.73
+   ],
+   "cosine_peak": {
+    "offset_px": 8.47,
+    "amp_px": 0.24,
+    "phase_deg": 261.76,
+    "r2": 0.43,
+    "spread_px": 0.9
+   },
+   "cosine_background": {
+    "offset_px": 0.55,
+    "amp_px": 0.42,
+    "phase_deg": 257.31,
+    "r2": 0.85,
+    "spread_px": 0.9
+   },
+   "cosine_model": {
+    "offset_px": 8.3,
+    "amp_px": 0.29,
+    "phase_deg": 83.66,
+    "r2": 0.22,
+    "spread_px": 1.22
+   }
+  },
+  "2025-06-02": {
+   "peak_du_px": 16.5,
+   "H_peak_m": 1588.0,
+   "peak_matches": 35667,
+   "background_matches": 44,
+   "sector_du_peak_px": [
+    17.14,
+    16.14,
+    15.78,
+    16.33,
+    17.37,
+    16.86,
+    16.9,
+    17.26
+   ],
+   "sector_du_background_px": [
+    null,
+    -0.16,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "sector_du_model_at_H_peak_px": [
+    16.18,
+    17.44,
+    17.16,
+    14.9,
+    14.69,
+    16.75,
+    17.18,
+    15.88
+   ],
+   "cosine_peak": {
+    "offset_px": 16.72,
+    "amp_px": 0.57,
+    "phase_deg": 267.86,
+    "r2": 0.57,
+    "spread_px": 1.6
+   },
+   "cosine_background": null,
+   "cosine_model": {
+    "offset_px": 16.27,
+    "amp_px": 0.67,
+    "phase_deg": 355.24,
+    "r2": 0.23,
+    "spread_px": 2.75
+   }
+  },
+  "2025-06-03": {
+   "peak_du_px": 7.5,
+   "H_peak_m": 3341.0,
+   "peak_matches": 58173,
+   "background_matches": 50700,
+   "sector_du_peak_px": [
+    7.27,
+    6.32,
+    7.06,
+    6.42,
+    7.26,
+    7.91,
+    7.72,
+    7.96
+   ],
+   "sector_du_background_px": [
+    0.74,
+    0.29,
+    0.02,
+    0.31,
+    0.62,
+    0.89,
+    0.85,
+    0.42
+   ],
+   "sector_du_model_at_H_peak_px": [
+    7.22,
+    8.41,
+    8.29,
+    7.1,
+    6.99,
+    7.8,
+    7.96,
+    7.06
+   ],
+   "cosine_peak": {
+    "offset_px": 7.24,
+    "amp_px": 0.72,
+    "phase_deg": 269.54,
+    "r2": 0.75,
+    "spread_px": 1.64
+   },
+   "cosine_background": {
+    "offset_px": 0.52,
+    "amp_px": 0.34,
+    "phase_deg": 260.35,
+    "r2": 0.69,
+    "spread_px": 0.87
+   },
+   "cosine_model": {
+    "offset_px": 7.6,
+    "amp_px": 0.25,
+    "phase_deg": 51.15,
+    "r2": 0.11,
+    "spread_px": 1.43
+   }
+  },
+  "2025-06-04": {
+   "peak_du_px": 8.5,
+   "H_peak_m": 3092.0,
+   "peak_matches": 173195,
+   "background_matches": 31949,
+   "sector_du_peak_px": [
+    8.65,
+    8.54,
+    7.86,
+    8.78,
+    8.7,
+    8.74,
+    8.81,
+    8.93
+   ],
+   "sector_du_background_px": [
+    1.01,
+    0.47,
+    0.3,
+    0.34,
+    1.14,
+    1.06,
+    0.77,
+    1.15
+   ],
+   "sector_du_model_at_H_peak_px": [
+    7.9,
+    8.88,
+    8.89,
+    8.06,
+    7.85,
+    8.4,
+    8.35,
+    7.71
+   ],
+   "cosine_peak": {
+    "offset_px": 8.63,
+    "amp_px": 0.3,
+    "phase_deg": 265.74,
+    "r2": 0.47,
+    "spread_px": 1.07
+   },
+   "cosine_background": {
+    "offset_px": 0.78,
+    "amp_px": 0.37,
+    "phase_deg": 270.97,
+    "r2": 0.58,
+    "spread_px": 0.85
+   },
+   "cosine_model": {
+    "offset_px": 8.25,
+    "amp_px": 0.28,
+    "phase_deg": 83.0,
+    "r2": 0.22,
+    "spread_px": 1.18
+   }
+  },
+  "2025-06-05": {
+   "peak_du_px": 16.5,
+   "H_peak_m": 1581.0,
+   "peak_matches": 24986,
+   "background_matches": 122,
+   "sector_du_peak_px": [
+    17.21,
+    16.1,
+    15.65,
+    16.39,
+    17.37,
+    null,
+    null,
+    17.19
+   ],
+   "sector_du_background_px": [
+    null,
+    null,
+    1.49,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "sector_du_model_at_H_peak_px": [
+    16.22,
+    17.49,
+    16.91,
+    14.97,
+    14.76,
+    16.8,
+    17.39,
+    15.91
+   ],
+   "cosine_peak": {
+    "offset_px": 16.97,
+    "amp_px": 1.06,
+    "phase_deg": 258.58,
+    "r2": 0.82,
+    "spread_px": 1.72
+   },
+   "cosine_background": null,
+   "cosine_model": {
+    "offset_px": 16.31,
+    "amp_px": 0.68,
+    "phase_deg": 345.97,
+    "r2": 0.24,
+    "spread_px": 2.73
+   }
+  },
+  "2025-06-06": {
+   "peak_du_px": 8.5,
+   "H_peak_m": 2977.0,
+   "peak_matches": 65159,
+   "background_matches": 93038,
+   "sector_du_peak_px": [
+    7.7,
+    9.37,
+    8.81,
+    9.57,
+    7.51,
+    8.07,
+    7.99,
+    8.05
+   ],
+   "sector_du_background_px": [
+    0.2,
+    -0.68,
+    -0.76,
+    -0.53,
+    0.38,
+    0.66,
+    0.48,
+    0.25
+   ],
+   "sector_du_model_at_H_peak_px": [
+    8.24,
+    9.41,
+    9.08,
+    7.97,
+    7.85,
+    8.7,
+    8.7,
+    8.16
+   ],
+   "cosine_peak": {
+    "offset_px": 8.38,
+    "amp_px": 0.71,
+    "phase_deg": 89.44,
+    "r2": 0.48,
+    "spread_px": 2.06
+   },
+   "cosine_background": {
+    "offset_px": 0.0,
+    "amp_px": 0.7,
+    "phase_deg": 258.28,
+    "r2": 0.88,
+    "spread_px": 1.42
+   },
+   "cosine_model": {
+    "offset_px": 8.51,
+    "amp_px": 0.32,
+    "phase_deg": 36.45,
+    "r2": 0.19,
+    "spread_px": 1.55
+   }
+  },
+  "2025-06-07": {
+   "peak_du_px": 15.5,
+   "H_peak_m": 1651.0,
+   "peak_matches": 63311,
+   "background_matches": 17380,
+   "sector_du_peak_px": [
+    15.45,
+    15.39,
+    15.01,
+    15.54,
+    15.64,
+    15.63,
+    16.03,
+    15.76
+   ],
+   "sector_du_background_px": [
+    0.31,
+    -0.17,
+    0.03,
+    -0.04,
+    0.7,
+    1.3,
+    0.9,
+    0.53
+   ],
+   "sector_du_model_at_H_peak_px": [
+    15.11,
+    16.75,
+    16.29,
+    14.74,
+    14.45,
+    15.91,
+    16.22,
+    14.98
+   ],
+   "cosine_peak": {
+    "offset_px": 15.56,
+    "amp_px": 0.34,
+    "phase_deg": 261.37,
+    "r2": 0.75,
+    "spread_px": 1.02
+   },
+   "cosine_background": {
+    "offset_px": 0.45,
+    "amp_px": 0.63,
+    "phase_deg": 246.14,
+    "r2": 0.88,
+    "spread_px": 1.47
+   },
+   "cosine_model": {
+    "offset_px": 15.55,
+    "amp_px": 0.38,
+    "phase_deg": 19.62,
+    "r2": 0.11,
+    "spread_px": 2.3
+   }
+  },
+  "2025-06-08": {
+   "peak_du_px": 15.5,
+   "H_peak_m": 1667.0,
+   "peak_matches": 163837,
+   "background_matches": 10744,
+   "sector_du_peak_px": [
+    15.64,
+    14.63,
+    14.58,
+    14.84,
+    16.2,
+    15.94,
+    16.05,
+    16.11
+   ],
+   "sector_du_background_px": [
+    0.21,
+    0.33,
+    0.32,
+    0.63,
+    0.42,
+    -0.41,
+    -0.6,
+    -0.02
+   ],
+   "sector_du_model_at_H_peak_px": [
+    15.18,
+    16.59,
+    15.89,
+    14.56,
+    14.46,
+    15.48,
+    15.72,
+    15.09
+   ],
+   "cosine_peak": {
+    "offset_px": 15.5,
+    "amp_px": 0.84,
+    "phase_deg": 259.82,
+    "r2": 0.82,
+    "spread_px": 1.62
+   },
+   "cosine_background": {
+    "offset_px": 0.11,
+    "amp_px": 0.48,
+    "phase_deg": 94.56,
+    "r2": 0.72,
+    "spread_px": 1.23
+   },
+   "cosine_model": {
+    "offset_px": 15.37,
+    "amp_px": 0.49,
+    "phase_deg": 17.38,
+    "r2": 0.28,
+    "spread_px": 2.13
+   }
+  },
+  "2025-06-09": {
+   "peak_du_px": 7.5,
+   "H_peak_m": 3353.0,
+   "peak_matches": 80586,
+   "background_matches": 91718,
+   "sector_du_peak_px": [
+    7.36,
+    7.14,
+    7.79,
+    7.14,
+    7.32,
+    7.69,
+    7.46,
+    7.72
+   ],
+   "sector_du_background_px": [
+    0.1,
+    -0.05,
+    -0.11,
+    0.02,
+    0.06,
+    0.19,
+    0.2,
+    0.15
+   ],
+   "sector_du_model_at_H_peak_px": [
+    7.18,
+    8.38,
+    8.21,
+    7.28,
+    7.03,
+    7.69,
+    7.77,
+    7.11
+   ],
+   "cosine_peak": {
+    "offset_px": 7.45,
+    "amp_px": 0.12,
+    "phase_deg": 277.58,
+    "r2": 0.12,
+    "spread_px": 0.65
+   },
+   "cosine_background": {
+    "offset_px": 0.07,
+    "amp_px": 0.14,
+    "phase_deg": 266.83,
+    "r2": 0.92,
+    "spread_px": 0.32
+   },
+   "cosine_model": {
+    "offset_px": 7.58,
+    "amp_px": 0.29,
+    "phase_deg": 63.9,
+    "r2": 0.18,
+    "spread_px": 1.35
+   }
+  }
+ },
+ "peak_position_across_days": {
+  "days": 23,
+  "median_px": 15.5,
+  "p10_px": 7.7,
+  "p90_px": 15.5,
+  "std_px": 3.74
+ },
+ "cosine_summary": {
+  "median_amp_px": 0.67,
+  "median_r2": 0.72
+ },
+ "median_sector_profile_peak_px": [
+  12.04,
+  13.96,
+  14.02,
+  14.02,
+  8.91,
+  9.3,
+  12.61,
+  12.48
+ ],
+ "median_profile_cosine": {
+  "offset_px": 12.17,
+  "amp_px": 1.97,
+  "phase_deg": 47.36,
+  "r2": 0.53,
+  "spread_px": 5.11
+ }
+}
