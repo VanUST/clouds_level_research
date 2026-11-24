@@ -17,13 +17,14 @@ def _huber_weights(r, scale, k=1.345):
     return np.where(a <= k, 1.0, k / np.maximum(a, 1e-9))
 
 
-def fit_height(u, v, du, conf, params, h_bounds=(300.0, 20000.0), iterations=25):
+def fit_height(u, v, du, conf, params, h_bounds=(300.0, 20000.0), iterations=25,
+               min_matches=50):
     """IRLS Huber fit of H on one frame. Returns a refusal when the frame cannot carry it."""
     u = np.asarray(u, float); v = np.asarray(v, float); du = np.asarray(du, float)
     conf = np.asarray(conf, float) if conf is not None else np.ones_like(du)
     keep = np.isfinite(u) & np.isfinite(v) & np.isfinite(du) & (conf > 0)
     u, v, du = u[keep], v[keep], du[keep]
-    if len(u) < 50:
+    if len(u) < min_matches:
         return {"status": "refused", "reason": f"only {len(u)} usable matches",
                 "n": int(len(u))}
     # the first-layer guess: du ~ f * B / H at the frame centre
@@ -55,7 +56,8 @@ def fit_height(u, v, du, conf, params, h_bounds=(300.0, 20000.0), iterations=25)
     sigma = scale / np.sqrt(den) if den > 0 else float("nan")
     inliers = int(np.sum(np.abs(r) <= 3 * scale))
     rms = float(np.sqrt(np.mean((r[w > 0.5]) ** 2))) if np.any(w > 0.5) else float("nan")
-    status = "ok" if (inliers >= 50 and np.isfinite(sigma) and sigma < 0.5 * H) else "refused"
+    status = "ok" if (inliers >= min(50, min_matches) and np.isfinite(sigma)
+                      and sigma < 0.5 * H) else "refused"
     return {"status": status, "H_m": H, "H_sigma_m": float(sigma), "n": int(len(u)),
             "inliers": inliers, "rms_px": rms, "robust_scale_px": scale,
             "median_du_px": float(np.median(du))}
