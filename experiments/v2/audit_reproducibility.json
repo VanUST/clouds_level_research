@@ -1,0 +1,156 @@
+{
+ "head": "4a5423982c583a46f090b7a66ca8ac3631976fa9",
+ "scripts": {
+  "azimuth_dominant": {
+   "committed_hash": "4449a2b4ce982c9e",
+   "rerun_hash": "4449a2b4ce982c9e",
+   "seconds": 465,
+   "rc": 0,
+   "reproduced": true
+  },
+  "baseline_projection": {
+   "committed_hash": "5ba1719ca1583974",
+   "rerun_hash": "5ba1719ca1583974",
+   "seconds": 13,
+   "rc": 0,
+   "reproduced": true
+  },
+  "cadence_and_offset": {
+   "committed_hash": "7dd3c8a962812505",
+   "rerun_hash": "7dd3c8a962812505",
+   "seconds": 4,
+   "rc": 0,
+   "reproduced": true
+  },
+  "conditional_validity": {
+   "committed_hash": "4b022bdb1d4d4960",
+   "rerun_hash": "4b022bdb1d4d4960",
+   "seconds": 28,
+   "rc": 0,
+   "reproduced": true
+  },
+  "eval_23days": {
+   "committed_hash": "c862e61c0d27ffab",
+   "rerun_hash": "c862e61c0d27ffab",
+   "seconds": 2,
+   "rc": 0,
+   "reproduced": true
+  },
+  "injection_test": {
+   "committed_hash": "ec8657ae5ffe299b",
+   "rerun_hash": "ec8657ae5ffe299b",
+   "seconds": 15,
+   "rc": 0,
+   "reproduced": true
+  },
+  "internal_consistency": {
+   "committed_hash": "81c8cc0fa91fa908",
+   "rerun_hash": "81c8cc0fa91fa908",
+   "seconds": 269,
+   "rc": 0,
+   "reproduced": true
+  },
+  "invariant_texture": {
+   "committed_hash": "f8b058c79bc76640",
+   "rerun_hash": "f8b058c79bc76640",
+   "seconds": 110,
+   "rc": 0,
+   "reproduced": true
+  },
+  "lag_uncertainty": {
+   "committed_hash": "a17c0005e4655375",
+   "rerun_hash": "a17c0005e4655375",
+   "seconds": 251,
+   "rc": 0,
+   "reproduced": true
+  },
+  "low_layer_band": {
+   "committed_hash": "87643de82f1ed10f",
+   "rerun_hash": "87643de82f1ed10f",
+   "seconds": 19,
+   "rc": 0,
+   "reproduced": true
+  },
+  "match_inspection": {
+   "committed_hash": "04db467059f8ffd9",
+   "rerun_hash": "04db467059f8ffd9",
+   "seconds": 11,
+   "rc": 0,
+   "reproduced": true
+  },
+  "matcher_consistency": {
+   "committed_hash": "b447d7a5935d22d9",
+   "rerun_hash": "b447d7a5935d22d9",
+   "seconds": 538,
+   "rc": 0,
+   "reproduced": true
+  },
+  "parallax_points": {
+   "committed_hash": "9ee7e57f5e2938c9",
+   "rerun_hash": "9ee7e57f5e2938c9",
+   "seconds": 37,
+   "rc": 0,
+   "reproduced": true
+  },
+  "phase_lag": {
+   "committed_hash": "f79ff8f5d6f3d160",
+   "rerun_hash": "f79ff8f5d6f3d160",
+   "seconds": 359,
+   "rc": 0,
+   "reproduced": true
+  },
+  "roma_vs_loftr": {
+   "committed_hash": "821181b9c9dd83df",
+   "rerun_hash": "65222149256d7112",
+   "seconds": 33,
+   "rc": 0,
+   "reproduced": false
+  },
+  "temporal_baseline": {
+   "committed_hash": "3b482c406cb8da67",
+   "rerun_hash": "3b482c406cb8da67",
+   "seconds": 304,
+   "rc": 0,
+   "reproduced": true
+  },
+  "texture_filter": {
+   "committed_hash": "886064471392720d",
+   "rerun_hash": "886064471392720d",
+   "seconds": 116,
+   "rc": 0,
+   "reproduced": true
+  },
+  "unambiguous_days": {
+   "committed_hash": "24a66b89e2585a1a",
+   "rerun_hash": "24a66b89e2585a1a",
+   "seconds": 2,
+   "rc": 0,
+   "reproduced": true
+  },
+  "window_accumulation": {
+   "committed_hash": "f9b7016129810585",
+   "rerun_hash": "f9b7016129810585",
+   "seconds": 468,
+   "rc": 0,
+   "reproduced": true
+  }
+ },
+ "summary": {
+  "scripts_run": 19,
+  "reproduced": 18,
+  "not_reproduced": 1,
+  "not_run": [
+   "blind_modes",
+   "radial_profile",
+   "inversion_localisation",
+   "azimuth_tilt",
+   "build_roma_dumps",
+   "lag_at_1s",
+   "evaluate_23days (full fit pass; --metrics-only was run)",
+   "concept_gates",
+   "geometry_check",
+   "parity_vendored",
+   "reference_tracker"
+  ]
+ }
+}
