@@ -1,0 +1,488 @@
+{
+ "seed": 20261124,
+ "data_used": {
+  "frames": {
+   "source": "archive/v1/experiments/w4",
+   "frames": 630,
+   "days": [
+    "2025-05-22",
+    "2025-05-23"
+   ],
+   "matcher": "roma",
+   "note": "the eight-day dumps are absent; only these two days survive"
+  },
+  "slots": 540
+ },
+ "tests": {
+  "A_M11_residual_vs_log_matches": {
+   "fitted": {
+    "intercept_m": 4462070.091565873,
+    "slope_m_per_log_match": -495909.5723795858,
+    "slope_se": 26.205411306714904,
+    "ci95": [
+     -495960.934985747,
+     -495858.20977342466
+    ],
+    "n": 540,
+    "day_fixed_effects": [
+     "2025-05-23"
+    ]
+   },
+   "residual_median_m": -997.608070721403,
+   "residual_iqr_m": 2754.303024449219,
+   "spearman_residual_vs_log_matches": 0.2437011100861114,
+   "spearman_per_day": {
+    "2025-05-22": 0.10687465602076608,
+    "2025-05-23": -0.3899268101461137
+   },
+   "degenerate": true,
+   "degeneracy_note": "log(match count) and H_ref are collinear on two days, so the OLS slope magnitude is not interpretable; the sign and the rank correlation are what is read",
+   "verdict": "inconclusive",
+   "why": "the OLS is degenerate on two days and the rank correlation disagrees in sign between them (pooled +0.24, per day +0.11 / -0.39), so the test cannot be decided on this data; the eight-day dumps the brief assumes are absent"
+  },
+  "B_M12_surrogate_nulls": {
+   "rho_real_du_href": 0.4415626330070481,
+   "rho_day_shuffled": -0.3408264241113462,
+   "rho_time_of_day": 0.23556741354470428,
+   "ratio_real_to_best_surrogate": 1.29556455066052,
+   "threshold": 2.0,
+   "verdict": "fail",
+   "why": "the association does not exceed the surrogates by 2x: rank and sign may be diurnal"
+  },
+  "C_per_file": {
+   "Zve_Sci_250501.txt": {
+    "pairs_within_120s": 5511,
+    "over_500m": 16,
+    "over_500m_within_60s": 14,
+    "fraction": 0.0029
+   },
+   "Zve_Sci_250502.txt": {
+    "pairs_within_120s": 4003,
+    "over_500m": 14,
+    "over_500m_within_60s": 11,
+    "fraction": 0.0035
+   },
+   "Zve_Sci_250503.txt": {
+    "pairs_within_120s": 3031,
+    "over_500m": 71,
+    "over_500m_within_60s": 56,
+    "fraction": 0.0234
+   },
+   "Zve_Sci_250504.txt": {
+    "pairs_within_120s": 3696,
+    "over_500m": 107,
+    "over_500m_within_60s": 86,
+    "fraction": 0.029
+   },
+   "Zve_Sci_250505.txt": {
+    "pairs_within_120s": 5386,
+    "over_500m": 77,
+    "over_500m_within_60s": 71,
+    "fraction": 0.0143
+   },
+   "Zve_Sci_250506.txt": {
+    "pairs_within_120s": 2435,
+    "over_500m": 78,
+    "over_500m_within_60s": 65,
+    "fraction": 0.032
+   },
+   "Zve_Sci_250507.txt": {
+    "pairs_within_120s": 5078,
+    "over_500m": 62,
+    "over_500m_within_60s": 54,
+    "fraction": 0.0122
+   },
+   "Zve_Sci_250508.txt": {
+    "pairs_within_120s": 4447,
+    "over_500m": 17,
+    "over_500m_within_60s": 12,
+    "fraction": 0.0038
+   },
+   "Zve_Sci_250509.txt": {
+    "pairs_within_120s": 3138,
+    "over_500m": 41,
+    "over_500m_within_60s": 22,
+    "fraction": 0.0131
+   },
+   "Zve_Sci_250510.txt": {
+    "pairs_within_120s": 3836,
+    "over_500m": 39,
+    "over_500m_within_60s": 23,
+    "fraction": 0.0102
+   },
+   "Zve_Sci_250511.txt": {
+    "pairs_within_120s": 5453,
+    "over_500m": 82,
+    "over_500m_within_60s": 81,
+    "fraction": 0.015
+   },
+   "Zve_Sci_250512.txt": {
+    "pairs_within_120s": 2664,
+    "over_500m": 1,
+    "over_500m_within_60s": 1,
+    "fraction": 0.0004
+   },
+   "Zve_Sci_250514.txt": {
+    "pairs_within_120s": 1250,
+    "over_500m": 46,
+    "over_500m_within_60s": 33,
+    "fraction": 0.0368
+   },
+   "Zve_Sci_250515.txt": {
+    "pairs_within_120s": 3071,
+    "over_500m": 95,
+    "over_500m_within_60s": 76,
+    "fraction": 0.0309
+   },
+   "Zve_Sci_250516.txt": {
+    "pairs_within_120s": 3398,
+    "over_500m": 83,
+    "over_500m_within_60s": 64,
+    "fraction": 0.0244
+   },
+   "Zve_Sci_250517.txt": {
+    "pairs_within_120s": 2381,
+    "over_500m": 233,
+    "over_500m_within_60s": 176,
+    "fraction": 0.0979
+   },
+   "Zve_Sci_250518.txt": {
+    "pairs_within_120s": 5337,
+    "over_500m": 128,
+    "over_500m_within_60s": 111,
+    "fraction": 0.024
+   },
+   "Zve_Sci_250519.txt": {
+    "pairs_within_120s": 5713,
+    "over_500m": 10,
+    "over_500m_within_60s": 10,
+    "fraction": 0.0018
+   },
+   "Zve_Sci_250520.txt": {
+    "pairs_within_120s": 4479,
+    "over_500m": 65,
+    "over_500m_within_60s": 56,
+    "fraction": 0.0145
+   },
+   "Zve_Sci_250521.txt": {
+    "pairs_within_120s": 2830,
+    "over_500m": 62,
+    "over_500m_within_60s": 47,
+    "fraction": 0.0219
+   },
+   "Zve_Sci_250522.txt": {
+    "pairs_within_120s": 477,
+    "over_500m": 60,
+    "over_500m_within_60s": 36,
+    "fraction": 0.1258
+   },
+   "Zve_Sci_250523.txt": {
+    "pairs_within_120s": 2237,
+    "over_500m": 78,
+    "over_500m_within_60s": 54,
+    "fraction": 0.0349
+   },
+   "Zve_Sci_250524.txt": {
+    "pairs_within_120s": 1245,
+    "over_500m": 77,
+    "over_500m_within_60s": 56,
+    "fraction": 0.0618
+   },
+   "Zve_Sci_250525.txt": {
+    "pairs_within_120s": 638,
+    "over_500m": 61,
+    "over_500m_within_60s": 43,
+    "fraction": 0.0956
+   },
+   "Zve_Sci_250526.txt": {
+    "pairs_within_120s": 682,
+    "over_500m": 119,
+    "over_500m_within_60s": 76,
+    "fraction": 0.1745
+   },
+   "Zve_Sci_250527.txt": {
+    "pairs_within_120s": 1758,
+    "over_500m": 214,
+    "over_500m_within_60s": 149,
+    "fraction": 0.1217
+   },
+   "Zve_Sci_250528.txt": {
+    "pairs_within_120s": 62,
+    "over_500m": 51,
+    "over_500m_within_60s": 24,
+    "fraction": 0.8226
+   },
+   "Zve_Sci_250529.txt": {
+    "pairs_within_120s": 1442,
+    "over_500m": 126,
+    "over_500m_within_60s": 82,
+    "fraction": 0.0874
+   },
+   "Zve_Sci_250530.txt": {
+    "pairs_within_120s": 4451,
+    "over_500m": 145,
+    "over_500m_within_60s": 119,
+    "fraction": 0.0326
+   },
+   "Zve_Sci_250531.txt": {
+    "pairs_within_120s": 3814,
+    "over_500m": 91,
+    "over_500m_within_60s": 73,
+    "fraction": 0.0239
+   },
+   "Zve_Sci_250601.txt": {
+    "pairs_within_120s": 2654,
+    "over_500m": 99,
+    "over_500m_within_60s": 82,
+    "fraction": 0.0373
+   },
+   "Zve_Sci_250602.txt": {
+    "pairs_within_120s": 391,
+    "over_500m": 86,
+    "over_500m_within_60s": 56,
+    "fraction": 0.2199
+   },
+   "Zve_Sci_250603.txt": {
+    "pairs_within_120s": 3415,
+    "over_500m": 223,
+    "over_500m_within_60s": 169,
+    "fraction": 0.0653
+   },
+   "Zve_Sci_250604.txt": {
+    "pairs_within_120s": 2547,
+    "over_500m": 182,
+    "over_500m_within_60s": 130,
+    "fraction": 0.0715
+   },
+   "Zve_Sci_250605.txt": {
+    "pairs_within_120s": 269,
+    "over_500m": 165,
+    "over_500m_within_60s": 85,
+    "fraction": 0.6134
+   },
+   "Zve_Sci_250606.txt": {
+    "pairs_within_120s": 3079,
+    "over_500m": 70,
+    "over_500m_within_60s": 53,
+    "fraction": 0.0227
+   },
+   "Zve_Sci_250607.txt": {
+    "pairs_within_120s": 945,
+    "over_500m": 152,
+    "over_500m_within_60s": 106,
+    "fraction": 0.1608
+   },
+   "Zve_Sci_250608.txt": {
+    "pairs_within_120s": 1725,
+    "over_500m": 188,
+    "over_500m_within_60s": 145,
+    "fraction": 0.109
+   },
+   "Zve_Sci_250609.txt": {
+    "pairs_within_120s": 2691,
+    "over_500m": 134,
+    "over_500m_within_60s": 102,
+    "fraction": 0.0498
+   },
+   "Zve_Sci_250610.txt": {
+    "pairs_within_120s": 1607,
+    "over_500m": 193,
+    "over_500m_within_60s": 147,
+    "fraction": 0.1201
+   },
+   "Zve_Sci_250611.txt": {
+    "pairs_within_120s": 3255,
+    "over_500m": 57,
+    "over_500m_within_60s": 45,
+    "fraction": 0.0175
+   },
+   "Zve_Sci_250612.txt": {
+    "pairs_within_120s": 5033,
+    "over_500m": 162,
+    "over_500m_within_60s": 144,
+    "fraction": 0.0322
+   },
+   "Zve_Sci_250613.txt": {
+    "pairs_within_120s": 4863,
+    "over_500m": 189,
+    "over_500m_within_60s": 163,
+    "fraction": 0.0389
+   },
+   "Zve_Sci_250614.txt": {
+    "pairs_within_120s": 5565,
+    "over_500m": 24,
+    "over_500m_within_60s": 23,
+    "fraction": 0.0043
+   },
+   "Zve_Sci_250615.txt": {
+    "pairs_within_120s": 5758,
+    "over_500m": 61,
+    "over_500m_within_60s": 61,
+    "fraction": 0.0106
+   },
+   "Zve_Sci_250616.txt": {
+    "pairs_within_120s": 2501,
+    "over_500m": 124,
+    "over_500m_within_60s": 102,
+    "fraction": 0.0496
+   },
+   "Zve_Sci_250617.txt": {
+    "pairs_within_120s": 4366,
+    "over_500m": 90,
+    "over_500m_within_60s": 85,
+    "fraction": 0.0206
+   },
+   "Zve_Sci_250618.txt": {
+    "pairs_within_120s": 5248,
+    "over_500m": 68,
+    "over_500m_within_60s": 65,
+    "fraction": 0.013
+   },
+   "Zve_Sci_250619.txt": {
+    "pairs_within_120s": 5046,
+    "over_500m": 78,
+    "over_500m_within_60s": 71,
+    "fraction": 0.0155
+   },
+   "Zve_Sci_250620.txt": {
+    "pairs_within_120s": 4133,
+    "over_500m": 101,
+    "over_500m_within_60s": 86,
+    "fraction": 0.0244
+   },
+   "Zve_Sci_250621.txt": {
+    "pairs_within_120s": 3941,
+    "over_500m": 59,
+    "over_500m_within_60s": 43,
+    "fraction": 0.015
+   },
+   "Zve_Sci_250622.txt": {
+    "pairs_within_120s": 5191,
+    "over_500m": 88,
+    "over_500m_within_60s": 82,
+    "fraction": 0.017
+   },
+   "Zve_Sci_250623.txt": {
+    "pairs_within_120s": 3914,
+    "over_500m": 104,
+    "over_500m_within_60s": 79,
+    "fraction": 0.0266
+   },
+   "Zve_Sci_250624.txt": {
+    "pairs_within_120s": 3174,
+    "over_500m": 88,
+    "over_500m_within_60s": 70,
+    "fraction": 0.0277
+   },
+   "Zve_Sci_250625.txt": {
+    "pairs_within_120s": 4001,
+    "over_500m": 129,
+    "over_500m_within_60s": 112,
+    "fraction": 0.0322
+   },
+   "Zve_Sci_250626.txt": {
+    "pairs_within_120s": 4727,
+    "over_500m": 87,
+    "over_500m_within_60s": 82,
+    "fraction": 0.0184
+   },
+   "Zve_Sci_250627.txt": {
+    "pairs_within_120s": 4008,
+    "over_500m": 71,
+    "over_500m_within_60s": 53,
+    "fraction": 0.0177
+   },
+   "Zve_Sci_250628.txt": {
+    "pairs_within_120s": 1995,
+    "over_500m": 161,
+    "over_500m_within_60s": 123,
+    "fraction": 0.0807
+   },
+   "Zve_Sci_250629.txt": {
+    "pairs_within_120s": 5429,
+    "over_500m": 142,
+    "over_500m_within_60s": 136,
+    "fraction": 0.0262
+   },
+   "Zve_Sci_250630.txt": {
+    "pairs_within_120s": 5534,
+    "over_500m": 12,
+    "over_500m_within_60s": 10,
+    "fraction": 0.0022
+   }
+  },
+  "C_reference_physics": {
+   "files": [
+    "Zve_Sci_250501.txt",
+    "Zve_Sci_250502.txt",
+    "Zve_Sci_250503.txt",
+    "Zve_Sci_250504.txt",
+    "Zve_Sci_250505.txt",
+    "Zve_Sci_250506.txt",
+    "Zve_Sci_250507.txt",
+    "Zve_Sci_250508.txt",
+    "Zve_Sci_250509.txt",
+    "Zve_Sci_250510.txt",
+    "Zve_Sci_250511.txt",
+    "Zve_Sci_250512.txt",
+    "Zve_Sci_250514.txt",
+    "Zve_Sci_250515.txt",
+    "Zve_Sci_250516.txt",
+    "Zve_Sci_250517.txt",
+    "Zve_Sci_250518.txt",
+    "Zve_Sci_250519.txt",
+    "Zve_Sci_250520.txt",
+    "Zve_Sci_250521.txt",
+    "Zve_Sci_250522.txt",
+    "Zve_Sci_250523.txt",
+    "Zve_Sci_250524.txt",
+    "Zve_Sci_250525.txt",
+    "Zve_Sci_250526.txt",
+    "Zve_Sci_250527.txt",
+    "Zve_Sci_250528.txt",
+    "Zve_Sci_250529.txt",
+    "Zve_Sci_250530.txt",
+    "Zve_Sci_250531.txt",
+    "Zve_Sci_250601.txt",
+    "Zve_Sci_250602.txt",
+    "Zve_Sci_250603.txt",
+    "Zve_Sci_250604.txt",
+    "Zve_Sci_250605.txt",
+    "Zve_Sci_250606.txt",
+    "Zve_Sci_250607.txt",
+    "Zve_Sci_250608.txt",
+    "Zve_Sci_250609.txt",
+    "Zve_Sci_250610.txt",
+    "Zve_Sci_250611.txt",
+    "Zve_Sci_250612.txt",
+    "Zve_Sci_250613.txt",
+    "Zve_Sci_250614.txt",
+    "Zve_Sci_250615.txt",
+    "Zve_Sci_250616.txt",
+    "Zve_Sci_250617.txt",
+    "Zve_Sci_250618.txt",
+    "Zve_Sci_250619.txt",
+    "Zve_Sci_250620.txt",
+    "Zve_Sci_250621.txt",
+    "Zve_Sci_250622.txt",
+    "Zve_Sci_250623.txt",
+    "Zve_Sci_250624.txt",
+    "Zve_Sci_250625.txt",
+    "Zve_Sci_250626.txt",
+    "Zve_Sci_250627.txt",
+    "Zve_Sci_250628.txt",
+    "Zve_Sci_250629.txt",
+    "Zve_Sci_250630.txt"
+   ],
+   "transitions_over_500m_within_60s": 4491,
+   "transitions_over_500m_total": 5736,
+   "stable_pairs": 195212,
+   "rejected_fraction_on_transitions": 0.0,
+   "rejected_fraction_elsewhere": 0.0,
+   "rejection_note": "Q==0 (no layer) slots carry no height, so they can never be one end of a transition; both fractions are 0 by construction and the concentration test is not computable from this file format",
+   "median_dt_s": 15.0,
+   "verdict": "fail",
+   "why": "a physical cloud base cannot move 500 m in a minute; any such pair is a mis-read or a layer swap, and if rejected slots sit on them the series' invalid slots are structural rather than random"
+  }
+ }
+}
