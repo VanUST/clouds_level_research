@@ -1,0 +1,484 @@
+{
+ "mask": {
+  "c1_px": [
+   960.0,
+   960.0
+  ],
+  "c2_px": [
+   1014.1016575538259,
+   965.0338454630249
+  ],
+  "centre_gap_px": 54.335337950702645,
+  "r_mask_px": 300.0,
+  "r_core_px": 150.0,
+  "crop_px": 640
+ },
+ "window": [
+  "08:00:00",
+  "16:00:00"
+ ],
+ "cadence_s": 60.0,
+ "r_core_px": 150.0,
+ "days": {
+  "2025-05-15": {
+   "kornia_loftr": {
+    "pairs": 479,
+    "frames": 479,
+    "failures": 0,
+    "failure_examples": [],
+    "bytes": 10883775,
+    "matches": 577421,
+    "per_frame": 1205.5,
+    "max_radius_px": 300.0,
+    "expected_pairs": 481,
+    "partial": true,
+    "wall_s": 61.5
+   },
+   "window": [
+    "08:00:00",
+    "16:00:00"
+   ],
+   "cadence_s": 60.0
+  },
+  "2025-05-16": {
+   "kornia_loftr": {
+    "pairs": 481,
+    "frames": 481,
+    "failures": 0,
+    "failure_examples": [],
+    "bytes": 13540659,
+    "matches": 713817,
+    "per_frame": 1484.0,
+    "max_radius_px": 300.0,
+    "expected_pairs": 481,
+    "partial": false,
+    "wall_s": 63.1
+   },
+   "window": [
+    "08:00:00",
+    "16:00:00"
+   ],
+   "cadence_s": 60.0
+  },
+  "2025-05-17": {
+   "kornia_loftr": {
+    "pairs": 480,
+    "frames": 480,
+    "failures": 0,
+    "failure_examples": [],
+    "bytes": 6561654,
+    "matches": 343023,
+    "per_frame": 714.6,
+    "max_radius_px": 300.0,
+    "expected_pairs": 481,
+    "partial": true,
+    "wall_s": 58.1
+   },
+   "window": [
+    "08:00:00",
+    "16:00:00"
+   ],
+   "cadence_s": 60.0
+  },
+  "2025-05-18": {
+   "kornia_loftr": {
+    "pairs": 481,
+    "frames": 481,
+    "failures": 0,
+    "failure_examples": [],
+    "bytes": 7721557,
+    "matches": 399526,
+    "per_frame": 830.6,
+    "max_radius_px": 300.0,
+    "expected_pairs": 481,
+    "partial": false,
+    "wall_s": 58.8
+   },
+   "window": [
+    "08:00:00",
+    "16:00:00"
+   ],
+   "cadence_s": 60.0
+  },
+  "2025-05-19": {
+   "kornia_loftr": {
+    "pairs": 481,
+    "frames": 481,
+    "failures": 0,
+    "failure_examples": [],
+    "bytes": 6049069,
+    "matches": 310615,
+    "per_frame": 645.8,
+    "max_radius_px": 300.0,
+    "expected_pairs": 481,
+    "partial": false,
+    "wall_s": 58.2
+   },
+   "window": [
+    "08:00:00",
+    "16:00:00"
+   ],
+   "cadence_s": 60.0
+  },
+  "2025-05-20": {
+   "kornia_loftr": {
+    "pairs": 481,
+    "frames": 481,
+    "failures": 0,
+    "failure_examples": [],
+    "bytes": 12037180,
+    "matches": 633358,
+    "per_frame": 1316.8,
+    "max_radius_px": 300.0,
+    "expected_pairs": 481,
+    "partial": false,
+    "wall_s": 64.0
+   },
+   "window": [
+    "08:00:00",
+    "16:00:00"
+   ],
+   "cadence_s": 60.0
+  },
+  "2025-05-21": {
+   "kornia_loftr": {
+    "pairs": 481,
+    "frames": 481,
+    "failures": 0,
+    "failure_examples": [],
+    "bytes": 13953178,
+    "matches": 737377,
+    "per_frame": 1533.0,
+    "max_radius_px": 300.0,
+    "expected_pairs": 481,
+    "partial": false,
+    "wall_s": 64.7
+   },
+   "window": [
+    "08:00:00",
+    "16:00:00"
+   ],
+   "cadence_s": 60.0
+  },
+  "2025-05-22": {
+   "kornia_loftr": {
+    "pairs": 481,
+    "frames": 481,
+    "failures": 0,
+    "failure_examples": [],
+    "bytes": 204837,
+    "matches": 8997,
+    "per_frame": 18.7,
+    "max_radius_px": 299.96,
+    "expected_pairs": 481,
+    "partial": false,
+    "wall_s": 56.6
+   },
+   "window": [
+    "08:00:00",
+    "16:00:00"
+   ],
+   "cadence_s": 60.0
+  },
+  "2025-05-23": {
+   "kornia_loftr": {
+    "pairs": 481,
+    "frames": 481,
+    "failures": 0,
+    "failure_examples": [],
+    "bytes": 15483466,
+    "matches": 822148,
+    "per_frame": 1709.2,
+    "max_radius_px": 300.0,
+    "expected_pairs": 481,
+    "partial": false,
+    "wall_s": 65.6
+   },
+   "window": [
+    "08:00:00",
+    "16:00:00"
+   ],
+   "cadence_s": 60.0
+  },
+  "2025-05-24": {
+   "kornia_loftr": {
+    "pairs": 481,
+    "frames": 481,
+    "failures": 0,
+    "failure_examples": [],
+    "bytes": 12891387,
+    "matches": 686053,
+    "per_frame": 1426.3,
+    "max_radius_px": 300.0,
+    "expected_pairs": 481,
+    "partial": false,
+    "wall_s": 63.6
+   },
+   "window": [
+    "08:00:00",
+    "16:00:00"
+   ],
+   "cadence_s": 60.0
+  },
+  "2025-05-28": {
+   "kornia_loftr": {
+    "pairs": 481,
+    "frames": 481,
+    "failures": 0,
+    "failure_examples": [],
+    "bytes": 102925,
+    "matches": 3749,
+    "per_frame": 7.8,
+    "max_radius_px": 299.97,
+    "expected_pairs": 481,
+    "partial": false,
+    "wall_s": 55.5
+   },
+   "window": [
+    "08:00:00",
+    "16:00:00"
+   ],
+   "cadence_s": 60.0
+  },
+  "2025-05-29": {
+   "kornia_loftr": {
+    "pairs": 481,
+    "frames": 481,
+    "failures": 0,
+    "failure_examples": [],
+    "bytes": 7384925,
+    "matches": 386607,
+    "per_frame": 803.8,
+    "max_radius_px": 300.0,
+    "expected_pairs": 481,
+    "partial": false,
+    "wall_s": 60.0
+   },
+   "window": [
+    "08:00:00",
+    "16:00:00"
+   ],
+   "cadence_s": 60.0
+  },
+  "2025-05-30": {
+   "kornia_loftr": {
+    "pairs": 481,
+    "frames": 481,
+    "failures": 0,
+    "failure_examples": [],
+    "bytes": 6915555,
+    "matches": 361226,
+    "per_frame": 751.0,
+    "max_radius_px": 300.0,
+    "expected_pairs": 481,
+    "partial": false,
+    "wall_s": 58.3
+   },
+   "window": [
+    "08:00:00",
+    "16:00:00"
+   ],
+   "cadence_s": 60.0
+  },
+  "2025-05-31": {
+   "kornia_loftr": {
+    "pairs": 481,
+    "frames": 481,
+    "failures": 0,
+    "failure_examples": [],
+    "bytes": 11863559,
+    "matches": 627355,
+    "per_frame": 1304.3,
+    "max_radius_px": 300.0,
+    "expected_pairs": 481,
+    "partial": false,
+    "wall_s": 62.0
+   },
+   "window": [
+    "08:00:00",
+    "16:00:00"
+   ],
+   "cadence_s": 60.0
+  },
+  "2025-06-01": {
+   "kornia_loftr": {
+    "pairs": 481,
+    "frames": 481,
+    "failures": 0,
+    "failure_examples": [],
+    "bytes": 9995962,
+    "matches": 523891,
+    "per_frame": 1089.2,
+    "max_radius_px": 300.0,
+    "expected_pairs": 481,
+    "partial": false,
+    "wall_s": 61.0
+   },
+   "window": [
+    "08:00:00",
+    "16:00:00"
+   ],
+   "cadence_s": 60.0
+  },
+  "2025-06-02": {
+   "kornia_loftr": {
+    "pairs": 481,
+    "frames": 481,
+    "failures": 0,
+    "failure_examples": [],
+    "bytes": 1512701,
+    "matches": 76554,
+    "per_frame": 159.2,
+    "max_radius_px": 300.0,
+    "expected_pairs": 481,
+    "partial": false,
+    "wall_s": 55.6
+   },
+   "window": [
+    "08:00:00",
+    "16:00:00"
+   ],
+   "cadence_s": 60.0
+  },
+  "2025-06-03": {
+   "kornia_loftr": {
+    "pairs": 481,
+    "frames": 481,
+    "failures": 0,
+    "failure_examples": [],
+    "bytes": 4049966,
+    "matches": 207561,
+    "per_frame": 431.5,
+    "max_radius_px": 300.0,
+    "expected_pairs": 481,
+    "partial": false,
+    "wall_s": 56.4
+   },
+   "window": [
+    "08:00:00",
+    "16:00:00"
+   ],
+   "cadence_s": 60.0
+  },
+  "2025-06-04": {
+   "kornia_loftr": {
+    "pairs": 481,
+    "frames": 481,
+    "failures": 0,
+    "failure_examples": [],
+    "bytes": 9719409,
+    "matches": 510985,
+    "per_frame": 1062.3,
+    "max_radius_px": 300.0,
+    "expected_pairs": 481,
+    "partial": false,
+    "wall_s": 61.2
+   },
+   "window": [
+    "08:00:00",
+    "16:00:00"
+   ],
+   "cadence_s": 60.0
+  },
+  "2025-06-05": {
+   "kornia_loftr": {
+    "pairs": 481,
+    "frames": 481,
+    "failures": 0,
+    "failure_examples": [],
+    "bytes": 1037825,
+    "matches": 52239,
+    "per_frame": 108.6,
+    "max_radius_px": 300.0,
+    "expected_pairs": 481,
+    "partial": false,
+    "wall_s": 56.9
+   },
+   "window": [
+    "08:00:00",
+    "16:00:00"
+   ],
+   "cadence_s": 60.0
+  },
+  "2025-06-06": {
+   "kornia_loftr": {
+    "pairs": 481,
+    "frames": 481,
+    "failures": 0,
+    "failure_examples": [],
+    "bytes": 6703559,
+    "matches": 346060,
+    "per_frame": 719.5,
+    "max_radius_px": 300.0,
+    "expected_pairs": 481,
+    "partial": false,
+    "wall_s": 58.6
+   },
+   "window": [
+    "08:00:00",
+    "16:00:00"
+   ],
+   "cadence_s": 60.0
+  },
+  "2025-06-07": {
+   "kornia_loftr": {
+    "pairs": 481,
+    "frames": 481,
+    "failures": 0,
+    "failure_examples": [],
+    "bytes": 3821480,
+    "matches": 196843,
+    "per_frame": 409.2,
+    "max_radius_px": 300.0,
+    "expected_pairs": 481,
+    "partial": false,
+    "wall_s": 58.0
+   },
+   "window": [
+    "08:00:00",
+    "16:00:00"
+   ],
+   "cadence_s": 60.0
+  },
+  "2025-06-08": {
+   "kornia_loftr": {
+    "pairs": 481,
+    "frames": 481,
+    "failures": 0,
+    "failure_examples": [],
+    "bytes": 7637951,
+    "matches": 398038,
+    "per_frame": 827.5,
+    "max_radius_px": 300.0,
+    "expected_pairs": 481,
+    "partial": false,
+    "wall_s": 60.6
+   },
+   "window": [
+    "08:00:00",
+    "16:00:00"
+   ],
+   "cadence_s": 60.0
+  },
+  "2025-06-09": {
+   "kornia_loftr": {
+    "pairs": 481,
+    "frames": 481,
+    "failures": 0,
+    "failure_examples": [],
+    "bytes": 6914996,
+    "matches": 359602,
+    "per_frame": 747.6,
+    "max_radius_px": 300.0,
+    "expected_pairs": 481,
+    "partial": false,
+    "wall_s": 60.5
+   },
+   "window": [
+    "08:00:00",
+    "16:00:00"
+   ],
+   "cadence_s": 60.0
+  }
+ }
+}
