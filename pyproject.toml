@@ -27,7 +27,7 @@ dependencies = [
 # entry points under tools/ so the pipeline can be invoked without a checkout-
 # relative sys.path hack.
 [tool.poetry]
-packages = [{ include = "clouds", from = "src" }]
+packages = [{ include = "clouds", from = "archive/v1/src" }]
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]

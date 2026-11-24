@@ -28,7 +28,7 @@ from datetime import datetime, timedelta
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.dirname(os.path.dirname(HERE))
+REPO = os.path.join(os.path.dirname(os.path.dirname(HERE)), "archive", "v1")
 SCRATCH = "/tmp/multiday"
 OUT_JSON = os.path.join(HERE, "multiday_invariance.json")
 PYENV = "/home/iustimov/miniconda3/envs/clouds/bin/python"

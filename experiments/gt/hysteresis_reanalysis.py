@@ -21,7 +21,7 @@ from datetime import datetime, timedelta
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.dirname(os.path.dirname(HERE))
+REPO = os.path.join(os.path.dirname(os.path.dirname(HERE)), "archive", "v1")
 OUT_JSON = os.path.join(HERE, "hysteresis_reanalysis.json")
 LOG = "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250523.txt"
 CEILO_DIR = "/home/iustimov/clouds_data/Звенигород/scilometer"

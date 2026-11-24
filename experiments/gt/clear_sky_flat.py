@@ -22,7 +22,7 @@ import sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.dirname(os.path.dirname(HERE))
+REPO = os.path.join(os.path.dirname(os.path.dirname(HERE)), "archive", "v1")
 OUT_JSON = os.path.join(HERE, "clear_sky_flat.json")
 MULTIDAY = "/tmp/multiday/dumps"
 W4_0522 = os.path.join(REPO, "experiments", "w4", "matches_roma_20250522.npz")

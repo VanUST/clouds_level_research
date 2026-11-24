@@ -26,7 +26,7 @@ from collections import Counter
 from datetime import datetime, timedelta
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.dirname(os.path.dirname(HERE))
+REPO = os.path.join(os.path.dirname(os.path.dirname(HERE)), "archive", "v1")
 DATA_DIR = "/home/iustimov/clouds_data/Звенигород/scilometer"
 OUT_JSON = os.path.join(HERE, "ceilometer-audit.json")
 W32_JSON = os.path.join(REPO, "experiments", "w32", "w32_decomposition.json")

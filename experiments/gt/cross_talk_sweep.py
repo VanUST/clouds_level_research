@@ -29,7 +29,7 @@ import cv2
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.dirname(os.path.dirname(HERE))
+REPO = os.path.join(os.path.dirname(os.path.dirname(HERE)), "archive", "v1")
 OUT_JSON = os.path.join(HERE, "cross_talk_sweep.json")
 sys.path.insert(0, os.path.join(REPO, "experiments", "w7"))
 sys.path.insert(0, HERE)

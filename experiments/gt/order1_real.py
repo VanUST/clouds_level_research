@@ -20,7 +20,7 @@ import sys
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.dirname(os.path.dirname(HERE))
+REPO = os.path.join(os.path.dirname(os.path.dirname(HERE)), "archive", "v1")
 OUT_JSON = os.path.join(HERE, "order1_real.json")
 DUMP_DIR = "/tmp/multiday/dumps"
 SYNTH = os.path.join(HERE, "cross_talk_sweep.json")

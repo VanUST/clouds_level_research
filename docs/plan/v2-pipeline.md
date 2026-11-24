@@ -1,6 +1,6 @@
 # Новый конвейер с нуля: проект
 
-**Зачем.** Старый конвейер (`src/clouds/`) довёл до числа один дефект (инверсия уровня) и
+**Зачем.** Старый конвейер (`archive/v1/src/clouds/`) довёл до числа один дефект (инверсия уровня) и
 четыре структурных допущения, которые этот дефект поддерживают. Править их по одному дороже,
 чем собрать заново: данные, геометрия, разложение на слои, временной ряд, эталон и метрики —
 это отдельные решения, и каждое в старой цепочке было принято неявно.
@@ -9,22 +9,22 @@
 
 ## 0. Архив и переиспользование
 
-**Сначала архив, потом код.** Старый конвейер замораживается: `src/clouds/` больше не получает
+**Сначала архив, потом код.** Старый конвейер замораживается: `archive/v1/src/clouds/` больше не получает
 функциональных изменений, только исправления, без которых перестают воспроизводиться
 опубликованные числа. Точка заморозки фиксируется git-тегом `v1-frozen-2026-11-24` и файлом
-`src/clouds/ARCHIVED.md` с хешем коммита. Правило: если правка `src/clouds` меняет хоть одно
-число в `docs/results/README.md`, это уже не исправление, а новая версия — ей место в `cbh`.
+`archive/v1/ARCHIVED.md` с хешем коммита. Правило: если правка `archive/v1/src/clouds` меняет хоть одно
+число в `archive/v1/docs/results/README.md`, это уже не исправление, а новая версия — ей место в `cbh`.
 
 **Что переиспользуем** (проверено, эти точки входа работают и не несут допущений, от которых
 мы уходим):
 
 | что | где | зачем |
 |---|---|---|
-| поиск и спаривание кадров | `src/clouds/sources/images.py:51` `find_pairs_in_window` | пары по ближайшей метке, допуск ±2 s |
-| распаковка архивов | `src/clouds/sources/archive.py:345` `materialize`, `:394` `discover_archives` | 7z по дням, окно UTC |
-| матчер | `src/clouds/matching/matchers.py:1001` `create_matcher` | RoMa и kornia LoFTR как есть |
-| разбор DOL-2 | `src/clouds/sources/ceilometer.py:73` `parse_ceilometer_log` | оба диалекта файлов |
-| конфиг | `src/clouds/config/load.py:73` `load_config` | чтение YAML |
+| поиск и спаривание кадров | `archive/v1/src/clouds/sources/images.py:51` `find_pairs_in_window` | пары по ближайшей метке, допуск ±2 s |
+| распаковка архивов | `archive/v1/src/clouds/sources/archive.py:345` `materialize`, `:394` `discover_archives` | 7z по дням, окно UTC |
+| матчер | `archive/v1/src/clouds/matching/matchers.py:1001` `create_matcher` | RoMa и kornia LoFTR как есть |
+| разбор DOL-2 | `archive/v1/src/clouds/sources/ceilometer.py:73` `parse_ceilometer_log` | оба диалекта файлов |
+| конфиг | `archive/v1/src/clouds/config/load.py:73` `load_config` | чтение YAML |
 
 **Что не переиспользуем** — это ровно те решения, от которых уходим:
 `clouds.pipeline` (выбор числа из распределения), `clouds.clustering` (кластеризация в
