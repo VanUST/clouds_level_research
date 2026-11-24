@@ -1,0 +1,48 @@
+{
+ "declared": {
+  "baseline_m": 45.0
+ },
+ "days": {
+  "2025-05-15": {
+   "shift_px_s": [
+    -1.605,
+    0.19
+   ],
+   "speed_px_s": 1.616,
+   "motion_deg": 173.2,
+   "baseline_deg": 180.0,
+   "angle_between_deg": 6.8,
+   "cos_angle": 0.993,
+   "baseline_effective_m": 44.7,
+   "baseline_implied_by_height_m": 26.0,
+   "dr_dtheta_px_per_rad": 653.8,
+   "omega_local_rad_s": 0.002472,
+   "lag_s": 4.0685721330893205,
+   "H_geometry_m": 4444.0,
+   "H_naive_m": 4446.0,
+   "h_ref_median_m": 2570.0,
+   "ratio_geometry": 1.73
+  },
+  "2025-05-31": {
+   "shift_px_s": [
+    -1.312,
+    -0.036
+   ],
+   "speed_px_s": 1.313,
+   "motion_deg": 181.6,
+   "baseline_deg": 180.0,
+   "angle_between_deg": 1.6,
+   "cos_angle": 1.0,
+   "baseline_effective_m": 45.0,
+   "baseline_implied_by_height_m": 22.8,
+   "dr_dtheta_px_per_rad": 653.8,
+   "omega_local_rad_s": 0.002008,
+   "lag_s": 4.24173260597565,
+   "H_geometry_m": 5281.0,
+   "H_naive_m": 5257.0,
+   "h_ref_median_m": 2660.0,
+   "ratio_geometry": 1.99
+  }
+ },
+ "baseline_direction_camera2_deg": 180.0
+}
