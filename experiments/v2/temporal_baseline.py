@@ -142,7 +142,7 @@ def main() -> int:
             href = float(np.median(hh)) if hh else None
         except FileNotFoundError:
             href = None
-        report["days"][day] = {"pairs": n, "seconds": round(time.time() - t0, 1),
+        report["days"][day] = {"pairs": n,
                                "shift_px_per_s": None if speed_px_s is None else round(speed_px_s, 3),
                                "omega_rad_per_s": None if omega is None else round(omega, 6),
                                "best_lag_frames": best, "best_lag_s": dt_s,

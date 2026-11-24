@@ -9,7 +9,6 @@
  "days": {
   "2025-05-15": {
    "pairs": 360,
-   "seconds": 110.5,
    "shift_px_per_s": 1.627,
    "omega_rad_per_s": 0.002488,
    "best_lag_frames": 0.40685721330893204,
@@ -22,7 +21,6 @@
   },
   "2025-05-31": {
    "pairs": 360,
-   "seconds": 112.0,
    "shift_px_per_s": 1.32,
    "omega_rad_per_s": 0.002018,
    "best_lag_frames": 0.424173260597565,
