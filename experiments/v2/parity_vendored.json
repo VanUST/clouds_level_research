@@ -1,0 +1,44 @@
+{
+ "all_identical": true,
+ "fixtures": [
+  {
+   "fixture": "reference_day_ceilometer",
+   "identical": true,
+   "log": "/home/iustimov/clouds_data/\u0417\u0432\u0435\u043d\u0438\u0433\u043e\u0440\u043e\u0434/scilometer/Zve_Sci_250523.txt",
+   "new_sha256": "2732fe7c8b049d2821911fc740a176929f6d2cc496f6230f8feb300140cb2648",
+   "old_sha256": "2732fe7c8b049d2821911fc740a176929f6d2cc496f6230f8feb300140cb2648",
+   "samples": 2341
+  },
+  {
+   "fixture": "frame_window",
+   "identical": true,
+   "new_sha256": "ae905f0f2d15b9096c1c973cf3ae436831ebaae205bac22e1f608a3220e354b8",
+   "old_sha256": "ae905f0f2d15b9096c1c973cf3ae436831ebaae205bac22e1f608a3220e354b8",
+   "pairs": 60
+  },
+  {
+   "days": 23,
+   "fixture": "archive_root",
+   "identical": true,
+   "new_sha256": "fcea5b1407bb5ab9a3341959632cc09c599a0481e30273bb38d07268dad0dd48",
+   "old_sha256": "fcea5b1407bb5ab9a3341959632cc09c599a0481e30273bb38d07268dad0dd48"
+  },
+  {
+   "cbh_deterministic": true,
+   "cbh_rerun_sha256": "ec974b269c65fedf8365000894b22be85c38891b1ae797a47d86787983a4b88c",
+   "fixture": "frame_pair_loftr",
+   "identical": true,
+   "matches": 13,
+   "new_sha256": "ec974b269c65fedf8365000894b22be85c38891b1ae797a47d86787983a4b88c",
+   "old_sha256": "ec974b269c65fedf8365000894b22be85c38891b1ae797a47d86787983a4b88c"
+  },
+  {
+   "fixture": "config_load",
+   "identical": true,
+   "new_sha256": "c5d05f19f971aca2497dadfff65fe8cfeee11033e0b165da7be526976743ca1d",
+   "old_sha256": "c5d05f19f971aca2497dadfff65fe8cfeee11033e0b165da7be526976743ca1d"
+  }
+ ],
+ "matcher_device": "cpu",
+ "note": "arrays compared as float32 bytes; a GPU run is not byte-stable, so the matcher fixture is taken on CPU and cbh is re-run to show the comparison could have failed."
+}
