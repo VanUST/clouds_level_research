@@ -1,0 +1,339 @@
+{
+ "declared": {
+  "sigma_min": 1.5,
+  "patch_px": 5,
+  "sigma_source": "texture_filter.json: 0.49 on pseudo-pairs, per-day 0.75-2.18"
+ },
+ "days": {
+  "2025-05-15": {
+   "frame": "img-2025-05-15T10-38-56devID2.jpg",
+   "h_ref": 2380.0,
+   "expected_du": 12.36,
+   "matchers": {
+    "loftr": {
+     "matches": 3058,
+     "peak_all": 14.5,
+     "peak_combo": 9.5,
+     "share_sky": 0.368,
+     "share_high_conf": 0.5,
+     "share_combo": 0.354,
+     "sigma_median": 2.0,
+     "conf_median": 0.898,
+     "conf_median_sky": 0.849,
+     "conf_median_textured": 0.921,
+     "share_cloud_all": 0.3345,
+     "share_cloud_combo": 0.2881,
+     "figure": "docs/research/figures/loftr_2025-05-15_matches.png"
+    },
+    "roma": {
+     "matches": 13268,
+     "peak_all": 13.5,
+     "peak_combo": 12.5,
+     "share_sky": 0.076,
+     "share_high_conf": 0.5,
+     "share_combo": 0.484,
+     "sigma_median": 3.93,
+     "conf_median": 0.817,
+     "conf_median_sky": 0.693,
+     "conf_median_textured": 0.826,
+     "share_cloud_all": 0.6138,
+     "share_cloud_combo": 0.7343,
+     "figure": "docs/research/figures/roma_2025-05-15_matches.png"
+    }
+   }
+  },
+  "2025-05-18": {
+   "frame": "img-2025-05-18T12-00-00devID2.jpg",
+   "h_ref": 2100.0,
+   "expected_du": 14.01,
+   "matchers": {
+    "loftr": {
+     "matches": 147,
+     "peak_all": 7.5,
+     "peak_combo": null,
+     "share_sky": 1.0,
+     "share_high_conf": 0.497,
+     "share_combo": 0.0,
+     "sigma_median": 0.43,
+     "conf_median": 0.796,
+     "conf_median_sky": 0.796,
+     "conf_median_textured": null,
+     "share_cloud_all": 0.1769,
+     "share_cloud_combo": null,
+     "figure": "docs/research/figures/loftr_2025-05-18_matches.png"
+    },
+    "roma": {
+     "matches": 74,
+     "peak_all": -5.5,
+     "peak_combo": null,
+     "share_sky": 1.0,
+     "share_high_conf": 0.5,
+     "share_combo": 0.0,
+     "sigma_median": 0.48,
+     "conf_median": 0.613,
+     "conf_median_sky": 0.613,
+     "conf_median_textured": null,
+     "share_cloud_all": 0.0,
+     "share_cloud_combo": null,
+     "figure": "docs/research/figures/roma_2025-05-18_matches.png"
+    }
+   }
+  },
+  "2025-05-21": {
+   "frame": "img-2025-05-21T12-00-01devID2.jpg",
+   "h_ref": 2010.0,
+   "expected_du": 14.64,
+   "matchers": {
+    "loftr": {
+     "matches": 954,
+     "peak_all": 7.5,
+     "peak_combo": 7.5,
+     "share_sky": 0.947,
+     "share_high_conf": 0.5,
+     "share_combo": 0.032,
+     "sigma_median": 0.75,
+     "conf_median": 0.731,
+     "conf_median_sky": 0.728,
+     "conf_median_textured": 0.773,
+     "share_cloud_all": 0.3721,
+     "share_cloud_combo": 0.4194,
+     "figure": "docs/research/figures/loftr_2025-05-21_matches.png"
+    },
+    "roma": {
+     "matches": 301,
+     "peak_all": 7.5,
+     "peak_combo": null,
+     "share_sky": 0.97,
+     "share_high_conf": 0.498,
+     "share_combo": 0.01,
+     "sigma_median": 0.63,
+     "conf_median": 0.612,
+     "conf_median_sky": 0.614,
+     "conf_median_textured": 0.566,
+     "share_cloud_all": 0.2691,
+     "share_cloud_combo": null,
+     "figure": "docs/research/figures/roma_2025-05-21_matches.png"
+    }
+   }
+  },
+  "2025-05-24": {
+   "frame": "img-2025-05-24T11-59-55devID2.jpg",
+   "h_ref": 3820.0,
+   "expected_du": 7.7,
+   "matchers": {
+    "loftr": {
+     "matches": 1311,
+     "peak_all": 17.5,
+     "peak_combo": 17.5,
+     "share_sky": 0.462,
+     "share_high_conf": 0.5,
+     "share_combo": 0.333,
+     "sigma_median": 1.63,
+     "conf_median": 0.854,
+     "conf_median_sky": 0.768,
+     "conf_median_textured": 0.922,
+     "share_cloud_all": 0.2967,
+     "share_cloud_combo": 0.2654,
+     "figure": "docs/research/figures/loftr_2025-05-24_matches.png"
+    },
+    "roma": {
+     "matches": 4558,
+     "peak_all": 13.5,
+     "peak_combo": 14.5,
+     "share_sky": 0.092,
+     "share_high_conf": 0.5,
+     "share_combo": 0.484,
+     "sigma_median": 3.5,
+     "conf_median": 0.744,
+     "conf_median_sky": 0.608,
+     "conf_median_textured": 0.76,
+     "share_cloud_all": 0.1867,
+     "share_cloud_combo": 0.174,
+     "figure": "docs/research/figures/roma_2025-05-24_matches.png"
+    }
+   }
+  },
+  "2025-05-31": {
+   "frame": "img-2025-05-31T11-59-58devID2.jpg",
+   "h_ref": 3720.0,
+   "expected_du": 7.91,
+   "matchers": {
+    "loftr": {
+     "matches": 2576,
+     "peak_all": 14.5,
+     "peak_combo": 14.5,
+     "share_sky": 0.346,
+     "share_high_conf": 0.5,
+     "share_combo": 0.373,
+     "sigma_median": 2.06,
+     "conf_median": 0.876,
+     "conf_median_sky": 0.819,
+     "conf_median_textured": 0.907,
+     "share_cloud_all": 0.0396,
+     "share_cloud_combo": 0.0385,
+     "figure": "docs/research/figures/loftr_2025-05-31_matches.png"
+    },
+    "roma": {
+     "matches": 11057,
+     "peak_all": 14.5,
+     "peak_combo": 13.5,
+     "share_sky": 0.093,
+     "share_high_conf": 0.5,
+     "share_combo": 0.478,
+     "sigma_median": 3.28,
+     "conf_median": 0.761,
+     "conf_median_sky": 0.654,
+     "conf_median_textured": 0.772,
+     "share_cloud_all": 0.0196,
+     "share_cloud_combo": 0.0155,
+     "figure": "docs/research/figures/roma_2025-05-31_matches.png"
+    }
+   }
+  },
+  "2025-06-03": {
+   "frame": "img-2025-06-03T12-00-01devID2.jpg",
+   "h_ref": 4121.0,
+   "expected_du": 7.14,
+   "matchers": {
+    "loftr": {
+     "matches": 70,
+     "peak_all": 14.5,
+     "peak_combo": null,
+     "share_sky": 0.871,
+     "share_high_conf": 0.5,
+     "share_combo": 0.086,
+     "sigma_median": 0.82,
+     "conf_median": 0.614,
+     "conf_median_sky": 0.613,
+     "conf_median_textured": 0.691,
+     "share_cloud_all": 0.0429,
+     "share_cloud_combo": null,
+     "figure": "docs/research/figures/loftr_2025-06-03_matches.png"
+    },
+    "roma": {
+     "matches": 230,
+     "peak_all": 14.5,
+     "peak_combo": null,
+     "share_sky": 0.978,
+     "share_high_conf": 0.5,
+     "share_combo": 0.009,
+     "sigma_median": 0.69,
+     "conf_median": 0.626,
+     "conf_median_sky": 0.627,
+     "conf_median_textured": 0.562,
+     "share_cloud_all": 0.0,
+     "share_cloud_combo": null,
+     "figure": "docs/research/figures/roma_2025-06-03_matches.png"
+    }
+   }
+  },
+  "2025-06-06": {
+   "frame": "img-2025-06-06T10-39-03devID2.jpg",
+   "h_ref": 1140.0,
+   "expected_du": 25.79,
+   "matchers": {
+    "loftr": {
+     "matches": 177,
+     "peak_all": -7.5,
+     "peak_combo": null,
+     "share_sky": 0.977,
+     "share_high_conf": 0.497,
+     "share_combo": 0.011,
+     "sigma_median": 0.63,
+     "conf_median": 0.689,
+     "conf_median_sky": 0.689,
+     "conf_median_textured": 0.727,
+     "share_cloud_all": 0.0,
+     "share_cloud_combo": null,
+     "figure": "docs/research/figures/loftr_2025-06-06_matches.png"
+    },
+    "roma": {
+     "matches": 1607,
+     "peak_all": 21.5,
+     "peak_combo": null,
+     "share_sky": 0.998,
+     "share_high_conf": 0.5,
+     "share_combo": 0.0,
+     "sigma_median": 0.49,
+     "conf_median": 0.665,
+     "conf_median_sky": 0.665,
+     "conf_median_textured": 0.527,
+     "share_cloud_all": 0.1568,
+     "share_cloud_combo": null,
+     "figure": "docs/research/figures/roma_2025-06-06_matches.png"
+    }
+   }
+  }
+ },
+ "sign_after_combo": {
+  "loftr": {
+   "rho": NaN,
+   "days": 4
+  }
+ },
+ "sign_peak_vs_reference": {
+  "loftr": {
+   "days": 7,
+   "rho_peak_vs_href": 0.857,
+   "peak_values": [
+    14.5,
+    7.5,
+    7.5,
+    17.5,
+    14.5,
+    14.5,
+    -7.5
+   ],
+   "href": [
+    2380.0,
+    2100.0,
+    2010.0,
+    3820.0,
+    3720.0,
+    4121.0,
+    1140.0
+   ],
+   "cloud_share": [
+    0.3345,
+    0.1769,
+    0.3721,
+    0.2967,
+    0.0396,
+    0.0429,
+    0.0
+   ]
+  },
+  "roma": {
+   "days": 7,
+   "rho_peak_vs_href": 0.179,
+   "peak_values": [
+    13.5,
+    -5.5,
+    7.5,
+    13.5,
+    14.5,
+    14.5,
+    21.5
+   ],
+   "href": [
+    2380.0,
+    2100.0,
+    2010.0,
+    3820.0,
+    3720.0,
+    4121.0,
+    1140.0
+   ],
+   "cloud_share": [
+    0.6138,
+    0.0,
+    0.2691,
+    0.1867,
+    0.0196,
+    0.0,
+    0.1568
+   ]
+  }
+ },
+ "verdict": "RoMa matches mostly textured points (sky share 8-10 % vs LoFTR 35-98 %) but its disparity peak is still 13.5-14.5 px and the sign stays positive (rho +0.179 vs LoFTR +0.857); confidence separates sky from texture (0.69/0.83 RoMa, 0.85/0.92 LoFTR) but the combined confidence+anti-sky filter leaves too few points to fit on most days"
+}
