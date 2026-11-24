@@ -1,0 +1,186 @@
+{
+ "declared": {
+  "bin_px": 1.0,
+  "background_px": 3.0,
+  "min_matches": 30,
+  "min_prominence": 0.1,
+  "min_width_px": 1.5
+ },
+ "days": {
+  "2025-05-15": {
+   "frames": 479,
+   "with_mode": 332,
+   "without_mode": 147,
+   "H_mode_median_m": 1815.0,
+   "mode_du_median_px": 14.5
+  },
+  "2025-05-16": {
+   "frames": 481,
+   "with_mode": 402,
+   "without_mode": 79,
+   "H_mode_median_m": 2903.0,
+   "mode_du_median_px": 9.5
+  },
+  "2025-05-17": {
+   "frames": 480,
+   "with_mode": 278,
+   "without_mode": 202,
+   "H_mode_median_m": 1924.0,
+   "mode_du_median_px": 14.5
+  },
+  "2025-05-18": {
+   "frames": 481,
+   "with_mode": 315,
+   "without_mode": 166,
+   "H_mode_median_m": 3206.0,
+   "mode_du_median_px": 8.5
+  },
+  "2025-05-19": {
+   "frames": 481,
+   "with_mode": 148,
+   "without_mode": 333,
+   "H_mode_median_m": 3338.0,
+   "mode_du_median_px": 7.5
+  },
+  "2025-05-20": {
+   "frames": 481,
+   "with_mode": 422,
+   "without_mode": 59,
+   "H_mode_median_m": 3038.0,
+   "mode_du_median_px": 8.5
+  },
+  "2025-05-21": {
+   "frames": 481,
+   "with_mode": 410,
+   "without_mode": 71,
+   "H_mode_median_m": 3064.0,
+   "mode_du_median_px": 8.5
+  },
+  "2025-05-22": {
+   "frames": 481,
+   "with_mode": 14,
+   "without_mode": 467,
+   "H_mode_median_m": 1738.0,
+   "mode_du_median_px": 14.5
+  },
+  "2025-05-23": {
+   "frames": 481,
+   "with_mode": 444,
+   "without_mode": 37,
+   "H_mode_median_m": 1705.0,
+   "mode_du_median_px": 15.5
+  },
+  "2025-05-24": {
+   "frames": 481,
+   "with_mode": 390,
+   "without_mode": 91,
+   "H_mode_median_m": 1758.0,
+   "mode_du_median_px": 14.5
+  },
+  "2025-05-28": {
+   "frames": 481,
+   "with_mode": 0,
+   "without_mode": 481,
+   "H_mode_median_m": null,
+   "mode_du_median_px": null
+  },
+  "2025-05-29": {
+   "frames": 481,
+   "with_mode": 371,
+   "without_mode": 110,
+   "H_mode_median_m": 1657.0,
+   "mode_du_median_px": 15.5
+  },
+  "2025-05-30": {
+   "frames": 481,
+   "with_mode": 328,
+   "without_mode": 153,
+   "H_mode_median_m": 2979.0,
+   "mode_du_median_px": 8.5
+  },
+  "2025-05-31": {
+   "frames": 481,
+   "with_mode": 372,
+   "without_mode": 109,
+   "H_mode_median_m": 1772.0,
+   "mode_du_median_px": 14.5
+  },
+  "2025-06-01": {
+   "frames": 481,
+   "with_mode": 346,
+   "without_mode": 135,
+   "H_mode_median_m": 3103.0,
+   "mode_du_median_px": 8.5
+  },
+  "2025-06-02": {
+   "frames": 481,
+   "with_mode": 93,
+   "without_mode": 388,
+   "H_mode_median_m": 1536.0,
+   "mode_du_median_px": 16.5
+  },
+  "2025-06-03": {
+   "frames": 481,
+   "with_mode": 193,
+   "without_mode": 288,
+   "H_mode_median_m": 3078.0,
+   "mode_du_median_px": 8.5
+  },
+  "2025-06-04": {
+   "frames": 481,
+   "with_mode": 348,
+   "without_mode": 133,
+   "H_mode_median_m": 2927.0,
+   "mode_du_median_px": 9.5
+  },
+  "2025-06-05": {
+   "frames": 481,
+   "with_mode": 86,
+   "without_mode": 395,
+   "H_mode_median_m": 1511.0,
+   "mode_du_median_px": 16.5
+  },
+  "2025-06-06": {
+   "frames": 481,
+   "with_mode": 161,
+   "without_mode": 320,
+   "H_mode_median_m": 2938.0,
+   "mode_du_median_px": 8.5
+  },
+  "2025-06-07": {
+   "frames": 481,
+   "with_mode": 194,
+   "without_mode": 287,
+   "H_mode_median_m": 1669.0,
+   "mode_du_median_px": 15.5
+  },
+  "2025-06-08": {
+   "frames": 481,
+   "with_mode": 318,
+   "without_mode": 163,
+   "H_mode_median_m": 1693.0,
+   "mode_du_median_px": 15.5
+  },
+  "2025-06-09": {
+   "frames": 481,
+   "with_mode": 181,
+   "without_mode": 300,
+   "H_mode_median_m": 3246.0,
+   "mode_du_median_px": 7.5
+  }
+ },
+ "frames_with_mode": 6146,
+ "frames_without_mode": 4914,
+ "comparison": {
+  "frames": 6146,
+  "rho_H_mode_vs_ref": -0.459,
+  "bias_median_m": -334.4,
+  "bias_iqr_m": 2773.9,
+  "fraction_within_25pct": 0.207,
+  "median_H_mode_m": 2575.0,
+  "median_h_ref_m": 2622.0,
+  "rho_day_medians": -0.863,
+  "days": 22
+ },
+ "verdict": "blind mode selection does not remove the inversion"
+}
