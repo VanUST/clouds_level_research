@@ -1,0 +1,109 @@
+{
+ "declared": {
+  "texture_min_local_sigma": 1.5,
+  "patch_px": 5,
+  "source": "match_inspection.json: 0.49 on pseudo-pairs, 3.15 at random points",
+  "rule": "three times the pseudo-pair value, below the random-point value"
+ },
+ "days": {
+  "2025-05-15": {
+   "frames": 87,
+   "sigma_pseudo_median": 2.18,
+   "sigma_all_median": 1.93,
+   "share_kept_median": 0.5437,
+   "peak_all_median": 9.5,
+   "peak_filtered_median": 9.5,
+   "H_filtered_median": 2383.0,
+   "share_cloud_all_median": 0.2326,
+   "share_cloud_filtered_median": 0.2475
+  },
+  "2025-05-18": {
+   "frames": 120,
+   "sigma_pseudo_median": 0.91,
+   "sigma_all_median": 0.9,
+   "share_kept_median": 0.1177,
+   "peak_all_median": 8.5,
+   "peak_filtered_median": 8.5,
+   "H_filtered_median": 2846.0,
+   "share_cloud_all_median": 0.1713,
+   "share_cloud_filtered_median": 0.1609
+  },
+  "2025-05-21": {
+   "frames": 99,
+   "sigma_pseudo_median": 1.55,
+   "sigma_all_median": 1.66,
+   "share_kept_median": 0.5094,
+   "peak_all_median": 6.5,
+   "peak_filtered_median": 7.5,
+   "H_filtered_median": 5224.0,
+   "share_cloud_all_median": 0.0105,
+   "share_cloud_filtered_median": 0.0018
+  },
+  "2025-05-24": {
+   "frames": 117,
+   "sigma_pseudo_median": 1.6,
+   "sigma_all_median": 1.46,
+   "share_kept_median": 0.4991,
+   "peak_all_median": 9.5,
+   "peak_filtered_median": 9.5,
+   "H_filtered_median": 2176.0,
+   "share_cloud_all_median": 0.1786,
+   "share_cloud_filtered_median": 0.179
+  },
+  "2025-05-28": {
+   "frames": 0,
+   "sigma_pseudo_median": null,
+   "sigma_all_median": null,
+   "share_kept_median": null,
+   "peak_all_median": null,
+   "peak_filtered_median": null,
+   "H_filtered_median": null,
+   "share_cloud_all_median": null,
+   "share_cloud_filtered_median": null
+  },
+  "2025-05-31": {
+   "frames": 105,
+   "sigma_pseudo_median": 1.6,
+   "sigma_all_median": 1.49,
+   "share_kept_median": 0.5184,
+   "peak_all_median": 7.5,
+   "peak_filtered_median": 7.5,
+   "H_filtered_median": 3676.0,
+   "share_cloud_all_median": 0.0541,
+   "share_cloud_filtered_median": 0.0645
+  },
+  "2025-06-03": {
+   "frames": 101,
+   "sigma_pseudo_median": 0.75,
+   "sigma_all_median": 0.8,
+   "share_kept_median": 0.1102,
+   "peak_all_median": 7.5,
+   "peak_filtered_median": 6.5,
+   "H_filtered_median": 11470.0,
+   "share_cloud_all_median": 0.0011,
+   "share_cloud_filtered_median": 0.0
+  },
+  "2025-06-06": {
+   "frames": 106,
+   "sigma_pseudo_median": 0.75,
+   "sigma_all_median": 0.76,
+   "share_kept_median": 0.0877,
+   "peak_all_median": -7.5,
+   "peak_filtered_median": -6.5,
+   "H_filtered_median": 20000.0,
+   "share_cloud_all_median": 0.0,
+   "share_cloud_filtered_median": 0.0
+  }
+ },
+ "comparison": {
+  "frames": 515,
+  "rho_frames": -0.555,
+  "rho_day_medians": -0.964,
+  "days": 7,
+  "bias_median_m": 714.0,
+  "fraction_within_25pct": 0.283,
+  "median_H_m": 2971.0,
+  "median_h_ref_m": 2297.0
+ },
+ "verdict": "texture filter does not remove the inversion"
+}
