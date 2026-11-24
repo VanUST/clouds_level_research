@@ -39,15 +39,18 @@ def load_day(date):
 
 
 def tracked_day(samples):
-    from cbh.reference.layers import jump_gate_for, track_day
-    gate = jump_gate_for(samples)
-    slots, events = track_day(samples, gate)
-    return gate, slots, events
+    """Working gate: physical (v_max * dt). The adaptive gate is computed as diagnostics
+    only and never drives the tracker."""
+    from cbh.reference.layers import jump_gate_for, physical_gate, track_day
+    physical = physical_gate()
+    adaptive = jump_gate_for(samples)
+    slots, events = track_day(samples, physical)
+    return physical, adaptive, slots, events
 
 
 def tracked_series(samples):
     """The tracked first-layer series: (times, heights, track ids)."""
-    gate, slots, _ = tracked_day(samples)
+    gate, _adaptive, slots, _ = tracked_day(samples)
     times = np.array([s["t"] for s in slots])
     h = np.array([np.nan if s["h1"] is None else s["h1"] for s in slots], float)
     tr = np.array([-1 if s["track"] is None else s["track"] for s in slots])
@@ -137,14 +140,16 @@ def main() -> int:
     series_by_day = {}
     for date in DAYS:
         samples = load_day(date)
-        gate, slots, events = tracked_day(samples)
+        gate, adaptive, slots, events = tracked_day(samples)
         series_by_day[date] = tracked_series(samples)
         big = [e for e in events if abs(e.get("dh", 0.0)) > JUMP_M]
         within = transitions_within_tracks(slots)
         boundary = boundary_transitions(slots)
         within_all += within
         boundary_all += boundary
-        per_day[date] = {"gate_m": gate["gate_m"], "gate_quantiles_drift": gate["quantiles_drift"],
+        per_day[date] = {"gate_m": gate["gate_m"], "gate_rule": gate["rule"],
+                         "adaptive_gate_m_diagnostic": adaptive["gate_m"],
+                         "gate_quantiles_drift": adaptive["quantiles_drift"],
                          "slots": len(slots), "tracks": len({s["track"] for s in slots if s["track"]}),
                          "switches": len(events), "switches_gt500m": len(big),
                          "within_track_pairs": len(within), "boundary_pairs": len(boundary)}
@@ -190,21 +195,82 @@ def main() -> int:
         ref_res = ref - rolling_median(ref, DETREND_WINDOW)
         real = rho(du_res, ref_res)
         rng = np.random.default_rng(SEED)
-        null = []
+        # order the residuals by time within each day, as the nulls are built on sequences
+        order = np.lexsort((np.arange(len(rows)), days_arr))
+        du_o, ref_o, days_o = du_res[order], ref_res[order], days_arr[order]
+        idx_by_day = {d: np.where(days_o == d)[0] for d in DAYS}
+
+        def acf_lag(x):
+            """Lag where the autocorrelation of the residual drops below 1/e."""
+            x = x - x.mean()
+            den = float((x ** 2).sum())
+            if den <= 0:
+                return 1
+            for L in range(1, min(len(x) // 2, 200)):
+                r = float((x[:-L] * x[L:]).sum()) / den
+                if r < math.exp(-1.0):
+                    return L
+            return min(len(x) // 2, 200)
+
+        lags = [acf_lag(ref_o[idx_by_day[d]]) for d in DAYS if len(idx_by_day[d]) > 10]
+        block = int(max(1, round(float(np.median(lags))))) if lags else 1
+        # simple permutation null (the one that was used before)
+        null_simple = []
         for _ in range(N_PERM):
-            shuffled = ref_res.copy()
+            shuffled = ref_o.copy()
             for d in DAYS:
-                m = days_arr == d
-                if m.sum() > 2:
-                    shuffled[m] = rng.permutation(ref_res[m])
-            null.append(rho(du_res, shuffled))
-        null = np.array(null)
-        p95 = float(np.percentile(np.abs(null), 95))
+                ix = idx_by_day[d]
+                if len(ix) > 2:
+                    shuffled[ix] = rng.permutation(ref_o[ix])
+            null_simple.append(rho(du_o, shuffled))
+        # block permutation: block order shuffled, so within-block autocorrelation survives
+        null_block = []
+        for _ in range(N_PERM):
+            shuffled = ref_o.copy()
+            for d in DAYS:
+                ix = idx_by_day[d]
+                if len(ix) <= block:
+                    continue
+                blocks = [ref_o[ix[i:i + block]] for i in range(0, len(ix), block)]
+                perm = rng.permutation(len(blocks))
+                cat = np.concatenate([blocks[p] for p in perm])[: len(ix)]
+                shuffled[ix] = cat
+            null_block.append(rho(du_o, shuffled))
+        # phase randomization: same power spectrum, random phases
+        null_phase = []
+        for _ in range(N_PERM):
+            shuffled = ref_o.copy()
+            for d in DAYS:
+                ix = idx_by_day[d]
+                if len(ix) < 8:
+                    continue
+                seg = ref_o[ix] - ref_o[ix].mean()
+                spec = np.fft.rfft(seg)
+                ph = rng.uniform(0, 2 * np.pi, len(spec))
+                ph[0] = 0.0
+                if len(seg) % 2 == 0:
+                    ph[-1] = 0.0
+                sur = np.fft.irfft(np.abs(spec) * np.exp(1j * ph), n=len(seg))
+                shuffled[ix] = sur
+            null_phase.append(rho(du_o, shuffled))
+        p_simple = float(np.percentile(np.abs(null_simple), 95))
+        p_block = float(np.percentile(np.abs(null_block), 95))
+        p_phase = float(np.percentile(np.abs(null_phase), 95))
+        p95 = max(p_block, p_phase)
         ratio = abs(real) / p95 if p95 else float("nan")
+        ratio_simple = abs(real) / p_simple if p_simple else float("nan")
+        report.setdefault("b_nulls", {})[matcher] = {
+            "acf_lag_frames": lags, "block_frames": block,
+            "block_minutes": round(block * 3.0, 1),
+            "null_simple_p95": p_simple, "null_block_p95": p_block,
+            "null_phase_p95": p_phase,
+            "block_over_simple_p95": (p_block / p_simple) if p_simple else None,
+            "ratio_simple": ratio_simple, "ratio_block_phase": ratio,
+            "simple_underestimates_by": (p_block / p_simple) if p_simple else None}
         report["b_detrended"][matcher] = {
             "slots": len(rows), "rho_detrended": real,
             "rho_raw_for_reference": rho(du, ref),
-            "null_mean": float(np.mean(null)), "null_p95_abs": p95,
+            "null_mean": float(np.mean(null_block)), "null_p95_abs": p95,
             "permutations": N_PERM, "ratio_to_p95": ratio, "threshold": 2.0,
             "verdict": "pass" if ratio >= 2.0 else "fail",
             "why": ("residual association exceeds the within-day permutation null by >= 2x"

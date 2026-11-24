@@ -3,23 +3,23 @@
  "detrend_window_frames": 21,
  "detrend_window_minutes": 63,
  "c": {
-  "within_track_pairs": 21878,
-  "boundary_pairs": 1723,
-  "within_track_gt500m_within_60s": 29,
-  "boundary_gt500m_within_60s": 580,
+  "within_track_pairs": 21517,
+  "boundary_pairs": 2084,
+  "within_track_gt500m_within_60s": 0,
+  "boundary_gt500m_within_60s": 609,
   "previous_smoothed_count": 3725,
-  "verdict": "fail",
-  "why": "tracks still contain movements above 500 m in a minute"
+  "verdict": "pass",
+  "why": "no first-layer movement above 500 m in a minute inside a track; the large steps are all track boundaries"
  },
  "b_detrended": {
   "roma": {
    "slots": 1286,
    "rho_detrended": 0.32957197456171744,
    "rho_raw_for_reference": 0.6844055843904558,
-   "null_mean": 0.0006933092795096653,
-   "null_p95_abs": 0.057399600881213694,
+   "null_mean": -0.0010386497821587473,
+   "null_p95_abs": 0.07878798091407997,
    "permutations": 2000,
-   "ratio_to_p95": 5.741711954474286,
+   "ratio_to_p95": 4.183023485791861,
    "threshold": 2.0,
    "verdict": "pass",
    "why": "residual association exceeds the within-day permutation null by >= 2x"
@@ -28,10 +28,10 @@
    "slots": 948,
    "rho_detrended": 0.3525903159147619,
    "rho_raw_for_reference": 0.6992382848435996,
-   "null_mean": 0.005322800705044177,
-   "null_p95_abs": 0.06714622790365249,
+   "null_mean": 0.0055733484247488755,
+   "null_p95_abs": 0.09357173615755149,
    "permutations": 2000,
-   "ratio_to_p95": 5.251081511543591,
+   "ratio_to_p95": 3.768128394252381,
    "threshold": 2.0,
    "verdict": "pass",
    "why": "residual association exceeds the within-day permutation null by >= 2x"
@@ -40,120 +40,180 @@
  "tracker": {
   "per_day": {
    "2025-05-15": {
-    "gate_m": 480.0,
+    "gate_m": 150.0,
+    "gate_rule": "gate = v_max * dt with v_max = 10 m/s, dt = 15 s",
+    "adaptive_gate_m_diagnostic": 480.0,
     "gate_quantiles_drift": {
      "50": 20.0,
      "90": 120.0,
      "99": 417.6999999999998
     },
     "slots": 3166,
-    "tracks": 201,
-    "switches": 169,
+    "tracks": 244,
+    "switches": 252,
     "switches_gt500m": 166,
-    "within_track_pairs": 2947,
-    "boundary_pairs": 218
+    "within_track_pairs": 2894,
+    "boundary_pairs": 271
    },
    "2025-05-18": {
-    "gate_m": 360.0,
+    "gate_m": 150.0,
+    "gate_rule": "gate = v_max * dt with v_max = 10 m/s, dt = 15 s",
+    "adaptive_gate_m_diagnostic": 360.0,
     "gate_quantiles_drift": {
      "50": 11.0,
      "90": 90.0,
      "99": 410.0999999999999
     },
     "slots": 5348,
-    "tracks": 153,
-    "switches": 161,
+    "tracks": 205,
+    "switches": 239,
     "switches_gt500m": 134,
-    "within_track_pairs": 5149,
-    "boundary_pairs": 198
+    "within_track_pairs": 5092,
+    "boundary_pairs": 255
    },
    "2025-05-21": {
-    "gate_m": 440.0,
+    "gate_m": 150.0,
+    "gate_rule": "gate = v_max * dt with v_max = 10 m/s, dt = 15 s",
+    "adaptive_gate_m_diagnostic": 440.0,
     "gate_quantiles_drift": {
      "50": 20.0,
      "90": 110.0,
      "99": 434.60000000000036
     },
     "slots": 2922,
-    "tracks": 171,
-    "switches": 142,
+    "tracks": 210,
+    "switches": 197,
     "switches_gt500m": 130,
-    "within_track_pairs": 2739,
-    "boundary_pairs": 182
+    "within_track_pairs": 2700,
+    "boundary_pairs": 221
    },
    "2025-05-24": {
-    "gate_m": 778.4000000000005,
+    "gate_m": 150.0,
+    "gate_rule": "gate = v_max * dt with v_max = 10 m/s, dt = 15 s",
+    "adaptive_gate_m_diagnostic": 778.4000000000005,
     "gate_quantiles_drift": {
      "50": 20.0,
      "90": 194.60000000000014,
      "99": 480.0
     },
     "slots": 1391,
-    "tracks": 225,
-    "switches": 161,
-    "switches_gt500m": 161,
-    "within_track_pairs": 1157,
-    "boundary_pairs": 233
+    "tracks": 251,
+    "switches": 244,
+    "switches_gt500m": 183,
+    "within_track_pairs": 1127,
+    "boundary_pairs": 263
    },
    "2025-05-28": {
-    "gate_m": 1848.0,
+    "gate_m": 150.0,
+    "gate_rule": "gate = v_max * dt with v_max = 10 m/s, dt = 15 s",
+    "adaptive_gate_m_diagnostic": 1848.0,
     "gate_quantiles_drift": {
      "50": 270.0,
      "90": 462.0,
      "99": 486.2
     },
     "slots": 219,
-    "tracks": 201,
-    "switches": 94,
-    "switches_gt500m": 94,
-    "within_track_pairs": 17,
-    "boundary_pairs": 201
+    "tracks": 218,
+    "switches": 210,
+    "switches_gt500m": 178,
+    "within_track_pairs": 1,
+    "boundary_pairs": 217
    },
    "2025-05-31": {
-    "gate_m": 520.0,
+    "gate_m": 150.0,
+    "gate_rule": "gate = v_max * dt with v_max = 10 m/s, dt = 15 s",
+    "adaptive_gate_m_diagnostic": 520.0,
     "gate_quantiles_drift": {
      "50": 10.0,
      "90": 130.0,
      "99": 437.5
     },
     "slots": 3889,
-    "tracks": 178,
-    "switches": 145,
-    "switches_gt500m": 145,
-    "within_track_pairs": 3698,
-    "boundary_pairs": 190
+    "tracks": 244,
+    "switches": 252,
+    "switches_gt500m": 149,
+    "within_track_pairs": 3619,
+    "boundary_pairs": 269
    },
    "2025-06-03": {
-    "gate_m": 600.0,
+    "gate_m": 150.0,
+    "gate_rule": "gate = v_max * dt with v_max = 10 m/s, dt = 15 s",
+    "adaptive_gate_m_diagnostic": 600.0,
     "gate_quantiles_drift": {
      "50": 20.0,
      "90": 150.0,
      "99": 440.39999999999964
     },
     "slots": 3507,
-    "tracks": 287,
-    "switches": 278,
-    "switches_gt500m": 278,
-    "within_track_pairs": 3184,
-    "boundary_pairs": 322
+    "tracks": 366,
+    "switches": 385,
+    "switches_gt500m": 291,
+    "within_track_pairs": 3105,
+    "boundary_pairs": 401
    },
    "2025-06-06": {
-    "gate_m": 200.0,
+    "gate_m": 150.0,
+    "gate_rule": "gate = v_max * dt with v_max = 10 m/s, dt = 15 s",
+    "adaptive_gate_m_diagnostic": 200.0,
     "gate_quantiles_drift": {
      "50": 10.0,
      "90": 50.0,
      "99": 330.0
     },
     "slots": 3167,
-    "tracks": 170,
-    "switches": 167,
+    "tracks": 178,
+    "switches": 180,
     "switches_gt500m": 140,
-    "within_track_pairs": 2987,
-    "boundary_pairs": 179
+    "within_track_pairs": 2979,
+    "boundary_pairs": 187
    }
   },
-  "switch_total": 1317,
-  "switch_gt500m_total": 1248,
+  "switch_total": 1959,
+  "switch_gt500m_total": 1371,
   "audit_reference": "554 promotions over 2025 (audit section 4); R-55: 44 switches in 5 h on 2025-05-23"
+ },
+ "b_nulls": {
+  "roma": {
+   "acf_lag_frames": [
+    2,
+    1,
+    3,
+    2,
+    2,
+    2,
+    1,
+    2
+   ],
+   "block_frames": 2,
+   "block_minutes": 6.0,
+   "null_simple_p95": 0.057399600881213694,
+   "null_block_p95": 0.059831868393632005,
+   "null_phase_p95": 0.07878798091407997,
+   "block_over_simple_p95": 1.0423742931148912,
+   "ratio_simple": 5.741711954474286,
+   "ratio_block_phase": 4.183023485791861,
+   "simple_underestimates_by": 1.0423742931148912
+  },
+  "kornia_loftr": {
+   "acf_lag_frames": [
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    2
+   ],
+   "block_frames": 1,
+   "block_minutes": 3.0,
+   "null_simple_p95": 0.06714622790365249,
+   "null_block_p95": 0.06773228978351742,
+   "null_phase_p95": 0.09357173615755149,
+   "block_over_simple_p95": 1.008728143012082,
+   "ratio_simple": 5.251081511543591,
+   "ratio_block_phase": 3.768128394252381,
+   "simple_underestimates_by": 1.008728143012082
+  }
  }
 }

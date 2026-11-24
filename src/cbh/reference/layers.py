@@ -15,6 +15,8 @@ from dataclasses import dataclass, field
 import numpy as np
 
 FLOOR_M = 60.0          # below this the gate would merge distinct layers
+V_MAX_M_S = 10.0        # generous upper bound on how fast a cloud base can move
+NOMINAL_DT_S = 15.0     # the DOL-2 slot spacing
 AGE_SLOTS = 4           # a track survives 4 slots (~60 s at 15 s cadence) unassigned
 JUMP_PHYSICS_M = 500.0  # the audit's threshold above which a between-slot step is a switch
 SIGMA_K = 4.0           # robust sigmas above the median
@@ -61,6 +63,15 @@ def gate_from_jumps(jumps):
             "n": int(len(j)), "n_drift": int(len(drift)), "quantiles": q,
             "quantiles_drift": q_drift, "k": SIGMA_K, "floor_m": FLOOR_M,
             "rule": "gate = max(60 m, 4 x q90(|dH| among jumps < 500 m))"}
+
+
+def physical_gate(v_max=V_MAX_M_S, dt_s=NOMINAL_DT_S):
+    """The working gate: a cloud base cannot move faster than v_max, so between two slots
+    it cannot move more than v_max * dt. 10 m/s is a generous physical bound (strong
+    updraughts reach a few m/s; the base's own motion is slower), and at the 15 s slot
+    spacing it gives 150 m - a third of the audit's 500 m impossibility threshold."""
+    return {"gate_m": float(v_max * dt_s), "v_max_m_s": float(v_max), "dt_s": float(dt_s),
+            "rule": "gate = v_max * dt with v_max = 10 m/s, dt = 15 s"}
 
 
 def assign(state: TrackerState, t, height, allow_new=True):
