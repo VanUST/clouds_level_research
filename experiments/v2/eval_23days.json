@@ -1,0 +1,147 @@
+{
+ "days": [
+  "2025-05-15",
+  "2025-05-16",
+  "2025-05-17",
+  "2025-05-18",
+  "2025-05-19",
+  "2025-05-20",
+  "2025-05-21",
+  "2025-05-22",
+  "2025-05-23",
+  "2025-05-24",
+  "2025-05-28",
+  "2025-05-29",
+  "2025-05-30",
+  "2025-05-31",
+  "2025-06-01",
+  "2025-06-02",
+  "2025-06-03",
+  "2025-06-04",
+  "2025-06-05",
+  "2025-06-06",
+  "2025-06-07",
+  "2025-06-08",
+  "2025-06-09"
+ ],
+ "thresholds": {
+  "rms_ok_px": 2.5,
+  "detrend_frames": 60,
+  "seed": 20261124
+ },
+ "M1_rms": {
+  "n": 7161,
+  "median_px": 3.778,
+  "p90_px": 5.503,
+  "fraction_above_2.5px": 0.7262,
+  "verdict": "fail"
+ },
+ "M5_clear_sky_null": {
+  "2025-05-22": {
+   "frames": 481,
+   "flag_ok": 2,
+   "fraction_ok": 0.0042
+  },
+  "2025-05-28": {
+   "frames": 481,
+   "flag_ok": 0,
+   "fraction_ok": 0.0
+  },
+  "verdict": "pass"
+ },
+ "M4_continuity": {
+  "pairs": 6952,
+  "threshold_m": 186.0,
+  "threshold_basis": "v_vert 1 m/s + wind 10 m/s x tan(beta) 0.21 (measured static field 10.6 % over 741 m), x 60 s",
+  "median_m": 221.4,
+  "p90_m": 3203.4,
+  "fraction_above_m": 0.5345,
+  "verdict": "fail"
+ },
+ "M7_rank_correlation": {
+  "rho": -0.447,
+  "n": 317,
+  "verdict": "fail"
+ },
+ "M8_bias_stability": {
+  "days": {
+   "2025-05-15": {
+    "bias_m": 37.0,
+    "frames": 12
+   },
+   "2025-05-17": {
+    "bias_m": -992.5,
+    "frames": 24
+   },
+   "2025-05-18": {
+    "bias_m": 1661.8,
+    "frames": 19
+   },
+   "2025-05-19": {
+    "bias_m": 18911.0,
+    "frames": 16
+   },
+   "2025-05-24": {
+    "bias_m": -457.8,
+    "frames": 23
+   },
+   "2025-05-29": {
+    "bias_m": -974.9,
+    "frames": 27
+   },
+   "2025-05-30": {
+    "bias_m": 240.9,
+    "frames": 41
+   },
+   "2025-06-01": {
+    "bias_m": 938.2,
+    "frames": 17
+   },
+   "2025-06-03": {
+    "bias_m": 297.2,
+    "frames": 13
+   },
+   "2025-06-04": {
+    "bias_m": 668.3,
+    "frames": 12
+   },
+   "2025-06-06": {
+    "bias_m": 18845.0,
+    "frames": 30
+   },
+   "2025-06-07": {
+    "bias_m": -1286.8,
+    "frames": 11
+   },
+   "2025-06-09": {
+    "bias_m": 7933.1,
+    "frames": 11
+   }
+  },
+  "median_bias_m": 297.2,
+  "iqr_bias_m": 2119.6,
+  "days_plausible": 10,
+  "median_bias_plausible_m": 138.9,
+  "iqr_bias_plausible_m": 1421.2,
+  "verdict": "fail"
+ },
+ "M9_sign": {
+  "rho_disparity_vs_ref": 0.427,
+  "n": 317,
+  "verdict": "fail"
+ },
+ "M12_detrended_null": {
+  "rho_residuals": -0.12,
+  "null_p95": 0.1391,
+  "ratio": 0.86,
+  "permutations": 500,
+  "verdict": "fail"
+ },
+ "M11_not_applicable": {
+  "reason": "M11 needs the residual vs log(match count); LoFTR match counts here are per-frame and the slope was measured in docs/research/concept-gates.md (9.63 +- 38.37 m, pass)"
+ },
+ "M6_matcher_agreement": {
+  "verdict": "not applicable",
+  "reason": "only LoFTR dumps exist in the v2 data layer"
+ }
+}
