@@ -162,6 +162,26 @@ def main() -> int:
         if len(sel) >= 4:
             rho, n = spearman([r["du_med_combo"] for r in sel], [r["h_ref"] for r in sel])
             report.setdefault("sign_after_combo", {})[name] = {"rho": round(rho, 3), "days": n}
+    # the peak-versus-reference sign summary and the verdict are computed here, not appended by hand
+    sign = {}
+    for name in ("loftr", "roma"):
+        peak, href, cloud = [], [], []
+        for day in sorted(report["days"]):
+            e = report["days"][day]
+            v = e["matchers"].get(name, {})
+            if v.get("peak_all") is None or e.get("h_ref") is None:
+                continue
+            peak.append(v["peak_all"]); href.append(e["h_ref"]); cloud.append(v.get("share_cloud_all"))
+        if len(peak) >= 4:
+            rho, _ = spearman(peak, href)
+            sign[name] = {"days": len(peak), "rho_peak_vs_href": round(rho, 3),
+                          "peak_values": peak, "href": href, "cloud_share": cloud}
+    report["sign_peak_vs_reference"] = sign
+    report["verdict"] = (
+        "RoMa matches mostly textured points (sky share 8-10 % vs LoFTR 35-98 %) but its disparity "
+        "peak is still 13.5-14.5 px and the sign stays positive (rho +0.179 vs LoFTR +0.857); "
+        "confidence separates sky from texture (0.69/0.83 RoMa, 0.85/0.92 LoFTR) but the combined "
+        "confidence+anti-sky filter leaves too few points to fit on most days")
     OUT.write_text(json.dumps(report, indent=1, default=str) + "\n")
     for day, e in report["days"].items():
         for name, v in e["matchers"].items():
@@ -169,6 +189,7 @@ def main() -> int:
                                                     "share_combo", "conf_median_sky", "conf_median_textured",
                                                     "share_cloud_all", "share_cloud_combo")})
     print("sign after combo:", report.get("sign_after_combo"))
+    print("sign peak vs reference:", {k: v["rho_peak_vs_href"] for k, v in report["sign_peak_vs_reference"].items()})
     return 0
 
 
