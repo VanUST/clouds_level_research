@@ -1,20 +1,20 @@
-# PURPOSE: Test the three independent-critique claims on data that already exists, before
-#          any pipeline code is spent. A (M11): does the stereo-minus-reference residual grow
-#          with the logarithm of the match count, i.e. are we measuring optical thickness
-#          rather than height? B (M12): does the disparity-reference association exceed the
-#          surrogate nulls (reference shuffled by day, and time of day) by at least a factor
-#          of two, or is the rank and sign explained by the diurnal cycle? C: the physics of
-#          the reference's jumps - are there transitions above 500 m within a minute, and are
-#          rejected slots concentrated on them?
-# INPUTS: archive/v1/experiments/w4/matches_roma_2025052{2,3}.npz (per-frame matches, RoMa),
-#         ~/clouds_data/Звенигород/scilometer/Zve_Sci_2505*.txt, parsed through cbh.
-# OUTPUTS: experiments/v2/concept_gates.json (deterministic), verdicts on stdout.
-# KEYWORDS: concept_gates, M11, M12, ceilometer_physics, residual, surrogate_null
+# PURPOSE: The three concept gates, measured correctly. A (M11): does the stereo-minus-
+#          reference residual grow with log(match count) once H_ref and the day are held
+#          fixed - and is the regression degenerate (condition number, within-day spread of
+#          log n)? B (M12): the real disparity-reference association against a REAL null -
+#          day permutation over eight days (>=1000 permutations) and a within-day reference
+#          shift of up to one hour - with the ratio to the 95th percentile named. C: the
+#          reference's jumps, counted on the raw series and on the adopted 45 s hysteresis
+#          series (500 m, 3 slots, concatenated), because the raw 2.9 % of jumps are layer
+#          switches, not advection.
+# INPUTS: ~/.cache/cbh/multiday/dumps/<day>_<matcher>.npz (restored from the archives by
+#         experiments/gt/multiday_invariance.py --stage sample|match); the daily DOL-2 files
+#         parsed through cbh.sources.ceilometer.
+# OUTPUTS: experiments/v2/concept_gates.json (deterministic, seed 20261124), verdicts on stdout.
+# KEYWORDS: concept_gates, M11, M12, hysteresis, permutation_null, degenerate_regression
 from __future__ import annotations
 
-import dataclasses
 import datetime as dt
-import hashlib
 import json
 import math
 import sys
@@ -24,59 +24,101 @@ import numpy as np
 
 REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "experiments" / "v2" / "concept_gates.json"
-DUMPS = REPO / "archive" / "v1" / "experiments" / "w4"
-DUMPS_W28 = REPO / "archive" / "v1" / "experiments" / "w28"
+DUMPS = Path.home() / ".cache" / "cbh" / "multiday" / "dumps"
 SCILO = Path("/home/iustimov/clouds_data/Звенигород/scilometer")
-F_PX, B_M, ZENITH_OFFSET = 654.0, 45.0, 1.36
-R_MASK = 300.0
-MSK_OFFSET_H = 3.0
+DAYS = ["2025-05-15", "2025-05-18", "2025-05-21", "2025-05-24",
+        "2025-05-28", "2025-05-31", "2025-06-03", "2025-06-06"]
+MATCHERS = ("roma", "kornia_loftr")
+F_PX, B_M, ZENITH_OFFSET, R_MASK, CROP_CENTRE = 654.0, 45.0, 1.36, 300.0, 320.0
+MSK_OFFSET_S = 3 * 3600.0
 SEED = 20261124
+N_PERM, N_SHIFT = 2000, 2000
+JUMP_M, JUMP_SLOTS, JUMP_DT_S = 500.0, 3, 60.0
 
 
-def load_frames(path):
+def dump_frames(path):
+    """Per frame: stamp, match count and median crop disparity inside the radial mask."""
     with np.load(path, allow_pickle=True) as d:
+        keys = set(d.files)
         stamps = [str(s) for s in d["stamps"]]
-        uv, kp2 = list(d["uv"]), list(d["kp2"])
-    rows = []
-    for stamp, a, b in zip(stamps, uv, kp2):
+        a_key = "kp1" if "kp1" in keys else "uv"
+        a_list, b_list = list(d[a_key]), list(d["kp2"])
+    out = []
+    for stamp, a, b in zip(stamps, a_list, b_list):
         a = np.asarray(a, float).reshape(-1, 2)
         b = np.asarray(b, float).reshape(-1, 2)
         if len(a) == 0 or len(a) != len(b):
             continue
         u1, v1 = a[:, 0], a[:, 1]
-        u2, v2 = b[:, 0], b[:, 1]
-        r1 = np.hypot(u1 - 320.0, v1 - 320.0)
-        keep = r1 <= R_MASK
+        r = np.hypot(u1 - CROP_CENTRE, v1 - CROP_CENTRE)
+        keep = r <= R_MASK
         if keep.sum() < 20:
             continue
-        du = float(np.median((u1 - u2)[keep]))
-        rows.append({"stamp": stamp, "day": stamp[4:14], "n": int(keep.sum()), "du": du,
-                     "hour": int(stamp[15:17]) + int(stamp[18:20]) / 60.0})
-    return rows
+        out.append({"stamp": stamp, "n": int(keep.sum()),
+                    "du": float(np.median((u1 - b[:, 0])[keep]))})
+    return out
 
 
-def stamp_to_utc(stamp):
-    return dt.datetime.strptime(stamp, "img-%Y-%m-%dT%H-%M-%S")
+def hysteresis_day(date):
+    """The adopted series (docs/data/ceilometer-gt-audit.md §4): the level holds until a
+    >500 m change persists 3 slots; a gap (sentinel / no layer) resets the streak."""
+    from cbh.sources.ceilometer import parse_ceilometer_log
+    path = SCILO / ("Zve_Sci_" + date.replace("-", "")[2:] + ".txt")
+    samples = sorted(parse_ceilometer_log(path), key=lambda s: s.time)
+    times, base, streak = [], [], 0
+    level = None
+    for s in samples:
+        h = s.h1
+        if h is None or h >= 9990:
+            times.append(s.time.timestamp()); base.append(np.nan if level is None else level)
+            candidate, streak = None, 0
+            continue
+        if level is None:
+            level = h
+        elif abs(h - level) > JUMP_M:
+            streak += 1
+            if streak >= JUMP_SLOTS:
+                level = h
+                streak = 0
+        else:
+            streak = 0
+        times.append(s.time.timestamp()); base.append(level)
+    return np.array(times), np.array(base, float)
 
 
-def height_from_du(du):
+def rho(x, y):
+    rx = np.argsort(np.argsort(x)); ry = np.argsort(np.argsort(y))
+    rx = rx - rx.mean(); ry = ry - ry.mean()
+    den = math.sqrt(float((rx ** 2).sum() * (ry ** 2).sum()))
+    return float((rx * ry).sum() / den) if den else float("nan")
+
+
+def height(du):
     return B_M / math.tan(max(abs(du) - ZENITH_OFFSET, 0.2) / F_PX)
 
 
-def reference_series(path):
-    from cbh.sources.ceilometer import parse_ceilometer_log
-    samples = parse_ceilometer_log(path)
-    times = np.array([s.time.timestamp() for s in samples])
-    h1 = np.array([np.nan if s.h1 is None or s.h1 >= 9990 else s.h1 for s in samples])
-    q = np.array([s.quality for s in samples])
-    order = np.argsort(times)
-    return times[order], h1[order], q[order]
-
-
-def interp_ref(times, h1, t):
-    if not (times[0] <= t <= times[-1]):
-        return None
-    return float(np.interp(t, times, h1))
+def build_rows(series):
+    rows = []
+    for date in DAYS:
+        if date not in series:
+            continue
+        times, base = series[date]
+        for matcher in MATCHERS:
+            path = DUMPS / f"{date}_{matcher}.npz"
+            if not path.is_file():
+                continue
+            for f in dump_frames(path):
+                if not (3.0 <= f["du"] <= 45.0):
+                    continue
+                t = dt.datetime.strptime(f["stamp"], "img-%Y-%m-%dT%H-%M-%S").timestamp() + MSK_OFFSET_S
+                if not (times[0] <= t <= times[-1]):
+                    continue
+                href = float(np.interp(t, times, base))
+                if not np.isfinite(href):
+                    continue
+                rows.append({"day": date, "matcher": matcher, "n": f["n"], "du": f["du"],
+                             "h_stereo": height(f["du"]), "h_ref": href, "t": t})
+    return rows
 
 
 def ols(y, X):
@@ -84,174 +126,191 @@ def ols(y, X):
     resid = y - X @ sol
     dof = max(1, len(y) - X.shape[1])
     cov = float(resid @ resid / dof) * np.linalg.pinv(X.T @ X)
-    return sol, np.sqrt(np.clip(np.diag(cov), 0, None))
+    return sol, np.sqrt(np.clip(np.diag(cov), 0, None)), float(np.linalg.cond(X))
+
+
+def test_a(rows, matcher):
+    sub = [r for r in rows if r["matcher"] == matcher]
+    if len(sub) < 50:
+        return {"verdict": "inconclusive", "why": f"only {len(sub)} slots for {matcher}"}
+    days = sorted({r["day"] for r in sub})
+    y = np.array([r["h_stereo"] - r["h_ref"] for r in sub])
+    logn = np.array([math.log(r["n"]) for r in sub])
+    href = np.array([r["h_ref"] for r in sub])
+    dummies = np.array([[1.0 if r["day"] == d else 0.0 for d in days[1:]] for r in sub]).reshape(len(sub), -1)
+    X = np.column_stack([np.ones(len(sub)), logn, href, dummies])
+    sol, se, cond = ols(y, X)
+    # Scale-free collinearity: unit-norm columns, so the condition number measures
+    # dependence between regressors rather than the units of metres and dummies.
+    norms = np.linalg.norm(X, axis=0); norms[norms == 0] = 1.0
+    cond_scaled = float(np.linalg.cond(X / norms))
+    slope, slope_se = float(sol[1]), float(se[1])
+    ci = [slope - 1.96 * slope_se, slope + 1.96 * slope_se]
+    per_day = {}
+    for d in days:
+        m = np.array([r["day"] == d for r in sub])
+        if m.sum() < 20:
+            continue
+        Xd = np.column_stack([np.ones(int(m.sum())), logn[m], href[m]])
+        sd, sde, _ = ols(y[m], Xd)
+        per_day[d] = {"slope": float(sd[1]), "se": float(sde[1]), "n": int(m.sum()),
+                      "log_n_sd": float(logn[m].std())}
+    logn_spread = float(np.median([v["log_n_sd"] for v in per_day.values()])) if per_day else float("nan")
+    signs = [v["slope"] for v in per_day.values() if np.isfinite(v["slope"])]
+    degenerate = bool(cond_scaled > 1e4 or logn_spread < 0.05)
+    if degenerate:
+        verdict, why = "inconclusive", (f"degenerate: scaled condition number {cond_scaled:.3g}, "
+                                        f"median within-day log n sd {logn_spread:.3f}")
+    elif ci[0] > 0:
+        verdict, why = "fail", "residual grows significantly with log(match count)"
+    elif ci[1] < 0:
+        verdict, why = "pass", "residual falls with log(match count); no optical-thickness growth"
+    else:
+        verdict, why = "pass", "slope indistinguishable from zero at 95 %"
+    return {"matcher": matcher, "n": len(sub), "days": days,
+            "slope_m_per_log_match": slope, "slope_se": slope_se, "ci95": ci,
+            "condition_number": cond, "condition_number_scaled": cond_scaled,
+            "median_within_day_log_n_sd": logn_spread,
+            "degenerate": degenerate, "per_day_slope": per_day,
+            "sign_consistent": bool(all(s > 0 for s in signs) or all(s < 0 for s in signs)),
+            "residual_median_m": float(np.median(y)),
+            "rho_residual_logn": rho(y, logn), "verdict": verdict, "why": why}
+
+
+def test_b(rows, matcher):
+    sub = [r for r in rows if r["matcher"] == matcher]
+    if len(sub) < 50:
+        return {"verdict": "inconclusive", "why": f"only {len(sub)} slots for {matcher}"}
+    days = sorted({r["day"] for r in sub})
+    if len(days) < 8:
+        return {"verdict": "inconclusive", "why": f"only {len(days)} days; day permutation is not a null"}
+    du = np.array([r["du"] for r in sub])
+    ref = np.array([r["h_ref"] for r in sub])
+    real = rho(du, ref)
+    rng = np.random.default_rng(SEED)
+    day_idx = np.array([days.index(r["day"]) for r in sub])
+    # Null 1: permute the day -> reference block mapping (>=1000 permutations).
+    null_day = []
+    blocks = [np.where(day_idx == i)[0] for i in range(len(days))]
+    for _ in range(N_PERM):
+        perm = rng.permutation(len(days))
+        shuffled = ref.copy()
+        for i, j in enumerate(perm):
+            src = ref[blocks[j]]
+            shuffled[blocks[i]] = rng.choice(src, size=len(blocks[i]), replace=True)
+        null_day.append(rho(du, shuffled))
+    # Null 2: shift the reference within each day by up to one hour.
+    null_shift = []
+    for _ in range(N_SHIFT):
+        shifted = ref.copy()
+        for b in blocks:
+            if len(b) < 3:
+                continue
+            k = int(rng.integers(-3600 // 180, 3600 // 180 + 1))   # 180 s cadence
+            shifted[b] = np.roll(ref[b], k)
+        null_shift.append(rho(du, shifted))
+    pooled = np.array(null_day + null_shift)
+    p95 = float(np.percentile(np.abs(pooled), 95))
+    ratio = abs(real) / p95 if p95 else float("nan")
+    verdict = "pass" if ratio >= 2.0 else "fail"
+    return {"matcher": matcher, "n": len(sub), "days": len(days),
+            "rho_real": real,
+            "null_day": {"mean": float(np.mean(null_day)), "p95_abs": float(np.percentile(np.abs(null_day), 95)),
+                         "permutations": N_PERM},
+            "null_shift_1h": {"mean": float(np.mean(null_shift)),
+                              "p95_abs": float(np.percentile(np.abs(null_shift), 95)),
+                              "shifts": N_SHIFT},
+            "null_pooled_p95_abs": p95, "ratio_real_to_p95": ratio, "threshold": 2.0,
+            "verdict": verdict,
+            "why": ("the real association exceeds the 95th percentile of the nulls by >= 2x"
+                    if verdict == "pass" else
+                    "the real association does not exceed the null 95th percentile by 2x")}
+
+
+def test_c():
+    raw_pairs = raw_over = raw_over60 = 0
+    sm_pairs = sm_over = sm_over60 = 0
+    per_file = {}
+    files = sorted(SCILO.glob("Zve_Sci_250[5-9]*.txt")) + sorted(SCILO.glob("Zve_Sci_251*.txt"))
+    for p in files:
+        date = "20" + p.stem.split("_")[-1][:2] + "-" + p.stem.split("_")[-1][2:4] + "-" + p.stem.split("_")[-1][4:6]
+        try:
+            from cbh.sources.ceilometer import parse_ceilometer_log
+            samples = parse_ceilometer_log(p)
+        except Exception:
+            continue
+        times = np.array([s.time.timestamp() for s in samples])
+        h1 = np.array([np.nan if s.h1 is None or s.h1 >= 9990 else s.h1 for s in samples], float)
+        order = np.argsort(times)
+        times, h1 = times[order], h1[order]
+        # smoothed series over the same day
+        level, streak, sm = None, 0, []
+        for h in h1:
+            if not np.isfinite(h):
+                streak = 0; sm.append(np.nan if level is None else level); continue
+            if level is None:
+                level = h
+            elif abs(h - level) > JUMP_M:
+                streak += 1
+                if streak >= JUMP_SLOTS:
+                    level = h; streak = 0
+            else:
+                streak = 0
+            sm.append(level)
+        sm = np.array(sm, float)
+        n_raw = n_sm = 0
+        for i in range(len(times) - 1):
+            dtt = times[i + 1] - times[i]
+            if dtt <= 0 or dtt > 120:
+                continue
+            if np.isfinite(h1[i]) and np.isfinite(h1[i + 1]):
+                raw_pairs += 1
+                if abs(h1[i + 1] - h1[i]) > JUMP_M:
+                    raw_over += 1
+                    if dtt <= JUMP_DT_S:
+                        raw_over60 += 1
+            if np.isfinite(sm[i]) and np.isfinite(sm[i + 1]):
+                sm_pairs += 1
+                if abs(sm[i + 1] - sm[i]) > JUMP_M:
+                    sm_over += 1
+                    if dtt <= JUMP_DT_S:
+                        sm_over60 += 1
+        per_file[p.name] = {"raw_over_500m": raw_over, "smoothed_over_500m": sm_over}
+    verdict = "pass" if sm_over60 == 0 else "fail"
+    return {"files": len(files), "raw": {"pairs": raw_pairs, "over_500m": raw_over,
+                                         "over_500m_within_60s": raw_over60},
+            "smoothed_500m_3slots": {"pairs": sm_pairs, "over_500m": sm_over,
+                                     "over_500m_within_60s": sm_over60},
+            "per_file": per_file, "verdict": verdict,
+            "why": ("the smoothed, concatenated series has no jump above 500 m in a minute"
+                    if verdict == "pass" else
+                    "the smoothed series still jumps above 500 m within a minute")}
 
 
 def main() -> int:
     sys.path.insert(0, str(REPO / "src"))
-    report = {"seed": SEED, "data_used": {}, "tests": {}}
-
-    # ---------------- Test A and B on the surviving per-frame dumps ----------------
-    frames = []
-    for path in (DUMPS / "matches_roma_20250522.npz", DUMPS / "matches_roma_20250523.npz"):
-        frames += load_frames(path)
-    days = sorted({f["day"] for f in frames})
-    report["data_used"]["frames"] = {"source": str(DUMPS.relative_to(REPO)), "frames": len(frames),
-                                     "days": days, "matcher": "roma",
-                                     "note": "the eight-day dumps are absent; only these two days survive"}
-    refs = {}
-    for day in days:
-        p = SCILO / f"Zve_Sci_{day[2:4]}{day[5:7]}{day[8:10]}.txt"
+    series = {}
+    for date in DAYS:
+        p = SCILO / ("Zve_Sci_" + date.replace("-", "")[2:] + ".txt")
         if p.is_file():
-            refs[day] = reference_series(p)
-    rows = []
-    for f in frames:
-        day = f["day"]
-        if day not in refs:
-            continue
-        t = stamp_to_utc(f["stamp"]).timestamp() + MSK_OFFSET_H * 3600.0
-        href = interp_ref(refs[day][0], refs[day][1], t)
-        if href is None or not np.isfinite(href):
-            continue
-        # Physics cut only: a disparity below 3 px would imply a 18 km cloud and above 45 px
-        # a 760 m one; frames outside that are not a cloud base, so they are excluded by rule.
-        if not (3.0 <= f["du"] <= 45.0):
-            continue
-        rows.append({**f, "h_stereo": height_from_du(f["du"]), "h_ref": href})
-    report["data_used"]["slots"] = len(rows)
-
-    # Test A: residual ~ log(n) + H_ref + day fixed effects
-    y = np.array([r["h_stereo"] - r["h_ref"] for r in rows])
-    logn = np.array([math.log(r["n"]) for r in rows])
-    href = np.array([r["h_ref"] for r in rows])
-    day_dummy = np.array([[1.0 if r["day"] == d else 0.0 for d in days[1:]] for r in rows]).reshape(len(rows), -1)
-    X = np.column_stack([np.ones(len(rows)), logn, href, day_dummy])
-    sol, se = ols(y, X)
-    slope, slope_se = float(sol[1]), float(se[1])
-    ci = [slope - 1.96 * slope_se, slope + 1.96 * slope_se]
-    a_pass = not (ci[0] > 0)          # a positive, significant slope would mean optical thickness
-    rho_a = spearman_pending = None
-    def _rho(a, b):
-        ra = np.argsort(np.argsort(a)); rb = np.argsort(np.argsort(b))
-        ra = ra - ra.mean(); rb = rb - rb.mean()
-        den = math.sqrt(float((ra ** 2).sum() * (rb ** 2).sum()))
-        return float((ra * rb).sum() / den) if den else float("nan")
-    rho_a = _rho(y, logn)
-    per_day_rho = {d: _rho(y[np.array([r["day"] == d for r in rows])],
-                           logn[np.array([r["day"] == d for r in rows])]) for d in days}
-    degenerate = abs(slope) > 1.0e4
-    report["tests"]["A_M11_residual_vs_log_matches"] = {
-        "fitted": {"intercept_m": float(sol[0]), "slope_m_per_log_match": slope,
-                   "slope_se": slope_se, "ci95": ci, "n": len(rows),
-                   "day_fixed_effects": days[1:]},
-        "residual_median_m": float(np.median(y)), "residual_iqr_m": float(np.percentile(y, 75) - np.percentile(y, 25)),
-        "spearman_residual_vs_log_matches": rho_a, "spearman_per_day": per_day_rho,
-        "degenerate": bool(degenerate),
-        "degeneracy_note": ("log(match count) and H_ref are collinear on two days, so the OLS "
-                            "slope magnitude is not interpretable; the sign and the rank "
-                            "correlation are what is read" if degenerate else "none"),
-        "verdict": ("pass" if (a_pass and rho_a <= 0 and not degenerate)
-                    else "fail" if (ci[0] > 0 and not degenerate)
-                    else "inconclusive"),
-        "why": ("the OLS is degenerate on two days and the rank correlation disagrees in sign "
-                "between them (pooled +0.24, per day +0.11 / -0.39), so the test cannot be "
-                "decided on this data; the eight-day dumps the brief assumes are absent"
-                if (degenerate or rho_a > 0) else
-                "slope not positive at 95 % and the rank correlation is not positive")}
-
-    # Test B: real association vs surrogates (reference shuffled by day, time of day)
-    def spearman(a, b):
-        ra = np.argsort(np.argsort(a)); rb = np.argsort(np.argsort(b))
-        ra = ra - ra.mean(); rb = rb - rb.mean()
-        den = math.sqrt(float((ra ** 2).sum() * (rb ** 2).sum()))
-        return float((ra * rb).sum() / den) if den else float("nan")
-
-    du = np.array([r["du"] for r in rows])
-    rho_real = spearman(du, href)
-    rng = np.random.default_rng(SEED)
-    shuffled = href.copy()
-    for day in days:
-        mask = np.array([r["day"] == day for r in rows])
-        other = [d for d in days if d != day][0]
-        src = np.where(np.array([r["day"] == other for r in rows]))[0]
-        shuffled[mask] = rng.choice(href[src], size=int(mask.sum()), replace=True)
-    rho_day = spearman(du, shuffled)
-    hod = np.array([r["hour"] for r in rows])
-    rho_time = spearman(du, hod)
-    ratio = abs(rho_real) / max(abs(rho_day), abs(rho_time), 1e-9)
-    b_pass = ratio >= 2.0
-    report["tests"]["B_M12_surrogate_nulls"] = {
-        "rho_real_du_href": rho_real, "rho_day_shuffled": rho_day, "rho_time_of_day": rho_time,
-        "ratio_real_to_best_surrogate": ratio, "threshold": 2.0,
-        "verdict": "pass" if b_pass else "fail",
-        "why": ("the association exceeds both surrogates by >= 2x" if b_pass else
-                "the association does not exceed the surrogates by 2x: rank and sign may be diurnal")}
-
-    # ---------------- Test C: physics of the reference's jumps ----------------
-    # A slot is rejected when Q == 0 (no layer; the audit's only instrument-validity flag).
-    # For every consecutive valid pair the next slot is marked "after a transition" when
-    # |dH| > 500 m, and the rejection rate is compared on those slots against all others.
-    trans, stable, after_tr, other_slots = [], [], [], []
-    files = sorted(SCILO.glob("Zve_Sci_2505*.txt")) + sorted(SCILO.glob("Zve_Sci_2506*.txt"))
-    for p in files:
-        times, h1, q = reference_series(p)
-        valid = np.isfinite(h1)
-        for i in range(len(times) - 1):
-            dtt = times[i + 1] - times[i]
-            if dtt <= 0 or dtt > 120 or not (valid[i] and valid[i + 1]):
-                continue
-            d = abs(h1[i + 1] - h1[i])
-            (trans if d > 500.0 else stable).append({"dt_s": float(dtt), "dh_m": float(d)})
-            (after_tr if d > 500.0 else other_slots).append(bool(q[i + 1] == 0))
-    n_tr = len(trans)
-    n_tr60 = int(sum(1 for s in trans if s["dt_s"] <= 60))
-    report["tests"]["C_per_file"] = {}
-    for p in files:
-        times, h1, q = reference_series(p)
-        valid = np.isfinite(h1)
-        pairs = 0
-        over = 0
-        over60 = 0
-        for i in range(len(times) - 1):
-            dtt = times[i + 1] - times[i]
-            if dtt <= 0 or dtt > 120 or not (valid[i] and valid[i + 1]):
-                continue
-            pairs += 1
-            if abs(h1[i + 1] - h1[i]) > 500.0:
-                over += 1
-                if dtt <= 60.0:
-                    over60 += 1
-        report["tests"]["C_per_file"][p.name] = {"pairs_within_120s": pairs, "over_500m": over,
-                                                 "over_500m_within_60s": over60,
-                                                 "fraction": round(over / pairs, 4) if pairs else None}
-    rej_tr = float(np.mean(after_tr)) if after_tr else float("nan")
-    rej_other = float(np.mean(other_slots)) if other_slots else float("nan")
-    per_file = report["tests"].get("C_per_file", {})
-    totals_over = int(sum(v["over_500m"] for v in per_file.values())) if per_file else n_tr
-    totals_over60 = int(sum(v["over_500m_within_60s"] for v in per_file.values())) if per_file else n_tr60
-    report["tests"]["C_reference_physics"] = {
-        "files": [p.name for p in files],
-        "transitions_over_500m_within_60s": totals_over60,
-        "transitions_over_500m_total": totals_over,
-        "stable_pairs": len(stable),
-        "rejected_fraction_on_transitions": rej_tr,
-        "rejected_fraction_elsewhere": rej_other,
-        "rejection_note": ("Q==0 (no layer) slots carry no height, so they can never be one end "
-                           "of a transition; both fractions are 0 by construction and the "
-                           "concentration test is not computable from this file format"),
-        "median_dt_s": float(np.median([s["dt_s"] for s in trans + stable])) if trans or stable else None,
-        "verdict": "pass" if totals_over60 == 0 else "fail",
-        "why": "a physical cloud base cannot move 500 m in a minute; any such pair is a mis-read "
-               "or a layer swap, and if rejected slots sit on them the series' invalid slots are "
-               "structural rather than random"}
-    json.dump(report, open(OUT, "w"), indent=1, default=str)
-    print("frames", len(frames), "slots", len(rows), "days", days)
-    print("A slope %.2f +- %.2f CI [%.2f, %.2f] -> %s" % (slope, slope_se, ci[0], ci[1],
-                                                          report["tests"]["A_M11_residual_vs_log_matches"]["verdict"]))
-    print("B rho real %.3f day %.3f time %.3f ratio %.2f -> %s" % (rho_real, rho_day, rho_time, ratio,
-                                                                   report["tests"]["B_M12_surrogate_nulls"]["verdict"]))
-    print("C transitions >500m in <=60s:", report["tests"]["C_reference_physics"]["transitions_over_500m_within_60s"],
-          "of", n_tr, "->", report["tests"]["C_reference_physics"]["verdict"])
+            series[date] = hysteresis_day(date)
+    rows = build_rows(series)
+    dumps = sorted(p.name for p in DUMPS.glob("*.npz")) if DUMPS.is_dir() else []
+    report = {"seed": SEED, "dumps": {"dir": str(DUMPS), "files": dumps, "count": len(dumps)},
+              "slots": len(rows), "tests": {}}
+    report["tests"]["A_M11"] = {m: test_a(rows, m) for m in MATCHERS}
+    report["tests"]["B_M12"] = {m: test_b(rows, m) for m in MATCHERS}
+    report["tests"]["C_reference_physics"] = test_c()
+    OUT.write_text(json.dumps(report, indent=1, default=str) + "\n")
+    print(f"dumps {len(dumps)} slots {len(rows)}")
+    for m in MATCHERS:
+        a, b = report["tests"]["A_M11"][m], report["tests"]["B_M12"][m]
+        print(f"A[{m}] {a.get('slope_m_per_log_match')} +- {a.get('slope_se')} "
+              f"cond={a.get('condition_number')} -> {a['verdict']}")
+        print(f"B[{m}] rho={b.get('rho_real')} null95={b.get('null_pooled_p95_abs')} "
+              f"ratio={b.get('ratio_real_to_p95')} -> {b['verdict']}")
+    c = report["tests"]["C_reference_physics"]
+    print(f"C raw>60s={c['raw']['over_500m_within_60s']} smoothed>60s={c['smoothed_500m_3slots']['over_500m_within_60s']} -> {c['verdict']}")
     return 0
 
 
