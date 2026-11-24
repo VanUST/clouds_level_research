@@ -1,0 +1,159 @@
+{
+ "seed": 20261124,
+ "detrend_window_frames": 21,
+ "detrend_window_minutes": 63,
+ "c": {
+  "within_track_pairs": 21878,
+  "boundary_pairs": 1723,
+  "within_track_gt500m_within_60s": 29,
+  "boundary_gt500m_within_60s": 580,
+  "previous_smoothed_count": 3725,
+  "verdict": "fail",
+  "why": "tracks still contain movements above 500 m in a minute"
+ },
+ "b_detrended": {
+  "roma": {
+   "slots": 1286,
+   "rho_detrended": 0.32957197456171744,
+   "rho_raw_for_reference": 0.6844055843904558,
+   "null_mean": 0.0006933092795096653,
+   "null_p95_abs": 0.057399600881213694,
+   "permutations": 2000,
+   "ratio_to_p95": 5.741711954474286,
+   "threshold": 2.0,
+   "verdict": "pass",
+   "why": "residual association exceeds the within-day permutation null by >= 2x"
+  },
+  "kornia_loftr": {
+   "slots": 948,
+   "rho_detrended": 0.3525903159147619,
+   "rho_raw_for_reference": 0.6992382848435996,
+   "null_mean": 0.005322800705044177,
+   "null_p95_abs": 0.06714622790365249,
+   "permutations": 2000,
+   "ratio_to_p95": 5.251081511543591,
+   "threshold": 2.0,
+   "verdict": "pass",
+   "why": "residual association exceeds the within-day permutation null by >= 2x"
+  }
+ },
+ "tracker": {
+  "per_day": {
+   "2025-05-15": {
+    "gate_m": 480.0,
+    "gate_quantiles_drift": {
+     "50": 20.0,
+     "90": 120.0,
+     "99": 417.6999999999998
+    },
+    "slots": 3166,
+    "tracks": 201,
+    "switches": 169,
+    "switches_gt500m": 166,
+    "within_track_pairs": 2947,
+    "boundary_pairs": 218
+   },
+   "2025-05-18": {
+    "gate_m": 360.0,
+    "gate_quantiles_drift": {
+     "50": 11.0,
+     "90": 90.0,
+     "99": 410.0999999999999
+    },
+    "slots": 5348,
+    "tracks": 153,
+    "switches": 161,
+    "switches_gt500m": 134,
+    "within_track_pairs": 5149,
+    "boundary_pairs": 198
+   },
+   "2025-05-21": {
+    "gate_m": 440.0,
+    "gate_quantiles_drift": {
+     "50": 20.0,
+     "90": 110.0,
+     "99": 434.60000000000036
+    },
+    "slots": 2922,
+    "tracks": 171,
+    "switches": 142,
+    "switches_gt500m": 130,
+    "within_track_pairs": 2739,
+    "boundary_pairs": 182
+   },
+   "2025-05-24": {
+    "gate_m": 778.4000000000005,
+    "gate_quantiles_drift": {
+     "50": 20.0,
+     "90": 194.60000000000014,
+     "99": 480.0
+    },
+    "slots": 1391,
+    "tracks": 225,
+    "switches": 161,
+    "switches_gt500m": 161,
+    "within_track_pairs": 1157,
+    "boundary_pairs": 233
+   },
+   "2025-05-28": {
+    "gate_m": 1848.0,
+    "gate_quantiles_drift": {
+     "50": 270.0,
+     "90": 462.0,
+     "99": 486.2
+    },
+    "slots": 219,
+    "tracks": 201,
+    "switches": 94,
+    "switches_gt500m": 94,
+    "within_track_pairs": 17,
+    "boundary_pairs": 201
+   },
+   "2025-05-31": {
+    "gate_m": 520.0,
+    "gate_quantiles_drift": {
+     "50": 10.0,
+     "90": 130.0,
+     "99": 437.5
+    },
+    "slots": 3889,
+    "tracks": 178,
+    "switches": 145,
+    "switches_gt500m": 145,
+    "within_track_pairs": 3698,
+    "boundary_pairs": 190
+   },
+   "2025-06-03": {
+    "gate_m": 600.0,
+    "gate_quantiles_drift": {
+     "50": 20.0,
+     "90": 150.0,
+     "99": 440.39999999999964
+    },
+    "slots": 3507,
+    "tracks": 287,
+    "switches": 278,
+    "switches_gt500m": 278,
+    "within_track_pairs": 3184,
+    "boundary_pairs": 322
+   },
+   "2025-06-06": {
+    "gate_m": 200.0,
+    "gate_quantiles_drift": {
+     "50": 10.0,
+     "90": 50.0,
+     "99": 330.0
+    },
+    "slots": 3167,
+    "tracks": 170,
+    "switches": 167,
+    "switches_gt500m": 140,
+    "within_track_pairs": 2987,
+    "boundary_pairs": 179
+   }
+  },
+  "switch_total": 1317,
+  "switch_gt500m_total": 1248,
+  "audit_reference": "554 promotions over 2025 (audit section 4); R-55: 44 switches in 5 h on 2025-05-23"
+ }
+}
