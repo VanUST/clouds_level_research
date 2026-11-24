@@ -1,0 +1,467 @@
+{
+ "clear": {
+  "2025-05-22": {
+   "cells_over_min": 1024,
+   "fit": {
+    "cells": 1024,
+    "coefficients": {
+     "constant": 48.023262,
+     "radial_r": -0.17342,
+     "radial_r2": 0.316131,
+     "radial_r3": -0.137441,
+     "u_ramp": 0.190951,
+     "v_ramp": -0.08368
+    },
+    "r2": 0.5704,
+    "rms_px": 33.5998,
+    "standard_errors": {
+     "constant": 9.331177,
+     "radial_r": 0.145962,
+     "radial_r2": 0.219406,
+     "radial_r3": 0.100371,
+     "u_ramp": 0.005703,
+     "v_ramp": 0.005703
+    },
+    "static_sd_px": 51.2879
+   },
+   "frames": 244,
+   "matches": 2843421
+  },
+  "2025-05-28": {
+   "cells_over_min": 1024,
+   "fit": {
+    "cells": 1024,
+    "coefficients": {
+     "constant": 23.984302,
+     "radial_r": 0.094735,
+     "radial_r2": -0.232773,
+     "radial_r3": 0.12693,
+     "u_ramp": 0.054998,
+     "v_ramp": 0.013956
+    },
+    "r2": 0.4334,
+    "rms_px": 12.3129,
+    "standard_errors": {
+     "constant": 3.419482,
+     "radial_r": 0.053489,
+     "radial_r2": 0.080403,
+     "radial_r3": 0.036782,
+     "u_ramp": 0.00209,
+     "v_ramp": 0.00209
+    },
+    "static_sd_px": 16.3656
+   },
+   "frames": 161,
+   "matches": 1875614
+  }
+ },
+ "clear_days": [
+  "2025-05-22",
+  "2025-05-28"
+ ],
+ "cloudy": {
+  "2025-05-15": {
+   "cells_over_min": 1024,
+   "corr_with_flat": 0.5422,
+   "fitted": {
+    "cells": 1024,
+    "delta_u_ramp": -0.02727,
+    "residual_rms_px": 4.565,
+    "residual_static_sd_px": 6.0146,
+    "residual_u_ramp": -0.017434,
+    "residual_u_ramp_se": 0.000775,
+    "scale": 0.2217
+   },
+   "frames": 159,
+   "matches": 1851869,
+   "regime": {
+    "delta": 0.0,
+    "raw_diff": 0.00576,
+    "raw_diff_se": 0.00038,
+    "raw_frames": [
+     63,
+     19
+    ],
+    "same_support": true,
+    "sub_diff": 0.00576,
+    "sub_diff_se": 0.00498,
+    "sub_frames": [
+     63,
+     19
+    ]
+   },
+   "static_sd_px": 2.5241,
+   "u_ramp_ratio_day_over_flat": 0.08,
+   "u_ramp_raw": 0.009834,
+   "u_ramp_raw_se": 0.000259,
+   "unit": {
+    "cells": 1024,
+    "delta_u_ramp": -0.12298,
+    "residual_rms_px": 20.6114,
+    "residual_static_sd_px": 30.2603,
+    "residual_u_ramp": -0.113141,
+    "residual_u_ramp_se": 0.003498,
+    "scale": 1.0
+   }
+  },
+  "2025-05-18": {
+   "cells_over_min": 1024,
+   "corr_with_flat": -0.0191,
+   "fitted": {
+    "cells": 1024,
+    "delta_u_ramp": -0.0152,
+    "residual_rms_px": 3.1296,
+    "residual_static_sd_px": 4.4759,
+    "residual_u_ramp": -0.01306,
+    "residual_u_ramp_se": 0.000531,
+    "scale": 0.1236
+   },
+   "frames": 161,
+   "matches": 1875883,
+   "regime": {
+    "delta": null,
+    "raw_diff": null,
+    "raw_diff_se": null,
+    "raw_frames": [
+     154,
+     1
+    ],
+    "same_support": true,
+    "sub_diff": null,
+    "sub_diff_se": null,
+    "sub_frames": [
+     154,
+     1
+    ]
+   },
+   "static_sd_px": 2.1242,
+   "u_ramp_ratio_day_over_flat": 0.017,
+   "u_ramp_raw": 0.002136,
+   "u_ramp_raw_se": 0.000262,
+   "unit": {
+    "cells": 1024,
+    "delta_u_ramp": -0.12297,
+    "residual_rms_px": 21.0744,
+    "residual_static_sd_px": 31.6663,
+    "residual_u_ramp": -0.120838,
+    "residual_u_ramp_se": 0.003577,
+    "scale": 1.0
+   }
+  },
+  "2025-05-21": {
+   "cells_over_min": 1024,
+   "corr_with_flat": 0.49,
+   "fitted": {
+    "cells": 1024,
+    "delta_u_ramp": -0.02278,
+    "residual_rms_px": 4.0607,
+    "residual_static_sd_px": 5.1709,
+    "residual_u_ramp": -0.015186,
+    "residual_u_ramp_se": 0.000689,
+    "scale": 0.1852
+   },
+   "frames": 161,
+   "matches": 1875939,
+   "regime": {
+    "delta": -0.00449,
+    "raw_diff": -0.00254,
+    "raw_diff_se": 0.00134,
+    "raw_frames": [
+     103,
+     4
+    ],
+    "same_support": true,
+    "sub_diff": -0.00703,
+    "sub_diff_se": 0.01018,
+    "sub_frames": [
+     103,
+     4
+    ]
+   },
+   "static_sd_px": 1.9843,
+   "u_ramp_ratio_day_over_flat": 0.062,
+   "u_ramp_raw": 0.007594,
+   "u_ramp_raw_se": 0.000228,
+   "unit": {
+    "cells": 1024,
+    "delta_u_ramp": -0.12297,
+    "residual_rms_px": 20.8811,
+    "residual_static_sd_px": 30.6308,
+    "residual_u_ramp": -0.11538,
+    "residual_u_ramp_se": 0.003544,
+    "scale": 1.0
+   }
+  },
+  "2025-05-24": {
+   "cells_over_min": 1024,
+   "corr_with_flat": 0.5249,
+   "fitted": {
+    "cells": 1024,
+    "delta_u_ramp": -0.03033,
+    "residual_rms_px": 5.2505,
+    "residual_static_sd_px": 6.7858,
+    "residual_u_ramp": -0.02077,
+    "residual_u_ramp_se": 0.000891,
+    "scale": 0.2466
+   },
+   "frames": 161,
+   "matches": 1876209,
+   "regime": {
+    "delta": 0.0,
+    "raw_diff": 0.00094,
+    "raw_diff_se": 0.00042,
+    "raw_frames": [
+     37,
+     75
+    ],
+    "same_support": true,
+    "sub_diff": 0.00094,
+    "sub_diff_se": 0.00501,
+    "sub_frames": [
+     37,
+     75
+    ]
+   },
+   "static_sd_px": 2.6143,
+   "u_ramp_ratio_day_over_flat": 0.078,
+   "u_ramp_raw": 0.009562,
+   "u_ramp_raw_se": 0.000309,
+   "unit": {
+    "cells": 1024,
+    "delta_u_ramp": -0.12298,
+    "residual_rms_px": 20.7325,
+    "residual_static_sd_px": 30.2639,
+    "residual_u_ramp": -0.113413,
+    "residual_u_ramp_se": 0.003519,
+    "scale": 1.0
+   }
+  },
+  "2025-05-31": {
+   "cells_over_min": 1024,
+   "corr_with_flat": 0.5274,
+   "fitted": {
+    "cells": 1024,
+    "delta_u_ramp": -0.02939,
+    "residual_rms_px": 5.0336,
+    "residual_static_sd_px": 6.5202,
+    "residual_u_ramp": -0.018588,
+    "residual_u_ramp_se": 0.000854,
+    "scale": 0.239
+   },
+   "frames": 161,
+   "matches": 1876357,
+   "regime": {
+    "delta": 0.0,
+    "raw_diff": 0.00393,
+    "raw_diff_se": 0.00045,
+    "raw_frames": [
+     46,
+     42
+    ],
+    "same_support": true,
+    "sub_diff": 0.00393,
+    "sub_diff_se": 0.00501,
+    "sub_frames": [
+     46,
+     42
+    ]
+   },
+   "static_sd_px": 2.775,
+   "u_ramp_ratio_day_over_flat": 0.088,
+   "u_ramp_raw": 0.010806,
+   "u_ramp_raw_se": 0.00029,
+   "unit": {
+    "cells": 1024,
+    "delta_u_ramp": -0.12297,
+    "residual_rms_px": 20.6937,
+    "residual_static_sd_px": 30.1831,
+    "residual_u_ramp": -0.112168,
+    "residual_u_ramp_se": 0.003512,
+    "scale": 1.0
+   }
+  },
+  "2025-06-03": {
+   "cells_over_min": 1024,
+   "corr_with_flat": -0.0753,
+   "fitted": {
+    "cells": 1024,
+    "delta_u_ramp": -0.02118,
+    "residual_rms_px": 3.9689,
+    "residual_static_sd_px": 6.7441,
+    "residual_u_ramp": -0.020896,
+    "residual_u_ramp_se": 0.000674,
+    "scale": 0.1723
+   },
+   "frames": 161,
+   "matches": 1874625,
+   "regime": {
+    "delta": 0.0,
+    "raw_diff": 0.00222,
+    "raw_diff_se": 0.0005,
+    "raw_frames": [
+     70,
+     37
+    ],
+    "same_support": true,
+    "sub_diff": 0.00222,
+    "sub_diff_se": 0.00504,
+    "sub_frames": [
+     70,
+     37
+    ]
+   },
+   "static_sd_px": 3.6038,
+   "u_ramp_ratio_day_over_flat": 0.002,
+   "u_ramp_raw": 0.000288,
+   "u_ramp_raw_se": 0.000371,
+   "unit": {
+    "cells": 1024,
+    "delta_u_ramp": -0.12298,
+    "residual_rms_px": 20.7144,
+    "residual_static_sd_px": 32.0278,
+    "residual_u_ramp": -0.122687,
+    "residual_u_ramp_se": 0.003516,
+    "scale": 1.0
+   }
+  },
+  "2025-06-06": {
+   "cells_over_min": 1024,
+   "corr_with_flat": 0.0563,
+   "fitted": {
+    "cells": 1024,
+    "delta_u_ramp": -0.00654,
+    "residual_rms_px": 1.5974,
+    "residual_static_sd_px": 1.9781,
+    "residual_u_ramp": -0.004186,
+    "residual_u_ramp_se": 0.000271,
+    "scale": 0.0532
+   },
+   "frames": 161,
+   "matches": 1873181,
+   "regime": {
+    "delta": 0.0,
+    "raw_diff": 0.00374,
+    "raw_diff_se": 0.00045,
+    "raw_frames": [
+     105,
+     12
+    ],
+    "same_support": true,
+    "sub_diff": 0.00374,
+    "sub_diff_se": 0.00503,
+    "sub_frames": [
+     105,
+     12
+    ]
+   },
+   "static_sd_px": 1.1445,
+   "u_ramp_ratio_day_over_flat": 0.019,
+   "u_ramp_raw": 0.002358,
+   "u_ramp_raw_se": 0.000149,
+   "unit": {
+    "cells": 1024,
+    "delta_u_ramp": -0.12298,
+    "residual_rms_px": 21.1338,
+    "residual_static_sd_px": 31.5106,
+    "residual_u_ramp": -0.120617,
+    "residual_u_ramp_se": 0.003587,
+    "scale": 1.0
+   }
+  }
+ },
+ "cloudy_days": [
+  "2025-05-15",
+  "2025-05-18",
+  "2025-05-21",
+  "2025-05-24",
+  "2025-05-31",
+  "2025-06-03",
+  "2025-06-06"
+ ],
+ "criterion": {
+  "fixed_before_fit": true,
+  "removable": "after subtraction the residual u-ramp is consistent with zero for every cloudy day AND the regime effect shrinks to within its uncertainty",
+  "same_object": "clear-day map correlates with each cloudy-day map (r >= 0.5) with a comparable u-ramp",
+  "stable_prior": "clear-day maps correlate across the two clear days (r >= 0.5) and the u-ramp ratio is within a factor 2"
+ },
+ "match_population": {
+  "clear_2025-05-22": {
+   "certainty_mean": 0.0147,
+   "certainty_median": 0.0011,
+   "du_p1": -151.38,
+   "du_p50": 31.16,
+   "du_p99": 357.18,
+   "du_sd_px": 89.86,
+   "matches": 2843421
+  },
+  "clear_2025-05-28": {
+   "certainty_mean": 0.0051,
+   "certainty_median": 0.0002,
+   "du_p1": -180.81,
+   "du_p50": 22.05,
+   "du_p99": 202.69,
+   "du_sd_px": 63.54,
+   "matches": 1875614
+  },
+  "cloudy_2025-05-15": {
+   "certainty_mean": 0.1168,
+   "certainty_median": 0.0001,
+   "du_p1": -9.99,
+   "du_p50": 12.94,
+   "du_p99": 102.66,
+   "du_sd_px": 19.05,
+   "matches": 1851869
+  }
+ },
+ "note": "The clear-day field is defined from the image dumps only. The reference is used solely as the label that a day is clear (219 valid H1 slots on 2025-05-28; 2025-05-22 was established as cloud-free in docs/data/dataset-2025-05.md) and for the regime labels, never to build the field.",
+ "stability": {
+  "common_cells": 1024,
+  "flat_map_cells": 1024,
+  "flat_map_u_ramp": 0.122975,
+  "pearson_r": 0.646,
+  "r2": 0.4173,
+  "rms_difference_px": 48.1134,
+  "static_sd_0522_px": 51.2879,
+  "static_sd_0528_px": 16.3656,
+  "u_ramp_0522": 0.190951,
+  "u_ramp_0528": 0.054998,
+  "u_ramp_ratio_0528_over_0522": 0.288
+ },
+ "summary": {
+  "corr_with_flat_mean": {
+   "mean": 0.29234,
+   "n": 7,
+   "sd": 0.2883
+  },
+  "regime_raw_diff_mean": {
+   "mean": 0.00234,
+   "n": 6
+  },
+  "regime_sub_diff_mean": {
+   "mean": 0.00159,
+   "n": 6
+  },
+  "residual_u_ramp_fitted_mean": {
+   "mean": -0.01573,
+   "n": 7
+  },
+  "residual_u_ramp_unit_mean": {
+   "mean": -0.11689,
+   "n": 7
+  },
+  "u_ramp_raw_mean": {
+   "mean": 0.00608,
+   "n": 7,
+   "sd": 0.00436
+  }
+ },
+ "verdict": {
+  "classification": "clear-day ramp is not a removable flat-field",
+  "regime_effect_unchanged_by_subtraction": false,
+  "regime_invariance_note": "subtracting a flat removes the same field from both regime maps; where the two regimes keep the same cell set the high-minus-low difference is unchanged by algebra (4 of 6 days), and where the cell sets differ the flat perturbs it (2025-05-21). Subtraction therefore cannot be credited with removing a regime effect it does not touch",
+  "same_spatial_object_as_cloudy": false,
+  "stable_across_clear_days": false,
+  "subtraction_removes_regime_effect": false,
+  "subtraction_removes_u_ramp": false
+ }
+}

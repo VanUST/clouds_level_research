@@ -13,3 +13,7 @@ data/
 *.jsonl
 *.prof
 *.pyc
+
+# Tool state (taskboard, spill files) - session artefacts, not part of the project.
+.dsh/
+state/
