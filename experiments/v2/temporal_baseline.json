@@ -1,0 +1,37 @@
+{
+ "declared": {
+  "baseline_m": 45.0,
+  "f_px_per_rad": 654.0,
+  "r_bins": 8,
+  "r_max_px": 300.0,
+  "cadence_s": 10.0
+ },
+ "days": {
+  "2025-05-15": {
+   "pairs": 360,
+   "seconds": 110.5,
+   "shift_px_per_s": 1.627,
+   "omega_rad_per_s": 0.002488,
+   "best_lag_frames": 0.40685721330893204,
+   "best_lag_s": 4.0685721330893205,
+   "peak_corr": 0.816,
+   "null_p95": 0.151,
+   "p_value": 0.0,
+   "H_from_temporal_m": 4446.0,
+   "h_ref_median_m": 2570.0
+  },
+  "2025-05-31": {
+   "pairs": 360,
+   "seconds": 112.0,
+   "shift_px_per_s": 1.32,
+   "omega_rad_per_s": 0.002018,
+   "best_lag_frames": 0.424173260597565,
+   "best_lag_s": 4.24173260597565,
+   "peak_corr": 0.735,
+   "null_p95": 0.215,
+   "p_value": 0.0,
+   "H_from_temporal_m": 5257.0,
+   "h_ref_median_m": 2660.0
+  }
+ }
+}
