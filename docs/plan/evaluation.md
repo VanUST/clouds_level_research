@@ -194,3 +194,111 @@ median only to 1463 m, so it is not one removable occluder.
 **The dominant error is the within-frame scatter**, 1000–1400 m, which is 7–14×
 larger than the estimator's entire response to the reference. Optimising a
 correlation cannot address that; establishing what the matched population is can.
+
+---
+
+## 5. Independent verification on a multi-day dataset (2026-11-23)
+
+Sections 1–4 were written for one session. With 23 days of imagery the analyst's choice
+space grows by an order of magnitude - which day, which window, which cadence, which cell,
+which layer rule - and every one of those is a chance to arrive at a favourable number by
+trying until one appears. G1–G3 say "do not tune on the reporting data"; they do not say
+what tuning *is* when there are dozens of binary choices. This section does.
+
+### 5.1 Threat model
+
+The failure mode is **high bias**: a configuration chosen because it agrees with the
+reference, reported as if it had been pre-registered. The degrees of freedom that make it
+possible here, each with the way it can be abused:
+
+| choice | how it can be abused |
+|---|---|
+| day subset | drop the days where the inversion does not appear |
+| window and cadence | widen/narrow until the correlation is significant |
+| frame and cell selection | keep the cell that best matches the reference |
+| matcher and threshold | raise certainty until the tail disappears |
+| calibration id and `f` | pick the value that shifts the level toward the reference |
+| selection rule, merge height | try `lowest`, `largest`, `lowest_mode` and report the best |
+| reference layer rule | take `H1`, or `min(H1,H2)`, or the hysteresis series - after seeing the result |
+| aggregation statistic | median, mean, p10, mode - report the one that wins |
+| detrending | detrend or not, after inspecting the series |
+
+A protocol that cannot answer "was this choice made before the reference was opened?" is
+not a protocol.
+
+### 5.2 Rules
+
+- **R1 — Freeze before the reference.** The full configuration (every row of the table
+  above) is written to one file, hashed, and recorded in the run manifest **before** the
+  reference series is loaded. The estimation process and the scoring process are separate:
+  the estimation process never reads the ceilometer (G1 enforced by construction, not by
+  intention).
+- **R2 — One claim, one pre-registration.** Metric, period, threshold and falsifier in
+  writing before the first number.
+- **R3 — Hold-out by day, with an embargo.** Days are split by date, not by frame, and one
+  day on each side of a boundary is excluded because weather persists across midnight.
+- **R4 — Every metric carries a null** that destroys the claimed structure and preserves
+  everything else.
+- **R5 — Negative controls.** One injection that *must* be detected (a known 0.5 px bias)
+  and one that must *not* (the same bias on a shuffled series).
+- **R6 — No unpaired maximisation.** Any reported maximum over a parameter must be
+  compared against a null that maximises identically (the withdrawn windowed correlation
+  is the worked example, §1).
+- **R7 — Effective sample size first.** The comparison grid is spaced at the larger
+  decorrelation time of the two series.
+
+### 5.3 Metrics, in the order they may be looked at
+
+| tier | metric | uses the reference? |
+|---|---|---|
+| T1 intrinsic | ray-intersection residual; cross-half static-field similarity; cross-region agreement; temporal coherence; the Sun/infinity check | **no** |
+| T2 distributional | distance between the estimated and reference height distributions (KS or Wasserstein), per day, no time alignment | yes, after freeze |
+| T3 temporal | level and first-difference correlation at `n_eff`, with a circular-shift null | yes |
+| T4 layer-conditional | T2/T3 computed within days of one and of two reference layers (the audit gives the layer count and the 554 promotions) | yes |
+| T5 reproduction | per-day sign and level, sign test across days - the primary new claim | yes |
+
+The analyst may see T1 while tuning. T2–T5 are opened only after R1.
+
+**Reference series (decided 2026-11-23).** T2–T5 read the **hysteresis series**, not the
+raw `H1`: a change larger than 500 m is accepted only after it persists for 3 slots
+(45 s). Measured on the full 2025 series it changes 1.53 % of slots and removes 47 % of
+the >500 m steps, which are the reporting artefacts of a promoted second layer
+([`../data/ceilometer-gt-audit.md`](../data/ceilometer-gt-audit.md) §4). The raw series
+stays the record; the rule and its parameters (500 m, 3 slots) are part of the frozen
+configuration under R1.
+
+### 5.4 Nulls
+
+| claim | null |
+|---|---|
+| temporal agreement | circular shift of the reference by a random offset, same statistic |
+| cross-day structure | permutation of day labels |
+| spatial field | shuffle of the height field across cells, preserving the marginal |
+| calibration improvement | synthetic injection of a known perturbation, re-estimated |
+
+### 5.5 Hold-out and the hierarchy
+
+Twenty-three days split by date into tune / validate / test (8 / 7 / 8), interleaved so
+each split sees different weather, with a one-day embargo at each boundary. Pooling across
+days is not enough: fit a **per-day intercept and slope** and state the claim on the
+*distribution* of slopes, because a pooled correlation can be produced by the between-day
+level differences alone (the between/within confusion this project has already hit once).
+
+### 5.6 Pre-registration template
+
+| claim | metric | period | threshold | falsifier |
+|---|---|---|---|---|
+| the level inversion reproduces | per-day ρ(median du, H1), sign test | 23 days, test split | **≥ 7 of 8 test days with ρ > 0** (sign test p = 0.035 at n = 8; 6/8 gives p = 0.145 and cannot pass its own threshold) **and** median ρ > 0 | fewer than 7 of 8 days positive, or median ρ ≤ 0 |
+| the static field is instrumental | daily `u`-ramp coefficient; scatter across days; correlation with a daily cloud-occupancy proxy | tune+validate | coefficient varies < 20 % and \|ρ(coefficient, occupancy)\| < 0.3 | \|ρ\| ≥ 0.5 - then it is occupancy, not the instrument |
+| a new calibration improves the height | T1 residual, T2 distance, T3 level, on held-out days | test split | T1 improves **and** T3 does not degrade | T1 improves while T3 degrades |
+
+### 5.7 Anti-patterns this project has already paid for
+
+| anti-pattern | what it cost | rule that catches it |
+|---|---|---|
+| windowed correlation maximised over 121 shifts | reported r above its own null; every windowed figure withdrawn | R6 |
+| mode returned un-negated against the module's own convention | R-47 retracted | a sign convention is stated once and checked with a synthetic positive |
+| reference used to pick the cluster | mean agreement inflated 0.24 → 0.76 | R1, two-process separation |
+| a bin count quoted from a different binning | "27 bins" vs the 24 the artefact scores | binning parameters travel in the manifest |
+| a four-fold window reported as decisive | 4.42 h gave `n_eff` 16.1 and the wrong verdict; 7.92 h gave 28.5 | R7, and never close a longer window on a shorter run |
+

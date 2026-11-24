@@ -564,3 +564,115 @@ and the measurements that reframe the problem as one of *target identity*
 inverted; the flatness is in the height field, not the selection rule; the dominant
 error is a 1000–1400 m within-frame scatter) is in
 [evaluation.md](evaluation.md) §8 and [research-workplan.md](research-workplan.md) R1.
+
+---
+
+## W1.17 — Accuracy budget: the margin W1 asked for (2026-11-23)
+
+This is the "state the error budget and the margin" deliverable of W1 (§5 of
+[README.md](README.md)), written in closed form on the project's own measured constants so
+that it can be lifted into the paper. It does not claim a retrieval accuracy; it bounds what
+any estimator on this rig can reach, and it identifies the binding term.
+
+### The relation
+
+Equidistant fisheye, `r = f θ`; two cameras on a horizontal baseline `B`, both zenith-pointing.
+A layer at height `D` gives, along the baseline direction,
+
+```
+Δ(D) = f · B / D          [px]                    (1)
+σ_D / D = σ_Δ / Δ = σ_Δ · D / (f B)               (2)
+```
+
+| symbol | value | source |
+|---|---|---|
+| `f` | **654 ± 11 px/rad** (1.7 %, 1σ) | R-4, W1.8 |
+| `B` | **45 m**, configured, **never surveyed** | `configs/*.yaml`; bounded below |
+| `a` | −0.30 cubic distortion | R-3 |
+| crop | 640 × 640, half-width 320 px = 0.489 rad = 28.0° | `configs/default.yaml:62` |
+| nominal `f₀` | 1920/π = 611.15 px/rad (the 180°-inscribed assumption, 7 % low) | `src/clouds/config/schema.py:82-88` |
+
+`f B = 29 430 px·m`. Angular scale: **1 px = 0.0876° = 5.26′**. The 640 crop sees a disc of
+diameter `1.068 D` (1.6 km at 1.5 km height). Geometry does not limit range — at 10 km the
+disparity is still 2.9 px; what limits range is texture (no matchable population at the
+3.9 km parallax, R-70).
+
+### Sensitivity
+
+| `D` | `Δ` | m per 1 px | `σ_D/D` at 1 px |
+|---|---|---|---|
+| 500 m | 58.9 px | 8.5 m | 1.7 % |
+| 1 000 m | 29.4 px | 34.0 m | 3.4 % |
+| **1 500 m** | **19.6 px** | **76.4 m** | **5.1 %** |
+| 2 000 m | 14.7 px | 135.9 m | 6.8 % |
+| **3 000 m** | **9.8 px** | **305.8 m** | **10.2 %** |
+| 5 000 m | 5.9 px | 849.4 m | 17.0 % |
+
+### What the components deliver (measured)
+
+| quantity | value | source |
+|---|---|---|
+| per-match plane-fit residual | 0.83 px median | W3 table, `experiments/matchers/REPORT.md:87` |
+| differential response at a 20 px disparity | slope 1.008, scatter 0.016 px | R-6 |
+| static field, clustered / raw basis | sd 0.84 px / 1.87–2.23 px | R-16, R-77 |
+| per-frame height IQR, real data | 204–415 m at a level of 2016–2297 m | R-71 |
+| level agreement, low regime | 48 m (2.1 %) | R-71 |
+
+Over ~1 000 matches the random part falls as `√N` (0.83/√1000 = 0.026 px, 0.13 % at 1.5 km);
+the static field is spatially coherent and survives any averaging. **Sample size is not the
+limit; the systematic field is.**
+
+### Required accuracy
+
+`σ_Δ = (σ_D/D) · f B / D`:
+
+| target `σ_D/D` | 1 km | 1.5 km | 2 km | 3 km | 5 km |
+|---|---|---|---|---|---|
+| 10 % | 2.94 px | 1.96 px | 1.47 px | 0.98 px | 0.59 px |
+| 5 % | 1.47 px | 0.98 px | 0.74 px | 0.49 px | 0.29 px |
+| 2 % | 0.59 px | 0.39 px | 0.29 px | 0.20 px | 0.12 px |
+| 1 % | 0.29 px | 0.20 px | 0.15 px | 0.10 px | 0.06 px |
+
+What the rectification must know (it is the only term that injects a fixed disparity offset):
+**10 % at 3 km → 5.2′; 5 % → 2.6′; 2 % → 1.0′.**
+
+### Budget: available versus required
+
+| term | known to | contribution at 1.5 km | needed for 5 % at 3 km |
+|---|---|---|---|
+| absolute `f` | 1.7 % | 1.7 % | ≤ 1 % |
+| `B` | not surveyed; ≤ 2.1 % implied by the 48 m agreement | ≤ 2.1 % | ≤ 1 % — needs a survey |
+| relative focal / scale | 0.82 ± 0.12 % (RoMa) / 1.07 ± 0.13 % (LoFTR), day-stable mean; range 0.3–1.4 %; 0.28 / 0.47 % after the footprint control (2026-11-23, docs/research/order1-real.md) | 0.8–1.4 % of level, 4.8 px ramp | ≤ 1 % — **at the limit, matcher-dependent; not met with margin** |
+| roll | ± 0.10° = 1.14 px | 5.8 % | ≤ 0.04° — 2.5× short |
+| relative tilt (yaw/pitch) | **not measured**; bounded by `dv` 2.24 px | up to 11 % | ≤ 0.04° — no instrument |
+| matcher | 0.016–0.83 px | 0.08–4.2 % | met, 12–30× margin |
+| reference (DOL-2) | 200:1 footprint, 44 layer switches / 5 h | unbounded | footprint-matched reference |
+
+Worst-case RSS at 1.5 km ≈ **13 %**; the empirical level is 2.1 % because constant offsets are
+absorbed by the affine's translation and a linear field term has little effect on the mean.
+The per-frame spread (10–18 %) matches the budget, not the level.
+
+Two structural points: a 2 × 3 affine can express rotation, isotropic scale and translation —
+**not** a relative tilt or a principal-point offset; and at ±28° the paraxial formula is
+**9.2 % low at the crop corner** before any calibration error, partly cancelled by the −7 %
+distortion change (the reason R-11 found that fixing either alone is a regression).
+
+### Conclusion
+
+- ~5 % per frame at 1.5 km, ~10 % at 3 km — set by 1 px of residual disparity.
+- Level over a session 1–2 % once `B` is surveyed and `f` pinned to 1 % (2.1 % already shown).
+- Per-cloud field limited by the static field's slope (714 m edge-to-edge, W33), needing a
+  rectification known to ~0.2 px (1′) — beyond every available method without a star field or
+  a Sun/Moon disc at ≤ 0.02° (SuMo's published 0.14–0.38° is ~1.6–4.3 px: 8–20× too coarse).
+- **The matcher is not on the critical path** (12–30× margin); matcher work pays in stability
+  across days, not in absolute accuracy.
+- **The reference is the comparison limit**: a 10 m column against a 1.6 km disc, switching
+  layer 44 times in five hours. No angular accuracy makes that a height validation.
+
+Formulas for the paper:
+
+```latex
+\Delta(D) = \frac{f B}{D}, \qquad
+\frac{\sigma_D}{D} = \frac{\sigma_\Delta}{\Delta} = \sigma_\Delta\,\frac{D}{fB}.
+```
+

@@ -80,3 +80,55 @@ clusters.jsonl      only with --dump-clusters
 - **`lowest` is not the pure minimum.** It prefers clusters at or above
   `min_cluster_size_for_tracking` and falls back to the full set, preserving the
   historical behaviour. `lowest_reliable` is the strict form.
+## RoMa weights
+
+The shipped default backend is `roma` (`configs/default.yaml`, `matching.backend`). RoMa
+needs **two** checkpoints in `~/.cache/torch/hub/checkpoints/`, and a failed fetch leaves
+a partial file behind that the next attempt may reuse:
+
+| file | bytes | sha256 |
+|---|---|---|
+| `roma_outdoor.pth` | **445,647,516** | `c7a45c80d41ad788a63c641d1b686d7cb3f297f40097c6f4e75039889e5cc8ba` |
+| `dinov2_vitl14_pretrain.pth` (encoder) | **1,217,586,395** | `d5383ea8f4877b2472eb973e0fd72d557c7da5d3611bd527ceeb1d7162cbf428` |
+
+**Failure mode seen (2026-11-23).** A pipeline run died with
+`urllib.error.URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] ...>` while
+fetching `roma_outdoor.pth` and left a 445,647,516-byte file in the cache. That size is
+**not** a truncation — it is the complete release asset (the GitHub release metadata
+reports `roma_outdoor.pth 445647516`, and a fresh download of it hashes to the value
+above). The transfer had finished and the TLS connection closed without `close_notify`;
+the real missing piece was the **second** checkpoint, `dinov2_vitl14_pretrain.pth`, which
+was not in the cache at all. So the observable symptom ("RoMa cannot load after an SSL
+EOF") points at the file that *is* present; check both.
+
+**Fix.** Delete the cached file first — never let a download resume from a file of
+unknown completeness — then fetch to `.part` with retries and verify before moving it
+into place. `--http1.1` matters here: over HTTP/2 the 1.2 GB encoder download stalled at
+254,873,600 B and failed repeatedly, and the same URL completed in 24 s at 47 MB/s over
+HTTP/1.1.
+
+```
+C=~/.cache/torch/hub/checkpoints
+rm -v $C/roma_outdoor.pth $C/dinov2_vitl14_pretrain.pth      # drop whatever is cached
+for U in https://github.com/Parskatt/storage/releases/download/roma/roma_outdoor.pth \
+         https://dl.fbaipublicfiles.com/dinov2/dinov2_vitl14/dinov2_vitl14_pretrain.pth; do
+  N=$(basename "$U"); rm -f "$C/$N.part"
+  curl -fL --http1.1 --retry 10 --retry-all-errors --retry-delay 3 --connect-timeout 20 \
+       -o "$C/$N.part" "$U" && mv -f "$C/$N.part" "$C/$N"
+done
+ls -l $C/roma_outdoor.pth $C/dinov2_vitl14_pretrain.pth
+sha256sum $C/roma_outdoor.pth $C/dinov2_vitl14_pretrain.pth
+```
+
+**Proof the matcher works** — this loads the model on the GPU and matches real frames, and
+it is the fastest way to tell a weight problem from a code problem:
+
+```
+$ /home/iustimov/miniconda3/envs/clouds/bin/python tools/matchers.py check roma --n 2
+backend roma  params {}  device cuda
+frames 2
+                               16548           14.40            3.68
+                               19651           14.66            3.61
+median over frames: matches 18100, disparity 14.53 px, |dv| 3.65 px
+```
+
