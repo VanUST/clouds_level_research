@@ -1,5 +1,5 @@
 {
- "head": "4a5423982c583a46f090b7a66ca8ac3631976fa9",
+ "head": "3a77e97819d4f28d413ffef65a0df8715d86a76f",
  "scripts": {
   "azimuth_dominant": {
    "committed_hash": "4449a2b4ce982c9e",
@@ -100,11 +100,11 @@
    "reproduced": true
   },
   "roma_vs_loftr": {
-   "committed_hash": "821181b9c9dd83df",
-   "rerun_hash": "65222149256d7112",
+   "committed_hash": "c1ca6c5e64078b91",
+   "rerun_hash": "c1ca6c5e64078b91",
    "seconds": 33,
    "rc": 0,
-   "reproduced": false
+   "reproduced": true
   },
   "temporal_baseline": {
    "committed_hash": "3b482c406cb8da67",
@@ -137,8 +137,8 @@
  },
  "summary": {
   "scripts_run": 19,
-  "reproduced": 18,
-  "not_reproduced": 1,
+  "reproduced": 19,
+  "not_reproduced": 0,
   "not_run": [
    "blind_modes",
    "radial_profile",
