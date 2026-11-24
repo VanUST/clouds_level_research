@@ -1,0 +1,343 @@
+{
+ "selection": {
+  "low_m": [
+   400.0,
+   2000.0
+  ],
+  "hold_s": 14400.0,
+  "max_switches": 2
+ },
+ "days": {
+  "2025-05-15": {
+   "switches": 252,
+   "longest_low_run_s": 2971.0,
+   "median_H_ref": 2570.0,
+   "valid_fraction": 1.0,
+   "high_fraction": 0.031,
+   "frames": 354,
+   "low_runs_ge_hold": [],
+   "frames_in_low_runs": 0
+  },
+  "2025-05-16": {
+   "switches": 210,
+   "longest_low_run_s": 1935.0,
+   "median_H_ref": 2250.0,
+   "valid_fraction": 1.0,
+   "high_fraction": 0.029,
+   "frames": 410,
+   "low_runs_ge_hold": [],
+   "frames_in_low_runs": 0
+  },
+  "2025-05-17": {
+   "switches": 414,
+   "longest_low_run_s": 945.0,
+   "median_H_ref": 2800.0,
+   "valid_fraction": 1.0,
+   "high_fraction": 0.116,
+   "frames": 303,
+   "low_runs_ge_hold": [],
+   "frames_in_low_runs": 0
+  },
+  "2025-05-18": {
+   "switches": 239,
+   "longest_low_run_s": 10413.0,
+   "median_H_ref": 2120.0,
+   "valid_fraction": 1.0,
+   "high_fraction": 0.055,
+   "frames": 397,
+   "low_runs_ge_hold": [],
+   "frames_in_low_runs": 0
+  },
+  "2025-05-19": {
+   "switches": 34,
+   "longest_low_run_s": 15334.0,
+   "median_H_ref": 421.0,
+   "valid_fraction": 1.0,
+   "high_fraction": 0.0,
+   "frames": 366,
+   "low_runs_ge_hold": [
+    [
+     1747653722,
+     1747669326
+    ]
+   ],
+   "frames_in_low_runs": 249
+  },
+  "2025-05-20": {
+   "switches": 152,
+   "longest_low_run_s": 4246.0,
+   "median_H_ref": 672.0,
+   "valid_fraction": 1.0,
+   "high_fraction": 0.009,
+   "frames": 445,
+   "low_runs_ge_hold": [],
+   "frames_in_low_runs": 0
+  },
+  "2025-05-21": {
+   "switches": 197,
+   "longest_low_run_s": 1111.0,
+   "median_H_ref": 2650.0,
+   "valid_fraction": 1.0,
+   "high_fraction": 0.021,
+   "frames": 438,
+   "low_runs_ge_hold": [],
+   "frames_in_low_runs": 0
+  },
+  "2025-05-22": {
+   "switches": 196,
+   "longest_low_run_s": 465.0,
+   "median_H_ref": 3310.0,
+   "valid_fraction": 1.0,
+   "high_fraction": 0.189,
+   "frames": 15,
+   "low_runs_ge_hold": [],
+   "frames_in_low_runs": 0
+  },
+  "2025-05-23": {
+   "switches": 212,
+   "longest_low_run_s": 0.0,
+   "median_H_ref": 3480.0,
+   "valid_fraction": 1.0,
+   "high_fraction": 0.067,
+   "frames": 454,
+   "low_runs_ge_hold": [],
+   "frames_in_low_runs": 0
+  },
+  "2025-05-24": {
+   "switches": 244,
+   "longest_low_run_s": 645.0,
+   "median_H_ref": 3670.0,
+   "valid_fraction": 1.0,
+   "high_fraction": 0.093,
+   "frames": 401,
+   "low_runs_ge_hold": [],
+   "frames_in_low_runs": 0
+  },
+  "2025-05-28": {
+   "switches": 210,
+   "longest_low_run_s": 0.0,
+   "median_H_ref": 3930.0,
+   "valid_fraction": 1.0,
+   "high_fraction": 0.484,
+   "frames": 0,
+   "low_runs_ge_hold": [],
+   "frames_in_low_runs": 0
+  },
+  "2025-05-29": {
+   "switches": 316,
+   "longest_low_run_s": 225.0,
+   "median_H_ref": 3100.0,
+   "valid_fraction": 1.0,
+   "high_fraction": 0.155,
+   "frames": 406,
+   "low_runs_ge_hold": [],
+   "frames_in_low_runs": 0
+  },
+  "2025-05-30": {
+   "switches": 306,
+   "longest_low_run_s": 330.0,
+   "median_H_ref": 2960.0,
+   "valid_fraction": 1.0,
+   "high_fraction": 0.206,
+   "frames": 380,
+   "low_runs_ge_hold": [],
+   "frames_in_low_runs": 0
+  },
+  "2025-05-31": {
+   "switches": 252,
+   "longest_low_run_s": 1665.0,
+   "median_H_ref": 2660.0,
+   "valid_fraction": 1.0,
+   "high_fraction": 0.037,
+   "frames": 386,
+   "low_runs_ge_hold": [],
+   "frames_in_low_runs": 0
+  },
+  "2025-06-01": {
+   "switches": 247,
+   "longest_low_run_s": 3331.0,
+   "median_H_ref": 2005.0,
+   "valid_fraction": 1.0,
+   "high_fraction": 0.038,
+   "frames": 372,
+   "low_runs_ge_hold": [],
+   "frames_in_low_runs": 0
+  },
+  "2025-06-02": {
+   "switches": 269,
+   "longest_low_run_s": 225.0,
+   "median_H_ref": 3240.0,
+   "valid_fraction": 1.0,
+   "high_fraction": 0.31,
+   "frames": 102,
+   "low_runs_ge_hold": [],
+   "frames_in_low_runs": 0
+  },
+  "2025-06-03": {
+   "switches": 385,
+   "longest_low_run_s": 7277.0,
+   "median_H_ref": 1660.0,
+   "valid_fraction": 1.0,
+   "high_fraction": 0.066,
+   "frames": 247,
+   "low_runs_ge_hold": [],
+   "frames_in_low_runs": 0
+  },
+  "2025-06-04": {
+   "switches": 368,
+   "longest_low_run_s": 2070.0,
+   "median_H_ref": 2170.0,
+   "valid_fraction": 1.0,
+   "high_fraction": 0.15,
+   "frames": 368,
+   "low_runs_ge_hold": [],
+   "frames_in_low_runs": 0
+  },
+  "2025-06-05": {
+   "switches": 359,
+   "longest_low_run_s": 0.0,
+   "median_H_ref": 4360.0,
+   "valid_fraction": 1.0,
+   "high_fraction": 0.575,
+   "frames": 98,
+   "low_runs_ge_hold": [],
+   "frames_in_low_runs": 0
+  },
+  "2025-06-06": {
+   "switches": 180,
+   "longest_low_run_s": 19085.0,
+   "median_H_ref": 1640.0,
+   "valid_fraction": 1.0,
+   "high_fraction": 0.151,
+   "frames": 369,
+   "low_runs_ge_hold": [
+    [
+     1749191718,
+     1749210818
+    ]
+   ],
+   "frames_in_low_runs": 218
+  },
+  "2025-06-07": {
+   "switches": 322,
+   "longest_low_run_s": 2101.0,
+   "median_H_ref": 2120.0,
+   "valid_fraction": 1.0,
+   "high_fraction": 0.232,
+   "frames": 234,
+   "low_runs_ge_hold": [],
+   "frames_in_low_runs": 0
+  },
+  "2025-06-08": {
+   "switches": 396,
+   "longest_low_run_s": 1395.0,
+   "median_H_ref": 3230.0,
+   "valid_fraction": 1.0,
+   "high_fraction": 0.331,
+   "frames": 364,
+   "low_runs_ge_hold": [],
+   "frames_in_low_runs": 0
+  },
+  "2025-06-09": {
+   "switches": 297,
+   "longest_low_run_s": 3525.0,
+   "median_H_ref": 1880.0,
+   "valid_fraction": 1.0,
+   "high_fraction": 0.099,
+   "frames": 292,
+   "low_runs_ge_hold": [],
+   "frames_in_low_runs": 0
+  }
+ },
+ "control": {
+  "days": [
+   "2025-06-05"
+  ],
+  "frames": 98,
+  "H_median_m": 1527.0,
+  "H_ref_median_m": 3788.0,
+  "bias_median_m": -2242.6,
+  "bias_iqr_m": 2485.1,
+  "fraction_within_25pct": 0.061,
+  "rho_H_ref": -0.223,
+  "rho_du_ref": 0.255,
+  "du_median_px": 17.38,
+  "du_expected_at_ref_px": 7.77,
+  "du_histogram": {
+   "bins": [
+    -20,
+    -5,
+    0,
+    5,
+    10,
+    15,
+    20,
+    30,
+    50,
+    100
+   ],
+   "counts": [
+    0,
+    0,
+    1,
+    9,
+    0,
+    56,
+    32,
+    0,
+    0
+   ]
+  }
+ },
+ "unambiguous": {
+  "days": [],
+  "frames": 0
+ },
+ "low_runs_frames": {
+  "days": [
+   "2025-05-19",
+   "2025-06-06"
+  ],
+  "frames": 467,
+  "H_median_m": 20000.0,
+  "H_ref_median_m": 1110.0,
+  "bias_median_m": 18860.0,
+  "bias_iqr_m": 11139.6,
+  "fraction_within_25pct": 0.006,
+  "rho_H_ref": -0.469,
+  "du_median_px": -0.33,
+  "du_expected_at_ref_px": 26.51,
+  "du_histogram": {
+   "bins": [
+    -20,
+    -5,
+    0,
+    5,
+    10,
+    15,
+    20,
+    30,
+    50,
+    100
+   ],
+   "counts": [
+    119,
+    135,
+    99,
+    103,
+    4,
+    5,
+    2,
+    0,
+    0
+   ]
+  }
+ },
+ "selection_summary": {
+  "unambiguous_days": [],
+  "control_days": [
+   "2025-06-05"
+  ]
+ },
+ "verdict": "the disagreement is real and its size is the bias above"
+}
