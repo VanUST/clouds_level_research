@@ -1,0 +1,114 @@
+{
+ "declared": {
+  "percentile_min": 80.0,
+  "patch_px": 5,
+  "normalisation": "point sigma vs sigma of 2000 random in-mask pixels of the same frame",
+  "split_rule": "median of the per-day share over the seven days"
+ },
+ "days": {
+  "2025-05-15": {
+   "frames": 65,
+   "invariant_texture_share": 0.202,
+   "mode_du_median_px": 8.5,
+   "H_mode_median_m": 2960.0
+  },
+  "2025-05-18": {
+   "frames": 90,
+   "invariant_texture_share": 0.203,
+   "mode_du_median_px": 8.5,
+   "H_mode_median_m": 3033.0
+  },
+  "2025-05-21": {
+   "frames": 70,
+   "invariant_texture_share": 0.199,
+   "mode_du_median_px": 6.5,
+   "H_mode_median_m": 3601.0
+  },
+  "2025-05-24": {
+   "frames": 87,
+   "invariant_texture_share": 0.199,
+   "mode_du_median_px": 8.5,
+   "H_mode_median_m": 3214.0
+  },
+  "2025-05-31": {
+   "frames": 75,
+   "invariant_texture_share": 0.241,
+   "mode_du_median_px": 7.5,
+   "H_mode_median_m": 3504.0
+  },
+  "2025-06-03": {
+   "frames": 81,
+   "invariant_texture_share": 0.21,
+   "mode_du_median_px": 7.5,
+   "H_mode_median_m": 3270.0
+  },
+  "2025-06-06": {
+   "frames": 76,
+   "invariant_texture_share": 0.221,
+   "mode_du_median_px": -7.5,
+   "H_mode_median_m": 2808.0
+  }
+ },
+ "mode_movement": {
+  "loftr": {
+   "days": 6,
+   "rho_mode_vs_href": 0.886,
+   "rho_mode_vs_abs_rel_error": -0.371,
+   "rho_texture_share_vs_abs_rel_error": -0.829,
+   "days_with_mode": [
+    "2025-05-15",
+    "2025-05-18",
+    "2025-05-21",
+    "2025-05-24",
+    "2025-05-31",
+    "2025-06-03"
+   ],
+   "modes_px": [
+    14.5,
+    7.5,
+    7.5,
+    17.5,
+    14.5,
+    14.5
+   ],
+   "rel_error": [
+    0.229,
+    0.748,
+    0.753,
+    0.617,
+    0.514,
+    0.598
+   ]
+  },
+  "roma": {
+   "days": 6,
+   "rho_mode_vs_href": 0.086,
+   "rho_mode_vs_abs_rel_error": -0.486,
+   "rho_texture_share_vs_abs_rel_error": -0.029,
+   "days_with_mode": [
+    "2025-05-15",
+    "2025-05-21",
+    "2025-05-24",
+    "2025-05-31",
+    "2025-06-03",
+    "2025-06-06"
+   ],
+   "modes_px": [
+    13.5,
+    7.5,
+    13.5,
+    14.5,
+    14.5,
+    21.5
+   ],
+   "rel_error": [
+    0.158,
+    0.795,
+    0.523,
+    0.504,
+    0.591,
+    0.055
+   ]
+  }
+ }
+}
