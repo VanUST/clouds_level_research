@@ -1,0 +1,80 @@
+{
+ "days": {
+  "2025-05-15": {
+   "frames": 360,
+   "lag_frames_full": 1.0,
+   "lag_s_full": 10.0,
+   "peak_corr": 0.661,
+   "corr_curve": [
+    0.661,
+    0.424,
+    0.308,
+    0.28,
+    0.237,
+    0.179
+   ],
+   "half_lags_s": [
+    10.0,
+    10.0
+   ],
+   "quarter_lags_s": [
+    10.0,
+    10.0,
+    10.0,
+    10.0
+   ],
+   "spread_half_s": 0.0,
+   "spread_quarter_s": 0.0,
+   "needed_lag_s": 7.1
+  },
+  "2025-05-31": {
+   "frames": 360,
+   "lag_frames_full": 1.0,
+   "lag_s_full": 10.0,
+   "peak_corr": 0.65,
+   "corr_curve": [
+    0.65,
+    0.452,
+    0.33,
+    0.302,
+    0.301,
+    0.233
+   ],
+   "half_lags_s": [
+    10.0,
+    10.0
+   ],
+   "quarter_lags_s": [
+    10.0,
+    10.0,
+    10.0,
+    10.0
+   ],
+   "spread_half_s": 0.0,
+   "spread_quarter_s": 0.0,
+   "needed_lag_s": 7.4
+  }
+ },
+ "declared": {
+  "cadence_s": 10.0,
+  "lags_s": [
+   0,
+   2,
+   4,
+   6,
+   8,
+   10,
+   12,
+   14,
+   16,
+   18,
+   20,
+   24,
+   28,
+   32,
+   40,
+   50,
+   60
+  ]
+ }
+}
