@@ -1,0 +1,197 @@
+{
+ "declared": {
+  "min_matches": 300,
+  "h_range_m": [
+   300.0,
+   10000.0
+  ],
+  "jump_m": 186.0,
+  "rings_px": [
+   [
+    0.0,
+    100.0
+   ],
+   [
+    100.0,
+    200.0
+   ],
+   [
+    200.0,
+    300.0
+   ]
+  ],
+  "sectors": 8,
+  "cloud_flag": "dump only: n >= 300 and fitted H inside 300-10000 m"
+ },
+ "counts": {
+  "2025-05-15": {
+   "frames": 479,
+   "cloudy": 291,
+   "cloudy_and_layer": 291,
+   "excluded_cloudless": 188
+  },
+  "2025-05-16": {
+   "frames": 481,
+   "cloudy": 375,
+   "cloudy_and_layer": 375,
+   "excluded_cloudless": 106
+  },
+  "2025-05-17": {
+   "frames": 480,
+   "cloudy": 226,
+   "cloudy_and_layer": 226,
+   "excluded_cloudless": 254
+  },
+  "2025-05-18": {
+   "frames": 481,
+   "cloudy": 258,
+   "cloudy_and_layer": 258,
+   "excluded_cloudless": 223
+  },
+  "2025-05-19": {
+   "frames": 481,
+   "cloudy": 95,
+   "cloudy_and_layer": 95,
+   "excluded_cloudless": 386
+  },
+  "2025-05-20": {
+   "frames": 481,
+   "cloudy": 364,
+   "cloudy_and_layer": 364,
+   "excluded_cloudless": 117
+  },
+  "2025-05-21": {
+   "frames": 481,
+   "cloudy": 363,
+   "cloudy_and_layer": 363,
+   "excluded_cloudless": 118
+  },
+  "2025-05-22": {
+   "frames": 481,
+   "cloudy": 10,
+   "cloudy_and_layer": 10,
+   "excluded_cloudless": 471
+  },
+  "2025-05-23": {
+   "frames": 481,
+   "cloudy": 423,
+   "cloudy_and_layer": 423,
+   "excluded_cloudless": 58
+  },
+  "2025-05-24": {
+   "frames": 481,
+   "cloudy": 360,
+   "cloudy_and_layer": 360,
+   "excluded_cloudless": 121
+  },
+  "2025-05-28": {
+   "frames": 481,
+   "cloudy": 0,
+   "cloudy_and_layer": 0,
+   "excluded_cloudless": 481
+  },
+  "2025-05-29": {
+   "frames": 481,
+   "cloudy": 294,
+   "cloudy_and_layer": 294,
+   "excluded_cloudless": 187
+  },
+  "2025-05-30": {
+   "frames": 481,
+   "cloudy": 265,
+   "cloudy_and_layer": 265,
+   "excluded_cloudless": 216
+  },
+  "2025-05-31": {
+   "frames": 481,
+   "cloudy": 322,
+   "cloudy_and_layer": 322,
+   "excluded_cloudless": 159
+  },
+  "2025-06-01": {
+   "frames": 481,
+   "cloudy": 256,
+   "cloudy_and_layer": 256,
+   "excluded_cloudless": 225
+  },
+  "2025-06-02": {
+   "frames": 481,
+   "cloudy": 81,
+   "cloudy_and_layer": 81,
+   "excluded_cloudless": 400
+  },
+  "2025-06-03": {
+   "frames": 481,
+   "cloudy": 118,
+   "cloudy_and_layer": 118,
+   "excluded_cloudless": 363
+  },
+  "2025-06-04": {
+   "frames": 481,
+   "cloudy": 292,
+   "cloudy_and_layer": 292,
+   "excluded_cloudless": 189
+  },
+  "2025-06-05": {
+   "frames": 481,
+   "cloudy": 56,
+   "cloudy_and_layer": 56,
+   "excluded_cloudless": 425
+  },
+  "2025-06-06": {
+   "frames": 481,
+   "cloudy": 80,
+   "cloudy_and_layer": 80,
+   "excluded_cloudless": 401
+  },
+  "2025-06-07": {
+   "frames": 481,
+   "cloudy": 145,
+   "cloudy_and_layer": 145,
+   "excluded_cloudless": 336
+  },
+  "2025-06-08": {
+   "frames": 481,
+   "cloudy": 259,
+   "cloudy_and_layer": 259,
+   "excluded_cloudless": 222
+  },
+  "2025-06-09": {
+   "frames": 481,
+   "cloudy": 98,
+   "cloudy_and_layer": 98,
+   "excluded_cloudless": 383
+  }
+ },
+ "continuity": {
+  "before": {
+   "pairs": 6952,
+   "median_m": 221.4,
+   "p90_m": 3203.4,
+   "share_above": 0.535
+  },
+  "after": {
+   "pairs": 4705,
+   "median_m": 205.3,
+   "p90_m": 1180.7,
+   "share_above": 0.523
+  }
+ },
+ "sign": {
+  "before": {
+   "n": 7201,
+   "rho": -0.686
+  },
+  "after": {
+   "n": 5031,
+   "rho": -0.657
+  }
+ },
+ "consistency": {
+  "frames_used": 1266,
+  "split_half_median_m": 39.0,
+  "split_half_share_above": 0.111,
+  "ring_spread_median_m": 662.0,
+  "sector_spread_median_m": 2289.0
+ }
+}
