@@ -1,0 +1,599 @@
+{
+ "declared": {
+  "fov_deg": [
+   180.0,
+   190.0
+  ],
+  "f_nominal": 654.0,
+  "method": "threshold at 15 % of the 99th percentile, largest component, Canny edge, Kasa circle fit on the 4x-downscaled boundary"
+ },
+ "pipeline_centres": {
+  "c1": [
+   960.0,
+   960.0
+  ],
+  "c2": [
+   1014.1,
+   965.0
+  ]
+ },
+ "days": {
+  "2025-05-15": {
+   "devID1": {
+    "frames": 4,
+    "cx": 956.0,
+    "cy": 967.5,
+    "r": 1001.6,
+    "cx_spread": 0.6,
+    "cy_spread": 0.4,
+    "r_spread": 1.8,
+    "residual_px": 1.8,
+    "edge_found_fraction": 1.0
+   },
+   "devID2": {
+    "frames": 4,
+    "cx": 979.1,
+    "cy": 973.2,
+    "r": 1000.0,
+    "cx_spread": 14.3,
+    "cy_spread": 14.5,
+    "r_spread": 13.2,
+    "residual_px": 4.0,
+    "edge_found_fraction": 0.415
+   }
+  },
+  "2025-05-16": {
+   "devID1": {
+    "frames": 4,
+    "cx": 952.5,
+    "cy": 973.0,
+    "r": 1012.6,
+    "cx_spread": 11.1,
+    "cy_spread": 19.6,
+    "r_spread": 27.8,
+    "residual_px": 2.8,
+    "edge_found_fraction": 0.753
+   },
+   "devID2": {
+    "frames": 4,
+    "cx": 981.9,
+    "cy": 956.9,
+    "r": 1029.4,
+    "cx_spread": 5.5,
+    "cy_spread": 8.5,
+    "r_spread": 72.8,
+    "residual_px": 3.4,
+    "edge_found_fraction": 0.802
+   }
+  },
+  "2025-05-17": {
+   "devID1": {
+    "frames": 4,
+    "cx": 957.9,
+    "cy": 965.3,
+    "r": 1001.7,
+    "cx_spread": 5.4,
+    "cy_spread": 6.8,
+    "r_spread": 46.0,
+    "residual_px": 2.1,
+    "edge_found_fraction": 0.93
+   },
+   "devID2": {
+    "frames": 4,
+    "cx": 981.9,
+    "cy": 986.9,
+    "r": 969.8,
+    "cx_spread": 9.1,
+    "cy_spread": 17.0,
+    "r_spread": 26.3,
+    "residual_px": 4.0,
+    "edge_found_fraction": 0.246
+   }
+  },
+  "2025-05-18": {
+   "devID1": {
+    "frames": 4,
+    "cx": 931.9,
+    "cy": 960.3,
+    "r": 977.0,
+    "cx_spread": 4.5,
+    "cy_spread": 2.4,
+    "r_spread": 4.9,
+    "residual_px": 3.9,
+    "edge_found_fraction": 0.296
+   },
+   "devID2": {
+    "frames": 4,
+    "cx": 983.6,
+    "cy": 986.7,
+    "r": 949.7,
+    "cx_spread": 19.8,
+    "cy_spread": 11.4,
+    "r_spread": 30.7,
+    "residual_px": 4.4,
+    "edge_found_fraction": 0.122
+   }
+  },
+  "2025-05-19": {
+   "devID1": {
+    "frames": 4,
+    "cx": 955.1,
+    "cy": 974.7,
+    "r": 1015.7,
+    "cx_spread": 8.4,
+    "cy_spread": 27.8,
+    "r_spread": 33.1,
+    "residual_px": 2.9,
+    "edge_found_fraction": 0.698
+   },
+   "devID2": {
+    "frames": 4,
+    "cx": 983.2,
+    "cy": 967.5,
+    "r": 1058.0,
+    "cx_spread": 6.0,
+    "cy_spread": 36.8,
+    "r_spread": 36.9,
+    "residual_px": 3.7,
+    "edge_found_fraction": 0.566
+   }
+  },
+  "2025-05-20": {
+   "devID1": {
+    "frames": 4,
+    "cx": 945.2,
+    "cy": 985.4,
+    "r": 1034.9,
+    "cx_spread": 1.4,
+    "cy_spread": 4.6,
+    "r_spread": 5.6,
+    "residual_px": 4.0,
+    "edge_found_fraction": 0.345
+   },
+   "devID2": {
+    "frames": 4,
+    "cx": 984.7,
+    "cy": 949.7,
+    "r": 1068.2,
+    "cx_spread": 0.3,
+    "cy_spread": 3.1,
+    "r_spread": 4.4,
+    "residual_px": 4.0,
+    "edge_found_fraction": 0.787
+   }
+  },
+  "2025-05-21": {
+   "devID1": {
+    "frames": 4,
+    "cx": 952.0,
+    "cy": 971.7,
+    "r": 1011.1,
+    "cx_spread": 8.9,
+    "cy_spread": 18.9,
+    "r_spread": 24.8,
+    "residual_px": 3.0,
+    "edge_found_fraction": 0.784
+   },
+   "devID2": {
+    "frames": 4,
+    "cx": 982.4,
+    "cy": 962.7,
+    "r": 1036.8,
+    "cx_spread": 6.5,
+    "cy_spread": 27.8,
+    "r_spread": 60.7,
+    "residual_px": 4.1,
+    "edge_found_fraction": 0.611
+   }
+  },
+  "2025-05-22": {
+   "devID1": {
+    "frames": 4,
+    "cx": 984.6,
+    "cy": 975.6,
+    "r": 1057.3,
+    "cx_spread": 76.8,
+    "cy_spread": 2.7,
+    "r_spread": 52.5,
+    "residual_px": 4.4,
+    "edge_found_fraction": 0.387
+   },
+   "devID2": {
+    "frames": 4,
+    "cx": 984.3,
+    "cy": 949.1,
+    "r": 1065.4,
+    "cx_spread": 1.5,
+    "cy_spread": 5.3,
+    "r_spread": 3.4,
+    "residual_px": 4.0,
+    "edge_found_fraction": 0.673
+   }
+  },
+  "2025-05-23": {
+   "devID1": {
+    "frames": 4,
+    "cx": 946.4,
+    "cy": 982.8,
+    "r": 1025.3,
+    "cx_spread": 1.1,
+    "cy_spread": 3.4,
+    "r_spread": 2.4,
+    "residual_px": 3.0,
+    "edge_found_fraction": 0.465
+   },
+   "devID2": {
+    "frames": 4,
+    "cx": 984.6,
+    "cy": 953.6,
+    "r": 1064.0,
+    "cx_spread": 0.5,
+    "cy_spread": 2.4,
+    "r_spread": 1.0,
+    "residual_px": 3.9,
+    "edge_found_fraction": 0.804
+   }
+  },
+  "2025-05-24": {
+   "devID1": {
+    "frames": 4,
+    "cx": 946.3,
+    "cy": 984.8,
+    "r": 1028.3,
+    "cx_spread": 2.8,
+    "cy_spread": 2.8,
+    "r_spread": 3.0,
+    "residual_px": 3.5,
+    "edge_found_fraction": 0.441
+   },
+   "devID2": {
+    "frames": 4,
+    "cx": 985.6,
+    "cy": 951.9,
+    "r": 1067.5,
+    "cx_spread": 1.1,
+    "cy_spread": 1.3,
+    "r_spread": 3.2,
+    "residual_px": 4.1,
+    "edge_found_fraction": 0.794
+   }
+  },
+  "2025-05-28": {
+   "devID1": {
+    "frames": 4,
+    "cx": 950.5,
+    "cy": 974.3,
+    "r": 1079.3,
+    "cx_spread": 102.7,
+    "cy_spread": 6.3,
+    "r_spread": 67.7,
+    "residual_px": 4.2,
+    "edge_found_fraction": 0.447
+   },
+   "devID2": {
+    "frames": 4,
+    "cx": 985.9,
+    "cy": 954.7,
+    "r": 1061.3,
+    "cx_spread": 5.0,
+    "cy_spread": 1.2,
+    "r_spread": 2.5,
+    "residual_px": 4.1,
+    "edge_found_fraction": 0.609
+   }
+  },
+  "2025-05-29": {
+   "devID1": {
+    "frames": 4,
+    "cx": 951.0,
+    "cy": 974.4,
+    "r": 1012.7,
+    "cx_spread": 7.0,
+    "cy_spread": 19.8,
+    "r_spread": 26.4,
+    "residual_px": 2.6,
+    "edge_found_fraction": 0.767
+   },
+   "devID2": {
+    "frames": 4,
+    "cx": 981.8,
+    "cy": 971.4,
+    "r": 1022.3,
+    "cx_spread": 17.6,
+    "cy_spread": 32.4,
+    "r_spread": 87.4,
+    "residual_px": 3.9,
+    "edge_found_fraction": 0.468
+   }
+  },
+  "2025-05-30": {
+   "devID1": {
+    "frames": 4,
+    "cx": 956.8,
+    "cy": 976.9,
+    "r": 1012.3,
+    "cx_spread": 19.2,
+    "cy_spread": 16.9,
+    "r_spread": 20.0,
+    "residual_px": 3.3,
+    "edge_found_fraction": 0.626
+   },
+   "devID2": {
+    "frames": 4,
+    "cx": 982.1,
+    "cy": 973.6,
+    "r": 1052.9,
+    "cx_spread": 4.0,
+    "cy_spread": 43.4,
+    "r_spread": 39.6,
+    "residual_px": 3.9,
+    "edge_found_fraction": 0.721
+   }
+  },
+  "2025-05-31": {
+   "devID1": {
+    "frames": 4,
+    "cx": 956.8,
+    "cy": 968.1,
+    "r": 999.8,
+    "cx_spread": 0.2,
+    "cy_spread": 0.1,
+    "r_spread": 0.7,
+    "residual_px": 1.9,
+    "edge_found_fraction": 0.873
+   },
+   "devID2": {
+    "frames": 4,
+    "cx": 979.0,
+    "cy": 979.5,
+    "r": 979.6,
+    "cx_spread": 0.9,
+    "cy_spread": 3.9,
+    "r_spread": 2.6,
+    "residual_px": 3.3,
+    "edge_found_fraction": 0.309
+   }
+  },
+  "2025-06-01": {
+   "devID1": {
+    "frames": 4,
+    "cx": 942.1,
+    "cy": 963.3,
+    "r": 990.5,
+    "cx_spread": 35.9,
+    "cy_spread": 7.4,
+    "r_spread": 28.6,
+    "residual_px": 3.7,
+    "edge_found_fraction": 0.429
+   },
+   "devID2": {
+    "frames": 4,
+    "cx": 983.2,
+    "cy": 985.8,
+    "r": 975.5,
+    "cx_spread": 2.7,
+    "cy_spread": 3.4,
+    "r_spread": 4.4,
+    "residual_px": 3.9,
+    "edge_found_fraction": 0.29
+   }
+  },
+  "2025-06-02": {
+   "devID1": {
+    "frames": 4,
+    "cx": 949.3,
+    "cy": 972.4,
+    "r": 1012.8,
+    "cx_spread": 3.0,
+    "cy_spread": 11.1,
+    "r_spread": 10.0,
+    "residual_px": 3.3,
+    "edge_found_fraction": 0.645
+   },
+   "devID2": {
+    "frames": 4,
+    "cx": 981.9,
+    "cy": 971.6,
+    "r": 1048.7,
+    "cx_spread": 1.3,
+    "cy_spread": 8.7,
+    "r_spread": 4.6,
+    "residual_px": 3.8,
+    "edge_found_fraction": 0.355
+   }
+  },
+  "2025-06-03": {
+   "devID1": {
+    "frames": 4,
+    "cx": 947.3,
+    "cy": 984.6,
+    "r": 1026.9,
+    "cx_spread": 7.1,
+    "cy_spread": 18.5,
+    "r_spread": 21.8,
+    "residual_px": 3.1,
+    "edge_found_fraction": 0.486
+   },
+   "devID2": {
+    "frames": 4,
+    "cx": 983.9,
+    "cy": 955.4,
+    "r": 1065.5,
+    "cx_spread": 1.4,
+    "cy_spread": 3.6,
+    "r_spread": 4.3,
+    "residual_px": 4.0,
+    "edge_found_fraction": 0.826
+   }
+  },
+  "2025-06-04": {
+   "devID1": {
+    "frames": 4,
+    "cx": 951.7,
+    "cy": 965.9,
+    "r": 1001.8,
+    "cx_spread": 11.5,
+    "cy_spread": 15.4,
+    "r_spread": 28.1,
+    "residual_px": 2.7,
+    "edge_found_fraction": 0.764
+   },
+   "devID2": {
+    "frames": 4,
+    "cx": 979.0,
+    "cy": 985.2,
+    "r": 981.4,
+    "cx_spread": 16.3,
+    "cy_spread": 25.6,
+    "r_spread": 81.1,
+    "residual_px": 3.8,
+    "edge_found_fraction": 0.336
+   }
+  },
+  "2025-06-05": {
+   "devID1": {
+    "frames": 4,
+    "cx": 951.4,
+    "cy": 975.8,
+    "r": 1016.5,
+    "cx_spread": 0.9,
+    "cy_spread": 2.7,
+    "r_spread": 2.2,
+    "residual_px": 3.1,
+    "edge_found_fraction": 0.554
+   },
+   "devID2": {
+    "frames": 4,
+    "cx": 981.1,
+    "cy": 966.8,
+    "r": 1056.9,
+    "cx_spread": 1.2,
+    "cy_spread": 14.3,
+    "r_spread": 9.9,
+    "residual_px": 3.2,
+    "edge_found_fraction": 0.475
+   }
+  },
+  "2025-06-06": {
+   "devID1": {
+    "frames": 4,
+    "cx": 949.0,
+    "cy": 965.8,
+    "r": 994.2,
+    "cx_spread": 22.3,
+    "cy_spread": 0.8,
+    "r_spread": 17.0,
+    "residual_px": 2.9,
+    "edge_found_fraction": 0.604
+   },
+   "devID2": {
+    "frames": 4,
+    "cx": 979.8,
+    "cy": 986.0,
+    "r": 974.0,
+    "cx_spread": 1.4,
+    "cy_spread": 5.2,
+    "r_spread": 5.7,
+    "residual_px": 3.8,
+    "edge_found_fraction": 0.35
+   }
+  },
+  "2025-06-07": {
+   "devID1": {
+    "frames": 4,
+    "cx": 947.8,
+    "cy": 982.8,
+    "r": 1023.5,
+    "cx_spread": 0.8,
+    "cy_spread": 5.3,
+    "r_spread": 4.5,
+    "residual_px": 3.1,
+    "edge_found_fraction": 0.475
+   },
+   "devID2": {
+    "frames": 4,
+    "cx": 982.5,
+    "cy": 961.2,
+    "r": 1057.3,
+    "cx_spread": 1.0,
+    "cy_spread": 0.9,
+    "r_spread": 1.1,
+    "residual_px": 3.7,
+    "edge_found_fraction": 0.602
+   }
+  },
+  "2025-06-08": {
+   "devID1": {
+    "frames": 4,
+    "cx": 955.1,
+    "cy": 968.3,
+    "r": 1008.4,
+    "cx_spread": 8.7,
+    "cy_spread": 20.4,
+    "r_spread": 24.9,
+    "residual_px": 3.1,
+    "edge_found_fraction": 0.848
+   },
+   "devID2": {
+    "frames": 4,
+    "cx": 982.5,
+    "cy": 991.1,
+    "r": 1035.5,
+    "cx_spread": 4.5,
+    "cy_spread": 42.9,
+    "r_spread": 42.5,
+    "residual_px": 3.9,
+    "edge_found_fraction": 0.528
+   }
+  },
+  "2025-06-09": {
+   "devID1": {
+    "frames": 4,
+    "cx": 955.3,
+    "cy": 967.1,
+    "r": 1006.4,
+    "cx_spread": 9.5,
+    "cy_spread": 21.3,
+    "r_spread": 26.3,
+    "residual_px": 2.4,
+    "edge_found_fraction": 0.949
+   },
+   "devID2": {
+    "frames": 4,
+    "cx": 979.8,
+    "cy": 976.6,
+    "r": 1021.5,
+    "cx_spread": 5.8,
+    "cy_spread": 33.1,
+    "r_spread": 62.6,
+    "residual_px": 4.3,
+    "edge_found_fraction": 0.432
+   }
+  }
+ },
+ "summary": {
+  "devID1": {
+   "days": 23,
+   "r_median_px": 1012.6,
+   "r_spread_px": 102.3,
+   "cx_median": 951.4,
+   "cx_spread": 52.7,
+   "cy_median": 973.0,
+   "cy_spread": 25.1,
+   "f_at_180deg": 644.6,
+   "f_at_190deg": 610.7
+  },
+  "devID2": {
+   "days": 23,
+   "r_median_px": 1036.8,
+   "r_spread_px": 118.5,
+   "cx_median": 982.4,
+   "cx_spread": 6.9,
+   "cy_median": 971.4,
+   "cy_spread": 42.0,
+   "f_at_180deg": 660.0,
+   "f_at_190deg": 625.3
+  }
+ },
+ "verdict": "the circle fixes the principal point and the scale; the focal needs the field of view, which is an external assumption"
+}
