@@ -1,0 +1,80 @@
+{
+ "declared": {
+  "sectors": 8,
+  "frames_per_day": 40,
+  "cloud_flag": ">= 30 % of matches on locally textured pixels (sigma >= 1.5)",
+  "null": "heights shuffled across sectors inside each frame, 2000 draws"
+ },
+ "days": {
+  "2025-05-15": {
+   "frames": 12
+  },
+  "2025-05-16": {
+   "frames": 24
+  },
+  "2025-05-18": {
+   "frames": 1
+  },
+  "2025-05-20": {
+   "frames": 13
+  },
+  "2025-05-21": {
+   "frames": 1
+  },
+  "2025-05-23": {
+   "frames": 27
+  },
+  "2025-05-24": {
+   "frames": 14
+  },
+  "2025-05-29": {
+   "frames": 26
+  },
+  "2025-05-30": {
+   "frames": 28
+  },
+  "2025-05-31": {
+   "frames": 5
+  },
+  "2025-06-01": {
+   "frames": 21
+  },
+  "2025-06-07": {
+   "frames": 15
+  },
+  "2025-06-08": {
+   "frames": 31
+  }
+ },
+ "height_vs_count": {
+  "frames": 163,
+  "rho_within_frame_median": -0.036,
+  "rho_within_frame_share_positive": 0.466,
+  "rho_all_points": 0.04
+ },
+ "adjacent_sector_correlation": {
+  "frames": 218,
+  "observed_median": 0.26,
+  "null_median": -0.222,
+  "null_p95": 0.284,
+  "share_observed_above_null_p95": 0.463
+ },
+ "sector_spread_null": {
+  "frames": 218,
+  "observed_median_m": 1966.0,
+  "null_median_m": 1966.0,
+  "null_p05_m": 690.0,
+  "null_p95_m": 6041.0,
+  "share_observed_above_null_p95": 0.046
+ },
+ "profile_stability": {
+  "pairs": 167,
+  "rho_median": 0.905,
+  "share_positive": 0.952
+ },
+ "count_explains": {
+  "r2": 0.0,
+  "slope_m_per_match": 0.11,
+  "n": 1601
+ }
+}
