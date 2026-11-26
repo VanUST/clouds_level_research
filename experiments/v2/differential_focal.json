@@ -1,0 +1,49 @@
+{
+ "declared": {
+  "f_grid": [
+   620.0,
+   700.0,
+   5.0
+  ],
+  "eps_grid": [
+   -0.04,
+   0.03999999999999996,
+   0.0049999999999999975
+  ],
+  "model": "du_corrected = du - eps*(u - c2x), then the pipeline's own robust fit",
+  "cloud_flag": "at least 30 % of matches on locally textured pixels (sigma >= 1.5)"
+ },
+ "days": {},
+ "grid": {
+  "points": 289,
+  "best": {
+   "f": 700.0,
+   "eps": 0.004999999999999977,
+   "rms_median": 3.7798509415278696,
+   "n": 54
+  }
+ },
+ "eps_zero": {
+  "f": 700.0,
+  "eps": -2.0816681711721685e-17,
+  "rms_median": 3.9458391242319206,
+  "n": 52
+ },
+ "fit": {
+  "f_px": 700.0,
+  "eps": 0.005,
+  "eps_percent": 0.5,
+  "rms_median_px": 3.78,
+  "rms_at_eps_zero": 3.946
+ },
+ "radial_spread": {
+  "before_m": 1132.0,
+  "after_m": 972.0
+ },
+ "sector_spread": {
+  "before_m": 3023.0,
+  "after_m": 3234.0
+ },
+ "jump_share_above": 0.776,
+ "sign": 0.3
+}
