@@ -19,7 +19,14 @@ import numpy as np
 
 REPO = Path(__file__).resolve().parents[2]
 OUT_SERIES = REPO / "experiments" / "v2" / "series_23days.json"
+OUT_SERIES_V2 = REPO / "experiments" / "v2" / "series_23days_v2.json"
 OUT_EVAL = REPO / "experiments" / "v2" / "eval_23days.json"
+SERIES_SCHEMA = "cbh.series/2"
+SELECTION_RULE_ID = "series-23days/frame-fit-ring-nuisance/1"
+# the files whose bytes decide the numbers; hashed into the provenance record
+CODE_FILES = ("src/cbh/geometry/fit.py", "src/cbh/geometry/model.py", "src/cbh/geometry/params.py",
+              "src/cbh/reference/layers.py", "src/cbh/sources/ceilometer.py",
+              "experiments/v2/radial_profile.py", "experiments/v2/evaluate_23days.py")
 V2 = Path.home() / ".cache" / "cbh" / "v2" / "dumps"
 SCILO = Path("/home/iustimov/clouds_data/Звенигород/scilometer")
 CALIB = REPO / "archive" / "v1" / "configs" / "calib"
@@ -78,8 +85,123 @@ def _day_H(day, pairs):
     return float(np.median(hs)) if hs else 0.0
 
 
+
+
+def _sha256_file(path):
+    import hashlib
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _canonical(obj):
+    return json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+
+
+def _git_revision():
+    import subprocess
+    try:
+        head = subprocess.check_output(["git", "-C", str(REPO), "rev-parse", "HEAD"],
+                                       stderr=subprocess.DEVNULL).decode().strip()
+        dirty = bool(subprocess.check_output(["git", "-C", str(REPO), "status", "--porcelain"],
+                                             stderr=subprocess.DEVNULL).decode().strip())
+    except (OSError, subprocess.CalledProcessError):
+        return None, None
+    return head, dirty
+
+
+def provenance(series, days, command, out_path):
+    """The record of docs/research/code-organisation.md §4: what, by whom and from what, on what.
+    No wall-clock field: a timestamp would break the byte-identical repeat run the contract asks
+    for; the run time is quoted in the report and doc instead."""
+    import platform
+    from cbh.data.selection import SelectionRecord, keys_from
+    payload = {"days": series["days"], "frames": series["frames"]}
+    keys = keys_from(series["frames"])
+    counts = {"frames_in_series": len(series["frames"]), "keys": len(keys),
+              "fitted": sum(1 for f in series["frames"] if "H_m" in f),
+              "flag_ok": sum(1 for f in series["frames"] if f.get("flag") == "ok"),
+              "flag_tilted": sum(1 for f in series["frames"] if f.get("flag") == "tilted"),
+              "flag_refused": sum(1 for f in series["frames"] if f.get("flag") == "refused")}
+    excl = {}
+    for f in series["frames"]:
+        if f.get("flag") == "refused":
+            excl[f.get("reason", "unknown")] = excl.get(f.get("reason", "unknown"), 0) + 1
+    inputs = []
+    for day in days:
+        p = V2 / ("%s_kornia_loftr.npz" % day)
+        if p.is_file():
+            inputs.append({"role": "dumps", "day": day, "path": str(p), "sha256": _sha256_file(p)})
+        r = SCILO / ("Zve_Sci_" + day.replace("-", "")[2:] + ".txt")
+        if r.is_file():
+            inputs.append({"role": "reference_dol2", "day": day, "path": str(r),
+                           "sha256": _sha256_file(r)})
+    calib = sorted((CALIB).glob("*.json"))
+    for p in calib:
+        inputs.append({"role": "calibration", "path": str(p), "sha256": _sha256_file(p)})
+    head, dirty = _git_revision()
+    import numpy
+    try:
+        import cv2
+        cv2_version = cv2.__version__
+    except Exception:
+        cv2_version = None
+    return {
+        "artifact": {"schema": SERIES_SCHEMA, "path": str(out_path),
+                     "content_sha256": _sha256_file_bytes(_canonical(payload).encode()),
+                     "hash_scope": "sha256 of the canonical JSON of {days, frames} only, so the "
+                                   "provenance block does not change the hash",
+                     "published_fields": {
+                         "frames[].H_m": {"meaning": "fitted plane height of one frame",
+                                          "estimator": "fit_ring(a_nuisance=1.0) IRLS Huber, "
+                                                       "du on the 300 px mask, radial term a",
+                                          "unit": "m", "rounding": "1 decimal"},
+                         "frames[].flag": {"meaning": "quality flag of the frame, the series rule",
+                                           "rule": "refused if n<50 or the fit refuses or "
+                                                   "sigma > 0.5 H; ok if rms <= 2.5 px and "
+                                                   "|a| <= 3 sigma_a; tilted otherwise",
+                                           "unit": "category", "rounding": "none"}}},
+        "produced_by": {"script": "experiments/v2/evaluate_23days.py", "entry_point": "main()",
+                        "command": command, "cwd": str(REPO),
+                        "git_revision": head, "tree_dirty": dirty,
+                        "code_sha256": {p: _sha256_file(REPO / p) for p in CODE_FILES},
+                        "environment": {"python": platform.python_version(),
+                                        "numpy": numpy.__version__, "opencv": cv2_version},
+                        "seed": SEED, "seed_used_by": "the metric permutations only, not the rows",
+                        "parameters": {"clear_days": list(CLEAR_DAYS), "msk_offset_s": MSK_S,
+                                       "rms_ok_px": RMS_OK_PX, "detrend_frames": DETREND_FRAMES,
+                                       "h_bounds_m": [300.0, 20000.0], "mask_radius_px": 300.0,
+                                       "radial_nuisance": 1.0, "min_matches": 50}},
+        "inputs": inputs,
+        # the selection record is a value (cbh.data.selection), built here and carried in the
+        # artifact: its id is the hash of the canonical key list, so a second analysis on the same
+        # frames states the same id without trusting a count
+        "on_what": SelectionRecord(
+            selection_rule_id=SELECTION_RULE_ID,
+            observation_unit="one frame = (day, DCIM stamp)",
+            keys=keys, canonical_form="day|stamp", n_inputs=len(keys), denominator=counts,
+            stored_in="frames[].day + frames[].stamp, in this order", exclusions=excl,
+            note="every frame of every day that has a DOL-2 file enters as a row; a refused frame "
+                 "keeps its row with flag=refused, so the denominator is the whole dump, not the "
+                 "accepted subset").as_json()}
+
+
+def _sha256_file_bytes(b):
+    import hashlib
+    return hashlib.sha256(b).hexdigest()
+
+
 def main() -> int:
     metrics_only = "--metrics-only" in sys.argv
+    series_only = "--series-only" in sys.argv
+    out_path = OUT_SERIES_V2 if series_only else OUT_SERIES
+    for arg in sys.argv[1:]:
+        if arg.startswith("--out="):
+            out_path = (REPO / arg.split("=", 1)[1]).resolve()
+    command = "python3 experiments/v2/evaluate_23days.py" + (" " + " ".join(sys.argv[1:])
+                                                              if sys.argv[1:] else "")
     sys.path.insert(0, str(REPO / "src"))
     sys.path.insert(0, str(REPO / "experiments" / "v2"))
     from cbh.geometry.params import load
@@ -151,7 +273,20 @@ def main() -> int:
             series["frames"].append({"day": day, **row})
         series["days"][day] = {"frames": len(frames), "flags": counts,
                                "clear_day": day in CLEAR_DAYS}
-        OUT_SERIES.write_text(json.dumps(series, indent=0) + "\n")
+        out_path.write_text(json.dumps(series, indent=0) + "\n")
+
+    if series_only:
+        series["provenance"] = provenance(series, days, command, out_path)
+        out_path.write_text(json.dumps(series, indent=0) + "\n")
+        p = series["provenance"]
+        print("series written", out_path)
+        print("content sha256", p["artifact"]["content_sha256"],
+              "| selection_id", p["on_what"]["selection_id"],
+              "| keys", p["on_what"]["key_list"]["count"],
+              "| git", p["produced_by"]["git_revision"], "dirty", p["produced_by"]["tree_dirty"])
+        print("denominator", p["on_what"]["denominator"])
+        print("exclusions", p["on_what"]["exclusions_by_reason"])
+        return 0
 
     if metrics_only:
         # the series written by the first pass has no du_med_px; take it from the dumps

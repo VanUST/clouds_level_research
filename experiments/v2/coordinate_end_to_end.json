@@ -1,0 +1,1669 @@
+{
+ "declared": {
+  "layers_m": [
+   1500.0,
+   3000.0
+  ],
+  "crop_px": 640,
+  "orig_px": 1920,
+  "tolerance_pct": 1.0,
+  "sectors": 8,
+  "rings_px": [
+   [
+    0.0,
+    150.0
+   ],
+   [
+    150.0,
+    300.0
+   ]
+  ],
+  "texture_cell_m": 9.0,
+  "scene": "two textured planes at known heights, rendered as raw 1920 frames by cv2 extrinsics (Rodrigues + tvec), not by the model, and matched by a block matcher on those raw pixels"
+ },
+ "convention": {
+  "stages": [
+   {
+    "stage": "raw frame, camera 1",
+    "frame": "camera 1's own pixels",
+    "matrix": "none",
+    "applied": 0
+   },
+   {
+    "stage": "preprocess: warp cv2.warpAffine(i1, M)",
+    "frame": "camera 2's image frame",
+    "matrix": "M once",
+    "applied": 1,
+    "code": "src/cbh/data/matches.py:34"
+   },
+   {
+    "stage": "preprocess: crop both at origin = round(c2 - crop/2)",
+    "frame": "crop pixels",
+    "matrix": "none",
+    "applied": 0,
+    "code": "src/cbh/data/matches.py:29,36-37"
+   },
+   {
+    "stage": "match_frame: u2 = b + origin",
+    "frame": "camera 2's own full frame",
+    "matrix": "none",
+    "applied": 0,
+    "code": "src/cbh/data/matches.py:60"
+   },
+   {
+    "stage": "match_frame: uw = a + origin; Minv(uw) only for the mask",
+    "frame": "stored u1,v1 = camera 2's (warped) full frame",
+    "matrix": "Minv once, mask only",
+    "applied": 1,
+    "code": "src/cbh/data/matches.py:62-70"
+   },
+   {
+    "stage": "match_frame: du = u1 - u2",
+    "frame": "camera 2's full frame",
+    "matrix": "cancels",
+    "applied": 0,
+    "code": "src/cbh/data/matches.py:73"
+   },
+   {
+    "stage": "model.world_point: q = Minv(u1, v1), fisheye undistort",
+    "frame": "camera 1's pixel (the world ray)",
+    "matrix": "Minv once",
+    "applied": 1,
+    "code": "src/cbh/geometry/model.py:35-59"
+   },
+   {
+    "stage": "model.project_camera2: R(angle of M), -B along world y, K(c2 = M c1)",
+    "frame": "camera 2's pixel",
+    "matrix": "M's angle and principal point, no translation of M",
+    "applied": 1,
+    "code": "src/cbh/geometry/model.py:62-81"
+   },
+   {
+    "stage": "fit_height: H whose du_model matches the measured du",
+    "frame": "unchanged",
+    "matrix": "none",
+    "applied": 0,
+    "code": "src/cbh/geometry/fit.py:20-63"
+   },
+   {
+    "stage": "archive v1 dump: warp cv2.warpAffine(i1, M), center_crop(640) both, kp1/kp2 in crop pixels",
+    "frame": "camera 2's frame once the consumer adds 640",
+    "matrix": "M once",
+    "applied": 1,
+    "code": "archive/v1/src/clouds/pipeline/analyze.py:215-217, experiments/gt/multiday_invariance.py:97-99"
+   }
+  ],
+  "matrix_count": {
+   "M": 1,
+   "Minv_for_stored_coordinates": 0,
+   "Minv_inside_the_model": 1,
+   "Minv_for_the_mask": 1
+  },
+  "statement": "the dump stores u1 in camera 2's frame; the model inverts the affine exactly once to recover camera 1's ray, so the chain applies M once and Minv once, and the reverse matrix control below is the detector for a second inversion",
+  "code_header_disagrees": "src/cbh/data/matches.py:1-9 says both points are dumped in their OWN camera's frame; the code (line 70) stores uw,vw, i.e. camera 2's frame for u1 as well. The code is right and model.py:1-3 relies on it; the header sentence is stale."
+ },
+ "origin": {
+  "current_origin_px": [
+   694,
+   645
+  ],
+  "archive_origin_px": [
+   640,
+   640
+  ],
+  "difference_px": [
+   -54,
+   -5
+  ],
+  "centre_gap_px": [
+   54.1,
+   5.03
+  ],
+  "coincide": false,
+  "what_it_gives_for_the_ray": "the two paths store the SAME frame (camera 2's), because each consumer adds the origin of its own crop; the crops differ by c2 - c1 = (54.10, 5.03) px, and a consumer that adds the WRONG origin shifts both coordinates by that difference. du is untouched by the shift, so every check that compares du cannot see it, while the ray the model builds from (u1, v1) moves by the same amount -- the deformation measured in the 'origin_shift' block.",
+  "same_frame_algebra": "current: u1 = a + origin with a = M q - origin, so u1 = M q; archive: u1 = kp1 + 640 with kp1 = M q - 640, so u1 = M q as well. Both paths store camera 2's frame, provided each consumer adds the origin of its own crop; only the crop window and the mask centre differ.",
+  "mask_note": "v1 masked inside the 640 crop, i.e. around (960, 960) for BOTH cameras; camera 2's own centre is c2 = (1014.10, 965.03), so the v1 camera-2 mask sat (54.10, 5.03) px off its centre. That is a change of the SAMPLE, not of the coordinates."
+ },
+ "layers": {
+  "1500": {
+   "H_true_m": 1500.0,
+   "matches": 1011,
+   "u1_median_px": 1014.0,
+   "v1_median_px": 965.0,
+   "du_median_px": 17.491,
+   "model_du_median_px": 17.498,
+   "du_minus_model_rms_px": 0.055,
+   "H_hat_m": 1500.7,
+   "error_m": 0.7,
+   "error_pct": 0.04,
+   "rms_px": 0.047,
+   "inliers": 983,
+   "status": "ok",
+   "cells": {
+    "cells": {
+     "r0-150_s0": {
+      "n": 27,
+      "H_m": null,
+      "error_pct": null
+     },
+     "r0-150_s1": {
+      "n": 33,
+      "H_m": null,
+      "error_pct": null
+     },
+     "r0-150_s2": {
+      "n": 36,
+      "H_m": null,
+      "error_pct": null
+     },
+     "r0-150_s3": {
+      "n": 33,
+      "H_m": null,
+      "error_pct": null
+     },
+     "r0-150_s4": {
+      "n": 43,
+      "H_m": 1501.1,
+      "error_pct": 0.07
+     },
+     "r0-150_s5": {
+      "n": 36,
+      "H_m": null,
+      "error_pct": null
+     },
+     "r0-150_s6": {
+      "n": 33,
+      "H_m": null,
+      "error_pct": null
+     },
+     "r0-150_s7": {
+      "n": 36,
+      "H_m": null,
+      "error_pct": null
+     },
+     "r150-300_s0": {
+      "n": 84,
+      "H_m": 1501.6,
+      "error_pct": 0.11
+     },
+     "r150-300_s1": {
+      "n": 90,
+      "H_m": 1500.5,
+      "error_pct": 0.03
+     },
+     "r150-300_s2": {
+      "n": 92,
+      "H_m": 1500.8,
+      "error_pct": 0.05
+     },
+     "r150-300_s3": {
+      "n": 90,
+      "H_m": 1501.7,
+      "error_pct": 0.11
+     },
+     "r150-300_s4": {
+      "n": 99,
+      "H_m": 1500.6,
+      "error_pct": 0.04
+     },
+     "r150-300_s5": {
+      "n": 96,
+      "H_m": 1499.8,
+      "error_pct": -0.02
+     },
+     "r150-300_s6": {
+      "n": 91,
+      "H_m": 1499.4,
+      "error_pct": -0.04
+     },
+     "r150-300_s7": {
+      "n": 92,
+      "H_m": 1500.7,
+      "error_pct": 0.05
+     }
+    },
+    "n_cells": 9,
+    "error_pct_min": -0.04,
+    "error_pct_max": 0.11,
+    "error_pct_spread": 0.15
+   },
+   "azimuthal_profile_m": {
+    "correct_ring200_300": {
+     "ring_px": [
+      200.0,
+      300.0
+     ],
+     "matches_per_sector": [
+      60,
+      64,
+      65,
+      64,
+      70,
+      69,
+      65,
+      65
+     ],
+     "H_by_sector_m": [
+      1502.6,
+      1500.6,
+      1500.7,
+      1502.0,
+      1500.8,
+      1499.8,
+      1499.6,
+      1501.6
+     ],
+     "error_by_sector_pct": [
+      0.17,
+      0.04,
+      0.05,
+      0.13,
+      0.06,
+      -0.01,
+      -0.03,
+      0.11
+     ],
+     "cosine_m": {
+      "offset_m": 1500.9661998271745,
+      "amp_m": 0.7125030067353991,
+      "phase_deg": 43.94884325267799,
+      "r2": 0.2679758483265122
+     }
+    },
+    "correct_ring150_300": {
+     "ring_px": [
+      150.0,
+      300.0
+     ],
+     "matches_per_sector": [
+      84,
+      90,
+      92,
+      90,
+      99,
+      96,
+      91,
+      92
+     ],
+     "H_by_sector_m": [
+      1501.6,
+      1500.5,
+      1500.8,
+      1501.7,
+      1500.6,
+      1499.8,
+      1499.4,
+      1500.7
+     ],
+     "error_by_sector_pct": [
+      0.11,
+      0.03,
+      0.05,
+      0.11,
+      0.04,
+      -0.02,
+      -0.04,
+      0.05
+     ],
+     "cosine_m": {
+      "offset_m": 1500.6282204218794,
+      "amp_m": 0.6830438127378788,
+      "phase_deg": 72.15725582912148,
+      "r2": 0.4181693047513392
+     }
+    }
+   },
+   "control_reversed_sign": {
+    "H_hat_m": null,
+    "error_pct": null,
+    "status": "refused",
+    "rms_px": null,
+    "passes_check": false
+   },
+   "control_inverse_matrix": {
+    "H_hat_m": null,
+    "error_pct": null,
+    "status": "refused",
+    "rms_px": null,
+    "passes_check": false,
+    "note": "the model then applies M to coordinates that already live in camera 2's frame: the double inversion the dump layout makes possible"
+   },
+   "origin_shift": {
+    "archive_origin_on_current_crop": {
+     "delta_px": [
+      -54,
+      -5
+     ],
+     "H_hat_m": 1484.8,
+     "error_pct": -1.02,
+     "status": "ok",
+     "rms_px": 1.361,
+     "bias": {
+      "sector_median_px": [
+       -1.445,
+       -0.384,
+       0.852,
+       1.909,
+       1.956,
+       0.963,
+       -0.253,
+       -1.354
+      ],
+      "median_px": 0.339,
+      "rms_px": 1.373,
+      "abs_max_px": 2.85,
+      "cosine": {
+       "offset_px": 0.28062380318207397,
+       "amp_px": 1.7751721085301937,
+       "phase_deg": 159.72819588190953,
+       "r2": 0.998198521395903
+      }
+     },
+     "residual_after_refit": {
+      "sector_median_px": [
+       -1.632,
+       -0.564,
+       0.676,
+       1.766,
+       1.809,
+       0.792,
+       -0.447,
+       -1.545
+      ],
+      "median_px": 0.146,
+      "rms_px": 1.361,
+      "abs_max_px": 2.751,
+      "cosine": {
+       "offset_px": 0.10682655782484567,
+       "amp_px": 1.7977490695667366,
+       "phase_deg": 159.62011953796582,
+       "r2": 0.9982479190725113
+      }
+     },
+     "cells": {
+      "cells": {
+       "r0-150_s0": {
+        "n": 30,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r0-150_s1": {
+        "n": 35,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r0-150_s2": {
+        "n": 37,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r0-150_s3": {
+        "n": 31,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r0-150_s4": {
+        "n": 38,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r0-150_s5": {
+        "n": 32,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r0-150_s6": {
+        "n": 32,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r0-150_s7": {
+        "n": 38,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r150-300_s0": {
+        "n": 47,
+        "H_m": 1687.6,
+        "error_pct": 12.51
+       },
+       "r150-300_s1": {
+        "n": 71,
+        "H_m": 1584.9,
+        "error_pct": 5.66
+       },
+       "r150-300_s2": {
+        "n": 98,
+        "H_m": 1451.8,
+        "error_pct": -3.21
+       },
+       "r150-300_s3": {
+        "n": 103,
+        "H_m": 1348.2,
+        "error_pct": -10.12
+       },
+       "r150-300_s4": {
+        "n": 109,
+        "H_m": 1345.6,
+        "error_pct": -10.3
+       },
+       "r150-300_s5": {
+        "n": 100,
+        "H_m": 1444.7,
+        "error_pct": -3.69
+       },
+       "r150-300_s6": {
+        "n": 74,
+        "H_m": 1570.9,
+        "error_pct": 4.73
+       },
+       "r150-300_s7": {
+        "n": 53,
+        "H_m": 1680.4,
+        "error_pct": 12.03
+       }
+      },
+      "n_cells": 8,
+      "error_pct_min": -10.3,
+      "error_pct_max": 12.51,
+      "error_pct_spread": 22.81
+     },
+     "azimuthal_profile_m": {
+      "ring200_300": {
+       "ring_px": [
+        200.0,
+        300.0
+       ],
+       "matches_per_sector": [
+        23,
+        43,
+        70,
+        76,
+        80,
+        74,
+        48,
+        26
+       ],
+       "H_by_sector_m": [
+        null,
+        1591.1,
+        1443.0,
+        1324.8,
+        1322.5,
+        1435.8,
+        1577.7,
+        1710.2
+       ],
+       "error_by_sector_pct": [
+        null,
+        6.07,
+        -3.8,
+        -11.68,
+        -11.83,
+        -4.28,
+        5.18,
+        14.01
+       ],
+       "cosine_m": {
+        "offset_m": 1513.7581990001706,
+        "amp_m": 205.12217524805743,
+        "phase_deg": 338.751402926996,
+        "r2": 0.9980477766895433
+       }
+      },
+      "ring150_300": {
+       "ring_px": [
+        150.0,
+        300.0
+       ],
+       "matches_per_sector": [
+        47,
+        71,
+        98,
+        103,
+        109,
+        100,
+        74,
+        53
+       ],
+       "H_by_sector_m": [
+        1687.6,
+        1584.9,
+        1451.8,
+        1348.2,
+        1345.6,
+        1444.7,
+        1570.9,
+        1680.4
+       ],
+       "error_by_sector_pct": [
+        12.51,
+        5.66,
+        -3.21,
+        -10.12,
+        -10.3,
+        -3.69,
+        4.73,
+        12.03
+       ],
+       "cosine_m": {
+        "offset_m": 1514.2525869650158,
+        "amp_m": 180.65008294275444,
+        "phase_deg": 339.3413890657478,
+        "r2": 0.9991232768211684
+       }
+      }
+     }
+    },
+    "origin_added_twice": {
+     "delta_px": [
+      694,
+      645
+     ],
+     "H_hat_m": null,
+     "error_pct": null,
+     "status": "refused",
+     "rms_px": null,
+     "bias": {
+      "sector_median_px": [
+       -680.752,
+       -552.429,
+       -424.228,
+       -312.991,
+       -313.112,
+       -424.251,
+       -552.365,
+       -664.835
+      ],
+      "median_px": -486.357,
+      "rms_px": 508.254,
+      "abs_max_px": 764.259,
+      "cosine": {
+       "offset_px": -490.62059134246186,
+       "amp_px": 190.70696357766585,
+       "phase_deg": 157.95688637964372,
+       "r2": 0.9963633102781992
+      }
+     },
+     "residual_after_refit": null,
+     "cells": {
+      "cells": {
+       "r0-150_s0": {
+        "n": 0,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r0-150_s1": {
+        "n": 0,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r0-150_s2": {
+        "n": 0,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r0-150_s3": {
+        "n": 0,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r0-150_s4": {
+        "n": 0,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r0-150_s5": {
+        "n": 0,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r0-150_s6": {
+        "n": 0,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r0-150_s7": {
+        "n": 0,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r150-300_s0": {
+        "n": 0,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r150-300_s1": {
+        "n": 0,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r150-300_s2": {
+        "n": 0,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r150-300_s3": {
+        "n": 0,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r150-300_s4": {
+        "n": 0,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r150-300_s5": {
+        "n": 0,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r150-300_s6": {
+        "n": 0,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r150-300_s7": {
+        "n": 0,
+        "H_m": null,
+        "error_pct": null
+       }
+      },
+      "n_cells": 0,
+      "error_pct_min": null,
+      "error_pct_max": null,
+      "error_pct_spread": null
+     },
+     "azimuthal_profile_m": {
+      "ring200_300": {
+       "ring_px": [
+        200.0,
+        300.0
+       ],
+       "matches_per_sector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "H_by_sector_m": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "error_by_sector_pct": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "cosine_m": null
+      },
+      "ring150_300": {
+       "ring_px": [
+        150.0,
+        300.0
+       ],
+       "matches_per_sector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "H_by_sector_m": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "error_by_sector_pct": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "cosine_m": null
+      }
+     }
+    }
+   }
+  },
+  "3000": {
+   "H_true_m": 3000.0,
+   "matches": 1015,
+   "u1_median_px": 1014.0,
+   "v1_median_px": 965.0,
+   "du_median_px": 8.771,
+   "model_du_median_px": 8.739,
+   "du_minus_model_rms_px": 0.059,
+   "H_hat_m": 3003.1,
+   "error_m": 3.1,
+   "error_pct": 0.1,
+   "rms_px": 0.055,
+   "inliers": 1005,
+   "status": "ok",
+   "cells": {
+    "cells": {
+     "r0-150_s0": {
+      "n": 27,
+      "H_m": null,
+      "error_pct": null
+     },
+     "r0-150_s1": {
+      "n": 33,
+      "H_m": null,
+      "error_pct": null
+     },
+     "r0-150_s2": {
+      "n": 36,
+      "H_m": null,
+      "error_pct": null
+     },
+     "r0-150_s3": {
+      "n": 33,
+      "H_m": null,
+      "error_pct": null
+     },
+     "r0-150_s4": {
+      "n": 43,
+      "H_m": 3006.4,
+      "error_pct": 0.21
+     },
+     "r0-150_s5": {
+      "n": 36,
+      "H_m": null,
+      "error_pct": null
+     },
+     "r0-150_s6": {
+      "n": 33,
+      "H_m": null,
+      "error_pct": null
+     },
+     "r0-150_s7": {
+      "n": 36,
+      "H_m": null,
+      "error_pct": null
+     },
+     "r150-300_s0": {
+      "n": 84,
+      "H_m": 3014.7,
+      "error_pct": 0.49
+     },
+     "r150-300_s1": {
+      "n": 90,
+      "H_m": 3006.7,
+      "error_pct": 0.22
+     },
+     "r150-300_s2": {
+      "n": 92,
+      "H_m": 3005.9,
+      "error_pct": 0.2
+     },
+     "r150-300_s3": {
+      "n": 91,
+      "H_m": 3015.2,
+      "error_pct": 0.51
+     },
+     "r150-300_s4": {
+      "n": 102,
+      "H_m": 2999.0,
+      "error_pct": -0.03
+     },
+     "r150-300_s5": {
+      "n": 96,
+      "H_m": 2989.7,
+      "error_pct": -0.34
+     },
+     "r150-300_s6": {
+      "n": 91,
+      "H_m": 2988.3,
+      "error_pct": -0.39
+     },
+     "r150-300_s7": {
+      "n": 92,
+      "H_m": 2995.6,
+      "error_pct": -0.15
+     }
+    },
+    "n_cells": 9,
+    "error_pct_min": -0.39,
+    "error_pct_max": 0.51,
+    "error_pct_spread": 0.9
+   },
+   "azimuthal_profile_m": {
+    "correct_ring200_300": {
+     "ring_px": [
+      200.0,
+      300.0
+     ],
+     "matches_per_sector": [
+      60,
+      64,
+      65,
+      65,
+      73,
+      69,
+      65,
+      65
+     ],
+     "H_by_sector_m": [
+      3014.7,
+      2999.7,
+      2999.4,
+      3013.1,
+      2995.5,
+      2983.3,
+      2980.0,
+      2992.5
+     ],
+     "error_by_sector_pct": [
+      0.49,
+      -0.01,
+      -0.02,
+      0.44,
+      -0.15,
+      -0.56,
+      -0.67,
+      -0.25
+     ],
+     "cosine_m": {
+      "offset_m": 2997.2813784355994,
+      "amp_m": 12.066177124916079,
+      "phase_deg": 70.31172962950455,
+      "r2": 0.5377164003971431
+     }
+    },
+    "correct_ring150_300": {
+     "ring_px": [
+      150.0,
+      300.0
+     ],
+     "matches_per_sector": [
+      84,
+      90,
+      92,
+      91,
+      102,
+      96,
+      91,
+      92
+     ],
+     "H_by_sector_m": [
+      3014.7,
+      3006.7,
+      3005.9,
+      3015.2,
+      2999.0,
+      2989.7,
+      2988.3,
+      2995.6
+     ],
+     "error_by_sector_pct": [
+      0.49,
+      0.22,
+      0.2,
+      0.51,
+      -0.03,
+      -0.34,
+      -0.39,
+      -0.15
+     ],
+     "cosine_m": {
+      "offset_m": 3001.872127731951,
+      "amp_m": 11.427944488635095,
+      "phase_deg": 72.29003432130543,
+      "r2": 0.6839070104443374
+     }
+    }
+   },
+   "control_reversed_sign": {
+    "H_hat_m": null,
+    "error_pct": null,
+    "status": "refused",
+    "rms_px": null,
+    "passes_check": false
+   },
+   "control_inverse_matrix": {
+    "H_hat_m": null,
+    "error_pct": null,
+    "status": "refused",
+    "rms_px": null,
+    "passes_check": false,
+    "note": "the model then applies M to coordinates that already live in camera 2's frame: the double inversion the dump layout makes possible"
+   },
+   "origin_shift": {
+    "archive_origin_on_current_crop": {
+     "delta_px": [
+      -54,
+      -5
+     ],
+     "H_hat_m": 2972.6,
+     "error_pct": -0.91,
+     "status": "ok",
+     "rms_px": 0.686,
+     "bias": {
+      "sector_median_px": [
+       -0.802,
+       -0.257,
+       0.347,
+       0.908,
+       0.977,
+       0.444,
+       -0.139,
+       -0.695
+      ],
+      "median_px": 0.16,
+      "rms_px": 0.69,
+      "abs_max_px": 1.478,
+      "cosine": {
+       "offset_px": 0.0979518023845926,
+       "amp_px": 0.8973193757091525,
+       "phase_deg": 161.74986921204572,
+       "r2": 0.9963203342192481
+      }
+     },
+     "residual_after_refit": {
+      "sector_median_px": [
+       -0.883,
+       -0.338,
+       0.266,
+       0.843,
+       0.912,
+       0.364,
+       -0.225,
+       -0.777
+      ],
+      "median_px": 0.075,
+      "rms_px": 0.686,
+      "abs_max_px": 1.43,
+      "cosine": {
+       "offset_px": 0.020105340903128866,
+       "amp_px": 0.9051500954754091,
+       "phase_deg": 161.64310252525559,
+       "r2": 0.9961969749737049
+      }
+     },
+     "cells": {
+      "cells": {
+       "r0-150_s0": {
+        "n": 30,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r0-150_s1": {
+        "n": 35,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r0-150_s2": {
+        "n": 37,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r0-150_s3": {
+        "n": 31,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r0-150_s4": {
+        "n": 38,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r0-150_s5": {
+        "n": 32,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r0-150_s6": {
+        "n": 32,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r0-150_s7": {
+        "n": 38,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r150-300_s0": {
+        "n": 47,
+        "H_m": 3394.9,
+        "error_pct": 13.16
+       },
+       "r150-300_s1": {
+        "n": 71,
+        "H_m": 3178.3,
+        "error_pct": 5.94
+       },
+       "r150-300_s2": {
+        "n": 98,
+        "H_m": 2918.8,
+        "error_pct": -2.71
+       },
+       "r150-300_s3": {
+        "n": 103,
+        "H_m": 2712.5,
+        "error_pct": -9.58
+       },
+       "r150-300_s4": {
+        "n": 109,
+        "H_m": 2700.0,
+        "error_pct": -10.0
+       },
+       "r150-300_s5": {
+        "n": 100,
+        "H_m": 2890.4,
+        "error_pct": -3.65
+       },
+       "r150-300_s6": {
+        "n": 74,
+        "H_m": 3131.1,
+        "error_pct": 4.37
+       },
+       "r150-300_s7": {
+        "n": 53,
+        "H_m": 3362.8,
+        "error_pct": 12.09
+       }
+      },
+      "n_cells": 8,
+      "error_pct_min": -10.0,
+      "error_pct_max": 13.16,
+      "error_pct_spread": 23.16
+     },
+     "azimuthal_profile_m": {
+      "ring200_300": {
+       "ring_px": [
+        200.0,
+        300.0
+       ],
+       "matches_per_sector": [
+        23,
+        43,
+        70,
+        76,
+        80,
+        74,
+        48,
+        26
+       ],
+       "H_by_sector_m": [
+        null,
+        3184.8,
+        2893.9,
+        2666.5,
+        2650.7,
+        2865.1,
+        3140.7,
+        null
+       ],
+       "error_by_sector_pct": [
+        null,
+        6.16,
+        -3.54,
+        -11.12,
+        -11.64,
+        -4.5,
+        4.69,
+        null
+       ],
+       "cosine_m": {
+        "offset_m": 3018.792547505381,
+        "amp_m": 385.3248615636309,
+        "phase_deg": 340.44223149634024,
+        "r2": 0.9990272192616605
+       }
+      },
+      "ring150_300": {
+       "ring_px": [
+        150.0,
+        300.0
+       ],
+       "matches_per_sector": [
+        47,
+        71,
+        98,
+        103,
+        109,
+        100,
+        74,
+        53
+       ],
+       "H_by_sector_m": [
+        3394.9,
+        3178.3,
+        2918.8,
+        2712.5,
+        2700.0,
+        2890.4,
+        3131.1,
+        3362.8
+       ],
+       "error_by_sector_pct": [
+        13.16,
+        5.94,
+        -2.71,
+        -9.58,
+        -10.0,
+        -3.65,
+        4.37,
+        12.09
+       ],
+       "cosine_m": {
+        "offset_m": 3036.0918756176393,
+        "amp_m": 359.2192322248559,
+        "phase_deg": 340.96473275169797,
+        "r2": 0.9975891716113517
+       }
+      }
+     }
+    },
+    "origin_added_twice": {
+     "delta_px": [
+      694,
+      645
+     ],
+     "H_hat_m": null,
+     "error_pct": null,
+     "status": "refused",
+     "rms_px": null,
+     "bias": {
+      "sector_median_px": [
+       -689.259,
+       -561.05,
+       -432.932,
+       -321.206,
+       -321.251,
+       -432.698,
+       -560.892,
+       -673.192
+      ],
+      "median_px": -495.844,
+      "rms_px": 515.703,
+      "abs_max_px": 770.892,
+      "cosine": {
+       "offset_px": -499.0598820987503,
+       "amp_px": 190.82535185545578,
+       "phase_deg": 157.98742768851866,
+       "r2": 0.9963670537076311
+      }
+     },
+     "residual_after_refit": null,
+     "cells": {
+      "cells": {
+       "r0-150_s0": {
+        "n": 0,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r0-150_s1": {
+        "n": 0,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r0-150_s2": {
+        "n": 0,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r0-150_s3": {
+        "n": 0,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r0-150_s4": {
+        "n": 0,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r0-150_s5": {
+        "n": 0,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r0-150_s6": {
+        "n": 0,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r0-150_s7": {
+        "n": 0,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r150-300_s0": {
+        "n": 0,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r150-300_s1": {
+        "n": 0,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r150-300_s2": {
+        "n": 0,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r150-300_s3": {
+        "n": 0,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r150-300_s4": {
+        "n": 0,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r150-300_s5": {
+        "n": 0,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r150-300_s6": {
+        "n": 0,
+        "H_m": null,
+        "error_pct": null
+       },
+       "r150-300_s7": {
+        "n": 0,
+        "H_m": null,
+        "error_pct": null
+       }
+      },
+      "n_cells": 0,
+      "error_pct_min": null,
+      "error_pct_max": null,
+      "error_pct_spread": null
+     },
+     "azimuthal_profile_m": {
+      "ring200_300": {
+       "ring_px": [
+        200.0,
+        300.0
+       ],
+       "matches_per_sector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "H_by_sector_m": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "error_by_sector_pct": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "cosine_m": null
+      },
+      "ring150_300": {
+       "ring_px": [
+        150.0,
+        300.0
+       ],
+       "matches_per_sector": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+       ],
+       "H_by_sector_m": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "error_by_sector_pct": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "cosine_m": null
+      }
+     }
+    }
+   }
+  }
+ },
+ "observed_profile": {
+  "source": "experiments/v2/azimuth_dominant.json (median per-day sector profile, ring 60-320 px)",
+  "days": 23,
+  "sector_du_peak_px": [
+   12.04,
+   13.96,
+   14.02,
+   14.02,
+   8.91,
+   9.3,
+   12.61,
+   12.48
+  ],
+  "sector_du_peak_minus_model_px": [
+   0.4,
+   -1.3,
+   -1.15,
+   0.0,
+   0.76,
+   0.29,
+   0.26,
+   1.15
+  ],
+  "peak_cosine": {
+   "offset_px": 12.167499999999997,
+   "amp_px": 1.969230479892086,
+   "phase_deg": 47.35577369306321,
+   "r2": 0.530848566203256
+  },
+  "residual_cosine": {
+   "offset_px": 0.050625000000000114,
+   "amp_px": 0.8526457187840443,
+   "phase_deg": 258.53021926510326,
+   "r2": 0.5600236173295731
+  },
+  "stored_median_profile_cosine": {
+   "offset_px": 12.17,
+   "amp_px": 1.97,
+   "phase_deg": 47.36,
+   "r2": 0.53,
+   "spread_px": 5.11
+  },
+  "documented_sector_profile_m": {
+   "source": "docs/research/geometry-v2.md, section '\u0410\u0437\u0438\u043c\u0443\u0442\u0430\u043b\u044c\u043d\u044b\u0439 \u0442\u0435\u0441\u0442', ring 200-300 px, 8 sectors",
+   "amplitude_m": {
+    "2025-05-18": 831,
+    "2025-05-29": 662,
+    "2025-05-24": 3333
+   },
+   "amplitude_m_reliable": [
+    831,
+    662
+   ],
+   "phase_mean_deg": 82.9,
+   "phase_sigma_deg": 3.9,
+   "note": "the 3333 m day has sectors pinned at the 20 000 m bound; the document says so"
+  },
+  "structure": {
+   "profile_stability_rho": 0.905,
+   "adjacent_sector_correlation": {
+    "frames": 218,
+    "observed_median": 0.26,
+    "null_median": -0.222,
+    "null_p95": 0.284,
+    "share_observed_above_null_p95": 0.463
+   },
+   "sector_spread_null": {
+    "frames": 218,
+    "observed_median_m": 1966.0,
+    "null_median_m": 1966.0,
+    "null_p05_m": 690.0,
+    "null_p95_m": 6041.0,
+    "share_observed_above_null_p95": 0.046
+   }
+  }
+ },
+ "shape_comparison": {
+  "1500": {
+   "synthetic_sector_bias_px": [
+    -1.445,
+    -0.384,
+    0.852,
+    1.909,
+    1.956,
+    0.963,
+    -0.253,
+    -1.354
+   ],
+   "synthetic_cosine": {
+    "offset_px": 0.28062380318207397,
+    "amp_px": 1.7751721085301937,
+    "phase_deg": 159.72819588190953,
+    "r2": 0.998198521395903
+   },
+   "synthetic_residual_after_refit_px": [
+    -1.632,
+    -0.564,
+    0.676,
+    1.766,
+    1.809,
+    0.792,
+    -0.447,
+    -1.545
+   ],
+   "synthetic_residual_cosine": {
+    "offset_px": 0.10682655782484567,
+    "amp_px": 1.7977490695667366,
+    "phase_deg": 159.62011953796582,
+    "r2": 0.9982479190725113
+   },
+   "pearson_with_observed_peak": -0.263,
+   "pearson_with_observed_residual": -0.124,
+   "amplitude_ratio_bias_over_observed_peak": 0.901,
+   "amplitude_ratio_residual_over_observed_residual": 2.108,
+   "phase_gap_deg_residual_vs_observed_residual": 98.8
+  },
+  "3000": {
+   "synthetic_sector_bias_px": [
+    -0.802,
+    -0.257,
+    0.347,
+    0.908,
+    0.977,
+    0.444,
+    -0.139,
+    -0.695
+   ],
+   "synthetic_cosine": {
+    "offset_px": 0.0979518023845926,
+    "amp_px": 0.8973193757091525,
+    "phase_deg": 161.74986921204572,
+    "r2": 0.9963203342192481
+   },
+   "synthetic_residual_after_refit_px": [
+    -0.883,
+    -0.338,
+    0.266,
+    0.843,
+    0.912,
+    0.364,
+    -0.225,
+    -0.777
+   ],
+   "synthetic_residual_cosine": {
+    "offset_px": 0.020105340903128866,
+    "amp_px": 0.9051500954754091,
+    "phase_deg": 161.64310252525559,
+    "r2": 0.9961969749737049
+   },
+   "pearson_with_observed_peak": -0.285,
+   "pearson_with_observed_residual": -0.091,
+   "amplitude_ratio_bias_over_observed_peak": 0.456,
+   "amplitude_ratio_residual_over_observed_residual": 1.062,
+   "phase_gap_deg_residual_vs_observed_residual": 96.8
+  }
+ },
+ "verdict": {
+  "per_layer": {
+   "1500": {
+    "path_recovers_the_height": true,
+    "reversed_sign_fails": true,
+    "inverse_matrix_fails": true,
+    "shift_is_refused": false,
+    "origin_twice_is_refused": true,
+    "origin_shift_biases_the_height": true,
+    "origin_shift_error_pct": -1.02,
+    "origin_shift_spread_pct": 22.81,
+    "correct_path_spread_pct": 0.15,
+    "position_dependent": true,
+    "synthetic_bias_amp_px": 1.7751721085301937,
+    "synthetic_residual_amp_px": 1.7977490695667366,
+    "observed_peak_amp_px": 1.969230479892086,
+    "observed_residual_amp_px": 0.8526457187840443,
+    "pearson_synthetic_residual_vs_observed_residual": -0.124,
+    "phase_gap_deg": 98.8,
+    "same_amplitude": false,
+    "same_shape": false,
+    "delta_needed_px_for_observed_residual_amp": 25.6,
+    "bias_rms_px_vs_unexplained_2_99": {
+     "shift": 1.373,
+     "observed": 2.99
+    },
+    "azimuthal_amp_m": {
+     "synthetic_shifted_ring200_300": 205.12217524805743,
+     "synthetic_shifted_ring150_300": 180.65008294275444,
+     "synthetic_correct_ring200_300": 0.7125030067353991,
+     "observed_reliable": [
+      831.0,
+      662.0
+     ],
+     "observed_phase_deg": 82.9
+    },
+    "azimuthal_phase_deg": {
+     "synthetic_shifted_ring200_300": 338.751402926996,
+     "observed": 82.9
+    },
+    "phase_gap_deg_vs_observed_azimuthal": 104.1,
+    "amp_ratio_synthetic_over_observed": 0.247,
+    "delta_needed_px_for_observed_amplitude": 218.8,
+    "azimuthal_same_form": true,
+    "azimuthal_same_amplitude": false,
+    "azimuthal_same_phase": false,
+    "origin_twice_error_pct": null,
+    "origin_twice_status": "refused"
+   },
+   "3000": {
+    "path_recovers_the_height": true,
+    "reversed_sign_fails": true,
+    "inverse_matrix_fails": true,
+    "shift_is_refused": false,
+    "origin_twice_is_refused": true,
+    "origin_shift_biases_the_height": false,
+    "origin_shift_error_pct": -0.91,
+    "origin_shift_spread_pct": 23.16,
+    "correct_path_spread_pct": 0.9,
+    "position_dependent": true,
+    "synthetic_bias_amp_px": 0.8973193757091525,
+    "synthetic_residual_amp_px": 0.9051500954754091,
+    "observed_peak_amp_px": 1.969230479892086,
+    "observed_residual_amp_px": 0.8526457187840443,
+    "pearson_synthetic_residual_vs_observed_residual": -0.091,
+    "phase_gap_deg": 96.8,
+    "same_amplitude": true,
+    "same_shape": false,
+    "delta_needed_px_for_observed_residual_amp": 50.9,
+    "bias_rms_px_vs_unexplained_2_99": {
+     "shift": 0.69,
+     "observed": 2.99
+    },
+    "azimuthal_amp_m": {
+     "synthetic_shifted_ring200_300": 385.3248615636309,
+     "synthetic_shifted_ring150_300": 359.2192322248559,
+     "synthetic_correct_ring200_300": 12.066177124916079,
+     "observed_reliable": [
+      831.0,
+      662.0
+     ],
+     "observed_phase_deg": 82.9
+    },
+    "azimuthal_phase_deg": {
+     "synthetic_shifted_ring200_300": 340.44223149634024,
+     "observed": 82.9
+    },
+    "phase_gap_deg_vs_observed_azimuthal": 102.5,
+    "amp_ratio_synthetic_over_observed": 0.464,
+    "delta_needed_px_for_observed_amplitude": 116.5,
+    "azimuthal_same_form": true,
+    "azimuthal_same_amplitude": false,
+    "azimuthal_same_phase": false,
+    "origin_twice_error_pct": null,
+    "origin_twice_status": "refused"
+   }
+  },
+  "path_consistent": true,
+  "origin_can_explain_the_azimuthal_profile": false,
+  "origin_can_explain_the_residual": false,
+  "azimuthal_comparison": {
+   "1500": {
+    "amp_m": 205.12217524805743,
+    "phase_deg": 338.751402926996,
+    "observed_amp_m": [
+     831.0,
+     662.0
+    ],
+    "observed_phase_deg": 82.9,
+    "amp_ratio": 0.247,
+    "phase_gap_deg": 104.1,
+    "delta_needed_px": 218.8
+   },
+   "3000": {
+    "amp_m": 385.3248615636309,
+    "phase_deg": 340.44223149634024,
+    "observed_amp_m": [
+     831.0,
+     662.0
+    ],
+    "observed_phase_deg": 82.9,
+    "amp_ratio": 0.464,
+    "phase_gap_deg": 102.5,
+    "delta_needed_px": 116.5
+   }
+  },
+  "reading": "the chain applies M once and Minv once: the raw frames return the known heights inside 1.0 % and both controls fail (refused). The current crop origin [694, 645] and the archive's 640 differ by 54.10, 5.03 px, i.e. c2 - c1, with the archive's origin at (640, 640); a consumer that adds the other path's origin keeps du identical and biases the height in a position-dependent way (cell spread 22.8-23.2 % against 0.15-0.90 % on the correct path), which no du comparison can see. That bias is a single azimuthal harmonic of 205-385 m, but the observed sector profile is 662-831 m and the phases are 102-104 deg apart, so it does NOT reproduce the observed profile; reproducing 831 m would need a 219 px origin error. The residual it injects is 1.4 px rms against the unexplained 2.99 px, so the origin is a real convention trap but not the explanation of the residual or the profile. The shift tested is delta = archive - current = (-54, -5) px."
+ }
+}

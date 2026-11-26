@@ -1,7 +1,10 @@
 # PURPOSE: The camera parameters of the rig, read once from the calibration and held in
 #          one object. Every geometry module takes its numbers from here, so the coordinate
 #          systems cannot drift: camera 1 at the world origin looking up, camera 2 displaced
-#          by -B along the world y axis and its sensor rotated by pi/2 + roll.
+#          by -B along the world y axis and its sensor rotated by the calibration affine's own
+#          angle (89.919 deg, not 90) plus any roll applied at match time. The direction of the
+#          affine (camera 1 -> camera 2) and the derivation of both principal points are the
+#          conventions of cbh.conventions; this object only carries them.
 # INPUTS: archive/v1/configs/calib/<id>.json (the frozen affine and its principal points).
 # OUTPUTS: CameraParams dataclass.
 # KEYWORDS: geometry, params, calibration, fisheye
@@ -30,11 +33,14 @@ class CameraParams:
     affine: tuple       # 2x3, camera 1 -> camera 2 image frame (the dump's u1 frame)
 
     def matrix(self):
-        return np.array(self.affine, float)
+        """The 2x3 affine in its declared direction: camera 1 -> camera 2."""
+        from cbh.conventions import affine_from_rows
+        return affine_from_rows(self.affine)
 
     def inverse_matrix(self):
-        import cv2
-        return cv2.invertAffineTransform(self.matrix())
+        """The reverse map, camera 2 -> camera 1."""
+        from cbh.conventions import inverse_affine
+        return inverse_affine(self.matrix())
 
 
 def load(calib_dir, calib_id="2025-05-22_affine_old", f_px=F_PX, a=A_DIST, b_m=B_M,
@@ -42,7 +48,7 @@ def load(calib_dir, calib_id="2025-05-22_affine_old", f_px=F_PX, a=A_DIST, b_m=B
     """Read the calibration record and derive each camera's own principal point."""
     from pathlib import Path
     from cbh.config.calibration import load_calibration
-    from cbh.data.mask import camera_centres
+    from cbh.conventions import camera_centres
     calib = load_calibration(Path(calib_dir), calib_id)
     m = calib.matrix_2x3
     c1, c2 = camera_centres(calib, (ORIG, ORIG))

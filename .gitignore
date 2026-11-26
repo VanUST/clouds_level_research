@@ -2,7 +2,8 @@
 old/
 logs/
 *.vscode*
-data/
+# a root-level data/ dump directory only: src/cbh/data is source code and must stay addable
+/data/
 # Derived artefacts.
 # The measurement data lives outside the checkout (~/clouds_data) and is never versioned.
 # These are intermediate products of the scripts under experiments/: match and motion

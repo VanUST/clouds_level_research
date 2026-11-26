@@ -25,7 +25,12 @@ SCILO = Path("/home/iustimov/clouds_data/Звенигород/scilometer")
 DAYS = ["2025-05-15", "2025-05-18", "2025-05-21", "2025-05-24",
         "2025-05-28", "2025-05-31", "2025-06-03", "2025-06-06"]
 MATCHERS = ("roma", "kornia_loftr")
-F_PX, B_M, ZENITH, R_MASK, CROP_CENTRE, MSK_S = 654.0, 45.0, 1.36, 300.0, 320.0, 3 * 3600.0
+F_PX, B_M, ZENITH, MSK_S = 654.0, 45.0, 1.36, 3 * 3600.0
+
+sys.path.insert(0, str(REPO / "src"))
+from cbh.conventions import CROP_PX, R_MASK_PX as R_MASK  # noqa: E402  (the mask and the crop, one owner)
+
+CROP_CENTRE = CROP_PX / 2.0     # the crop's own centre, in crop pixels of the multiday dumps
 SEED = 20261124
 DETREND_WINDOW = 21        # frames at the 180 s cadence: one hour, centred
 N_PERM = 2000

@@ -24,6 +24,11 @@ MD = Path.home() / ".cache" / "cbh" / "multiday" / "dumps"
 V2 = Path.home() / ".cache" / "cbh" / "v2" / "dumps"
 CALIB = REPO / "archive" / "v1" / "configs" / "calib"
 RINGS = [0, 50, 100, 150, 200, 250, 300]
+
+sys.path.insert(0, str(REPO / "src"))
+from cbh.conventions import CROP_PX, R_MASK_PX  # noqa: E402  (the mask radius and the crop, one owner)
+
+CROP_CENTRE = CROP_PX / 2.0     # the crop's own centre, in crop pixels of the multiday dumps
 DAYS_MD = ("2025-05-15", "2025-05-18", "2025-05-21", "2025-05-24",
            "2025-05-28", "2025-05-31", "2025-06-03", "2025-06-06")
 # additional LoFTR days that only exist in the v2 (60 s) dumps
@@ -55,7 +60,7 @@ def load_frames(path, max_frames=120):
     return out
 
 
-def ring_profile(frames, params, centre, radius=300.0):
+def ring_profile(frames, params, centre, radius=R_MASK_PX):
     """Median H per ring across frames, and the per-frame profiles for spread."""
     profiles = []
     for f in frames:
@@ -138,7 +143,7 @@ def main() -> int:
             if not path.is_file():
                 continue
             frames = load_frames(path, max_frames=60)
-            prof, P = ring_profile(frames, params, (320.0, 320.0))
+            prof, P = ring_profile(frames, params, (CROP_CENTRE, CROP_CENTRE))
             if prof is None:
                 continue
             profiles[f"{day}_{matcher}"] = prof
