@@ -532,13 +532,10 @@
         {
           "key": "2025-06-03T06:55:00Z",
           "reportTimeUtc": null,
-          "proposal": "hit",
-          "surfaceId": "surf-low",
-          "heightM": 1400.0,
-          "intervalM": [
-            1380,
-            1420
-          ],
+          "proposal": "indeterminate",
+          "surfaceId": null,
+          "heightM": null,
+          "intervalM": null,
           "reason": "missing_slot"
         },
         {
@@ -705,13 +702,10 @@
         {
           "key": "2025-06-03T06:55:00Z",
           "reportTimeUtc": null,
-          "proposal": "hit",
-          "surfaceId": "surf-low",
-          "heightM": 1400.0,
-          "intervalM": [
-            1380,
-            1420
-          ],
+          "proposal": "indeterminate",
+          "surfaceId": null,
+          "heightM": null,
+          "intervalM": null,
           "reason": "missing_slot"
         },
         {
@@ -879,13 +873,10 @@
         {
           "key": "2025-06-03T06:55:00Z",
           "reportTimeUtc": null,
-          "proposal": "hit",
-          "surfaceId": "surf-low",
-          "heightM": 1400.0,
-          "intervalM": [
-            1380,
-            1420
-          ],
+          "proposal": "indeterminate",
+          "surfaceId": null,
+          "heightM": null,
+          "intervalM": null,
           "reason": "missing_slot"
         },
         {
@@ -1255,5 +1246,5 @@
       ]
     }
   },
-  "lockChecksum": "sha256:fceacffb87243ba5698975dca3b77d621ca430de8e3f9d1ead02018d207346fe"
+  "lockChecksum": "sha256:adf93f7fc4095043fd85116c818460a5e0df85c404296371282b7f631f80f916"
 }

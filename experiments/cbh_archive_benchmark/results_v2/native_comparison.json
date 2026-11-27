@@ -1,0 +1,85 @@
+{
+ "native": {
+  "summary": "/home/iustimov/clouds/docs/research/cbh-native-census/summary.json",
+  "totals": {
+   "allDay": {
+    "both": 17224,
+    "cross_split": 6,
+    "deduplicated": 64374,
+    "eligible": 129733,
+    "h1_only": 42552,
+    "h2_only": 0,
+    "joinable": 194107,
+    "keys": 194191,
+    "no_return": 69957,
+    "out_of_cohort": 0,
+    "quality_invalid": 0,
+    "quality_ok": 129733,
+    "quality_unknown": 0,
+    "rejected_conflicting_slot": 0,
+    "rejected_malformed_slot": 0,
+    "selected_slot_out_of_window": 0,
+    "unmatched": 78
+   },
+   "window": {
+    "both": 7343,
+    "cross_split": 0,
+    "deduplicated": 22006,
+    "eligible": 44155,
+    "h1_only": 17171,
+    "h2_only": 0,
+    "joinable": 66161,
+    "keys": 66176,
+    "no_return": 19641,
+    "out_of_cohort": 0,
+    "quality_invalid": 0,
+    "quality_ok": 44155,
+    "quality_unknown": 0,
+    "rejected_conflicting_slot": 0,
+    "rejected_malformed_slot": 0,
+    "selected_slot_out_of_window": 10,
+    "unmatched": 15
+   }
+  },
+  "reportRows": {
+   "files": 28,
+   "lines": 157734,
+   "malformed_rows": 1,
+   "malformed_timed": 1,
+   "parsed_rows": 157733
+  },
+  "ledgerChecksum": {
+   "allDay": "sha256:c5e3381e538e58a05536d2e72a973458cc81e33ae1f11cb6c72b97724b16b791",
+   "rule": "sha256 of UTF-8 JSON, sorted keys, separators (, :), ensure_ascii=False, allow_nan=False",
+   "window": "sha256:ddb974e4b7e4c431fbee2f7550f5f0a1935a21b835847f547d55f8d7124b17ec"
+  }
+ },
+ "ours": {
+  "allDay": {
+   "eligible": 129733,
+   "deduplicated": 64374,
+   "unmatched": 78,
+   "cross_split": 6,
+   "keys": 194191,
+   "joinable": 194107
+  },
+  "window": {
+   "eligible": 44155,
+   "deduplicated": 22006,
+   "unmatched": 15,
+   "keys": 66176,
+   "joinable": 66161
+  }
+ },
+ "differences": [],
+ "ledger": {
+  "path": "/tmp/rev-census-4/ledgerA.json",
+  "allDayChecksum": "sha256:c5e3381e538e58a05536d2e72a973458cc81e33ae1f11cb6c72b97724b16b791",
+  "windowChecksum": "sha256:ddb974e4b7e4c431fbee2f7550f5f0a1935a21b835847f547d55f8d7124b17ec",
+  "summaryChecksums": {
+   "allDay": "sha256:c5e3381e538e58a05536d2e72a973458cc81e33ae1f11cb6c72b97724b16b791",
+   "rule": "sha256 of UTF-8 JSON, sorted keys, separators (, :), ensure_ascii=False, allow_nan=False",
+   "window": "sha256:ddb974e4b7e4c431fbee2f7550f5f0a1935a21b835847f547d55f8d7124b17ec"
+  }
+ }
+}

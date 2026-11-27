@@ -105,6 +105,7 @@ def census_fixture():
         ]},
         {"file": "dol-2025-06-03.csv", "rows": [
             row("2025-06-03 00:00:00", 1400, 1390),
+            row("2025-06-03 09:00:00", 1500, 1490),
             row("2025-06-03 02:59:58", 1350, 1340),
             row("2025-06-03 02:59:58", 1351, 1341),
         ]},
@@ -509,9 +510,7 @@ def benchmark_fixtures():
         key = key_of[n]
         selected = nearest(key)
         if selected is None:
-            r = row(key, None)
-            r["reason"] = "missing_slot"
-            return r
+            return row(key, None, "indeterminate", reason="missing_slot")
         state = slots_by_time[selected]
         r = row(key, selected)
         if state != "valid":

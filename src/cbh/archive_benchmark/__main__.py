@@ -1,14 +1,14 @@
-# PURPOSE: The command line of the archive benchmark, reachable as
+# PURPOSE: The command line of the v2 archive benchmark, reachable as
 #          "python -m cbh.archive_benchmark <stage> --input F [--reference R] [--out DIR]".
-#          Each stage prints ONE JSON object to stdout, equal to the function's return value,
-#          and writes DIR/<stage>.json when --out is given.
-#
-#          Exit codes: 0 when the stage ran, including an empty or insufficient result;
-#          2 for invalid input. A missing input or declared file is invalid input, not an
-#          empty result, and is reported on stderr with a JSON object naming the stage.
-# INPUTS: a stage name; --input paths; --reference for evaluate; --out directory.
+#          Each stage prints ONE JSON object to stdout and writes DIR/<stage>.json when --out
+#          is given. The evaluate stage validates the lock and ledger integrity BEFORE it
+#          opens the --reference artifact, so an integrity failure cannot be reported as a
+#          missing reference. Exit 0 for a valid run (even an abstention or an insufficient
+#          result); exit 2 with an explicit error for invalid input or a failed integrity
+#          check.
+# INPUTS: a stage name; --input; --reference for evaluate; --out directory.
 # OUTPUTS: the stage JSON on stdout, an optional stage file, exit status.
-# KEYWORDS: cli, archive_benchmark, census, local, overlap, evaluate, exit_codes
+# KEYWORDS: cli, archive_benchmark, v2, lock_order, exit_codes
 from __future__ import annotations
 
 import argparse
@@ -18,7 +18,7 @@ from pathlib import Path
 
 from ._common import InvalidInput
 from .census import run_census
-from .evaluate import run_evaluate
+from .evaluate import run_evaluate, validate_benchmark
 from .local import run_local
 from .overlap import run_overlap
 
@@ -56,6 +56,7 @@ def main(argv=None):
         elif args.stage == "overlap":
             result = run_overlap(payload)
         else:
+            validate_benchmark(payload)
             reference = _read_json(args.reference, "reference") if args.reference else None
             result = run_evaluate(payload, reference)
     except InvalidInput as exc:

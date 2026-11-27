@@ -1,46 +1,48 @@
 #!/usr/bin/env python3
-# PURPOSE: The archive campaign driver. It builds the read-only input inventory from the frozen
-#          archive, cache and DOL-2 sources, freezes the census ledger, then runs a bounded,
-#          deterministic, outcome-blind, time-stratified local stereo sample over the 23 days,
-#          direct beam-overlap scenarios on the stated map geometry, all five fixed controls,
-#          and the held-out evaluation. A single richest-pair run is kept separately as a smoke
-#          test and is not presented as campaign coverage.
+# PURPOSE: The v2 archive campaign driver. It builds a schemaVersion 2 inventory from the
+#          frozen header listing and the DOL-2 report files, runs the v2 census TWICE (the
+#          all-day population and the half-open campaign window [08:00,16:00) UTC as its
+#          own population, because a window key can lose a report instant to an
+#          out-of-window key only in the all-day census), compares both to the independent
+#          native census, samples a bounded deterministic set through the v2 local estimate
+#          and direct-overlap gate with declared hypotheses but NO invented filled patches,
+#          locks the benchmark (ledger with the census dispositions, labels, predictions and
+#          all five control arms with their actual donors) BEFORE reading any reference
+#          height, then evaluates the locked benchmark against the DOL-2 reference artifact.
 #
-#          Exact pairing rule (declared before the run): every devID1 frame, in time order,
-#          takes the nearest still-unused devID2 frame within +-pairToleranceSeconds (earlier
-#          devID2 on an exact tie). The pair key is the devID1 filename time, which the camera
-#          writes in UTC. Frames with no partner in tolerance are counted as unpaired.
+#          Archive availability is a header listing: no archive frame is decoded here.
+#          decodedImages and testedDecodes are therefore zero and the cache is reported as
+#          cache membership, not as a decode. The report files are read in full (05-14 to
+#          06-10) so adjacent UTC days and the timed malformed line are preserved.
 #
-#          DOL-2: a printed MSK time is converted once; a row belongs to the UTC day of that
-#          converted time, not to its file name. Rows whose UTC day is outside the 23 listed
-#          archive days are excluded and counted. A no-return row keeps its return state; Q is
-#          a quality judgement only for a row that reports a return.
+#          v2 decisions honoured here: the local optical sample support is NOT promoted to a
+#          measured patch or observed-empty region; no acquisition window is invented; the
+#          overlap stage therefore publishes geometric diagnostics and an indeterminate
+#          acquisition verdict. Archive labels are absent (no independent evidence exists),
+#          so association is unknown and the evaluation must return
+#          insufficient_independent_evidence with heights null and verifiedSharedCBH false.
+#          The reference datum is the archive DOL-2 printed datum; the nominal rig is a
+#          separate geometry datum and is never used to convert a reference height.
 #
-#          Nominally: the camera model is f, k1 and baseline from the brief plus the borrowed
-#          2025-05-22 affine (a map displacement, not calibration). Direct scenarios place the
-#          vertical beam at the stated map estimate of 141.2 deg at 500/700/900 m, and at eight
-#          declared rig-heading hypotheses for the middle distance, because the rig heading to
-#          the map is unknown. The beam is never moved onto the cloud to estimate coverage.
-#          Surfaces are sampled joint stereo support cells, never an inflated radius around the
-#          contributing points. The clock and return identity stay unknown, so every overlap
-#          stage verdict is indeterminate and nothing at overlap verifies a shared CBH.
-#
-#          Controls (fixed offsets chosen before any reference height is read): direct zero
-#          lag, footprint-wide zero lag, spatially shifted beam (+10 deg), foreign-day reference
-#          (-1 day) and fixed same-day clock shift (-60 s, with a UTC-day boundary guard). Each
-#          arm reports availability and a nominal geometric proposal; the comparison runs on
-#          the all-arm common subset only. With no independent labels there are no CBH errors.
-# INPUTS: experiments/cbh_archive_benchmark/config.json and the read-only campaign sources.
-# OUTPUTS: inputs/inventory.json and results/ (census, campaign_local, campaign_direct,
-#          campaign_controls, locked_predictions, evaluate, smoke_*, summary, repro, report.md).
-# KEYWORDS: campaign, archive_benchmark, census, stereo, overlap, controls, nominal, provenance
+#          The campaign is a NOMINAL diagnostic: f/k1/baseline are declared nominal, the
+#          2025-05-22 affine is borrowed and not a session calibration. Reviewer native
+#          totals are quoted for comparison only and are not baked into any rule.
+# INPUTS: experiments/cbh_archive_benchmark/config.json, the read-only archive, cache and
+#         DOL-2 sources, and (for comparison only) docs/research/cbh-native-census/.
+# OUTPUTS: inputs/inventory_v2.json, results_v2/ (allDay census, window census, local,
+#          overlap, locked benchmark, reference, evaluate, native comparison, summary),
+#          report_v2.md; repro_a/repro_b for --stage repro.
+# KEYWORDS: campaign, v2, census, window, native comparison, lock, controls, reference
 from __future__ import annotations
 
 import argparse
 import bisect
+import copy
+import hashlib
 import json
 import math
 import os
+import re
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -51,19 +53,37 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
-from cbh.archive_benchmark import run_census, run_evaluate, run_local, run_overlap  # noqa: E402
+from cbh.archive_benchmark import (run_census, run_evaluate, run_local,  # noqa: E402
+                                   run_overlap)
+from cbh.archive_benchmark.evaluate import validate_benchmark  # noqa: E402
 from cbh.config.calibration import load_calibration  # noqa: E402
 from cbh.conventions import affine_from_rows, camera_centres  # noqa: E402
 from cbh.data.mask import MASK_VERSION  # noqa: E402
 from cbh.sources.archive import discover_archives, list_members  # noqa: E402
-from cbh.sources.ceilometer import _LINE_RE  # noqa: E402  the existing dialect owner
+from cbh.sources.ceilometer import _LINE_RE  # noqa: E402
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 NO_RETURN = 9999
 MSK = timezone(timedelta(hours=3))
+JOIN_WINDOW_S = 7.5
+WINDOW_START_H, WINDOW_END_H = 8, 16
+ARCHIVE_DATUM = "dol2-printed-msk"
+RIG_DATUM = "campaign-nominal-rig"
+ROW_RE = _LINE_RE
+TS_SEARCH = re.compile(r"(\d{12})")
 CONTROL_NAMES = ("direct_zero_lag", "footprint_zero_lag", "spatially_shifted_beam",
                  "foreign_day_reference", "fixed_same_day_clock_shift")
-JOIN_WINDOW_S = 7.5
+NATIVE_DIR = REPO / "docs" / "research" / "cbh-native-census"
+NATIVE_LEDGER = Path("/tmp/rev-census-4/ledgerA.json")
+DISPOSITION_TO_NATIVE = {
+    "scored_candidate": "eligible",
+    "duplicate_slot": "deduplicated",
+    "unmatched": "unmatched",
+    "cross_split_excluded": "cross_split",
+    "conflicting_slot": "rejected_conflicting_slot",
+    "malformed_slot": "rejected_malformed_slot",
+    "outside_cohort": "out_of_cohort",
+}
 
 
 def expand(value):
@@ -71,14 +91,13 @@ def expand(value):
     return path if path.is_absolute() else (REPO / path)
 
 
-def iso_z(moment):
-    return moment.strftime("%Y-%m-%dT%H:%M:%SZ")
+def canonical(value):
+    return json.dumps(value, sort_keys=True, ensure_ascii=False, allow_nan=False,
+                      separators=(",", ":"))
 
 
-def stamp_key(stamp):
-    date, clock = str(stamp).replace("img-", "").split("T")
-    hour, minute, second = clock.split("-")
-    return "%sT%s:%s:%sZ" % (date, hour, minute, second)
+def digest(value):
+    return "sha256:" + hashlib.sha256(canonical(value).encode("utf-8")).hexdigest()
 
 
 def write_json(path, value):
@@ -96,10 +115,17 @@ def load_config(path):
     return cfg
 
 
-# ---------------------------------------------------------------- inventory
+def stamp_key(stamp):
+    date, clock = str(stamp).replace("img-", "").split("T")
+    hour, minute, second = clock.split("-")
+    return "%sT%s:%s:%sZ" % (date, hour, minute, second)
+
+
+def iso_z(moment):
+    return moment.strftime("%Y-%m-%dT%H:%M:%SZ")
+
 
 def native_pairs(listing, tolerance_s):
-    """The declared pairing rule, applied to one day's member listing."""
     dev1, dev2 = {}, {}
     for member in listing.members:
         if member.timestamp is None:
@@ -123,202 +149,125 @@ def native_pairs(listing, tolerance_s):
             continue
         used.add(best)
         pairs[iso_z(moment)] = (dev1[moment].name, dev2[best].name)
-    return pairs, len(times1), len(times2)
+    return pairs
 
 
 def load_cache(cfg):
     dumps = expand(cfg["cacheDumps"])
-    pattern = "*_%s.npz" % cfg["matcher"]
     days = {}
-    entries = 0
     files = []
-    for path in sorted(dumps.glob(pattern)):
-        day = path.name[:10]
+    for path in sorted(dumps.glob("*_%s.npz" % cfg["matcher"])):
         payload = np.load(path, allow_pickle=True)
         stamps = [str(stamp) for stamp in payload["stamps"]]
-        entries += len(stamps)
+        day = path.name[:10]
         files.append(path.name)
         record = days.setdefault(day, {"keys": set(), "files": []})
         record["files"].append(path.name)
         for stamp in stamps:
             record["keys"].add(stamp_key(stamp))
-    return days, entries, files
+    return days, files
 
 
-def parse_dol(path, listed_days, policy):
-    """Every printed row of one DOL-2 log, with the census row shape and the raw columns."""
-    rows = []
-    parsed = 0
-    nonmatching = 0
-    excluded = {}
-    for raw in path.read_text(errors="replace").splitlines():
-        match = _LINE_RE.match(raw.strip())
-        if not match:
-            nonmatching += 1
-            continue
-        parsed += 1
-        printed = datetime.strptime(match.group("ts"), "%y%m%d%H%M%S").replace(tzinfo=MSK)
-        utc = printed.astimezone(timezone.utc)
-        day = utc.strftime("%Y-%m-%d")
-        if day not in listed_days:
-            excluded[day] = excluded.get(day, 0) + 1
-            continue
-        h1 = int(match.group("h1"))
-        h2 = int(match.group("h2"))
-        quality_code = int(match.group("q"))
-        if h1 == NO_RETURN and h2 == NO_RETURN:
-            quality = "ok"
-        elif quality_code >= policy["acceptedMinQ"]:
-            quality = "ok"
-        else:
-            quality = "invalid"
-        rows.append({"rawTime": match.group("ts"), "h1M": h1, "h2M": h2,
-                     "quality": quality, "lM": int(match.group("l")), "q": quality_code})
-    return rows, parsed, nonmatching, excluded
-
-
-def dol_files_for(cfg, days):
-    """The DOL-2 files whose printed MSK days can reach the listed UTC cohort."""
+def native_report_files(cfg):
+    """Every report file from the day before the first listed day to the day after the last."""
     directory = expand(cfg["scilometerDir"])
-    first = datetime.strptime(days[0], "%Y-%m-%d")
+    days = sorted(discover_archives(expand(cfg["dataRoot"])))
+    first = datetime.strptime(days[0], "%Y-%m-%d") - timedelta(days=1)
     last = datetime.strptime(days[-1], "%Y-%m-%d") + timedelta(days=1)
     selected = []
-    for path in sorted(directory.glob("Zve_Sci_*.txt")):
-        digits = path.stem.replace("Zve_Sci_", "")
-        try:
-            printed = datetime.strptime(digits, "%y%m%d")
-        except ValueError:
-            continue
-        if first <= printed <= last:
-            selected.append(path)
+    moment = first
+    while moment <= last:
+        name = "Zve_Sci_%02d%02d%02d.txt" % (moment.year % 100, moment.month, moment.day)
+        path = directory / name
+        if path.is_file():
+            selected.append((name, path))
+        moment += timedelta(days=1)
     return selected
+
+
+def parse_report(name, path):
+    """Every line: parsed, timed malformed (a slot) or untimed malformed (no slot)."""
+    rows = []
+    for raw in path.read_text(errors="replace").splitlines():
+        match = ROW_RE.match(raw)
+        if match:
+            rows.append({"rawTime": match.group("ts"), "h1M": int(match.group("h1")),
+                         "h2M": int(match.group("h2")), "lM": int(match.group("l")),
+                         "q": int(match.group("q"))})
+            continue
+        timed = TS_SEARCH.search(raw)
+        if timed:
+            rows.append({"rawTime": timed.group(1), "malformed": True})
+        else:
+            rows.append({"rawTime": None, "malformed": True})
+    return rows
 
 
 def build_inventory(cfg):
     archives = discover_archives(expand(cfg["dataRoot"]))
     days = sorted(archives)
-    listed = set(days)
-    cache, cache_entries, cache_files = load_cache(cfg)
-    policy = cfg["qualityPolicy"]
+    cache, cache_files = load_cache(cfg)
+    day_rows = []
+    pairs = []
+    decoded = []
+    for day in days:
+        listing = list_members(archives[day])
+        native = native_pairs(listing, cfg["pairToleranceSeconds"])
+        cached_keys = sorted(cache.get(day, {"keys": set(), "files": []})["keys"])
+        day_rows.append({"utcDay": day, "archives": [archives[day].name],
+                         "listedPairs": sorted(native), "cache": cached_keys})
+        for key in cached_keys:
+            # cache membership is not a decode: no frame was decoded in this run.
+            pairs.append({"key": key, "decoded": False, "cached": True})
+    reports = []
+    printed_rows = 0
+    for name, path in native_report_files(cfg):
+        rows = parse_report(name, path)
+        printed_rows += len(rows)
+        reports.append({"file": name, "rows": rows})
     assumptions = [
         {"name": "dol2_printed_zone", "value": "UTC+03:00", "provenance": "protocol"},
         {"name": "no_return_sentinel", "value": NO_RETURN, "provenance": "protocol"},
-        {"name": "camera_filename_zone", "value": "UTC", "provenance": "TASK-117/TASK-119 census"},
-        {"name": "quality_policy", "value": policy["note"],
-         "provenance": "explicit campaign input; acceptedMinQ matches the legacy ceilometer "
-                       "quality_min of src/cbh/sources/ceilometer.py"},
-        {"name": "pairing_rule",
-         "value": "devID1 in time order with the nearest unused devID2 within +-%g s "
-                  "(earlier devID2 on a tie); key is the devID1 UTC filename time" %
-                  float(cfg["pairToleranceSeconds"]),
-         "provenance": "the existing sampler rule (src/cbh/sources/archive.py select_pairs) "
-                       "without a cadence grid"},
-        {"name": "census_cohort",
-         "value": "the 23 top-level snapshots-*.7z UTC days in sorted order; the nested "
-                  "2025-05-27 archive is excluded and reported separately",
-         "provenance": "TASK-117/TASK-119 census evidence"},
-        {"name": "msk_boundary_rows",
-         "value": "a printed 00:00-02:59 MSK row converts to the previous UTC day; rows whose "
-                  "UTC day is outside the cohort are excluded and counted in the diagnostics",
-         "provenance": "protocol time rule"},
-        {"name": "join_window_s", "value": JOIN_WINDOW_S, "provenance": "protocol"},
-        {"name": "sample_rule",
-         "value": "on every listed day, the earliest cached 60 s key at or after each whole UTC "
-                  "hour in sample.hoursUtc; deterministic and chosen without any height",
-         "provenance": "campaign design, fixed before the run"},
-        {"name": "map_geometry",
-         "value": "the stated map estimate of 141.2 deg at 500-900 m is not a survey; the rig "
-                  "heading to the map is unknown, so eight heading hypotheses are declared",
-         "provenance": "docs/research/cbh-independent-measurement-plan.md (map estimate)"},
-        {"name": "direct_scenarios",
-         "value": "vertical nominal beam at the map azimuth for 500/700/900 m, plus eight rig "
-                  "heading hypotheses at the middle distance; the beam is never moved onto the "
-                  "observed layer",
-         "provenance": "campaign design, fixed before the run"},
-        {"name": "affine_provenance",
-         "value": "archive/v1/configs/calib/2025-05-22_affine_old.json is borrowed, its date "
-                  "is inferred from the filename and it is not a session calibration; map "
-                  "displacement is explicitly not calibration",
-         "provenance": "TASK-117/TASK-119 calibration audit"},
+        {"name": "camera_filename_zone", "value": "UTC", "provenance": "TASK-117 census"},
+        {"name": "pairing_rule", "value": "devID1 in time order with the nearest unused "
+                                          "devID2 within +-2 s; key is the devID1 UTC time",
+         "provenance": "existing sampler rule without a cadence grid"},
+        {"name": "decoded_images", "value": "0: archive availability is a header listing; "
+                                            "no archive frame was decoded and the cache is "
+                                            "cache membership, not a decode",
+         "provenance": "native census NOTES (header listing)"},
+        {"name": "report_files", "value": "05-14 to 06-10 inclusive; timed malformed rows "
+                                          "are slots, untimed malformed rows are not",
+         "provenance": "native census NOTES rule 3"},
+        {"name": "affine_provenance", "value": "the 2025-05-22 affine is borrowed, "
+                                               "filename-dated and not a session calibration",
+         "provenance": "TASK-117 calibration audit"},
+        {"name": "reference_datum", "value": "DOL-2 raw printed heights (MSK, metres) in the "
+                                             "archive datum; the nominal rig is a separate "
+                                             "geometry datum and is not used to convert H",
+         "provenance": "native census NOTES limits"},
     ]
-
-    pairs = []
-    day_rows = []
-    per_day = []
-    for day in days:
-        listing = list_members(archives[day])
-        native, dev1_count, dev2_count = native_pairs(listing, cfg["pairToleranceSeconds"])
-        cached = cache.get(day, {"keys": set(), "files": []})
-        cached_keys = sorted(cached["keys"])
-        for key in cached_keys:
-            names = native.get(key)
-            if names is None:
-                stamp = key.replace(":", "-").replace("Z", "")
-                names = ("img-%sdevID1.jpg" % stamp, "img-%sdevID2.jpg" % stamp)
-            pairs.append({"key": key, "devID1": names[0], "devID2": names[1],
-                          "decoded": True, "cached": True})
-        day_rows.append({"utcDay": day, "archives": [archives[day].name],
-                         "listedPairs": sorted(native), "cache": list(cached["files"]),
-                         "decodeFailures": []})
-        start = cfg["window"]["startUtc"]
-        end = cfg["window"]["endUtc"]
-        native_window = [key for key in native if start <= key[11:19] < end]
-        cached_window = [key for key in cached_keys if start <= key[11:19] < end]
-        per_day.append({"utcDay": day, "archives": 1, "dev1Frames": dev1_count,
-                        "dev2Frames": dev2_count, "nativePairs": len(native),
-                        "nativePairsInWindow": len(native_window),
-                        "cachedPairs": len(cached_keys),
-                        "cachedPairsInWindow": len(cached_window),
-                        "cacheFiles": list(cached["files"]),
-                        "unpairedDev1": dev1_count - len(native)})
-
-    reports = []
-    diagnostics = {"dolFiles": [], "dolRowsParsed": 0, "dolRowsInCohort": 0,
-                   "dolRowsOutOfCohort": {}, "dolNonMatchingLines": 0}
-    for path in dol_files_for(cfg, days):
-        rows, parsed, nonmatching, excluded = parse_dol(path, listed, policy)
-        diagnostics["dolFiles"].append(path.name)
-        diagnostics["dolRowsParsed"] += parsed
-        diagnostics["dolRowsInCohort"] += len(rows)
-        diagnostics["dolNonMatchingLines"] += nonmatching
-        for day, count in excluded.items():
-            diagnostics["dolRowsOutOfCohort"][day] = \
-                diagnostics["dolRowsOutOfCohort"].get(day, 0) + count
-        reports.append({"file": path.name, "rows": rows})
-
-    inventory = {"datum": "campaign-2025-nominal",
-                 "days": day_rows, "pairs": pairs, "reports": reports,
+    inventory = {"schemaVersion": SCHEMA_VERSION, "datum": ARCHIVE_DATUM,
+                 "heightUnit": "m", "days": day_rows, "pairs": pairs,
+                 "decodedImages": decoded, "reports": reports,
                  "assumptions": assumptions}
-    diagnostics.update({"days": len(days), "archives": len(archives),
-                        "cacheEntries": cache_entries,
-                        "cacheUniquePairs": len(pairs),
-                        "cacheFiles": cache_files,
-                        "perDay": per_day,
-                        "window": cfg["window"],
-                        "pairingRule": assumptions[4]["value"],
-                        "unavailableCampaignDays": ["2025-05-25", "2025-05-26"],
-                        "nestedArchive": {
-                            "utcDay": "2025-05-27",
-                            "path": "~/clouds_data/CBH_Archives_2025-20261110T124227Z-1-021.zip"
-                                    " -> CBH_Archives_2025/snapshots-2025-05-27.7z",
-                            "evidence": "TASK-119 census: the nested partial day starts after "
-                                        "16:52 UTC, so it contributes 0 pairs in "
-                                        "08:00 <= UTC < 16:00",
-                            "provenance": "reused census evidence; not re-listed in this run",
-                            "status": "reported separately, not part of the 23-day cohort"},
-                        "notes": [
-                            "The DOL-2 files are labelled by the instrument's MSK day; their "
-                            "rows are counted on the converted UTC day.",
-                            "Rows for UTC days outside the 23-day cohort (2025-05-25..27 and "
-                            "the first hours of the first file) are excluded from the census "
-                            "and counted in dolRowsOutOfCohort.",
-                            "Cache dumps cover the same 23 UTC days; the matcher is %s at a "
-                            "60 s cadence in the 08:00-16:00 UTC window." % cfg["matcher"],
-                        ]})
+    diagnostics = {"archives": len(archives), "days": len(days),
+                   "cacheFiles": cache_files, "reportFiles": [r["file"] for r in reports],
+                   "reportRows": printed_rows,
+                   "listedPairs": sum(len(row["listedPairs"]) for row in day_rows),
+                   "cachePairs": len(pairs), "decodedImages": len(decoded)}
+    write_json(HERE / "inputs" / "inventory_v2.json", inventory)
     return inventory, diagnostics
 
 
-# ---------------------------------------------------------------- nominal rig and scenes
+def window_inventory(inventory):
+    """The half-open campaign window as its own census population."""
+    windowed = copy.deepcopy(inventory)
+    for day in windowed["days"]:
+        day["listedPairs"] = [key for key in day["listedPairs"]
+                              if WINDOW_START_H <= int(key[11:13]) < WINDOW_END_H]
+    return windowed
+
 
 def nominal_rig(cfg):
     calibration = load_calibration(expand(cfg["calibrationDir"]), cfg["calibrationId"])
@@ -334,31 +283,37 @@ def nominal_rig(cfg):
          "worldToCameraRotation": [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 1.0]],
          "focalScalesPx": [focal, focal],
          "principalPointPx": [float(centre1[0]), float(centre1[1])],
-         "fisheyeCoeffs": coeffs, "imageSizePx": [1920, 1920]},
+         "fisheyeCoeffs": coeffs, "imageSizePx": [1920, 1920], "maskRadiusPx": 300.0},
         {"id": "c2", "apertureM": [0.0, -baseline, 0.0],
          "worldToCameraRotation": [[math.cos(angle), -math.sin(angle), 0.0],
                                     [math.sin(angle), math.cos(angle), 0.0],
                                     [0.0, 0.0, 1.0]],
          "focalScalesPx": [focal, focal],
          "principalPointPx": [float(centre2[0]), float(centre2[1])],
-         "fisheyeCoeffs": coeffs, "imageSizePx": [1920, 1920]},
+         "fisheyeCoeffs": coeffs, "imageSizePx": [1920, 1920], "maskRadiusPx": 300.0},
     ]
-    return cameras, calibration, angle
+    return cameras, calibration
 
 
-def load_day_payload(cfg, day):
-    path = expand(cfg["cacheDumps"]) / ("%s_%s.npz" % (day, cfg["matcher"]))
-    payload = np.load(path, allow_pickle=True)
-    stamps = [str(stamp) for stamp in payload["stamps"]]
-    index = {stamp_key(stamp): position for position, stamp in enumerate(stamps)}
-    return path, payload, stamps, index
+def sample_slots(cfg, cache, days):
+    """The earliest cached window key per listed day and whole window hour."""
+    slots = []
+    for day in days:
+        keys = sorted(cache.get(day, {"keys": set()})["keys"])
+        for hour in range(WINDOW_START_H, WINDOW_END_H):
+            prefix = "%sT%02d:" % (day, hour)
+            match = [key for key in keys if key.startswith(prefix)]
+            slots.append({"utcDay": day, "hourUtc": hour,
+                          "key": match[0] if match else None})
+    return slots
 
 
-def build_scene(cfg, cameras, calibration, payload, position, stamp, query, support):
-    u1 = np.asarray(payload["u1"][position], float)
-    v1 = np.asarray(payload["v1"][position], float)
-    u2 = np.asarray(payload["u2"][position], float)
-    v2 = np.asarray(payload["v2"][position], float)
+def scene_for_key(cfg, cameras, calibration, payload, index, key, query, support):
+    stamp = "img-" + key[:19].replace(":", "-")
+    u1 = np.asarray(payload["u1"][index], float)
+    v1 = np.asarray(payload["v1"][index], float)
+    u2 = np.asarray(payload["u2"][index], float)
+    v2 = np.asarray(payload["v2"][index], float)
     matches = [{"id": "m%04d" % row,
                 "camera1CropPx": [float(u1[row]), float(v1[row])],
                 "camera2CropPx": [float(u2[row]), float(v2[row])]}
@@ -369,599 +324,461 @@ def build_scene(cfg, cameras, calibration, payload, position, stamp, query, supp
               "matrix_2x3": [list(row) for row in calibration.matrix_2x3],
               "crop_origin_px": [0, 0], "crop_size_px": [1920, 1920],
               "mask_version": MASK_VERSION}
-    return {"datum": "campaign-nominal-rig",
-            "frameTransform": record,
-            "cameras": cameras,
-            "matches": matches,
+    return {"schemaVersion": SCHEMA_VERSION, "datum": RIG_DATUM,
+            "frameTransform": record, "cameras": cameras, "matches": matches,
             "queryWorldM": [float(query[0]), float(query[1])],
             "support": {"maxRadiusM": float(support["maxRadiusM"]),
                         "minPoints": int(support["minPoints"])},
-            "calibrationUncertainty": dict(cfg["sensitivity"])}
+            "calibrationUncertainty": dict(cfg["sensitivity"]),
+            "perturbations": [
+                {"id": "nominal", "focalRelative": 0.0, "rotationRad": 0.0,
+                 "apertureM": 0.0, "complete": True},
+                {"id": "declared", **{name: float(value) for name, value in
+                                      cfg["sensitivity"].items()}, "complete": True},
+            ]}
 
 
-def scene_for_key(cfg, cameras, calibration, payload, index, key, query, support):
-    stamp = "img-" + key[:19].replace(":", "-")
-    position = index[key]
-    return build_scene(cfg, cameras, calibration, payload, position, stamp, query, support)
-
-
-
-# ---------------------------------------------------------------- campaign sample
-
-def sample_slots(cfg, diagnostics, cache):
-    """One earliest cached key at or after each whole UTC hour on every listed day."""
-    hours = [int(hour) for hour in cfg["sample"]["hoursUtc"]]
-    slots = []
-    for day in [entry["utcDay"] for entry in diagnostics["perDay"]]:
-        keys = sorted(cache.get(day, {}).get("keys", []))
-        for hour in hours:
-            prefix = "%sT%02d:" % (day, hour)
-            match = [key for key in keys if key.startswith(prefix)]
-            if match:
-                slots.append({"utcDay": day, "hourUtc": hour, "key": match[0]})
-            else:
-                slots.append({"utcDay": day, "hourUtc": hour, "key": None,
-                              "reason": "no cached pair in this UTC hour"})
-    return slots
-
-
-def support_cells(points, candidate, query, cell_m):
-    """Sampled joint support as 50 m cells; a cell is a sampling bin, not an observed disc."""
-    band = max(float(candidate["spanM"]) / 2.0, 1.0)
-    height = float(candidate["heightM"])
-    radius = float(candidate["supportRadiusM"])
-    selected = [point["worldM"] for point in points
-                if abs(point["worldM"][2] - height) <= band + 1e-9
-                and math.hypot(point["worldM"][0] - query[0],
-                               point["worldM"][1] - query[1]) <= radius + 1e-9]
-    cells = {}
-    for x, y, _z in selected:
-        cells.setdefault((math.floor(x / cell_m), math.floor(y / cell_m)), []).append((x, y))
-    patches = []
-    patch_radius = cell_m / 2.0 * math.sqrt(2.0)
-    for (ix, iy), group in sorted(cells.items()):
-        centre_x = sum(point[0] for point in group) / len(group)
-        centre_y = sum(point[1] for point in group) / len(group)
-        for camera in ("c1", "c2"):
-            patches.append({"camera": camera,
-                            "centerWorldM": [centre_x, centre_y, height],
-                            "radiusM": patch_radius, "state": "support"})
-    surface = {"id": "sampled_support", "heightM": height, "patches": patches}
-    return surface, len(cells), len(selected)
-
-
-def run_sample(cfg, cameras, calibration, slots):
+def run_local_sample(cfg, cameras, calibration, slots):
     rows = []
-    surfaces = {}
     payloads = {}
     for slot in slots:
         if slot["key"] is None:
             rows.append({"utcDay": slot["utcDay"], "hourUtc": slot["hourUtc"],
-                         "key": None, "unavailable": slot["reason"]})
+                         "key": None, "unavailable": "no cached pair in this hour"})
             continue
         day = slot["utcDay"]
         if day not in payloads:
-            payloads[day] = load_day_payload(cfg, day)
-        _path, payload, _stamps, index = payloads[day]
+            path = expand(cfg["cacheDumps"]) / ("%s_%s.npz" % (day, cfg["matcher"]))
+            payload = np.load(path, allow_pickle=True)
+            stamps = [str(value) for value in payload["stamps"]]
+            payloads[day] = (payload, {stamp_key(stamp): position
+                                       for position, stamp in enumerate(stamps)})
+        payload, index = payloads[day]
         key = slot["key"]
-        site_scene = scene_for_key(cfg, cameras, calibration, payload, index, key,
-                                   cfg["local"]["siteQueryM"], cfg["supportSite"])
-        site = run_local(site_scene)
-        valid = [(point["worldM"][0], point["worldM"][1]) for point in site["points"]]
-        if valid:
-            query = [float(np.median([xy[0] for xy in valid])),
-                     float(np.median([xy[1] for xy in valid]))]
-        else:
-            query = list(cfg["local"]["siteQueryM"])
-        patch_scene = scene_for_key(cfg, cameras, calibration, payload, index, key,
-                                    query, cfg["supportPatch"])
-        patch = run_local(patch_scene)
-        heights = [point["worldM"][2] for point in patch["points"]]
-        footprint = float(np.median(heights)) if len(heights) >= int(cfg["supportPatch"]["minPoints"]) else None
-        row = {"utcDay": day, "hourUtc": slot["hourUtc"], "key": key,
-               "matches": len(site_scene["matches"]), "validPoints": len(site["points"]),
-               "siteVerdict": site["verdict"], "siteCandidates": site["candidates"],
-               "siteEnvelope": site["envelope"],
-               "siteNearestSupportM": None,
-               "patchQueryM": query, "patchVerdict": patch["verdict"],
-               "patchCandidates": patch["candidates"], "patchEnvelope": patch["envelope"],
-               "footprintHeightM": footprint,
-               "reasons": {"site": site["reasons"][:3], "patch": patch["reasons"][:3]}}
-        rows.append(row)
-        key_surfaces = []
-        for number, candidate in enumerate(patch["candidates"]):
-            surface, cells, points_used = support_cells(patch["points"], candidate, query,
-                                                         float(cfg["supportCellM"]))
-            surface["id"] = "sampled_support_%d" % number
-            surface["supportCells"] = cells
-            surface["supportPoints"] = points_used
-            key_surfaces.append(surface)
-        if key_surfaces:
-            surfaces[key] = key_surfaces
-    return rows, surfaces
-
-
-def map_offset(distance_m, azimuth_deg, heading_deg):
-    angle = math.radians(azimuth_deg - heading_deg)
-    return distance_m * math.sin(angle), distance_m * math.cos(angle)
-
-
-def beam_at(cfg, offset):
-    beam = dict(cfg["beam"])
-    beam["apertureM"] = [float(offset[0]), float(offset[1]), 0.0]
-    return beam
-
-
-def geometric_proposal(out):
-    hits = [item["hit"] for item in out["hypotheses"]]
-    if any(hit is True for hit in hits):
-        return "hit"
-    if hits and all(hit is False for hit in hits):
-        return "miss"
-    return "indeterminate"
-
-
-def run_scenario(cfg, surfaces, offset, heights=None):
-    scene = {"datum": "campaign-nominal-rig", "cameras": ["c1", "c2"],
-             "beam": beam_at(cfg, offset),
-             "heightHypothesesM": list(heights if heights is not None
-                                       else cfg["heightHypothesesM"]),
-             "posePerturbationsRad": [list(pose) for pose in cfg["posePerturbationsRad"]],
-             "surfaces": surfaces,
-             "queryWorldM": [0.0, 0.0]}
-    out = run_overlap(scene)
-    return out, geometric_proposal(out)
-
-
-def direct_rows(cfg, rows, surfaces):
-    """Map-azimuth distances and declared rig-heading hypotheses on the noon keys."""
-    geometry = cfg["mapGeometry"]
-    distances = [float(value) for value in geometry["horizontalDistanceM"]]
-    headings = [float(value) for value in cfg["rigHeadingHypothesesDeg"]]
-    noon = float(cfg["sample"]["directHourUtc"])
-    output = []
-    for row in rows:
-        if row.get("key") is None or float(row["hourUtc"]) != noon:
+        if len(payload["u1"][index[key]]) == 0:
+            rows.append({"utcDay": day, "hourUtc": slot["hourUtc"], "key": key,
+                         "matches": 0, "points": 0, "estimateM": None,
+                         "verdict": "unavailable", "candidates": [],
+                         "envelope": {"kind": "none", "lowM": None, "highM": None,
+                                      "widthM": None, "incomplete": False},
+                         "sensitivity": [],
+                         "reasons": ["the cached pair has no matched features"]})
             continue
-        key = row["key"]
-        if key not in surfaces:
-            output.append({"key": key, "utcDay": row["utcDay"], "available": False,
-                           "reason": "no sampled joint support at the observed patch"})
+        scene = scene_for_key(cfg, cameras, calibration, payload, index[key], key,
+                              cfg["local"]["siteQueryM"], cfg["supportSite"])
+        out = run_local(scene)
+        rows.append({"utcDay": day, "hourUtc": slot["hourUtc"], "key": key,
+                     "matches": len(scene["matches"]), "points": len(out["points"]),
+                     "estimateM": out["estimateM"], "verdict": out["verdict"],
+                     "candidates": out["candidates"], "envelope": out["envelope"],
+                     "sensitivity": out["sensitivity"], "reasons": out["reasons"]})
+    return rows
+
+
+def run_overlap_sample(cfg, cameras, slots, local_rows):
+    beam = {"id": "dol2", "apertureM": [0.0, 0.0, 0.0], "direction": [0.0, 0.0, 1.0],
+            "halfAngleRad": float(cfg["beam"]["halfAngleRad"]), "source": "nominal",
+            "returnIdentity": "unresolved"}
+    hypotheses = [{"id": "h%d" % int(height), "heightM": float(height),
+                   "apertureM": [0.0, 0.0, 0.0], "direction": [0.0, 0.0, 1.0],
+                   "halfAngleRad": float(cfg["beam"]["halfAngleRad"]), "windowsS": None}
+                  for height in cfg["heightHypothesesM"]]
+    rows = []
+    local_by_key = {row["key"]: row for row in local_rows if row.get("key")}
+    for slot in slots:
+        if slot["key"] is None:
             continue
-        for distance in distances:
-            offset = map_offset(distance, geometry["azimuthDeg"], 0.0)
-            out, proposal = run_scenario(cfg, surfaces[key], offset)
-            output.append({"key": key, "utcDay": row["utcDay"], "distanceM": distance,
-                           "headingDeg": 0.0, "verdict": out["verdict"],
-                           "proposal": proposal, "available": proposal != "indeterminate",
-                           "hits": [item["hit"] for item in out["hypotheses"]]})
-        for heading in headings:
-            distance = float(cfg["controls"]["directDistanceM"])
-            offset = map_offset(distance, geometry["azimuthDeg"], heading)
-            out, proposal = run_scenario(cfg, surfaces[key], offset)
-            output.append({"key": key, "utcDay": row["utcDay"], "distanceM": distance,
-                           "headingDeg": heading, "verdict": out["verdict"],
-                           "proposal": proposal, "available": proposal != "indeterminate",
-                           "hits": [item["hit"] for item in out["hypotheses"]]})
-    return output
+        local = local_by_key.get(slot["key"], {})
+        scene = {"schemaVersion": SCHEMA_VERSION, "datum": RIG_DATUM,
+                 "cameras": cameras, "beam": beam, "hypotheses": hypotheses,
+                 "surfaces": []}
+        out = run_overlap(scene)
+        rows.append({"key": slot["key"], "utcDay": slot["utcDay"],
+                     "geometricVerdict": out["geometricVerdict"],
+                     "verdict": out["verdict"], "verified": out["verified"],
+                     "surfaces": 0, "localEstimateM": local.get("estimateM"),
+                     "reason": ("no measured filled patch or observed-empty region exists "
+                                "in the archive; local optical sample support is not a patch")})
+    return rows
 
 
-def build_dol_index(reports):
-    """Per-UTC-day sorted DOL rows for the controls, from the census-scoped inventory."""
-    index = {}
-    for report in reports:
-        for row in report.get("rows", []):
-            printed = datetime.strptime(row["rawTime"], "%y%m%d%H%M%S").replace(tzinfo=MSK)
+def report_index(inventory):
+    """Per-UTC-day sorted report slots with their member rows, for donor lookups."""
+    slots = {}
+    for report in inventory["reports"]:
+        for row_index, row in enumerate(report.get("rows", [])):
+            raw_time = row.get("rawTime")
+            if not raw_time:
+                continue
+            printed = datetime.strptime(raw_time, "%y%m%d%H%M%S").replace(tzinfo=MSK)
             moment = printed.astimezone(timezone.utc)
-            index.setdefault(moment.strftime("%Y-%m-%d"), []).append((moment, row))
-    for day in index:
-        index[day].sort(key=lambda item: item[0])
+            day = moment.strftime("%Y-%m-%d")
+            slot = slots.setdefault((day, moment), {"rows": []})
+            slot["rows"].append({"file": report["file"], "row": row_index, "raw": row})
+    index = {}
+    for (day, moment), slot in sorted(slots.items(), key=lambda item: item[0][1]):
+        index.setdefault(day, []).append({"utc": moment, "rows": slot["rows"]})
     return index
 
 
-def nearest_return(dol_index, day, moment):
-    rows = dol_index.get(day)
+def slot_state(slot):
+    rows = slot["rows"]
+    if any(row["raw"].get("malformed") for row in rows):
+        if all(row["raw"].get("malformed") for row in rows):
+            return "malformed"
+        return "conflicting"
+    contents = {(row["raw"].get("h1M"), row["raw"].get("h2M"), row["raw"].get("q"))
+                for row in rows}
+    if len(contents) > 1:
+        return "conflicting"
+    values = list(contents)[0]
+    if values[0] == NO_RETURN and values[1] == NO_RETURN:
+        return "no_return"
+    return "valid"
+
+
+def nearest_slot(index, day, moment):
+    rows = index.get(day)
     if not rows:
-        return None
-    times = [item[0] for item in rows]
-    window = timedelta(seconds=JOIN_WINDOW_S)
-    lo = bisect.bisect_left(times, moment - window)
-    hi = bisect.bisect_right(times, moment + window)
+        return None, "missing_donor"
+    times = [item["utc"] for item in rows]
+    lo = bisect.bisect_left(times, moment - timedelta(seconds=JOIN_WINDOW_S))
+    hi = bisect.bisect_right(times, moment + timedelta(seconds=JOIN_WINDOW_S))
     best = None
-    for candidate_moment, row in rows[lo:hi]:
-        delta = abs((candidate_moment - moment).total_seconds())
-        if delta <= JOIN_WINDOW_S:
-            key = (delta, candidate_moment)
-            if best is None or key < best[0]:
-                best = (key, row)
+    for slot in rows[lo:hi]:
+        delta = abs((slot["utc"] - moment).total_seconds())
+        if delta <= JOIN_WINDOW_S and (best is None or (delta, slot["utc"])
+                                       < (best[0], best[1]["utc"])):
+            best = (delta, slot)
     if best is None:
-        return None
-    row = best[1]
-    heights = [float(value) for value in (row.get("h1M"), row.get("h2M"))
-               if value is not None and value != NO_RETURN]
-    return min(heights) if heights else None
+        return None, "missing_donor"
+    state = slot_state(best[1])
+    if state == "no_return":
+        return best[1], "no_return"
+    if state != "valid":
+        return None, state
+    return best[1], None
 
 
-
-# ---------------------------------------------------------------- smoke test (separate)
-
-def run_smoke(cfg, cameras, calibration, out):
-    """The single richest cached pair on the declared day: a smoke test, not coverage."""
-    day = cfg["local"]["day"]
-    _path, payload, stamps, index = load_day_payload(cfg, day)
-    counts = [len(values) for values in payload["u1"]]
-    order = sorted(range(len(stamps)), key=lambda position: (-counts[position], stamps[position]))
-    key = stamp_key(stamps[order[0]])
-    site_scene = scene_for_key(cfg, cameras, calibration, payload, index, key,
-                               cfg["local"]["siteQueryM"], cfg["supportSite"])
-    site = run_local(site_scene)
-    valid = [(point["worldM"][0], point["worldM"][1]) for point in site["points"]]
-    query = ([float(np.median([xy[0] for xy in valid])),
-              float(np.median([xy[1] for xy in valid]))] if valid
-             else list(cfg["local"]["siteQueryM"]))
-    patch = run_local(scene_for_key(cfg, cameras, calibration, payload, index, key,
-                                    query, cfg["supportPatch"]))
-    write_json(out / "smoke_site.json", site)
-    write_json(out / "smoke_patch.json", patch)
-    return {"day": day, "key": key, "matches": len(site_scene["matches"]),
-            "validPoints": len(site["points"]), "patchQueryM": query,
-            "siteVerdict": site["verdict"], "patchVerdict": patch["verdict"],
-            "siteCandidates": site["candidates"], "patchCandidates": patch["candidates"],
-            "siteEnvelope": site["envelope"], "patchEnvelope": patch["envelope"],
-            "note": "single richest-match pair; a smoke test, not campaign coverage"}
-
-
-# ---------------------------------------------------------------- stages
-
-def run_inventory(cfg, out):
-    inventory_path = HERE / "inputs" / "inventory.json"
-    diagnostics_path = HERE / "inputs" / "diagnostics.json"
-    if inventory_path.is_file() and diagnostics_path.is_file():
-        inventory = read_json(inventory_path)
-        diagnostics = read_json(diagnostics_path)
-    else:
-        inventory, diagnostics = build_inventory(cfg)
-        write_json(inventory_path, inventory)
-        write_json(diagnostics_path, diagnostics)
-    write_json(out / "diagnostics.json", diagnostics)
-    return inventory, diagnostics
-
-
-def run_campaign_stage(cfg, out, inventory, diagnostics, cameras, calibration):
-    census = run_census(inventory)
-    write_json(out / "census.json", census)
-    split = {day["utcDay"]: day["split"] for day in census["days"]}
-    cache, _entries, _files = load_cache(cfg)
-    slots = sample_slots(cfg, diagnostics, cache)
-    rows, surfaces = run_sample(cfg, cameras, calibration, slots)
-    write_json(out / "campaign_local.json", {"slots": len(slots),
-                                             "available": sum(1 for slot in slots if slot["key"]),
-                                             "rows": rows})
-    direct = direct_rows(cfg, rows, surfaces)
-    write_json(out / "campaign_direct.json", {"rows": direct})
-
-    # ---- lock the ledger and the proposals BEFORE any reference height is read ----
-    dol_index = build_dol_index(inventory["reports"])
-    overlap_arms = {}
-    per_key = []
-    for row in rows:
-        if row.get("key") is None:
-            continue
-        entry = {"key": row["key"], "arms": {}}
-        if row["key"] in surfaces:
-            offset = map_offset(float(cfg["controls"]["directDistanceM"]),
-                                cfg["mapGeometry"]["azimuthDeg"], 0.0)
-            out_direct, proposal = run_scenario(cfg, surfaces[row["key"]], offset)
-            entry["arms"]["direct_zero_lag"] = {"proposal": proposal,
-                                                "stageVerdict": out_direct["verdict"]}
-            shifted = map_offset(float(cfg["controls"]["directDistanceM"]),
-                                 cfg["mapGeometry"]["azimuthDeg"],
-                                 float(cfg["controls"]["shiftedAzimuthDeg"]))
-            out_shift, proposal = run_scenario(cfg, surfaces[row["key"]], shifted)
-            entry["arms"]["spatially_shifted_beam"] = {"proposal": proposal,
-                                                       "stageVerdict": out_shift["verdict"]}
-        else:
-            entry["arms"]["direct_zero_lag"] = {"proposal": None,
-                                                "stageVerdict": "indeterminate"}
-            entry["arms"]["spatially_shifted_beam"] = {"proposal": None,
-                                                       "stageVerdict": "indeterminate"}
-        entry["arms"]["footprint_zero_lag"] = {"heightM": row["footprintHeightM"]}
-        per_key.append(entry)
-    locked = {"ledgerChecksum": census["ledgerChecksum"],
-              "writtenBeforeReferenceRead": True,
-              "keys": [entry["key"] for entry in per_key],
-              "proposals": per_key}
-    write_json(out / "locked_predictions.json", locked)
-
-    # ---- reference arms and the nominal reference, read only after the lock ----
-    arms = {name: [] for name in CONTROL_NAMES}
-    for row, entry in zip([row for row in rows if row.get("key")], per_key):
-        key = row["key"]
-        yes = lambda value: value in ("hit", "miss")  # noqa: E731 - local predicate
-        if yes(entry["arms"]["direct_zero_lag"]["proposal"]):
-            arms["direct_zero_lag"].append(key)
-        if yes(entry["arms"]["spatially_shifted_beam"]["proposal"]):
-            arms["spatially_shifted_beam"].append(key)
-        if row["footprintHeightM"] is not None:
-            arms["footprint_zero_lag"].append(key)
-        moment = datetime.strptime(key, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
-        foreign_day = (moment - timedelta(days=int(cfg["controls"]["foreignDayOffset"])))
-        foreign_height = nearest_return(
-            dol_index, foreign_day.strftime("%Y-%m-%d"),
-            foreign_day.replace(tzinfo=timezone.utc))
-        entry["arms"]["foreign_day_reference"] = {
-            "available": foreign_height is not None, "heightM": foreign_height}
-        if foreign_height is not None:
-            arms["foreign_day_reference"].append(key)
-        shifted_time = moment + timedelta(seconds=float(cfg["controls"]["clockShiftS"]))
-        if shifted_time.strftime("%Y-%m-%d") != moment.strftime("%Y-%m-%d"):
-            entry["arms"]["fixed_same_day_clock_shift"] = {
-                "available": False, "heightM": None,
-                "reason": "the fixed shift crosses UTC midnight; boundary guard"}
-        else:
-            shifted_height = nearest_return(dol_index, moment.strftime("%Y-%m-%d"),
-                                            shifted_time)
-            entry["arms"]["fixed_same_day_clock_shift"] = {
-                "available": shifted_height is not None, "heightM": shifted_height}
-            if shifted_height is not None:
-                arms["fixed_same_day_clock_shift"].append(key)
-
-    common = None
-    for name in CONTROL_NAMES:
-        current = set(arms[name])
-        common = current if common is None else (common & current)
-    common = common or set()
-    common_heldout = sorted(key for key in common
-                            if split.get(key[:10]) == "heldout")
-    write_json(out / "campaign_controls.json",
-               {"arms": {name: {"available": len(arms[name]),
-                                "keys": arms[name]} for name in CONTROL_NAMES},
-                "commonAll": sorted(common), "commonHeldout": common_heldout,
-                "fixedOffsets": cfg["controls"],
-                "noTruth": "no independent labels exist, so the control comparison is "
-                           "availability and a nominal geometric proposal, never height "
-                           "error"})
-
-    # ---- evaluation: no labels, a nominal reference, locked predictions ----
+def build_benchmark(cfg, census, local_rows, overlap_rows, index):
+    joins_by_key = {join["key"]: join for join in census["joins"]}
+    local_by_key = {row["key"]: row for row in local_rows if row.get("key")}
+    direct_rows = []
+    footprint_rows = []
+    shifted_rows = []
     predictions = []
-    for row, entry in zip([row for row in rows if row.get("key")], per_key):
-        predictions.append({"key": row["key"],
-                            "proposal": entry["arms"]["direct_zero_lag"]["stageVerdict"],
-                            "heightM": None, "intervalM": None})
-    reference_heights = {}
-    for row in rows:
-        if row.get("key") is None:
-            continue
-        moment = datetime.strptime(row["key"], "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
-        height = nearest_return(dol_index, moment.strftime("%Y-%m-%d"), moment)
-        if height is not None:
-            reference_heights[row["key"]] = height
-    reference = ({"provenance": "nominal", "heightsM": reference_heights}
-                 if reference_heights else None)
-    benchmark = {
-        "datum": "campaign-2025-nominal",
-        "source": "archive",
-        "split": {"heldout": census["split"]["heldout"]},
-        "keys": [{"key": row["key"], "utcDay": row["utcDay"],
-                  "split": split.get(row["utcDay"]), "processed": True}
-                 for row in rows if row.get("key")],
-        "labels": [],
-        "predictions": predictions,
-        "controls": arms,
+    ledger = {"split": census["split"], "keys": [], "exclusions": []}
+    for overlap in overlap_rows:
+        key = overlap["key"]
+        join = joins_by_key.get(key, {})
+        local = local_by_key.get(key, {})
+        report_time = join.get("reportTimeUtc")
+        disposition = join.get("disposition", "unmatched")
+        ledger["keys"].append({"key": key, "utcDay": overlap["utcDay"],
+                               "disposition": disposition,
+                               "reportTimeUtc": report_time})
+        if disposition != "scored_candidate":
+            ledger["exclusions"].append({"key": key, "utcDay": overlap["utcDay"],
+                                         "disposition": disposition,
+                                         "reportTimeUtc": report_time,
+                                         "reason": join.get("reason")})
+        predictions.append({"key": key, "proposal": overlap["verdict"],
+                            "surfaceId": None, "heightM": None, "intervalM": None,
+                            "reason": overlap["reason"]})
+        direct_rows.append({"key": key, "reportTimeUtc": report_time,
+                            "proposal": overlap["verdict"], "surfaceId": None,
+                            "heightM": None, "intervalM": None,
+                            "reason": overlap["reason"]})
+        footprint_rows.append({"key": key, "reportTimeUtc": report_time,
+                               "proposal": "indeterminate", "surfaceId": None,
+                               "heightM": local.get("estimateM"), "intervalM": None,
+                               "reason": ("local optical estimate only; no measured filled "
+                                          "patch or observed-empty region")
+                               if local.get("estimateM") is not None else
+                               "no local optical estimate for this slot"})
+        shifted_rows.append({"key": key, "reportTimeUtc": report_time,
+                             "proposal": "indeterminate", "surfaceId": None,
+                             "heightM": None, "intervalM": None,
+                             "reason": "no measured filled patch for a shifted beam"})
+    ledger["keys"].sort(key=lambda row: row["key"])
+    ledger["exclusions"].sort(key=lambda row: row["key"])
+    foreign_day = (datetime.strptime(census["split"]["heldout"][0], "%Y-%m-%d")
+                   - timedelta(days=1)).strftime("%Y-%m-%d")
+    offset = float(cfg["controls"]["clockShiftS"])
+    foreign_rows = []
+    clock_rows = []
+    for overlap in overlap_rows:
+        key = overlap["key"]
+        moment = datetime.strptime(key, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        donor_day = foreign_day
+        donor_moment = datetime.strptime(donor_day + moment.strftime("T%H:%M:%SZ"),
+                                         "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        slot, reason = nearest_slot(index, donor_day, donor_moment)
+        foreign_rows.append({"key": key, "reportTimeUtc": iso_z(slot["utc"]) if slot else None,
+                             "proposal": "indeterminate", "surfaceId": None,
+                             "heightM": None, "intervalM": None, "reason": reason})
+        shifted_moment = moment + timedelta(seconds=offset)
+        if shifted_moment.strftime("%Y-%m-%d") != moment.strftime("%Y-%m-%d"):
+            clock_rows.append({"key": key, "reportTimeUtc": None,
+                               "proposal": "indeterminate", "surfaceId": None,
+                               "heightM": None, "intervalM": None,
+                               "reason": "invalid_cross_midnight"})
+        else:
+            slot, reason = nearest_slot(index, moment.strftime("%Y-%m-%d"), shifted_moment)
+            clock_rows.append({"key": key,
+                               "reportTimeUtc": iso_z(slot["utc"]) if slot else None,
+                               "proposal": "indeterminate", "surfaceId": None,
+                               "heightM": None, "intervalM": None, "reason": reason})
+    controls = {
+        "direct_zero_lag": {"definition": {"kind": "direct", "offsetS": 0},
+                            "rows": direct_rows},
+        "footprint_zero_lag": {"definition": {"kind": "footprint", "offsetS": 0},
+                               "rows": footprint_rows},
+        "spatially_shifted_beam": {
+            "definition": {"kind": "shifted_beam", "shiftWorldM": [50.0, 0.0, 0.0]},
+            "rows": shifted_rows},
+        "foreign_day_reference": {
+            "definition": {"kind": "foreign_day", "donorUtcDay": foreign_day},
+            "rows": foreign_rows},
+        "fixed_same_day_clock_shift": {
+            "definition": {"kind": "clock_shift", "offsetS": offset},
+            "rows": clock_rows},
     }
-    evaluation = run_evaluate(benchmark, reference)
-    write_json(out / "evaluate.json", evaluation)
-    write_json(out / "evaluate_benchmark.json", benchmark)
-    if reference is not None:
-        write_json(out / "evaluate_reference_nominal.json", reference)
-    return {"census": census, "local": rows, "direct": direct, "controls": arms,
-            "commonAll": sorted(common), "commonHeldout": common_heldout,
-            "evaluation": evaluation, "slots": slots, "surfaces": len(surfaces)}
+    benchmark = {"schemaVersion": SCHEMA_VERSION, "datum": ARCHIVE_DATUM,
+                 "source": "archive", "ledger": ledger,
+                 "ledgerChecksum": digest(ledger), "labels": [],
+                 "predictions": predictions, "controls": controls}
+    benchmark["lockChecksum"] = digest(benchmark)
+    return benchmark
 
 
+def build_reference(census, overlap_rows):
+    """DOL-2 raw printed heights at the locked direct slots, in the archive datum."""
+    by_identity = {(row["file"], row["row"]): row for row in census["reportRows"]}
+    overlaps = {row["key"] for row in overlap_rows}
+    heights = {}
+    for join in census["joins"]:
+        if join["key"] not in overlaps:
+            continue
+        if join.get("reportTimeUtc") is None or join.get("disposition") != "scored_candidate":
+            continue
+        row = by_identity.get((join.get("reportFile"), join.get("reportRow")))
+        if row is None or row.get("rowStatus") != "parsed":
+            continue
+        raw = row.get("raw") or {}
+        values = {}
+        for identity, field in (("H1", "h1M"), ("H2", "h2M")):
+            value = raw.get(field)
+            values[identity] = None if value is None or value == NO_RETURN else float(value)
+        heights[join["reportTimeUtc"]] = values
+    return {"datum": ARCHIVE_DATUM, "heightsM": heights}
 
-# ---------------------------------------------------------------- report
 
-def percent(value):
-    return "%.1f %%" % (100.0 * value) if value is not None else "null"
+def census_counts(census):
+    counts = {}
+    for join in census["joins"]:
+        native = DISPOSITION_TO_NATIVE.get(join["disposition"], join["disposition"])
+        counts[native] = counts.get(native, 0) + 1
+    return counts
 
 
-def write_report(path, cfg, summary, campaign, census, diagnostics, smoke):
-    rows = campaign["local"]
-    direct = campaign["direct"]
-    arms = campaign["controls"]
-    evaluation = campaign["evaluation"]
+def compare_native(census, window_census):
+    comparison = {"native": {}, "ours": {}, "differences": [], "ledger": None}
+    summary_path = NATIVE_DIR / "summary.json"
+    if not summary_path.is_file():
+        comparison["native"] = {"unavailable": "summary.json is absent"}
+        return comparison
+    summary = read_json(summary_path)
+    native_totals = summary.get("totals", {})
+    ledger = None
+    ledger_path = NATIVE_LEDGER if NATIVE_LEDGER.is_file() else None
+    if ledger_path is None:
+        for candidate in (NATIVE_DIR / "ledgerA.json", NATIVE_DIR / "ledger.json"):
+            if candidate.is_file():
+                ledger_path = candidate
+                break
+    if ledger_path is not None:
+        ledger = read_json(ledger_path)
+        comparison["ledger"] = {"path": str(ledger_path),
+                                "allDayChecksum": digest(ledger["allDay"]),
+                                "windowChecksum": digest(ledger["window"]),
+                                "summaryChecksums": summary.get("ledgerChecksum")}
+    comparison["native"] = {"summary": str(summary_path),
+                            "totals": native_totals,
+                            "reportRows": summary.get("reportRows"),
+                            "ledgerChecksum": summary.get("ledgerChecksum")}
+    mapping = {
+        "allDay": {"keys": "keys", "joinable": "joinable", "eligible": "scored_candidate",
+                   "deduplicated": "duplicate_slot", "unmatched": "unmatched",
+                   "cross_split": "cross_split_excluded",
+                   "rejected_conflicting_slot": "conflicting_slot",
+                   "rejected_malformed_slot": "malformed_slot",
+                   "out_of_cohort": "outside_cohort"},
+        "window": {"keys": "keys", "joinable": "joinable", "eligible": "scored_candidate",
+                   "deduplicated": "duplicate_slot", "unmatched": "unmatched",
+                   "cross_split": "cross_split_excluded",
+                   "rejected_conflicting_slot": "conflicting_slot",
+                   "rejected_malformed_slot": "malformed_slot",
+                   "out_of_cohort": "outside_cohort"},
+    }
+    ours_counts = {"allDay": census_counts(census), "window": census_counts(window_census)}
+    ours_counts["allDay"]["keys"] = len(census["joins"])
+    ours_counts["window"]["keys"] = len(window_census["joins"])
+    non_joinable = ("unmatched", "cross_split", "rejected_malformed_slot",
+                    "rejected_conflicting_slot", "out_of_cohort")
+    ours_counts["allDay"]["joinable"] = len(census["joins"]) - sum(
+        ours_counts["allDay"].get(name, 0) for name in non_joinable)
+    ours_counts["window"]["joinable"] = len(window_census["joins"]) - sum(
+        ours_counts["window"].get(name, 0) for name in non_joinable)
+    comparison["ours"] = ours_counts
+    for population in ("allDay", "window"):
+        expected = native_totals.get(population)
+        if not isinstance(expected, dict):
+            continue
+        for native_name, ours_name in mapping[population].items():
+            if ours_name is None:
+                continue
+            want = expected.get(native_name)
+            got = ours_counts[population].get(native_name, 0)
+            if want != got:
+                comparison["differences"].append({"population": population,
+                                                 "name": native_name,
+                                                 "native": want, "ours": got})
+    if ledger is not None:
+        for population, key in (("allDay", "allDay"), ("window", "window")):
+            native_keys = {row["key"]: row["disposition"]
+                           for row in ledger[key]["keys"]}
+            rows = census["joins"] if key == "allDay" else window_census["joins"]
+            ours_keys = {row["key"]: DISPOSITION_TO_NATIVE.get(row["disposition"],
+                                                               row["disposition"])
+                         for row in rows}
+            differing = [item for item in set(native_keys) | set(ours_keys)
+                         if native_keys.get(item) != ours_keys.get(item)]
+            if differing:
+                comparison["differences"].append({"population": population,
+                                                  "keyDispositionDiffering": len(differing),
+                                                  "samples": sorted(differing)[:5]})
+    return comparison
+
+
+def write_report(path, cfg, summary, diagnostics, census, window_census, local_rows,
+                 overlap_rows, evaluation, comparison):
     lines = []
     add = lines.append
-    add("# Archive campaign: stereo CBH and DOL-2 direct overlap (measured)")
+    add("# Archive campaign v2: census, local sample, direct overlap, locked evaluation")
     add("")
     add("Run: python experiments/cbh_archive_benchmark/run_campaign.py --stage all")
-    add("Config: experiments/cbh_archive_benchmark/config.json")
     add("")
     add("This is NOMINAL archive evidence. The archive has no session calibration, no surveyed")
-    add("DOL-2 aperture/pointing/clock, no independently labeled shared bases and no")
-    add("range-resolved profiles, so nothing below is a verified shared cloud base.")
+    add("DOL-2 aperture/pointing/clock, no measured filled patches or observed-empty regions")
+    add("and no independent labels, so nothing here verifies a shared cloud base.")
     add("")
-    add("## Input census")
+    add("## Census v2: two populations")
     add("")
-    counts = census["counts"]
-    add("Days listed: %d; held out: %d. Cache entries: %d; unique cached pair keys: %d."
-        % (len(census["split"]["order"]), len(census["split"]["heldout"]),
-           diagnostics["cacheEntries"], diagnostics["cacheUniquePairs"]))
+    add("The all-day population and the half-open [08:00,16:00) UTC campaign window are")
+    add("separate census runs; a window key can lose a report instant to an out-of-window")
+    add("key only in the all-day population. Availability is a header listing: decoded")
+    add("identities and tested decodes are 0, and the cache is cache membership.")
     add("")
-    add("| counter | value |")
-    add("| --- | --- |")
-    for name in ("archives", "listedPairs", "decodedImages", "processedPairs",
-                 "cachedPairs", "decodeFailures", "unavailable"):
-        add("| %s | %d |" % (name, counts[name]))
-    report_rows = counts["reportRows"]
-    add("| reportRows.total | %d |" % report_rows["total"])
-    for name in ("both", "h1Only", "h2Only", "noReturn", "invalidQuality", "malformed",
-                 "absentFile"):
-        add("| reportRows.%s | %d |" % (name, report_rows[name]))
+    add("| population | keys | joinable | eligible | deduplicated | unmatched | cross |")
+    add("| --- | --- | --- | --- | --- | --- | --- |")
+    for label, pop in (("all-day", "allDay"), ("window", "window")):
+        c = comparison.get("ours", {}).get(pop, {})
+        add("| %s | %d | %d | %d | %d | %d | %d |"
+            % (label, c.get("keys", 0), c.get("joinable", 0), c.get("eligible", 0),
+               c.get("deduplicated", 0), c.get("unmatched", 0), c.get("cross_split", 0)))
     add("")
-    add("DOL-2 files parsed: %d; rows parsed: %d; rows inside the 23-day UTC cohort: %d; "
-        "rows outside: %d (boundary files around the instrument's MSK midnight)."
-        % (len(diagnostics["dolFiles"]), diagnostics["dolRowsParsed"],
-           diagnostics["dolRowsInCohort"],
-           sum(diagnostics["dolRowsOutOfCohort"].values())))
+    native = comparison.get("native", {})
+    if native.get("ledgerChecksum"):
+        checks = native["ledgerChecksum"]
+        add("Native ledger checksums: all-day %s, window %s (recomputed from the ledger bytes)."
+            % (checks.get("allDay"), checks.get("window")))
+    diffs = comparison.get("differences", [])
+    add("Native comparison differences: %d." % len(diffs))
+    if diffs:
+        for item in diffs[:10]:
+            add("- %s" % (item,))
     add("")
-    dispositions = {}
-    for join in census["joins"]:
-        dispositions[join["disposition"]] = dispositions.get(join["disposition"], 0) + 1
-    add("Join dispositions: " + ", ".join("%s=%d" % item
-                                          for item in sorted(dispositions.items())) + ".")
-    unmatched = [join["key"] for join in census["joins"]
-                 if join["disposition"] == "unmatched"]
-    if unmatched:
-        add("Unmatched keys (nearest existing row farther than +-7.5 s): %s."
-            % ", ".join(unmatched))
+    add("Census denominators (all-day): " + ", ".join(
+        "%s=%d" % (name, census["denominators"][name])
+        for name in ("listedPairs", "cacheMembers", "testedDecodes", "decodeFailures",
+                     "processedPairs", "decodedImages")) + ".")
+    add("Report rows: %d; missing files: %d; all-day ledger %s."
+        % (census["counts"]["reportRows"], census["counts"]["missingFiles"],
+           census["ledgerChecksum"]))
     add("")
-    add("Window 08:00-16:00 UTC: %d native listed pairs, %d cached/processed pairs. Native "
-        "pairs are the declared nearest-unused-devID2 rule; the legacy 10 s grid counted "
-        "66,177 in the same window, so the difference is the pairing method."
-        % (sum(day["nativePairsInWindow"] for day in diagnostics["perDay"]),
-           sum(day["cachedPairsInWindow"] for day in diagnostics["perDay"])))
+    add("## Per-day blockers")
     add("")
-    add("| UTC day | split | native pairs | 08-16 pairs | cached pairs | DOL rows | both | h1 | h2 | no return | invalid | malformed |")
-    add("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
-    by_day = {day["utcDay"]: day for day in census["days"]}
-    for day in diagnostics["perDay"]:
-        report_row = by_day[day["utcDay"]]["reportRows"]
-        add("| %s | %s | %d | %d | %d | %d | %d | %d | %d | %d | %d | %d |"
-            % (day["utcDay"], by_day[day["utcDay"]]["split"], day["nativePairs"],
-               day["nativePairsInWindow"], day["cachedPairs"], report_row["total"],
-               report_row["both"], report_row["h1Only"], report_row["h2Only"],
-               report_row["noReturn"], report_row["invalidQuality"],
-               report_row["malformed"]))
+    add("| UTC day | split | listed | eligible | deduplicated | unmatched | decodes |")
+    add("| --- | --- | --- | --- | --- | --- | --- |")
+    day_lookup = {day["utcDay"]: day for day in census["days"]}
+    for day in census["split"]["order"]:
+        row = day_lookup.get(day, {})
+        eligible = sum(1 for join in census["joins"]
+                       if join["utcDay"] == day and join["disposition"] == "scored_candidate")
+        dedup = sum(1 for join in census["joins"]
+                    if join["utcDay"] == day and join["disposition"] == "duplicate_slot")
+        unmatched = sum(1 for join in census["joins"]
+                        if join["utcDay"] == day and join["disposition"] == "unmatched")
+        add("| %s | %s | %d | %d | %d | %d | %d |"
+            % (day, row.get("split"), row.get("listedPairs", 0), eligible, dedup,
+               unmatched, row.get("testedDecodes", 0)))
     add("")
-    add("Unavailable campaign days: %s. Nested 2025-05-27 archive: %s (%s)."
-        % (", ".join(diagnostics["unavailableCampaignDays"]),
-           diagnostics["nestedArchive"]["evidence"],
-           diagnostics["nestedArchive"]["provenance"]))
+    add("## Local sample (nominal model)")
     add("")
-    add("## Local stereo sample (nominal model)")
-    add("")
-    add("Bounded sample: %d of %d day-hour slots with a cached pair (of %d processed cache "
-        "pairs in the census); the earliest cached pair at or after each whole UTC hour "
-        "(08-15) on each listed day. Query at the rig zenith, then at the horizontal median "
-        "of the valid points for the layer description."
-        % (sum(1 for row in rows if row.get("key")), len(campaign["slots"]),
-           counts["processedPairs"]))
-    add("")
-    site_supported = [row for row in rows if row.get("siteVerdict") == "supported"]
-    patch_supported = [row for row in rows if row.get("patchVerdict") == "supported"]
-    add("| stage | supported | abstained |")
-    add("| --- | --- | --- |")
-    add("| site query | %d | %d |" % (len(site_supported),
-                                       sum(1 for row in rows if row.get("key")) - len(site_supported)))
-    add("| observed-patch query | %d | %d |" % (len(patch_supported),
-                                                 sum(1 for row in rows if row.get("key")) - len(patch_supported)))
-    add("")
-    heights = [candidate["heightM"] for row in patch_supported
-               for candidate in row.get("patchCandidates", [])]
-    if heights:
-        add("Retained layer candidates: n=%d, median %.0f m, IQR %.0f-%.0f m, range "
-            "%.0f-%.0f m."
-            % (len(heights), float(np.median(heights)),
-               float(np.percentile(heights, 25)), float(np.percentile(heights, 75)),
-               min(heights), max(heights)))
+    estimates = [row["estimateM"] for row in local_rows if row.get("estimateM") is not None]
+    supported = [row for row in local_rows if row.get("verdict") == "supported"]
+    add("Slots: %d; with a cached pair: %d; supported: %d; estimates: n=%d, median %s m."
+        % (len(local_rows), sum(1 for row in local_rows if row.get("key")),
+           len(supported), len(estimates),
+           ("%.0f" % float(np.median(estimates))) if estimates else "null"))
     kinds = {}
-    widths = []
-    for row in patch_supported:
-        envelope = row.get("patchEnvelope") or {}
-        kinds[envelope.get("kind")] = kinds.get(envelope.get("kind"), 0) + 1
-        if envelope.get("widthM") is not None:
-            widths.append(envelope["widthM"])
-    add("Envelope kinds: %s. Conditional widths: n=%d, median %.0f m, max %.0f m."
-        % (", ".join("%s=%d" % item for item in sorted(kinds.items())),
-           len(widths), float(np.median(widths)) if widths else 0.0,
-           max(widths) if widths else 0.0))
+    for row in supported:
+        kind = (row.get("envelope") or {}).get("kind")
+        kinds[kind] = kinds.get(kind, 0) + 1
+    add("Envelope kinds: %s. The nominal and declared sensitivity entries are separate; a "
+        "lost common match makes the envelope incomplete, never narrower; the sensitivity "
+        "components are signed one-at-a-time and the missing exposure skew, datum and "
+        "residual pixel bias are not folded into the envelope."
+        % ", ".join("%s=%d" % item for item in sorted(kinds.items())))
     add("")
-    add("The site query abstains when the observed layer is not bracketed at the rig zenith; "
-        "the observed-patch query describes the layer where the matches are, not a CBH at the "
-        "DOL-2 site. The envelope is a one-at-a-time sensitivity range, not a calibrated "
-        "interval.")
+    add("## Direct overlap")
     add("")
-    add("## Direct beam-overlap scenarios (map geometry)")
+    geometric = {}
+    for row in overlap_rows:
+        geometric[row["geometricVerdict"]] = geometric.get(row["geometricVerdict"], 0) + 1
+    add("Overlap scenes: %d; geometric verdicts: %s; acquisition verdicts: %s; verified: %d."
+        % (len(overlap_rows),
+           ", ".join("%s=%d" % item for item in sorted(geometric.items())),
+           ", ".join(sorted({row["verdict"] for row in overlap_rows})),
+           sum(1 for row in overlap_rows if row["verified"])))
+    add("No measured filled patch or observed-empty region exists in the archive; the local")
+    add("optical sample support is not promoted to a patch, and no acquisition window is")
+    add("invented, so the acquisition-gated verdict is indeterminate.")
     add("")
-    geometry = cfg["mapGeometry"]
-    add("Map estimate: %.1f deg at %s m (not a survey). The rig heading to the map is unknown, "
-        "so eight declared heading hypotheses are reported. The beam is vertical, source "
-        "nominal, clock and return identity unknown, so every stage verdict is indeterminate; "
-        "the hypothesis hits below are geometry only."
-        % (geometry["azimuthDeg"],
-           "/".join("%.0f" % value for value in geometry["horizontalDistanceM"])))
+    add("## Locked evaluation")
     add("")
-    available = [row for row in direct if row.get("available")]
-    noon_keys = sorted(set(row["key"] for row in direct if row.get("key")))
-    add("Noon keys attempted: %d; with sampled joint support and scenarios: %d; without "
-        "support: %d. Scenarios run: %d; with any geometric hit: %d."
-        % (len(noon_keys),
-           len(set(row["key"] for row in direct if row.get("distanceM") is not None)),
-           sum(1 for row in direct if row.get("distanceM") is None),
-           len([row for row in direct if row.get("distanceM") is not None]),
-           len(available)))
-    grouped = {}
-    for row in direct:
-        if "distanceM" not in row:
-            continue
-        label = "%.0f m / %s deg" % (row["distanceM"], row["headingDeg"])
-        bucket = grouped.setdefault(label, {"hit": 0, "miss": 0, "indeterminate": 0})
-        bucket[row["proposal"]] = bucket.get(row["proposal"], 0) + 1
-    for label in sorted(grouped, key=lambda item: (float(item.split(" m")[0]),
-                                                   float(item.split("/ ")[1].split(" ")[0]))):
-        bucket = grouped[label]
-        add("- %s: hit=%d miss=%d indeterminate=%d"
-            % (label, bucket.get("hit", 0), bucket.get("miss", 0),
-               bucket.get("indeterminate", 0)))
-    add("")
-    add("## Fixed controls (availability and nominal geometric proposal)")
-    add("")
-    add("Fixed offsets, chosen before any reference height: direct %.0f m, shifted %.0f deg, "
-        "foreign day %.0f, clock shift %.0f s."
-        % (cfg["controls"]["directDistanceM"], cfg["controls"]["shiftedAzimuthDeg"],
-           cfg["controls"]["foreignDayOffset"], cfg["controls"]["clockShiftS"]))
-    add("")
-    add("| arm | available | compared (all-arm common) | abstained |")
-    add("| --- | --- | --- | --- |")
-    for name in CONTROL_NAMES:
-        available_keys = set(arms.get(name, []))
-        compared = len(available_keys & set(campaign["commonAll"]))
-        add("| %s | %d | %d | %d |"
-            % (name, len(available_keys), compared, len(available_keys) - compared))
-    add("")
-    add("All-arm common keys: %d (held-out: %d). With no independent labels the comparison is "
-        "availability only; there are no CBH errors and no truth status for the shifted or "
-        "foreign-day arms."
-        % (len(campaign["commonAll"]), len(campaign["commonHeldout"])))
-    add("")
-    add("## Held-out evaluation")
-    add("")
-    add("Result: %s; evidence tier %s; verified shared CBH %s; heights %s."
-        % (evaluation["result"], evaluation["evidenceTier"],
-           evaluation["verifiedSharedCBH"], evaluation["heights"]))
-    add("Denominators: eligible %d, labeled %d, sharedBase %d, heldoutEligible %d, "
-        "missingReference %d; scored keys %d."
-        % (evaluation["denominators"]["eligible"], evaluation["denominators"]["labeled"],
-           evaluation["denominators"]["sharedBase"],
-           evaluation["denominators"]["heldoutEligible"],
-           evaluation["denominators"]["missingReference"],
-           len(evaluation["denominators"]["scoredKeys"])))
-    add("Association: tp=%d fp=%d fn=%d tn=%d unknown=%d; precision %s, recall %s."
+    add("Result: %s; verified shared CBH: %s; heights: %s; inference unit: %s."
+        % (evaluation["result"], evaluation["verifiedSharedCBH"], evaluation["heights"],
+           evaluation["inferenceUnit"]))
+    add("Association: tp=%d fp=%d fn=%d tn=%d unknown=%d; proposals %s; precision %s, "
+        "recall %s."
         % (evaluation["association"]["tp"], evaluation["association"]["fp"],
            evaluation["association"]["fn"], evaluation["association"]["tn"],
-           evaluation["association"]["unknown"], evaluation["association"]["precision"],
-           evaluation["association"]["recall"]))
+           evaluation["association"]["unknown"], evaluation["association"]["proposals"],
+           evaluation["association"]["precision"], evaluation["association"]["recall"]))
+    availability = evaluation["controls"].get("availability", {})
+    add("Control availability (rows with a donor slot / usable hit or miss): " + ", ".join(
+        "%s=%d/%d" % (name, availability.get(name, {}).get("available", 0),
+                      availability.get(name, {}).get("usable", 0))
+        for name in CONTROL_NAMES) + ".")
+    add("Explicit all-five common keys: %d." % len(evaluation["controls"]["commonKeys"]))
     add("")
-    add("## Smoke test (separate, not coverage)")
+    add("## Reviewer native totals for comparison (not a rule)")
     add("")
-    add("Single richest-match cached pair on %s (%s): %d matches, %d valid points; site "
-        "verdict %s, observed-patch verdict %s; patch envelope %s [%s, %s]."
-        % (smoke["day"], smoke["key"], smoke["matches"], smoke["validPoints"],
-           smoke["siteVerdict"], smoke["patchVerdict"],
-           smoke["patchEnvelope"]["kind"], smoke["patchEnvelope"]["lowM"],
-           smoke["patchEnvelope"]["highM"]))
+    add("The reviewer's independent runner reports all-day 194191 keys / 129733 eligible and")
+    add("window 66176 keys / 44155 eligible; this campaign reports its own counts above and")
+    add("does not bake those totals into any rule.")
     add("")
     add("## Reproducibility")
     add("")
@@ -971,153 +788,122 @@ def write_report(path, cfg, summary, campaign, census, diagnostics, smoke):
             % (repro["identical"], len(repro["files"]), ", ".join(repro["files"])))
     else:
         add("Run --stage repro to compare two independent output directories.")
-    add("")
-    add("## What the archive cannot supply")
-    add("")
-    for item in (
-        "No session-bound calibration including scale; the borrowed 2025-05-22 affine has a "
-        "filename-inferred date and no residual record.",
-        "No surveyed DOL-2 aperture, pointing or vertical datum relative to the rig; the map "
-        "estimate is not a survey and the rig heading is unknown.",
-        "No clock bound or integration window, so simultaneously exposed frames cannot be "
-        "separated from a clock shift; a bounded scalar alone is not an acquisition window.",
-        "No independent labels identifying the shared physical lowest surface, so precision, "
-        "recall and height error have no denominator.",
-        "No range-resolved profiles that would keep layer identity; H1/H2 are return slots, "
-        "not layer identities.",
-    ):
-        add("- " + item)
-    add("")
-    add("The next measurement that would move beyond assumptions: a surveyed, synchronized")
-    add("portable profiling ceilometer inside the stereo overlap with the DOL-2 in place,")
-    add("retaining full profiles and acquisition timing.")
     path.write_text("\n".join(lines) + "\n")
 
 
-# ---------------------------------------------------------------- orchestration
-
 def run_all(cfg, out):
-    inventory, diagnostics = run_inventory(cfg, out)
-    cameras, calibration, _angle = nominal_rig(cfg)
-    campaign = run_campaign_stage(cfg, out, inventory, diagnostics, cameras, calibration)
-    smoke = run_smoke(cfg, cameras, calibration, out)
-    census = campaign["census"]
-    summary = {
-        "schemaVersion": SCHEMA_VERSION,
-        "config": os.path.relpath(cfg["_path"], REPO),
-        "sequence": ["inventory", "census", "local_sample", "direct_scenarios",
-                     "locked_predictions", "reference_read", "controls", "evaluate",
-                     "smoke", "report"],
-        "census": {"counts": census["counts"], "ledgerChecksum": census["ledgerChecksum"],
-                   "heldout": census["split"]["heldout"]},
-        "sample": {"slots": len(campaign["slots"]),
-                   "available": sum(1 for slot in campaign["slots"] if slot["key"]),
-                   "siteSupported": sum(1 for row in campaign["local"]
-                                        if row.get("siteVerdict") == "supported"),
-                   "patchSupported": sum(1 for row in campaign["local"]
-                                         if row.get("patchVerdict") == "supported"),
-                   "keysWithSupport": campaign["surfaces"]},
-        "direct": {"scenarios": len(campaign["direct"]),
-                   "available": sum(1 for row in campaign["direct"] if row.get("available"))},
-        "controls": {name: len(campaign["controls"].get(name, []))
-                     for name in CONTROL_NAMES},
-        "commonAll": len(campaign["commonAll"]),
-        "commonHeldout": len(campaign["commonHeldout"]),
-        "evaluation": {"result": campaign["evaluation"]["result"],
-                       "evidenceTier": campaign["evaluation"]["evidenceTier"],
-                       "verifiedSharedCBH": campaign["evaluation"]["verifiedSharedCBH"],
-                       "heights": campaign["evaluation"]["heights"],
-                       "controls": campaign["evaluation"]["controls"]},
-        "smoke": smoke,
-        "artifacts": ["inputs/inventory.json", "results/census.json",
-                      "results/campaign_local.json", "results/campaign_direct.json",
-                      "results/locked_predictions.json", "results/campaign_controls.json",
-                      "results/evaluate.json", "results/smoke_site.json",
-                      "results/smoke_patch.json", "report.md"],
-    }
-    repro_path = out / "repro.json"
-    summary["repro"] = read_json(repro_path) if repro_path.is_file() else None
+    inventory, diagnostics = build_inventory(cfg)
+    census = run_census(inventory)
+    write_json(out / "census_all_day.json", census)
+    windowed = window_inventory(inventory)
+    window_census = run_census(windowed)
+    write_json(out / "census_window.json", window_census)
+    comparison = compare_native(census, window_census)
+    write_json(out / "native_comparison.json", comparison)
+    cache, _cache_files = load_cache(cfg)
+    slots = sample_slots(cfg, cache, window_census["split"]["order"])
+    cameras, calibration = nominal_rig(cfg)
+    local_rows = run_local_sample(cfg, cameras, calibration, slots)
+    write_json(out / "campaign_local.json", {"rows": local_rows})
+    overlap_rows = run_overlap_sample(cfg, cameras, slots, local_rows)
+    write_json(out / "campaign_overlap.json", {"rows": overlap_rows})
+    index = report_index(inventory)
+    benchmark = build_benchmark(cfg, window_census, local_rows, overlap_rows, index)
+    write_json(out / "benchmark_locked.json", benchmark)
+    validate_benchmark(benchmark)
+    reference = build_reference(window_census, overlap_rows)
+    write_json(out / "reference_heights.json", reference)
+    evaluation = run_evaluate(benchmark, reference)
+    write_json(out / "evaluate.json", evaluation)
+    summary = {"schemaVersion": SCHEMA_VERSION,
+               "config": os.path.relpath(cfg["_path"], REPO),
+               "sequence": ["inventory", "census_all_day", "census_window",
+                            "native_comparison", "local_sample", "overlap_sample",
+                            "lock", "reference_read", "evaluate"],
+               "census": {"allDay": {"counts": census_counts(census),
+                                     "keys": len(census["joins"]),
+                                     "ledgerChecksum": census["ledgerChecksum"],
+                                     "denominators": census["denominators"]},
+                          "window": {"counts": census_counts(window_census),
+                                     "keys": len(window_census["joins"]),
+                                     "ledgerChecksum": window_census["ledgerChecksum"],
+                                     "denominators": window_census["denominators"]},
+                          "heldout": census["split"]["heldout"]},
+               "nativeComparison": {"differences": comparison.get("differences", []),
+                                    "ledger": comparison.get("ledger")},
+               "local": {"slots": len(local_rows),
+                         "supported": sum(1 for row in local_rows
+                                          if row.get("verdict") == "supported")},
+               "overlap": {"scenes": len(overlap_rows),
+                           "verified": sum(1 for row in overlap_rows if row["verified"])},
+               "evaluation": {"result": evaluation["result"],
+                              "verifiedSharedCBH": evaluation["verifiedSharedCBH"],
+                              "heights": evaluation["heights"],
+                              "commonKeys": evaluation["controls"]["commonKeys"]},
+               "diagnostics": diagnostics,
+               "repro": None}
     write_json(out / "summary.json", summary)
-    write_report(HERE / "report.md", cfg, summary, campaign, census, diagnostics, smoke)
+    write_report(HERE / "report_v2.md", cfg, summary, diagnostics, census, window_census,
+                 local_rows, overlap_rows, evaluation, comparison)
     return summary
 
 
-REPRO_FILES = ("census.json", "campaign_local.json", "campaign_direct.json",
-               "locked_predictions.json", "campaign_controls.json", "evaluate.json",
-               "smoke_site.json", "smoke_patch.json", "summary.json")
+REPRO_FILES = ("census_all_day.json", "census_window.json", "native_comparison.json",
+               "campaign_local.json", "campaign_overlap.json", "benchmark_locked.json",
+               "reference_heights.json", "evaluate.json", "summary.json")
 
 
 def stage_repro(cfg, out):
-    inventory, diagnostics = run_inventory(cfg, out)
     first = out / "repro_a"
     second = out / "repro_b"
     run_all(cfg, first)
     run_all(cfg, second)
-    differing = []
-    for name in REPRO_FILES:
-        if read_json(first / name) != read_json(second / name):
-            differing.append(name)
+    differing = [name for name in REPRO_FILES
+                 if read_json(first / name) != read_json(second / name)]
     result = {"identical": not differing, "files": list(REPRO_FILES),
               "differing": differing,
               "first": os.path.relpath(first, REPO),
               "second": os.path.relpath(second, REPO)}
     write_json(out / "repro.json", result)
+    summary_path = out / "summary.json"
+    if summary_path.is_file():
+        summary = read_json(summary_path)
+        summary["repro"] = result
+        write_json(summary_path, summary)
+    with (HERE / "report_v2.md").open("a") as handle:
+        handle.write("
+## Reproducibility (measured)
+
+")
+        handle.write("Two independent output directories: identical = %s over %d files "
+                     "(%s).
+" % (result["identical"], len(result["files"]),
+                                   ", ".join(result["files"])))
     return result
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(prog="run_campaign.py")
     parser.add_argument("--config", default=str(HERE / "config.json"))
-    parser.add_argument("--stage", default="all",
-                        choices=["inventory", "census", "campaign", "smoke", "all", "repro"])
-    parser.add_argument("--out", default=str(HERE / "results"))
+    parser.add_argument("--stage", default="all", choices=["all", "repro"])
+    parser.add_argument("--out", default=str(HERE / "results_v2"))
     args = parser.parse_args(argv)
     cfg = load_config(args.config)
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    if args.stage in ("all", "campaign", "smoke", "repro"):
-        if args.stage == "all":
-            summary = run_all(cfg, out)
-            print(json.dumps({"stage": "all", "out": os.path.relpath(out, REPO),
-                              "census": summary["census"]["counts"],
-                              "sample": summary["sample"], "direct": summary["direct"],
-                              "controls": summary["controls"],
-                              "commonAll": summary["commonAll"],
-                              "evaluate": summary["evaluation"]["result"]},
-                             allow_nan=False))
-            return 0
-        if args.stage == "campaign":
-            inventory, diagnostics = run_inventory(cfg, out)
-            cameras, calibration, _angle = nominal_rig(cfg)
-            campaign = run_campaign_stage(cfg, out, inventory, diagnostics, cameras, calibration)
-            print(json.dumps({"stage": "campaign",
-                              "slots": len(campaign["slots"]),
-                              "evaluate": campaign["evaluation"]["result"]}))
-            return 0
-        if args.stage == "smoke":
-            cameras, calibration, _angle = nominal_rig(cfg)
-            smoke = run_smoke(cfg, cameras, calibration, out)
-            write_json(out / "smoke.json", smoke)
-            print(json.dumps({"stage": "smoke", "key": smoke["key"],
-                              "patchVerdict": smoke["patchVerdict"]}))
-            return 0
-        if args.stage == "repro":
-            result = stage_repro(cfg, out)
-            print(json.dumps({"stage": "repro", "identical": result["identical"],
-                              "differing": result["differing"]}, allow_nan=False))
-            return 0
-    inventory, diagnostics = run_inventory(cfg, out)
-    if args.stage == "census":
-        census = run_census(inventory)
-        write_json(out / "census.json", census)
-        print(json.dumps({"stage": "census", "counts": census["counts"],
-                          "ledgerChecksum": census["ledgerChecksum"]}, allow_nan=False))
+    if args.stage == "repro":
+        result = stage_repro(cfg, out)
+        print(json.dumps({"stage": "repro", "identical": result["identical"],
+                          "differing": result["differing"]}, allow_nan=False))
         return 0
-    if args.stage == "inventory":
-        print(json.dumps({"stage": "inventory", "pairs": len(inventory["pairs"]),
-                          "reports": len(inventory["reports"])}))
-        return 0
-    return 2
+    summary = run_all(cfg, out)
+    print(json.dumps({"stage": "all", "out": os.path.relpath(out, REPO),
+                      "census_allDay": summary["census"]["allDay"]["counts"],
+                      "census_window": summary["census"]["window"]["counts"],
+                      "nativeDifferences": len(summary["nativeComparison"]["differences"]),
+                      "local": summary["local"], "overlap": summary["overlap"],
+                      "evaluate": summary["evaluation"]["result"]}, allow_nan=False))
+    return 0
 
 
 if __name__ == "__main__":

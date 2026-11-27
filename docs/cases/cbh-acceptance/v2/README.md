@@ -1,10 +1,11 @@
 # CBH acceptance — v2 oracle (CONTRACT.md#v2-decisions)
 
-Status 2026-11-27 (frozen for independent review, no measurement registered):
-v2 fixtures, driver and oracle are frozen. Do not register v2 greens until the
-v2 product has settled and fixed source bytes are named. The eight v1 cases
-remain historical checks only. A local run against the moving product is not
-acceptance evidence and is not recorded.
+Status 2026-11-27 (candidate; product present at `src/cbh/archive_benchmark/`;
+no case registered): measured AC-1..AC-7 pass, AC-8 fail 4/225 — clock
+availability 11/8 vs 12/9 and foreign 11/6 vs 12/7 at
+`2025-06-03T06:55:00Z`; `CASE_SUMMARY {"total": 8, "passed": 7, "failures": 1}`.
+The product is moving; this run is not acceptance evidence. Do not register v2
+greens until fixed source bytes are named. The eight v1 cases remain historical.
 
 Review fixes in this revision: local complete and incomplete are separate
 scenarios built from real 1500 m rays and a 45 m baseline (rejected match ids
@@ -12,8 +13,10 @@ m90/m91 must not survive as points; two locally distinct layers 900 m and
 1400 m; a sampled 45 m ring around an empty centre abstains); the tautological
 `abs(wide-nominal)>=0` is replaced by nominal-vs-wide envelope width and an
 independently recovered off-axis height; census adds raw Q/L, duplicate-day
-collapse with disjoint native keys, UTC-midnight cross-split and
-conflicting-slot no-bypass, with counts 20/1/38/0/19/38; overlap adds tilted-cone, mask-edge, mixed-hypothesis,
+collapse with disjoint native keys, a held-out dedup case recomputed from raw
+candidate joins (winner keeps the slot, loser duplicate_slot with its own
+reason and no height scoring), UTC-midnight cross-split and conflicting-slot
+no-bypass, with counts 20/1/38/0/19/38; overlap adds tilted-cone, mask-edge, mixed-hypothesis,
 touching-window and overlapping-window scenarios; AC-7 runs the CLI with a bad
 lock plus an absent `--reference` and asserts the lock error comes first, then a
 valid lock with the absent reference; AC-8 enumerates TP/FP/FN/TN, positive and
@@ -148,11 +151,12 @@ change it here and in the driver together:
 - `ledger.keys[]` carries `{key, utcDay, disposition, reportTimeUtc}`: the
   normalized report slot joined to that stereo key. `reportTimeUtc` is `Z`,
   within the inclusive ±7.5 s window; a key without a slot stays in the ledger
-  and has no control use.
+  and remains available through any arm that has its own donor slot (the
+  clock-only key `06:55:00` has no nominal slot but a usable clock donor).
 - `controls.<arm>.definition` carries the frozen arm parameters:
   `{kind, offsetS?, shiftWorldM?, donorUtcDay?}`. `shiftWorldM` is a three
   component world-frame vector in metres; `offsetS` is a signed offset in
-  seconds from the zero-lag slot.
+  seconds from the stereo key, not from the zero-lag slot.
 - `controls.<arm>.rows[]` is one row per target key with
   `{key, reportTimeUtc, proposal, surfaceId, heightM, intervalM, reason}`.
   Here `reportTimeUtc` is the **donor** time: the same UTC time on
@@ -160,16 +164,18 @@ change it here and in the driver together:
   `null` means no donor slot exists. An existing unusable donor keeps its
   timestamp and carries the state as `reason` (`no_return`, `malformed`,
   `conflicting_slot`, `invalid_quality`, `unknown_quality`,
-  `invalid_cross_midnight`).
+  `invalid_cross_midnight`). The clock-crossing row is the exception: it is
+  `null`, unavailable and not looked up; only an existing clock donor that is
+  unusable for another state keeps its timestamp.
 - A row is available when its key is a held-out target and that arm's donor
   slot exists; usable when the donor is valid and the arm's proposal is `hit`
   or `miss`. Availability does not depend on the direct arm's donor or
   proposal. Present-but-unusable rows stay explicit and never enter the common
   set.
-- Open question: whether a no-return donor should be a `miss` proposal, a null
-  height with a `reason`, or a separate donor-status field. The fixture uses a
-  `miss` plus `reason:"no_return"`; the driver only asserts that the row exists
-  and is not common-usable.
+- Open question: whether a no-return donor should be a `miss` proposal, an
+  `indeterminate` proposal with a reason, or a separate donor-status field. The
+  fixture keeps `indeterminate` with the state as `reason` (`no_return`); it is
+  never turned into a geometric miss or common-usable.
 
 ## Frozen fingerprints and expected assertions
 
@@ -209,7 +215,8 @@ metrics. Each defect must fail its own criterion.
 
 ## Not measured / open
 
-- No v2 product exists yet; nothing is green. Run the v2 driver once the v2
+- No v2 green; AC-8 measures 4 failures against the moving product (see the
+  Status block). Run the v2 driver once fixed v2 bytes are named; the v2
   module lands, then record v2 cases (new records; TEST-002..009 are v1 history).
 - The local v2 fixture is deliberately small; it tests identity retention and
   the incomplete-envelope rule, not a full perturbation family.

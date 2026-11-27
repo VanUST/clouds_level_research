@@ -1,0 +1,17 @@
+{
+ "identical": true,
+ "files": [
+  "census_all_day.json",
+  "census_window.json",
+  "native_comparison.json",
+  "campaign_local.json",
+  "campaign_overlap.json",
+  "benchmark_locked.json",
+  "reference_heights.json",
+  "evaluate.json",
+  "summary.json"
+ ],
+ "differing": [],
+ "first": "experiments/cbh_archive_benchmark/results_v2/repro_a",
+ "second": "experiments/cbh_archive_benchmark/results_v2/repro_b"
+}

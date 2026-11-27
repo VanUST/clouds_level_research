@@ -167,6 +167,51 @@ def run_ac1(checks):
           and conflict_key.get("reason"),
           "a conflicting slot is not bypassed for a valid-looking member")
 
+    # Dedup proof: recompute the candidate joins from raw report rows; do not
+    # read the builder's exclusion list. Two held-out targets join one slot.
+    heldout = set((out.get("split") or {}).get("heldout") or [])
+    candidate = {}
+    for key in [k["key"] for k in inv["ledger"]["keys"]
+                if k["key"][:10] in heldout]:
+        kd = datetime.fromisoformat(key.replace("Z", "+00:00"))
+        best = None
+        for report in inv["reports"]:
+            for row in report.get("rows", []):
+                try:
+                    rd = parse_report_time(row["rawTime"])
+                except ValueError:
+                    continue
+                delta = abs((rd - kd).total_seconds())
+                if delta <= 7.5 and (best is None or delta < best[0]
+                                     or (delta == best[0] and kd < best[1])):
+                    best = (delta, kd, rd)
+        if best is not None:
+            slot = best[2]
+            prev = candidate.get(slot)
+            if prev is None or best[0] < prev[0] or (best[0] == prev[0]
+                                                    and kd < prev[1]):
+                candidate[slot] = (best[0], kd, key)
+    winner = candidate.get(datetime(2025, 6, 3, 6, 0, tzinfo=timezone.utc))
+    check(checks, winner is not None
+          and winner[2] == "2025-06-03T06:00:00Z",
+          "dedup winner is the smallest |delta|, then earlier stereo instant")
+    loser = joins.get("2025-06-03T06:00:07.500Z") or {}
+    check(checks, loser.get("disposition") == "duplicate_slot"
+          and loser.get("reportTimeUtc") == "2025-06-03T06:00:00.000Z"
+          and loser.get("reason"),
+          "loser keeps its own duplicate_slot disposition and reason")
+    check(checks, loser.get("disposition") != "scored_candidate"
+          and "2025-06-03T06:00:07.500Z"
+          not in [k["key"] for k in out["ledger"]["keys"]
+                  if k.get("disposition") == "target"],
+          "loser is absent from the height-scoring ledger set")
+    ref_rows = [r for report in inv["reports"]
+                for r in report.get("rows", [])
+                if r.get("rawTime") == "2025-06-03 09:00:00"]
+    check(checks, ref_rows and ref_rows[0].get("h1M") == 1500
+          and ref_rows[0].get("h2M") == 1490,
+          "the shared slot has a numeric reference, so scoring the loser would add a height row")
+
 
 def run_ac2(checks):
     inv = load("census.json")
@@ -554,6 +599,12 @@ def run_ac8(checks):
                 check(checks, row["reportTimeUtc"] == donor,
                       "foreign donor recomputed from key and schedule: %s" % key)
     for row in arms["direct_zero_lag"]["rows"]:
+        if row["key"] == "2025-06-03T06:55:00Z":
+            check(checks, row["proposal"] == "indeterminate"
+                  and row["reportTimeUtc"] is None
+                  and row.get("reason") == "missing_slot",
+                  "a row without a donor slot is indeterminate, not a hit")
+            continue
         pred = direct_pred.get(row["key"])
         if pred is not None:
             check(checks, (row["proposal"], row["surfaceId"], row["heightM"],

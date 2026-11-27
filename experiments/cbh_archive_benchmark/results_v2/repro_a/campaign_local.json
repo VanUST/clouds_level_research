@@ -1,0 +1,7001 @@
+{
+ "rows": [
+  {
+   "utcDay": "2025-05-15",
+   "hourUtc": 8,
+   "key": "2025-05-15T08:00:08Z",
+   "matches": 2438,
+   "points": 1552,
+   "estimateM": 3164.251369,
+   "verdict": "supported",
+   "candidates": [
+    {
+     "heightM": 3164.251369,
+     "supportRadiusM": 1496.47797,
+     "spanM": 2776.951616,
+     "nPoints": 734,
+     "cameras": [
+      "c1",
+      "c2"
+     ],
+     "reason": "locally supported: 734 samples within 1500.0 m, nearest 4.43 m"
+    }
+   ],
+   "envelope": {
+    "kind": "conditional",
+    "lowM": 2374.990586,
+    "highM": 5153.522063,
+    "widthM": 2778.531477,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1552,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": 3164.042708,
+     "lowM": 2374.990586,
+     "highM": 5153.522063,
+     "widthM": 2778.531476,
+     "complete": false,
+     "nPoints": 7340,
+     "reason": "focal+1 loses 2 common match(es); focal-1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-15",
+   "hourUtc": 9,
+   "key": "2025-05-15T09:00:01Z",
+   "matches": 512,
+   "points": 454,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 454,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal-1 loses 1 common match(es); rotation0+1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-15",
+   "hourUtc": 10,
+   "key": "2025-05-15T10:00:04Z",
+   "matches": 2500,
+   "points": 1411,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1411,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal-1 loses 2 common match(es); rotation0+1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-15",
+   "hourUtc": 11,
+   "key": "2025-05-15T11:00:57Z",
+   "matches": 2771,
+   "points": 1198,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1198,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal+1 loses 1 common match(es); rotation0+1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-15",
+   "hourUtc": 12,
+   "key": "2025-05-15T12:00:00Z",
+   "matches": 3070,
+   "points": 1462,
+   "estimateM": 2045.219186,
+   "verdict": "supported",
+   "candidates": [
+    {
+     "heightM": 2045.219186,
+     "supportRadiusM": 1493.045964,
+     "spanM": 2976.210149,
+     "nPoints": 1362,
+     "cameras": [
+      "c1",
+      "c2"
+     ],
+     "reason": "locally supported: 1362 samples within 1500.0 m, nearest 4.92 m"
+    }
+   ],
+   "envelope": {
+    "kind": "conditional",
+    "lowM": 1167.029056,
+    "highM": 4192.834652,
+    "widthM": 3025.805596,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1462,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": 2049.572561,
+     "lowM": 1167.029056,
+     "highM": 4192.834652,
+     "widthM": 3025.805596,
+     "complete": false,
+     "nPoints": 14982,
+     "reason": "focal-1 loses 3 common match(es)"
+    }
+   ],
+   "reasons": [
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-15",
+   "hourUtc": 13,
+   "key": "2025-05-15T13:00:03Z",
+   "matches": 203,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "no match passed the forward-depth, intersection-angle and reprojection gates"
+   ]
+  },
+  {
+   "utcDay": "2025-05-15",
+   "hourUtc": 14,
+   "key": "2025-05-15T14:00:55Z",
+   "matches": 1,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "no match passed the forward-depth, intersection-angle and reprojection gates"
+   ]
+  },
+  {
+   "utcDay": "2025-05-15",
+   "hourUtc": 15,
+   "key": "2025-05-15T15:00:58Z",
+   "matches": 390,
+   "points": 210,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 210,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-16",
+   "hourUtc": 8,
+   "key": "2025-05-16T08:00:07Z",
+   "matches": 74,
+   "points": 1,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-16",
+   "hourUtc": 9,
+   "key": "2025-05-16T09:00:00Z",
+   "matches": 2854,
+   "points": 1769,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1769,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal+1 loses 2 common match(es); rotation0+1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-16",
+   "hourUtc": 10,
+   "key": "2025-05-16T10:00:03Z",
+   "matches": 421,
+   "points": 82,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 82,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-16",
+   "hourUtc": 11,
+   "key": "2025-05-16T11:00:56Z",
+   "matches": 358,
+   "points": 206,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 206,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal-1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-16",
+   "hourUtc": 12,
+   "key": "2025-05-16T12:00:59Z",
+   "matches": 2119,
+   "points": 958,
+   "estimateM": 2876.06128,
+   "verdict": "supported",
+   "candidates": [
+    {
+     "heightM": 2876.06128,
+     "supportRadiusM": 1417.06569,
+     "spanM": 1704.938237,
+     "nPoints": 355,
+     "cameras": [
+      "c1",
+      "c2"
+     ],
+     "reason": "locally supported: 355 samples within 1500.0 m, nearest 1.62 m"
+    }
+   ],
+   "envelope": {
+    "kind": "conditional",
+    "lowM": 2177.107979,
+    "highM": 3971.195308,
+    "widthM": 1794.087329,
+    "incomplete": false
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 958,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": 2877.682942,
+     "lowM": 2177.107979,
+     "highM": 3971.195308,
+     "widthM": 1794.087328,
+     "complete": true,
+     "nPoints": 4260,
+     "reason": null
+    }
+   ],
+   "reasons": []
+  },
+  {
+   "utcDay": "2025-05-16",
+   "hourUtc": 13,
+   "key": "2025-05-16T13:00:02Z",
+   "matches": 3164,
+   "points": 1477,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1477,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal-1 loses 5 common match(es); rotation0+1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-16",
+   "hourUtc": 14,
+   "key": "2025-05-16T14:00:04Z",
+   "matches": 921,
+   "points": 445,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 445,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal+1 loses 1 common match(es); focal-1 loses 3 common match(es); rotation0+1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-16",
+   "hourUtc": 15,
+   "key": "2025-05-16T15:00:57Z",
+   "matches": 2,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "no match passed the forward-depth, intersection-angle and reprojection gates"
+   ]
+  },
+  {
+   "utcDay": "2025-05-17",
+   "hourUtc": 8,
+   "key": "2025-05-17T08:00:01Z",
+   "matches": 113,
+   "points": 56,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 56,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-17",
+   "hourUtc": 9,
+   "key": "2025-05-17T09:00:04Z",
+   "matches": 2061,
+   "points": 1219,
+   "estimateM": 1725.739553,
+   "verdict": "supported",
+   "candidates": [
+    {
+     "heightM": 1725.739553,
+     "supportRadiusM": 946.365106,
+     "spanM": 1139.574219,
+     "nPoints": 635,
+     "cameras": [
+      "c1",
+      "c2"
+     ],
+     "reason": "locally supported: 635 samples within 1500.0 m, nearest 4.28 m"
+    }
+   ],
+   "envelope": {
+    "kind": "conditional",
+    "lowM": 1144.989384,
+    "highM": 2321.67859,
+    "widthM": 1176.689206,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1219,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": 1728.167037,
+     "lowM": 1144.989384,
+     "highM": 2321.67859,
+     "widthM": 1176.689205,
+     "complete": false,
+     "nPoints": 6985,
+     "reason": "focal-1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-17",
+   "hourUtc": 10,
+   "key": "2025-05-17T10:00:56Z",
+   "matches": 517,
+   "points": 92,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 92,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-17",
+   "hourUtc": 11,
+   "key": "2025-05-17T11:00:59Z",
+   "matches": 394,
+   "points": 324,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 324,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-17",
+   "hourUtc": 12,
+   "key": "2025-05-17T12:00:02Z",
+   "matches": 1063,
+   "points": 741,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 741,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal-1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-17",
+   "hourUtc": 13,
+   "key": "2025-05-17T13:00:55Z",
+   "matches": 0,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "unavailable",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "the cached pair has no matched features"
+   ]
+  },
+  {
+   "utcDay": "2025-05-17",
+   "hourUtc": 14,
+   "key": "2025-05-17T14:00:58Z",
+   "matches": 0,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "unavailable",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "the cached pair has no matched features"
+   ]
+  },
+  {
+   "utcDay": "2025-05-17",
+   "hourUtc": 15,
+   "key": "2025-05-17T15:00:00Z",
+   "matches": 1005,
+   "points": 427,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 427,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal-1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-18",
+   "hourUtc": 8,
+   "key": "2025-05-18T08:00:09Z",
+   "matches": 2987,
+   "points": 1257,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1257,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal+1 loses 1 common match(es); focal-1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-18",
+   "hourUtc": 9,
+   "key": "2025-05-18T09:00:02Z",
+   "matches": 1176,
+   "points": 779,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 779,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal-1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-18",
+   "hourUtc": 10,
+   "key": "2025-05-18T10:00:55Z",
+   "matches": 1110,
+   "points": 472,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 472,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-18",
+   "hourUtc": 11,
+   "key": "2025-05-18T11:00:57Z",
+   "matches": 678,
+   "points": 284,
+   "estimateM": 3562.089715,
+   "verdict": "supported",
+   "candidates": [
+    {
+     "heightM": 3562.089715,
+     "supportRadiusM": 881.46268,
+     "spanM": 263.623247,
+     "nPoints": 19,
+     "cameras": [
+      "c1",
+      "c2"
+     ],
+     "reason": "locally supported: 19 samples within 1500.0 m, nearest 79.24 m"
+    }
+   ],
+   "envelope": {
+    "kind": "conditional",
+    "lowM": 3370.424024,
+    "highM": 3671.979522,
+    "widthM": 301.555498,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 284,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": 3561.463874,
+     "lowM": 3370.424024,
+     "highM": 3671.979522,
+     "widthM": 301.555497,
+     "complete": false,
+     "nPoints": 209,
+     "reason": "focal+1 loses 2 common match(es)"
+    }
+   ],
+   "reasons": [
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-18",
+   "hourUtc": 12,
+   "key": "2025-05-18T12:00:00Z",
+   "matches": 2,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "no match passed the forward-depth, intersection-angle and reprojection gates"
+   ]
+  },
+  {
+   "utcDay": "2025-05-18",
+   "hourUtc": 13,
+   "key": "2025-05-18T13:00:03Z",
+   "matches": 154,
+   "points": 57,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 57,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-18",
+   "hourUtc": 14,
+   "key": "2025-05-18T14:00:56Z",
+   "matches": 318,
+   "points": 59,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 59,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-18",
+   "hourUtc": 15,
+   "key": "2025-05-18T15:00:59Z",
+   "matches": 6,
+   "points": 1,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-19",
+   "hourUtc": 8,
+   "key": "2025-05-19T08:00:07Z",
+   "matches": 0,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "unavailable",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "the cached pair has no matched features"
+   ]
+  },
+  {
+   "utcDay": "2025-05-19",
+   "hourUtc": 9,
+   "key": "2025-05-19T09:00:00Z",
+   "matches": 0,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "unavailable",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "the cached pair has no matched features"
+   ]
+  },
+  {
+   "utcDay": "2025-05-19",
+   "hourUtc": 10,
+   "key": "2025-05-19T10:00:02Z",
+   "matches": 185,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "no match passed the forward-depth, intersection-angle and reprojection gates"
+   ]
+  },
+  {
+   "utcDay": "2025-05-19",
+   "hourUtc": 11,
+   "key": "2025-05-19T11:00:55Z",
+   "matches": 55,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "no match passed the forward-depth, intersection-angle and reprojection gates"
+   ]
+  },
+  {
+   "utcDay": "2025-05-19",
+   "hourUtc": 12,
+   "key": "2025-05-19T12:00:58Z",
+   "matches": 2559,
+   "points": 669,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 669,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-19",
+   "hourUtc": 13,
+   "key": "2025-05-19T13:00:01Z",
+   "matches": 422,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "no match passed the forward-depth, intersection-angle and reprojection gates"
+   ]
+  },
+  {
+   "utcDay": "2025-05-19",
+   "hourUtc": 14,
+   "key": "2025-05-19T14:00:04Z",
+   "matches": 55,
+   "points": 25,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 25,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-19",
+   "hourUtc": 15,
+   "key": "2025-05-19T15:00:56Z",
+   "matches": 3041,
+   "points": 1606,
+   "estimateM": 3460.437331,
+   "verdict": "supported",
+   "candidates": [
+    {
+     "heightM": 3460.437331,
+     "supportRadiusM": 1465.679468,
+     "spanM": 2893.93501,
+     "nPoints": 922,
+     "cameras": [
+      "c1",
+      "c2"
+     ],
+     "reason": "locally supported: 922 samples within 1500.0 m, nearest 3.74 m"
+    }
+   ],
+   "envelope": {
+    "kind": "conditional",
+    "lowM": 2279.797141,
+    "highM": 5261.438024,
+    "widthM": 2981.640883,
+    "incomplete": false
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1606,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": 3460.187331,
+     "lowM": 2279.797141,
+     "highM": 5261.438024,
+     "widthM": 2981.640884,
+     "complete": true,
+     "nPoints": 11064,
+     "reason": null
+    }
+   ],
+   "reasons": []
+  },
+  {
+   "utcDay": "2025-05-20",
+   "hourUtc": 8,
+   "key": "2025-05-20T08:00:05Z",
+   "matches": 141,
+   "points": 13,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 13,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-20",
+   "hourUtc": 9,
+   "key": "2025-05-20T09:00:58Z",
+   "matches": 1189,
+   "points": 442,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 442,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal+1 loses 2 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-20",
+   "hourUtc": 10,
+   "key": "2025-05-20T10:00:01Z",
+   "matches": 977,
+   "points": 449,
+   "estimateM": 3788.373247,
+   "verdict": "supported",
+   "candidates": [
+    {
+     "heightM": 3788.373247,
+     "supportRadiusM": 568.133668,
+     "spanM": 654.735447,
+     "nPoints": 76,
+     "cameras": [
+      "c1",
+      "c2"
+     ],
+     "reason": "locally supported: 76 samples within 1500.0 m, nearest 5.45 m"
+    }
+   ],
+   "envelope": {
+    "kind": "conditional",
+    "lowM": 3457.578543,
+    "highM": 4148.60333,
+    "widthM": 691.024787,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 449,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": 3784.238133,
+     "lowM": 3457.578543,
+     "highM": 4148.60333,
+     "widthM": 691.024787,
+     "complete": false,
+     "nPoints": 836,
+     "reason": "focal+1 loses 2 common match(es)"
+    }
+   ],
+   "reasons": [
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-20",
+   "hourUtc": 11,
+   "key": "2025-05-20T11:00:04Z",
+   "matches": 1815,
+   "points": 1004,
+   "estimateM": 3729.989967,
+   "verdict": "supported",
+   "candidates": [
+    {
+     "heightM": 3729.989967,
+     "supportRadiusM": 1488.020108,
+     "spanM": 2796.990212,
+     "nPoints": 578,
+     "cameras": [
+      "c1",
+      "c2"
+     ],
+     "reason": "locally supported: 578 samples within 1500.0 m, nearest 6.64 m"
+    }
+   ],
+   "envelope": {
+    "kind": "conditional",
+    "lowM": 2699.754124,
+    "highM": 5531.226393,
+    "widthM": 2831.472269,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1004,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": 3727.194923,
+     "lowM": 2699.754124,
+     "highM": 5531.226393,
+     "widthM": 2831.472268,
+     "complete": false,
+     "nPoints": 6358,
+     "reason": "focal+1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-20",
+   "hourUtc": 12,
+   "key": "2025-05-20T12:00:57Z",
+   "matches": 7,
+   "points": 6,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 6,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-20",
+   "hourUtc": 13,
+   "key": "2025-05-20T13:00:00Z",
+   "matches": 1394,
+   "points": 671,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 671,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal-1 loses 1 common match(es); rotation0+1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-20",
+   "hourUtc": 14,
+   "key": "2025-05-20T14:00:02Z",
+   "matches": 66,
+   "points": 49,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 49,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal-1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-20",
+   "hourUtc": 15,
+   "key": "2025-05-20T15:00:56Z",
+   "matches": 2588,
+   "points": 1085,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1085,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal+1 loses 1 common match(es); focal-1 loses 4 common match(es); rotation0+1 loses 2 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-21",
+   "hourUtc": 8,
+   "key": "2025-05-21T08:00:07Z",
+   "matches": 1883,
+   "points": 1080,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1080,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal+1 loses 3 common match(es); rotation0-1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-21",
+   "hourUtc": 9,
+   "key": "2025-05-21T09:00:01Z",
+   "matches": 1996,
+   "points": 785,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 785,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal+1 loses 1 common match(es); rotation0+1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-21",
+   "hourUtc": 10,
+   "key": "2025-05-21T10:00:04Z",
+   "matches": 2648,
+   "points": 1297,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1297,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal-1 loses 1 common match(es); rotation0-1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-21",
+   "hourUtc": 11,
+   "key": "2025-05-21T11:00:58Z",
+   "matches": 1968,
+   "points": 821,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 821,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-21",
+   "hourUtc": 12,
+   "key": "2025-05-21T12:00:01Z",
+   "matches": 954,
+   "points": 345,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 345,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-21",
+   "hourUtc": 13,
+   "key": "2025-05-21T13:00:04Z",
+   "matches": 3110,
+   "points": 1569,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1569,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal+1 loses 1 common match(es); focal-1 loses 2 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-21",
+   "hourUtc": 14,
+   "key": "2025-05-21T14:00:57Z",
+   "matches": 2809,
+   "points": 1440,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1440,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal-1 loses 4 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-21",
+   "hourUtc": 15,
+   "key": "2025-05-21T15:00:00Z",
+   "matches": 817,
+   "points": 622,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 622,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-22",
+   "hourUtc": 8,
+   "key": "2025-05-22T08:00:02Z",
+   "matches": 17,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "no match passed the forward-depth, intersection-angle and reprojection gates"
+   ]
+  },
+  {
+   "utcDay": "2025-05-22",
+   "hourUtc": 9,
+   "key": "2025-05-22T09:00:55Z",
+   "matches": 5,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "no match passed the forward-depth, intersection-angle and reprojection gates"
+   ]
+  },
+  {
+   "utcDay": "2025-05-22",
+   "hourUtc": 10,
+   "key": "2025-05-22T10:00:58Z",
+   "matches": 10,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "no match passed the forward-depth, intersection-angle and reprojection gates"
+   ]
+  },
+  {
+   "utcDay": "2025-05-22",
+   "hourUtc": 11,
+   "key": "2025-05-22T11:00:03Z",
+   "matches": 7,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "no match passed the forward-depth, intersection-angle and reprojection gates"
+   ]
+  },
+  {
+   "utcDay": "2025-05-22",
+   "hourUtc": 12,
+   "key": "2025-05-22T12:00:59Z",
+   "matches": 1,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "no match passed the forward-depth, intersection-angle and reprojection gates"
+   ]
+  },
+  {
+   "utcDay": "2025-05-22",
+   "hourUtc": 13,
+   "key": "2025-05-22T13:00:01Z",
+   "matches": 4,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "no match passed the forward-depth, intersection-angle and reprojection gates"
+   ]
+  },
+  {
+   "utcDay": "2025-05-22",
+   "hourUtc": 14,
+   "key": "2025-05-22T14:00:04Z",
+   "matches": 11,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "no match passed the forward-depth, intersection-angle and reprojection gates"
+   ]
+  },
+  {
+   "utcDay": "2025-05-22",
+   "hourUtc": 15,
+   "key": "2025-05-22T15:00:58Z",
+   "matches": 13,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "no match passed the forward-depth, intersection-angle and reprojection gates"
+   ]
+  },
+  {
+   "utcDay": "2025-05-23",
+   "hourUtc": 8,
+   "key": "2025-05-23T08:00:00Z",
+   "matches": 875,
+   "points": 528,
+   "estimateM": 3041.476441,
+   "verdict": "supported",
+   "candidates": [
+    {
+     "heightM": 3041.476441,
+     "supportRadiusM": 881.721611,
+     "spanM": 1099.144376,
+     "nPoints": 215,
+     "cameras": [
+      "c1",
+      "c2"
+     ],
+     "reason": "locally supported: 215 samples within 1500.0 m, nearest 3.90 m"
+    }
+   ],
+   "envelope": {
+    "kind": "conditional",
+    "lowM": 2614.517815,
+    "highM": 3741.607104,
+    "widthM": 1127.089289,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 528,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": 3040.176212,
+     "lowM": 2614.517815,
+     "highM": 3741.607104,
+     "widthM": 1127.089289,
+     "complete": false,
+     "nPoints": 2365,
+     "reason": "focal+1 loses 2 common match(es)"
+    }
+   ],
+   "reasons": [
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-23",
+   "hourUtc": 9,
+   "key": "2025-05-23T09:00:03Z",
+   "matches": 1748,
+   "points": 802,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 802,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal+1 loses 1 common match(es); focal-1 loses 2 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-23",
+   "hourUtc": 10,
+   "key": "2025-05-23T10:00:56Z",
+   "matches": 2736,
+   "points": 1380,
+   "estimateM": 1670.058587,
+   "verdict": "supported",
+   "candidates": [
+    {
+     "heightM": 1670.058587,
+     "supportRadiusM": 1425.765465,
+     "spanM": 1887.726768,
+     "nPoints": 1119,
+     "cameras": [
+      "c1",
+      "c2"
+     ],
+     "reason": "locally supported: 1119 samples within 1500.0 m, nearest 4.61 m"
+    }
+   ],
+   "envelope": {
+    "kind": "conditional",
+    "lowM": 975.839198,
+    "highM": 2908.84931,
+    "widthM": 1933.010112,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1380,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": 1671.853776,
+     "lowM": 975.839198,
+     "highM": 2908.84931,
+     "widthM": 1933.010112,
+     "complete": false,
+     "nPoints": 11190,
+     "reason": "focal-1 loses 5 common match(es); rotation0+1 loses 3 common match(es)"
+    }
+   ],
+   "reasons": [
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-23",
+   "hourUtc": 11,
+   "key": "2025-05-23T11:00:59Z",
+   "matches": 71,
+   "points": 55,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 55,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal-1 loses 2 common match(es); rotation0+1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-23",
+   "hourUtc": 12,
+   "key": "2025-05-23T12:00:01Z",
+   "matches": 3112,
+   "points": 1632,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1632,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal-1 loses 9 common match(es); rotation0+1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-23",
+   "hourUtc": 13,
+   "key": "2025-05-23T13:00:04Z",
+   "matches": 1128,
+   "points": 471,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 471,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-23",
+   "hourUtc": 14,
+   "key": "2025-05-23T14:00:57Z",
+   "matches": 414,
+   "points": 26,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 26,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal-1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-23",
+   "hourUtc": 15,
+   "key": "2025-05-23T15:00:00Z",
+   "matches": 2625,
+   "points": 1233,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1233,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal+1 loses 1 common match(es); focal-1 loses 6 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-24",
+   "hourUtc": 8,
+   "key": "2025-05-24T08:00:03Z",
+   "matches": 395,
+   "points": 51,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 51,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal-1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-24",
+   "hourUtc": 9,
+   "key": "2025-05-24T09:00:56Z",
+   "matches": 882,
+   "points": 618,
+   "estimateM": 3217.69912,
+   "verdict": "supported",
+   "candidates": [
+    {
+     "heightM": 3217.69912,
+     "supportRadiusM": 1497.927355,
+     "spanM": 1843.085186,
+     "nPoints": 586,
+     "cameras": [
+      "c1",
+      "c2"
+     ],
+     "reason": "locally supported: 586 samples within 1500.0 m, nearest 3.88 m"
+    }
+   ],
+   "envelope": {
+    "kind": "conditional",
+    "lowM": 2465.900326,
+    "highM": 4402.740914,
+    "widthM": 1936.840588,
+    "incomplete": false
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 618,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": 3217.266599,
+     "lowM": 2465.900326,
+     "highM": 4402.740914,
+     "widthM": 1936.840589,
+     "complete": true,
+     "nPoints": 7032,
+     "reason": null
+    }
+   ],
+   "reasons": []
+  },
+  {
+   "utcDay": "2025-05-24",
+   "hourUtc": 10,
+   "key": "2025-05-24T10:00:59Z",
+   "matches": 2803,
+   "points": 1472,
+   "estimateM": 1733.592847,
+   "verdict": "supported",
+   "candidates": [
+    {
+     "heightM": 1733.592847,
+     "supportRadiusM": 1499.976677,
+     "spanM": 2969.106195,
+     "nPoints": 1402,
+     "cameras": [
+      "c1",
+      "c2"
+     ],
+     "reason": "locally supported: 1402 samples within 1500.0 m, nearest 4.20 m"
+    }
+   ],
+   "envelope": {
+    "kind": "conditional",
+    "lowM": 985.552249,
+    "highM": 3956.816515,
+    "widthM": 2971.264266,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1472,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": 1733.636176,
+     "lowM": 985.552249,
+     "highM": 3956.816515,
+     "widthM": 2971.264266,
+     "complete": false,
+     "nPoints": 12618,
+     "reason": "focal+1 loses 1 common match(es); focal-1 loses 5 common match(es); rotation0+1 loses 2 common match(es)"
+    }
+   ],
+   "reasons": [
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-24",
+   "hourUtc": 11,
+   "key": "2025-05-24T11:00:02Z",
+   "matches": 1265,
+   "points": 178,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 178,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal-1 loses 2 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-24",
+   "hourUtc": 12,
+   "key": "2025-05-24T12:00:55Z",
+   "matches": 916,
+   "points": 303,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 303,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-24",
+   "hourUtc": 13,
+   "key": "2025-05-24T13:00:58Z",
+   "matches": 1,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "no match passed the forward-depth, intersection-angle and reprojection gates"
+   ]
+  },
+  {
+   "utcDay": "2025-05-24",
+   "hourUtc": 14,
+   "key": "2025-05-24T14:00:00Z",
+   "matches": 770,
+   "points": 295,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 295,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-24",
+   "hourUtc": 15,
+   "key": "2025-05-24T15:00:03Z",
+   "matches": 79,
+   "points": 72,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 72,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-28",
+   "hourUtc": 8,
+   "key": "2025-05-28T08:00:05Z",
+   "matches": 8,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "no match passed the forward-depth, intersection-angle and reprojection gates"
+   ]
+  },
+  {
+   "utcDay": "2025-05-28",
+   "hourUtc": 9,
+   "key": "2025-05-28T09:00:58Z",
+   "matches": 16,
+   "points": 1,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-28",
+   "hourUtc": 10,
+   "key": "2025-05-28T10:00:01Z",
+   "matches": 9,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "no match passed the forward-depth, intersection-angle and reprojection gates"
+   ]
+  },
+  {
+   "utcDay": "2025-05-28",
+   "hourUtc": 11,
+   "key": "2025-05-28T11:00:04Z",
+   "matches": 5,
+   "points": 1,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-28",
+   "hourUtc": 12,
+   "key": "2025-05-28T12:00:57Z",
+   "matches": 0,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "unavailable",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "the cached pair has no matched features"
+   ]
+  },
+  {
+   "utcDay": "2025-05-28",
+   "hourUtc": 13,
+   "key": "2025-05-28T13:00:00Z",
+   "matches": 1,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "no match passed the forward-depth, intersection-angle and reprojection gates"
+   ]
+  },
+  {
+   "utcDay": "2025-05-28",
+   "hourUtc": 14,
+   "key": "2025-05-28T14:00:02Z",
+   "matches": 1,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "no match passed the forward-depth, intersection-angle and reprojection gates"
+   ]
+  },
+  {
+   "utcDay": "2025-05-28",
+   "hourUtc": 15,
+   "key": "2025-05-28T15:00:55Z",
+   "matches": 1,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "no match passed the forward-depth, intersection-angle and reprojection gates"
+   ]
+  },
+  {
+   "utcDay": "2025-05-29",
+   "hourUtc": 8,
+   "key": "2025-05-29T08:00:05Z",
+   "matches": 1491,
+   "points": 388,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 388,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal-1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-29",
+   "hourUtc": 9,
+   "key": "2025-05-29T09:00:58Z",
+   "matches": 143,
+   "points": 102,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 102,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-29",
+   "hourUtc": 10,
+   "key": "2025-05-29T10:00:01Z",
+   "matches": 1799,
+   "points": 1127,
+   "estimateM": 1982.675717,
+   "verdict": "supported",
+   "candidates": [
+    {
+     "heightM": 1982.675717,
+     "supportRadiusM": 896.037416,
+     "spanM": 78.141075,
+     "nPoints": 11,
+     "cameras": [
+      "c1",
+      "c2"
+     ],
+     "reason": "locally supported: 11 samples within 1500.0 m, nearest 98.77 m"
+    }
+   ],
+   "envelope": {
+    "kind": "conditional",
+    "lowM": 1943.792785,
+    "highM": 2059.975005,
+    "widthM": 116.18222,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1127,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": 1983.220123,
+     "lowM": 1943.792785,
+     "highM": 2059.975005,
+     "widthM": 116.182219,
+     "complete": false,
+     "nPoints": 121,
+     "reason": "focal-1 loses 3 common match(es)"
+    }
+   ],
+   "reasons": [
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-29",
+   "hourUtc": 11,
+   "key": "2025-05-29T11:00:04Z",
+   "matches": 2158,
+   "points": 1465,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1465,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal-1 loses 2 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-29",
+   "hourUtc": 12,
+   "key": "2025-05-29T12:00:57Z",
+   "matches": 2154,
+   "points": 1095,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1095,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal-1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-29",
+   "hourUtc": 13,
+   "key": "2025-05-29T13:00:00Z",
+   "matches": 1604,
+   "points": 825,
+   "estimateM": 2241.759638,
+   "verdict": "supported",
+   "candidates": [
+    {
+     "heightM": 2241.759638,
+     "supportRadiusM": 1492.330375,
+     "spanM": 2448.48477,
+     "nPoints": 719,
+     "cameras": [
+      "c1",
+      "c2"
+     ],
+     "reason": "locally supported: 719 samples within 1500.0 m, nearest 2.55 m"
+    }
+   ],
+   "envelope": {
+    "kind": "conditional",
+    "lowM": 1397.985506,
+    "highM": 3890.628365,
+    "widthM": 2492.642859,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 825,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": 2242.457265,
+     "lowM": 1397.985506,
+     "highM": 3890.628365,
+     "widthM": 2492.642858,
+     "complete": false,
+     "nPoints": 7909,
+     "reason": "focal-1 loses 2 common match(es)"
+    }
+   ],
+   "reasons": [
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-29",
+   "hourUtc": 14,
+   "key": "2025-05-29T14:00:03Z",
+   "matches": 1343,
+   "points": 868,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 868,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal+1 loses 1 common match(es); focal-1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-29",
+   "hourUtc": 15,
+   "key": "2025-05-29T15:00:56Z",
+   "matches": 1142,
+   "points": 552,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 552,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal+1 loses 1 common match(es); focal-1 loses 2 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-30",
+   "hourUtc": 8,
+   "key": "2025-05-30T08:00:05Z",
+   "matches": 0,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "unavailable",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "the cached pair has no matched features"
+   ]
+  },
+  {
+   "utcDay": "2025-05-30",
+   "hourUtc": 9,
+   "key": "2025-05-30T09:00:58Z",
+   "matches": 746,
+   "points": 453,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 453,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-30",
+   "hourUtc": 10,
+   "key": "2025-05-30T10:00:01Z",
+   "matches": 1934,
+   "points": 1014,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1014,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal-1 loses 2 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-30",
+   "hourUtc": 11,
+   "key": "2025-05-30T11:00:04Z",
+   "matches": 1909,
+   "points": 1428,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1428,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal-1 loses 2 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-30",
+   "hourUtc": 12,
+   "key": "2025-05-30T12:00:57Z",
+   "matches": 97,
+   "points": 63,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 63,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-30",
+   "hourUtc": 13,
+   "key": "2025-05-30T13:00:00Z",
+   "matches": 723,
+   "points": 290,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 290,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal+1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-30",
+   "hourUtc": 14,
+   "key": "2025-05-30T14:00:03Z",
+   "matches": 38,
+   "points": 2,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 2,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-30",
+   "hourUtc": 15,
+   "key": "2025-05-30T15:00:56Z",
+   "matches": 173,
+   "points": 108,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 108,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-31",
+   "hourUtc": 8,
+   "key": "2025-05-31T08:00:06Z",
+   "matches": 2436,
+   "points": 893,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 893,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal+1 loses 2 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-31",
+   "hourUtc": 9,
+   "key": "2025-05-31T09:00:59Z",
+   "matches": 25,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "no match passed the forward-depth, intersection-angle and reprojection gates"
+   ]
+  },
+  {
+   "utcDay": "2025-05-31",
+   "hourUtc": 10,
+   "key": "2025-05-31T10:00:02Z",
+   "matches": 2004,
+   "points": 1300,
+   "estimateM": 2994.910362,
+   "verdict": "supported",
+   "candidates": [
+    {
+     "heightM": 2994.910362,
+     "supportRadiusM": 1498.600381,
+     "spanM": 1850.08271,
+     "nPoints": 612,
+     "cameras": [
+      "c1",
+      "c2"
+     ],
+     "reason": "locally supported: 612 samples within 1500.0 m, nearest 3.34 m"
+    }
+   ],
+   "envelope": {
+    "kind": "conditional",
+    "lowM": 2278.355393,
+    "highM": 4175.751992,
+    "widthM": 1897.396599,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1300,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": 2995.905552,
+     "lowM": 2278.355393,
+     "highM": 4175.751992,
+     "widthM": 1897.396599,
+     "complete": false,
+     "nPoints": 6732,
+     "reason": "focal-1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-31",
+   "hourUtc": 11,
+   "key": "2025-05-31T11:00:55Z",
+   "matches": 2252,
+   "points": 1011,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1011,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal-1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-31",
+   "hourUtc": 12,
+   "key": "2025-05-31T12:00:58Z",
+   "matches": 2452,
+   "points": 1087,
+   "estimateM": 1523.080034,
+   "verdict": "supported",
+   "candidates": [
+    {
+     "heightM": 1523.080034,
+     "supportRadiusM": 709.633408,
+     "spanM": 1215.648101,
+     "nPoints": 1013,
+     "cameras": [
+      "c1",
+      "c2"
+     ],
+     "reason": "locally supported: 1013 samples within 1500.0 m, nearest 4.89 m"
+    }
+   ],
+   "envelope": {
+    "kind": "conditional",
+    "lowM": 912.588579,
+    "highM": 2130.100805,
+    "widthM": 1217.512226,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1087,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": 1523.078934,
+     "lowM": 912.588579,
+     "highM": 2130.100805,
+     "widthM": 1217.512226,
+     "complete": false,
+     "nPoints": 10130,
+     "reason": "focal+1 loses 1 common match(es); focal-1 loses 2 common match(es)"
+    }
+   ],
+   "reasons": [
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-31",
+   "hourUtc": 13,
+   "key": "2025-05-31T13:00:01Z",
+   "matches": 1917,
+   "points": 871,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 871,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal-1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-31",
+   "hourUtc": 14,
+   "key": "2025-05-31T14:00:04Z",
+   "matches": 138,
+   "points": 122,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 122,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-05-31",
+   "hourUtc": 15,
+   "key": "2025-05-31T15:00:56Z",
+   "matches": 260,
+   "points": 194,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 194,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal-1 loses 5 common match(es); rotation0+1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-01",
+   "hourUtc": 8,
+   "key": "2025-06-01T08:00:00Z",
+   "matches": 2543,
+   "points": 1532,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1532,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal-1 loses 3 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-01",
+   "hourUtc": 9,
+   "key": "2025-06-01T09:00:03Z",
+   "matches": 1659,
+   "points": 982,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 982,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal+1 loses 3 common match(es); rotation0+1 loses 2 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-01",
+   "hourUtc": 10,
+   "key": "2025-06-01T10:00:56Z",
+   "matches": 15,
+   "points": 1,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-01",
+   "hourUtc": 11,
+   "key": "2025-06-01T11:00:59Z",
+   "matches": 2,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "no match passed the forward-depth, intersection-angle and reprojection gates"
+   ]
+  },
+  {
+   "utcDay": "2025-06-01",
+   "hourUtc": 12,
+   "key": "2025-06-01T12:00:02Z",
+   "matches": 2074,
+   "points": 1082,
+   "estimateM": 3410.37461,
+   "verdict": "supported",
+   "candidates": [
+    {
+     "heightM": 3410.37461,
+     "supportRadiusM": 1370.255138,
+     "spanM": 2677.523739,
+     "nPoints": 769,
+     "cameras": [
+      "c1",
+      "c2"
+     ],
+     "reason": "locally supported: 769 samples within 1500.0 m, nearest 1.68 m"
+    }
+   ],
+   "envelope": {
+    "kind": "conditional",
+    "lowM": 2433.397825,
+    "highM": 5162.712746,
+    "widthM": 2729.314921,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1082,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": 3412.936342,
+     "lowM": 2433.397825,
+     "highM": 5162.712746,
+     "widthM": 2729.314922,
+     "complete": false,
+     "nPoints": 7690,
+     "reason": "focal-1 loses 1 common match(es); rotation0+1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-01",
+   "hourUtc": 13,
+   "key": "2025-06-01T13:00:55Z",
+   "matches": 510,
+   "points": 130,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 130,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-01",
+   "hourUtc": 14,
+   "key": "2025-06-01T14:00:58Z",
+   "matches": 296,
+   "points": 12,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 12,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal-1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-01",
+   "hourUtc": 15,
+   "key": "2025-06-01T15:00:00Z",
+   "matches": 1714,
+   "points": 1082,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1082,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal-1 loses 4 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-02",
+   "hourUtc": 8,
+   "key": "2025-06-02T08:00:00Z",
+   "matches": 10,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "no match passed the forward-depth, intersection-angle and reprojection gates"
+   ]
+  },
+  {
+   "utcDay": "2025-06-02",
+   "hourUtc": 9,
+   "key": "2025-06-02T09:00:03Z",
+   "matches": 10,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "no match passed the forward-depth, intersection-angle and reprojection gates"
+   ]
+  },
+  {
+   "utcDay": "2025-06-02",
+   "hourUtc": 10,
+   "key": "2025-06-02T10:00:56Z",
+   "matches": 1,
+   "points": 1,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-02",
+   "hourUtc": 11,
+   "key": "2025-06-02T11:00:59Z",
+   "matches": 1,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "no match passed the forward-depth, intersection-angle and reprojection gates"
+   ]
+  },
+  {
+   "utcDay": "2025-06-02",
+   "hourUtc": 12,
+   "key": "2025-06-02T12:00:01Z",
+   "matches": 0,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "unavailable",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "the cached pair has no matched features"
+   ]
+  },
+  {
+   "utcDay": "2025-06-02",
+   "hourUtc": 13,
+   "key": "2025-06-02T13:00:04Z",
+   "matches": 1,
+   "points": 1,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-02",
+   "hourUtc": 14,
+   "key": "2025-06-02T14:00:57Z",
+   "matches": 33,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "no match passed the forward-depth, intersection-angle and reprojection gates"
+   ]
+  },
+  {
+   "utcDay": "2025-06-02",
+   "hourUtc": 15,
+   "key": "2025-06-02T15:00:00Z",
+   "matches": 966,
+   "points": 423,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 423,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal-1 loses 4 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-03",
+   "hourUtc": 8,
+   "key": "2025-06-03T08:00:00Z",
+   "matches": 949,
+   "points": 198,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 198,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal-1 loses 2 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-03",
+   "hourUtc": 9,
+   "key": "2025-06-03T09:00:02Z",
+   "matches": 481,
+   "points": 168,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 168,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-03",
+   "hourUtc": 10,
+   "key": "2025-06-03T10:00:55Z",
+   "matches": 28,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "no match passed the forward-depth, intersection-angle and reprojection gates"
+   ]
+  },
+  {
+   "utcDay": "2025-06-03",
+   "hourUtc": 11,
+   "key": "2025-06-03T11:00:58Z",
+   "matches": 150,
+   "points": 65,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 65,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-03",
+   "hourUtc": 12,
+   "key": "2025-06-03T12:00:01Z",
+   "matches": 70,
+   "points": 55,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 55,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal-1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-03",
+   "hourUtc": 13,
+   "key": "2025-06-03T13:00:04Z",
+   "matches": 0,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "unavailable",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "the cached pair has no matched features"
+   ]
+  },
+  {
+   "utcDay": "2025-06-03",
+   "hourUtc": 14,
+   "key": "2025-06-03T14:00:57Z",
+   "matches": 0,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "unavailable",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "the cached pair has no matched features"
+   ]
+  },
+  {
+   "utcDay": "2025-06-03",
+   "hourUtc": 15,
+   "key": "2025-06-03T15:00:00Z",
+   "matches": 14,
+   "points": 1,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-04",
+   "hourUtc": 8,
+   "key": "2025-06-04T08:00:09Z",
+   "matches": 0,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "unavailable",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "the cached pair has no matched features"
+   ]
+  },
+  {
+   "utcDay": "2025-06-04",
+   "hourUtc": 9,
+   "key": "2025-06-04T09:00:02Z",
+   "matches": 902,
+   "points": 241,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 241,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-04",
+   "hourUtc": 10,
+   "key": "2025-06-04T10:00:04Z",
+   "matches": 909,
+   "points": 389,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 389,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-04",
+   "hourUtc": 11,
+   "key": "2025-06-04T11:00:57Z",
+   "matches": 2509,
+   "points": 1318,
+   "estimateM": 5057.335508,
+   "verdict": "supported",
+   "candidates": [
+    {
+     "heightM": 5057.335508,
+     "supportRadiusM": 1498.817722,
+     "spanM": 1782.288245,
+     "nPoints": 163,
+     "cameras": [
+      "c1",
+      "c2"
+     ],
+     "reason": "locally supported: 163 samples within 1500.0 m, nearest 4.17 m"
+    }
+   ],
+   "envelope": {
+    "kind": "conditional",
+    "lowM": 4265.916182,
+    "highM": 6110.527036,
+    "widthM": 1844.610854,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1318,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": 5066.676979,
+     "lowM": 4265.916182,
+     "highM": 6110.527036,
+     "widthM": 1844.610854,
+     "complete": false,
+     "nPoints": 1630,
+     "reason": "focal-1 loses 5 common match(es); rotation0+1 loses 2 common match(es)"
+    }
+   ],
+   "reasons": [
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-04",
+   "hourUtc": 12,
+   "key": "2025-06-04T12:00:00Z",
+   "matches": 602,
+   "points": 95,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 95,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal+1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-04",
+   "hourUtc": 13,
+   "key": "2025-06-04T13:00:03Z",
+   "matches": 473,
+   "points": 192,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 192,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-04",
+   "hourUtc": 14,
+   "key": "2025-06-04T14:00:56Z",
+   "matches": 1101,
+   "points": 410,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 410,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-04",
+   "hourUtc": 15,
+   "key": "2025-06-04T15:00:59Z",
+   "matches": 6,
+   "points": 2,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 2,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-05",
+   "hourUtc": 8,
+   "key": "2025-06-05T08:00:07Z",
+   "matches": 4,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "no match passed the forward-depth, intersection-angle and reprojection gates"
+   ]
+  },
+  {
+   "utcDay": "2025-06-05",
+   "hourUtc": 9,
+   "key": "2025-06-05T09:00:00Z",
+   "matches": 0,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "unavailable",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "the cached pair has no matched features"
+   ]
+  },
+  {
+   "utcDay": "2025-06-05",
+   "hourUtc": 10,
+   "key": "2025-06-05T10:00:03Z",
+   "matches": 7,
+   "points": 1,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-05",
+   "hourUtc": 11,
+   "key": "2025-06-05T11:00:56Z",
+   "matches": 5,
+   "points": 2,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 2,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-05",
+   "hourUtc": 12,
+   "key": "2025-06-05T12:00:59Z",
+   "matches": 0,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "unavailable",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "the cached pair has no matched features"
+   ]
+  },
+  {
+   "utcDay": "2025-06-05",
+   "hourUtc": 13,
+   "key": "2025-06-05T13:00:02Z",
+   "matches": 0,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "unavailable",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "the cached pair has no matched features"
+   ]
+  },
+  {
+   "utcDay": "2025-06-05",
+   "hourUtc": 14,
+   "key": "2025-06-05T14:00:04Z",
+   "matches": 418,
+   "points": 300,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 300,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-05",
+   "hourUtc": 15,
+   "key": "2025-06-05T15:00:57Z",
+   "matches": 1357,
+   "points": 765,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 765,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal-1 loses 2 common match(es); rotation0+1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-06",
+   "hourUtc": 8,
+   "key": "2025-06-06T08:00:05Z",
+   "matches": 399,
+   "points": 123,
+   "estimateM": 3716.945717,
+   "verdict": "supported",
+   "candidates": [
+    {
+     "heightM": 3716.945717,
+     "supportRadiusM": 1314.740569,
+     "spanM": 208.81627,
+     "nPoints": 16,
+     "cameras": [],
+     "reason": "locally supported: 16 samples within 1500.0 m, nearest 67.74 m"
+    }
+   ],
+   "envelope": {
+    "kind": "conditional",
+    "lowM": 3578.431986,
+    "highM": 3872.540852,
+    "widthM": 294.108866,
+    "incomplete": false
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 123,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": 3710.088224,
+     "lowM": 3578.431986,
+     "highM": 3872.540852,
+     "widthM": 294.108866,
+     "complete": true,
+     "nPoints": 192,
+     "reason": null
+    }
+   ],
+   "reasons": []
+  },
+  {
+   "utcDay": "2025-06-06",
+   "hourUtc": 9,
+   "key": "2025-06-06T09:00:58Z",
+   "matches": 389,
+   "points": 27,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 27,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-06",
+   "hourUtc": 10,
+   "key": "2025-06-06T10:00:01Z",
+   "matches": 2079,
+   "points": 643,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 643,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-06",
+   "hourUtc": 11,
+   "key": "2025-06-06T11:00:04Z",
+   "matches": 862,
+   "points": 69,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 69,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-06",
+   "hourUtc": 12,
+   "key": "2025-06-06T12:00:57Z",
+   "matches": 1,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "no match passed the forward-depth, intersection-angle and reprojection gates"
+   ]
+  },
+  {
+   "utcDay": "2025-06-06",
+   "hourUtc": 13,
+   "key": "2025-06-06T13:00:00Z",
+   "matches": 1492,
+   "points": 564,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 564,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-06",
+   "hourUtc": 14,
+   "key": "2025-06-06T14:00:02Z",
+   "matches": 2440,
+   "points": 1291,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1291,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal-1 loses 3 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-06",
+   "hourUtc": 15,
+   "key": "2025-06-06T15:00:55Z",
+   "matches": 0,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "unavailable",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "the cached pair has no matched features"
+   ]
+  },
+  {
+   "utcDay": "2025-06-07",
+   "hourUtc": 8,
+   "key": "2025-06-07T08:00:04Z",
+   "matches": 1496,
+   "points": 74,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 74,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-07",
+   "hourUtc": 9,
+   "key": "2025-06-07T09:00:56Z",
+   "matches": 255,
+   "points": 95,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 95,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-07",
+   "hourUtc": 10,
+   "key": "2025-06-07T10:00:59Z",
+   "matches": 1747,
+   "points": 875,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 875,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal-1 loses 7 common match(es); rotation0-1 loses 1 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-07",
+   "hourUtc": 11,
+   "key": "2025-06-07T11:00:02Z",
+   "matches": 1,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "no match passed the forward-depth, intersection-angle and reprojection gates"
+   ]
+  },
+  {
+   "utcDay": "2025-06-07",
+   "hourUtc": 12,
+   "key": "2025-06-07T12:00:55Z",
+   "matches": 0,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "unavailable",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "the cached pair has no matched features"
+   ]
+  },
+  {
+   "utcDay": "2025-06-07",
+   "hourUtc": 13,
+   "key": "2025-06-07T13:00:58Z",
+   "matches": 801,
+   "points": 185,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 185,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal-1 loses 3 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-07",
+   "hourUtc": 14,
+   "key": "2025-06-07T14:00:00Z",
+   "matches": 0,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "unavailable",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "the cached pair has no matched features"
+   ]
+  },
+  {
+   "utcDay": "2025-06-07",
+   "hourUtc": 15,
+   "key": "2025-06-07T15:00:03Z",
+   "matches": 0,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "unavailable",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "the cached pair has no matched features"
+   ]
+  },
+  {
+   "utcDay": "2025-06-08",
+   "hourUtc": 8,
+   "key": "2025-06-08T08:00:07Z",
+   "matches": 1429,
+   "points": 926,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 926,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-08",
+   "hourUtc": 9,
+   "key": "2025-06-08T09:00:00Z",
+   "matches": 250,
+   "points": 42,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 42,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-08",
+   "hourUtc": 10,
+   "key": "2025-06-08T10:00:03Z",
+   "matches": 1192,
+   "points": 727,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 727,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-08",
+   "hourUtc": 11,
+   "key": "2025-06-08T11:00:56Z",
+   "matches": 3240,
+   "points": 1543,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1543,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "focal-1 loses 2 common match(es)"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-08",
+   "hourUtc": 12,
+   "key": "2025-06-08T12:00:59Z",
+   "matches": 48,
+   "points": 41,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 41,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-08",
+   "hourUtc": 13,
+   "key": "2025-06-08T13:00:02Z",
+   "matches": 144,
+   "points": 122,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 122,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-08",
+   "hourUtc": 14,
+   "key": "2025-06-08T14:00:55Z",
+   "matches": 120,
+   "points": 40,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 40,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-08",
+   "hourUtc": 15,
+   "key": "2025-06-08T15:00:58Z",
+   "matches": 0,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "unavailable",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "the cached pair has no matched features"
+   ]
+  },
+  {
+   "utcDay": "2025-06-09",
+   "hourUtc": 8,
+   "key": "2025-06-09T08:00:08Z",
+   "matches": 17,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "no match passed the forward-depth, intersection-angle and reprojection gates"
+   ]
+  },
+  {
+   "utcDay": "2025-06-09",
+   "hourUtc": 9,
+   "key": "2025-06-09T09:00:00Z",
+   "matches": 2403,
+   "points": 828,
+   "estimateM": 12204.123778,
+   "verdict": "supported",
+   "candidates": [
+    {
+     "heightM": 12204.123778,
+     "supportRadiusM": 1370.349472,
+     "spanM": 948.865009,
+     "nPoints": 22,
+     "cameras": [
+      "c1",
+      "c2"
+     ],
+     "reason": "locally supported: 22 samples within 1500.0 m, nearest 200.13 m"
+    },
+    {
+     "heightM": 14470.921446,
+     "supportRadiusM": 1215.211519,
+     "spanM": 709.080519,
+     "nPoints": 17,
+     "cameras": [
+      "c1",
+      "c2"
+     ],
+     "reason": "locally supported: 17 samples within 1500.0 m, nearest 178.46 m"
+    }
+   ],
+   "envelope": {
+    "kind": "conditional",
+    "lowM": 11724.497171,
+    "highM": 12922.264665,
+    "widthM": 1197.767494,
+    "incomplete": false
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 828,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": 12211.616868,
+     "lowM": 11724.497171,
+     "highM": 12922.264665,
+     "widthM": 1197.767495,
+     "complete": true,
+     "nPoints": 264,
+     "reason": null
+    }
+   ],
+   "reasons": []
+  },
+  {
+   "utcDay": "2025-06-09",
+   "hourUtc": 10,
+   "key": "2025-06-09T10:00:03Z",
+   "matches": 63,
+   "points": 4,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 4,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-09",
+   "hourUtc": 11,
+   "key": "2025-06-09T11:00:56Z",
+   "matches": 2389,
+   "points": 1230,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 1230,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-09",
+   "hourUtc": 12,
+   "key": "2025-06-09T12:00:59Z",
+   "matches": 1820,
+   "points": 625,
+   "estimateM": 4906.920249,
+   "verdict": "supported",
+   "candidates": [
+    {
+     "heightM": 4906.920249,
+     "supportRadiusM": 913.670153,
+     "spanM": 545.432703,
+     "nPoints": 54,
+     "cameras": [
+      "c1",
+      "c2"
+     ],
+     "reason": "locally supported: 54 samples within 1500.0 m, nearest 4.15 m"
+    }
+   ],
+   "envelope": {
+    "kind": "conditional",
+    "lowM": 4552.757991,
+    "highM": 5150.374023,
+    "widthM": 597.616032,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 625,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": 4904.424668,
+     "lowM": 4552.757991,
+     "highM": 5150.374023,
+     "widthM": 597.616032,
+     "complete": false,
+     "nPoints": 594,
+     "reason": "focal+1 loses 2 common match(es)"
+    }
+   ],
+   "reasons": [
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-09",
+   "hourUtc": 13,
+   "key": "2025-06-09T13:00:02Z",
+   "matches": 1163,
+   "points": 501,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": true
+   },
+   "sensitivity": [
+    {
+     "id": "nominal",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": 0.0,
+     "complete": true,
+     "nPoints": 501,
+     "reason": "no non-zero component"
+    },
+    {
+     "id": "declared",
+     "heightM": null,
+     "lowM": null,
+     "highM": null,
+     "widthM": null,
+     "complete": false,
+     "nPoints": 0,
+     "reason": "no valid solution"
+    }
+   ],
+   "reasons": [
+    "no locally supported candidate at the query",
+    "at least one declared perturbation lost a common match; the envelope is incomplete, not narrower"
+   ]
+  },
+  {
+   "utcDay": "2025-06-09",
+   "hourUtc": 14,
+   "key": "2025-06-09T14:00:55Z",
+   "matches": 3,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "abstain",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "no match passed the forward-depth, intersection-angle and reprojection gates"
+   ]
+  },
+  {
+   "utcDay": "2025-06-09",
+   "hourUtc": 15,
+   "key": "2025-06-09T15:00:57Z",
+   "matches": 0,
+   "points": 0,
+   "estimateM": null,
+   "verdict": "unavailable",
+   "candidates": [],
+   "envelope": {
+    "kind": "none",
+    "lowM": null,
+    "highM": null,
+    "widthM": null,
+    "incomplete": false
+   },
+   "sensitivity": [],
+   "reasons": [
+    "the cached pair has no matched features"
+   ]
+  }
+ ]
+}

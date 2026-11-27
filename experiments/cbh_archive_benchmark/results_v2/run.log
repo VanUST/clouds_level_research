@@ -1,0 +1,2 @@
+{"stage": "all", "out": "experiments/cbh_archive_benchmark/results_v2", "census_allDay": {"eligible": 129733, "deduplicated": 64374, "unmatched": 78, "cross_split": 6}, "census_window": {"eligible": 44155, "deduplicated": 22006, "unmatched": 15}, "nativeDifferences": 0, "local": {"slots": 184, "supported": 21}, "overlap": {"scenes": 184, "verified": 0}, "evaluate": "insufficient_independent_evidence"}
+ALL_EXIT=0

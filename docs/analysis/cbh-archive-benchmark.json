@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "id": "cbh-archive-benchmark",
-  "rev": 25,
+  "rev": 26,
   "status": "ready",
   "createdAt": "2026-11-27T10:55:29.048Z",
-  "updatedAt": "2026-11-27T20:15:31.929Z",
+  "updatedAt": "2026-11-27T20:27:00.296Z",
   "updatedBy": "agent",
   "title": "Stereo cloud-base height and DOL-2 archive benchmark",
   "requestedSolution": "Develop working stereo cloud-base height (CBH) algorithms and experiments. Use the 2025 stereo archive and DOL-2 to test same-surface correspondence before comparing heights.",
@@ -627,6 +627,14 @@
     {
       "revision": 25,
       "at": "2026-11-27T20:15:31.929Z",
+      "editedBy": "agent",
+      "action": "link_task",
+      "status": "ready",
+      "summary": "task-mwyvakvv-p9xmh1 -> heldout-benchmark"
+    },
+    {
+      "revision": 26,
+      "at": "2026-11-27T20:27:00.296Z",
       "editedBy": "agent",
       "action": "link_task",
       "status": "ready",

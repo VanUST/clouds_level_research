@@ -1,0 +1,152 @@
+{
+ "schemaVersion": 2,
+ "config": "experiments/cbh_archive_benchmark/config.json",
+ "sequence": [
+  "inventory",
+  "census_all_day",
+  "census_window",
+  "native_comparison",
+  "local_sample",
+  "overlap_sample",
+  "lock",
+  "reference_read",
+  "evaluate"
+ ],
+ "census": {
+  "allDay": {
+   "counts": {
+    "eligible": 129733,
+    "deduplicated": 64374,
+    "unmatched": 78,
+    "cross_split": 6
+   },
+   "keys": 194191,
+   "ledgerChecksum": "sha256:4abaeb7159ff959dc58937b370333f3bd096ea87d5d2cedcf56eaad12ccb0ae9",
+   "denominators": {
+    "listedPairs": 194191,
+    "cacheMembers": 11060,
+    "testedDecodes": 0,
+    "decodeFailures": 0,
+    "processedPairs": 0,
+    "decodedImages": 0
+   }
+  },
+  "window": {
+   "counts": {
+    "eligible": 44155,
+    "deduplicated": 22006,
+    "unmatched": 15
+   },
+   "keys": 66176,
+   "ledgerChecksum": "sha256:d8a3d72ce390ea0469e01015b71e783c89dca878770b2c7ae916d07a83b30177",
+   "denominators": {
+    "listedPairs": 66176,
+    "cacheMembers": 11060,
+    "testedDecodes": 0,
+    "decodeFailures": 0,
+    "processedPairs": 0,
+    "decodedImages": 0
+   }
+  },
+  "heldout": [
+   "2025-05-17",
+   "2025-05-20",
+   "2025-05-23",
+   "2025-05-29",
+   "2025-06-01",
+   "2025-06-04",
+   "2025-06-07"
+  ]
+ },
+ "nativeComparison": {
+  "differences": [],
+  "ledger": {
+   "path": "/tmp/rev-census-4/ledgerA.json",
+   "allDayChecksum": "sha256:c5e3381e538e58a05536d2e72a973458cc81e33ae1f11cb6c72b97724b16b791",
+   "windowChecksum": "sha256:ddb974e4b7e4c431fbee2f7550f5f0a1935a21b835847f547d55f8d7124b17ec",
+   "summaryChecksums": {
+    "allDay": "sha256:c5e3381e538e58a05536d2e72a973458cc81e33ae1f11cb6c72b97724b16b791",
+    "rule": "sha256 of UTF-8 JSON, sorted keys, separators (, :), ensure_ascii=False, allow_nan=False",
+    "window": "sha256:ddb974e4b7e4c431fbee2f7550f5f0a1935a21b835847f547d55f8d7124b17ec"
+   }
+  }
+ },
+ "local": {
+  "slots": 184,
+  "supported": 21
+ },
+ "overlap": {
+  "scenes": 184,
+  "verified": 0
+ },
+ "evaluation": {
+  "result": "insufficient_independent_evidence",
+  "verifiedSharedCBH": false,
+  "heights": null,
+  "commonKeys": []
+ },
+ "diagnostics": {
+  "archives": 23,
+  "days": 23,
+  "cacheFiles": [
+   "2025-05-15_kornia_loftr.npz",
+   "2025-05-16_kornia_loftr.npz",
+   "2025-05-17_kornia_loftr.npz",
+   "2025-05-18_kornia_loftr.npz",
+   "2025-05-19_kornia_loftr.npz",
+   "2025-05-20_kornia_loftr.npz",
+   "2025-05-21_kornia_loftr.npz",
+   "2025-05-22_kornia_loftr.npz",
+   "2025-05-23_kornia_loftr.npz",
+   "2025-05-24_kornia_loftr.npz",
+   "2025-05-28_kornia_loftr.npz",
+   "2025-05-29_kornia_loftr.npz",
+   "2025-05-30_kornia_loftr.npz",
+   "2025-05-31_kornia_loftr.npz",
+   "2025-06-01_kornia_loftr.npz",
+   "2025-06-02_kornia_loftr.npz",
+   "2025-06-03_kornia_loftr.npz",
+   "2025-06-04_kornia_loftr.npz",
+   "2025-06-05_kornia_loftr.npz",
+   "2025-06-06_kornia_loftr.npz",
+   "2025-06-07_kornia_loftr.npz",
+   "2025-06-08_kornia_loftr.npz",
+   "2025-06-09_kornia_loftr.npz"
+  ],
+  "reportFiles": [
+   "Zve_Sci_250514.txt",
+   "Zve_Sci_250515.txt",
+   "Zve_Sci_250516.txt",
+   "Zve_Sci_250517.txt",
+   "Zve_Sci_250518.txt",
+   "Zve_Sci_250519.txt",
+   "Zve_Sci_250520.txt",
+   "Zve_Sci_250521.txt",
+   "Zve_Sci_250522.txt",
+   "Zve_Sci_250523.txt",
+   "Zve_Sci_250524.txt",
+   "Zve_Sci_250525.txt",
+   "Zve_Sci_250526.txt",
+   "Zve_Sci_250527.txt",
+   "Zve_Sci_250528.txt",
+   "Zve_Sci_250529.txt",
+   "Zve_Sci_250530.txt",
+   "Zve_Sci_250531.txt",
+   "Zve_Sci_250601.txt",
+   "Zve_Sci_250602.txt",
+   "Zve_Sci_250603.txt",
+   "Zve_Sci_250604.txt",
+   "Zve_Sci_250605.txt",
+   "Zve_Sci_250606.txt",
+   "Zve_Sci_250607.txt",
+   "Zve_Sci_250608.txt",
+   "Zve_Sci_250609.txt",
+   "Zve_Sci_250610.txt"
+  ],
+  "reportRows": 157734,
+  "listedPairs": 194191,
+  "cachePairs": 11060,
+  "decodedImages": 0
+ },
+ "repro": null
+}

@@ -1,272 +1,350 @@
-# PURPOSE: Stage 3 of the archive benchmark: decide whether the projected DOL-2 beam could
-#          observe the same cloud surface as the stereopair, over a DECLARED set of height,
-#          pose and clock hypotheses, BEFORE any height comparison is allowed.
+# PURPOSE: Stage 3 of the v2 archive benchmark: decide whether the finite DOL-2 footprint
+#          meets the SAME observed patch in two explicit camera masks over declared height,
+#          pose and acquisition-window hypotheses. The geometric verdict is tabulated even
+#          when timing is unknown; the acquisition-gated verdict is then indeterminate. The
+#          stage never verifies a shared base.
 #
-#          The beam is a finite footprint: at height hypothesis h the footprint centre is the
-#          point where the (posed) beam axis crosses the horizontal plane z = h and its radius
-#          is tan(halfAngle) x slant distance. A surface patch is finite support seen by one
-#          camera (a ball around centerWorldM with radiusM). A hypothesis HITS when, for every
-#          declared pose perturbation, the footprint meets a patch seen by camera 1 AND a patch
-#          seen by camera 2. MISS requires the exclusion to be supported over the entire
-#          declared hypothesis set. A hole enclosed by patches, support in only one camera, an
-#          unbounded height set, an unknown clock or an unresolved return identity is
-#          INDETERMINATE, never a miss.
-#
-#          The verified flag is always false here: a geometric overlap is observability, not a
-#          detection of a shared base, and verification needs independently labeled keys (the
-#          evaluation stage). The function never reads reference heights and has no reference
-#          argument.
-# INPUTS: {datum, beam, heightHypothesesM[], posePerturbationsRad[], surfaces[], queryWorldM}.
-# OUTPUTS: {schemaVersion, stage, datum, verdict, verified, hypotheses[], reasons[]}.
-# KEYWORDS: overlap, dol2_beam, footprint, patch_support, hypotheses, indeterminate, nominal
+#          v2 rules (CONTRACT.md#v2-decisions, local height and direct overlap):
+#          - Exactly two explicit camera records with stable ids, fisheye intrinsics, pose
+#            and a declared usable mask radius about the principal point. One view is invalid.
+#          - Each hypothesis declares {id,heightM,apertureM,direction,halfAngleRad,windowsS}.
+#            The footprint is the cone section at the declared height: centre on the axis,
+#            semi-minor = tan(halfAngle)*slant, semi-major = that / cos(tilt); a slant times
+#            tangent alone is not the section of a tilted cone at a horizontal plane.
+#          - A patch {id,centerWorldM,radiusM,state,views} is one measured disc; views lists
+#            the cameras that observed THAT disc. Support needs one patch with both views,
+#            visible in both masks, meeting the finite footprint. Disjoint same-surface
+#            patches are not a filled disc. Exclusion needs an observed_empty patch that
+#            covers the ENTIRE footprint in both views with no conflicting support.
+#          - windowsS maps c1, c2 and beam to [startS,endS]; all three must share a strictly
+#            positive common interval. Missing windows leave the geometry tabulated and gate
+#            the acquisition verdict to indeterminate; a touching boundary is not a window.
+#          - All hypotheses must support one consistent patch/surface for a robust proposal.
+#            verified is always false in this stage.
+# INPUTS: {schemaVersion:2, datum, cameras[2], beam, hypotheses[], surfaces[]}.
+# OUTPUTS: {schemaVersion:2, stage:"overlap", datum, geometricVerdict, verdict, verified,
+#          hypotheses[], reasons[]}.
+# KEYWORDS: overlap, v2, finite_footprint, cone_section, masks, windows, observed_empty
 from __future__ import annotations
 
 import math
 
 import numpy as np
 
-from ._common import (InvalidInput, finite_number, number_or_null, require_list,
-                      require_mapping, triple)
+from ._common import InvalidInput, finite_number, require_list, require_mapping, triple
 
-SCHEMA_VERSION = 1
-SOURCE_VALUES = ("surveyed", "nominal", "map")
-RETURN_VALUES = ("resolved", "unresolved")
-PATCH_STATES = ("support", "no_return")
+SCHEMA_VERSION = 2
+PATCH_STATES = ("support", "observed_empty")
 
 
-def _rotation(angles):
-    rx, ry, rz = angles
-    cx, sx = math.cos(rx), math.sin(rx)
-    cy, sy = math.cos(ry), math.sin(ry)
-    cz, sz = math.cos(rz), math.sin(rz)
-    Rx = np.array([[1, 0, 0], [0, cx, -sx], [0, sx, cx]], float)
-    Ry = np.array([[cy, 0, sy], [0, 1, 0], [-sy, 0, cy]], float)
-    Rz = np.array([[cz, -sz, 0], [sz, cz, 0], [0, 0, 1]], float)
-    return Rz @ Ry @ Rx
-
-
-def _patch(value, what):
-    patch = require_mapping(value, what)
-    camera = patch.get("camera")
-    if not isinstance(camera, str) or not camera:
-        raise InvalidInput(what + ".camera must be a camera id")
-    centre = np.array(triple(patch.get("centerWorldM"), what + ".centerWorldM"), float)
-    radius = finite_number(patch.get("radiusM"), what + ".radiusM")
-    if radius < 0:
-        raise InvalidInput(what + ".radiusM must not be negative")
-    state = patch.get("state", "support")
-    if state not in PATCH_STATES:
-        raise InvalidInput("%s.state must be one of %s" % (what, PATCH_STATES))
-    return {"camera": camera, "centre": centre, "radius": radius, "state": state}
-
-
-def _surface(value, what):
-    surface = require_mapping(value, what)
-    identifier = surface.get("id")
+def _camera(value, what):
+    cam = require_mapping(value, what)
+    identifier = cam.get("id")
     if not isinstance(identifier, str) or not identifier:
         raise InvalidInput(what + ".id must be a non-empty string")
-    height = finite_number(surface.get("heightM"), what + ".heightM")
-    patches = [_patch(item, "%s.patches[%d]" % (what, index))
-               for index, item in enumerate(require_list(surface.get("patches"),
-                                                         what + ".patches"))]
-    for patch in patches:
-        patch["surfaceId"] = identifier
-        patch["surfaceHeightM"] = height
-    return {"id": identifier, "heightM": height, "patches": patches}
+    rotation = require_list(cam.get("worldToCameraRotation"), what + ".worldToCameraRotation")
+    if len(rotation) != 3 or any(len(row) != 3 for row in rotation):
+        raise InvalidInput(what + ".worldToCameraRotation must be 3x3")
+    R = np.array([[finite_number(x, what) for x in row] for row in rotation], float)
+    aperture = np.array(triple(cam.get("apertureM"), what + ".apertureM"), float)
+    focal = require_list(cam.get("focalScalesPx"), what + ".focalScalesPx")
+    if len(focal) != 2:
+        raise InvalidInput(what + ".focalScalesPx must have two scales")
+    fx, fy = (finite_number(x, what + ".focalScalesPx") for x in focal)
+    centre = require_list(cam.get("principalPointPx"), what + ".principalPointPx")
+    if len(centre) != 2:
+        raise InvalidInput(what + ".principalPointPx must have two components")
+    cx, cy = (finite_number(x, what + ".principalPointPx") for x in centre)
+    coeffs = require_list(cam.get("fisheyeCoeffs"), what + ".fisheyeCoeffs")
+    if len(coeffs) != 4:
+        raise InvalidInput(what + ".fisheyeCoeffs must have four coefficients")
+    k = np.array([finite_number(x, what + ".fisheyeCoeffs") for x in coeffs], float)
+    mask_radius = finite_number(cam.get("maskRadiusPx"), what + ".maskRadiusPx")
+    return {"id": identifier, "R": R, "C": aperture, "fx": fx, "fy": fy,
+            "cx": cx, "cy": cy, "k": k, "maskRadiusPx": mask_radius}
 
 
-def _footprint(aperture, direction, half_angle, height):
-    """The beam footprint at one height: ((centre, radius), None) or (None, refusal)."""
-    if abs(direction[2]) < 1e-12:
-        return None, "beam axis does not reach a horizontal plane"
-    t = (height - aperture[2]) / direction[2]
+def _project(cam, world):
+    delta = np.asarray(world, float).reshape(-1, 3) - cam["C"].reshape(1, 3)
+    x_cam = delta @ cam["R"].T
+    x, y, z = x_cam[:, 0], x_cam[:, 1], x_cam[:, 2]
+    theta = np.arctan2(np.hypot(x, y), z)
+    theta2 = theta * theta
+    k1, k2, k3, k4 = cam["k"]
+    theta_d = theta * (1.0 + k1 * theta2 + k2 * theta2 ** 2 + k3 * theta2 ** 3
+                       + k4 * theta2 ** 4)
+    phi = np.arctan2(y, x)
+    u = cam["cx"] + cam["fx"] * theta_d * np.cos(phi)
+    v = cam["cy"] + cam["fy"] * theta_d * np.sin(phi)
+    return np.stack([u, v], axis=1), z
+
+
+def _visible(cam, point):
+    pixels, depth = _project(cam, point)
+    if depth[0] <= 0:
+        return False
+    return float(math.hypot(pixels[0][0] - cam["cx"], pixels[0][1] - cam["cy"])) \
+        <= cam["maskRadiusPx"]
+
+
+def _unit_direction(value, what):
+    direction = np.array(triple(value, what), float)
+    norm = float(np.linalg.norm(direction))
+    if not math.isfinite(norm) or norm <= 0:
+        raise InvalidInput(what + " must be a non-zero vector")
+    if direction[2] <= 0:
+        raise InvalidInput(what + " must point upwards (direction[2] > 0)")
+    return direction / norm
+
+
+def _patches(surfaces, what):
+    records = []
+    for index, value in enumerate(require_list(surfaces, what)):
+        surface = require_mapping(value, what + "[%d]" % index)
+        surface_id = surface.get("id")
+        if not isinstance(surface_id, str) or not surface_id:
+            raise InvalidInput(what + "[%d].id must be a non-empty string" % index)
+        height = finite_number(surface.get("heightM"), what + "[%d].heightM" % index)
+        for patch_index, patch_value in enumerate(require_list(surface.get("patches"),
+                                                               what + "[%d].patches" % index)):
+            patch = require_mapping(patch_value, what + "[%d].patches[%d]"
+                                    % (index, patch_index))
+            patch_id = patch.get("id")
+            if not isinstance(patch_id, str) or not patch_id:
+                raise InvalidInput("patch id must be a non-empty string")
+            state = patch.get("state")
+            if state not in PATCH_STATES:
+                raise InvalidInput("patch %s state must be support/observed_empty" % patch_id)
+            views = require_list(patch.get("views", []), "patch %s views" % patch_id)
+            if any(view not in ("c1", "c2") for view in views):
+                raise InvalidInput("patch %s views must list c1/c2" % patch_id)
+            records.append({"id": patch_id, "surfaceId": surface_id, "surfaceHeightM": height,
+                            "centre": np.array(triple(patch.get("centerWorldM"),
+                                                      "patch %s centerWorldM" % patch_id),
+                                               float),
+                            "radius": finite_number(patch.get("radiusM"),
+                                                    "patch %s radiusM" % patch_id),
+                            "state": state, "views": list(views)})
+    return records
+
+
+def _window(value, what):
+    if value is None:
+        return None
+    interval = require_list(value, what)
+    if len(interval) != 2:
+        raise InvalidInput(what + " must have two bounds")
+    start = finite_number(interval[0], what)
+    end = finite_number(interval[1], what)
+    if end < start:
+        raise InvalidInput(what + " end precedes start")
+    return (start, end)
+
+
+def _hypotheses(items, beam):
+    hypotheses = []
+    for index, item in enumerate(require_list(items, "hypotheses")):
+        hypothesis = require_mapping(item, "hypotheses[%d]" % index)
+        identifier = hypothesis.get("id")
+        if not isinstance(identifier, str) or not identifier:
+            raise InvalidInput("hypotheses[%d].id must be a non-empty string" % index)
+        height = finite_number(hypothesis.get("heightM"), "hypotheses[%d].heightM" % index)
+        aperture = np.array(triple(hypothesis.get("apertureM", beam["apertureM"]),
+                                   "hypotheses[%d].apertureM" % index), float)
+        direction = _unit_direction(hypothesis.get("direction", beam["direction"]),
+                                    "hypotheses[%d].direction" % index)
+        half_angle = finite_number(hypothesis.get("halfAngleRad", beam["halfAngleRad"]),
+                                   "hypotheses[%d].halfAngleRad" % index)
+        if half_angle < 0:
+            raise InvalidInput("hypotheses[%d].halfAngleRad must not be negative" % index)
+        windows_value = hypothesis.get("windowsS")
+        windows = None
+        if windows_value is not None:
+            windows_map = require_mapping(windows_value, "hypotheses[%d].windowsS" % index)
+            windows = {name: _window(windows_map.get(name),
+                                     "hypotheses[%d].windowsS.%s" % (index, name))
+                       for name in ("c1", "c2", "beam")}
+        hypotheses.append({"id": identifier, "heightM": height, "aperture": aperture,
+                           "direction": direction, "halfAngleRad": half_angle,
+                           "windows": windows})
+    return hypotheses
+
+
+def _common_window(windows, camera_ids):
+    if windows is None:
+        return None, "unknown"
+    intervals = [windows[name] for name in camera_ids] + [windows["beam"]]
+    if any(interval is None for interval in intervals):
+        return None, "unknown"
+    start = max(interval[0] for interval in intervals)
+    end = min(interval[1] for interval in intervals)
+    if end - start > 0:
+        return {"startS": start, "endS": end}, "overlap"
+    if end - start == 0 and start == end:
+        return None, "touching"
+    return None, "disjoint"
+
+
+def _footprint(hypothesis):
+    """/tuple(centre, footprintRadiusM, slant)/."""
+    direction = hypothesis["direction"]
+    dz = float(direction[2])
+    t = (hypothesis["heightM"] - float(hypothesis["aperture"][2])) / dz
     if t <= 0:
-        return None, "height hypothesis is behind the beam aperture"
-    centre = aperture + t * direction
-    radius = math.tan(half_angle) * t
-    return (centre, radius), None
+        return None
+    centre = hypothesis["aperture"] + t * direction
+    slant = math.tan(hypothesis["halfAngleRad"]) * t
+    # the cone section at the horizontal plane: semi-major = slant / cos(tilt)
+    return centre, slant / dz, slant
+
+
+def _assess(hypothesis, cameras, patches):
+    footprint = _footprint(hypothesis)
+    if footprint is None:
+        return {"geometry": "indeterminate", "reason": "the height is behind the aperture",
+                "hypothesis": None}
+    centre, footprint_radius, _slant = footprint
+    view_rows = {}
+    shared_support = []
+    shared_empty = []
+    for camera in cameras:
+        support_patches = []
+        empty_patches = []
+        visible = _visible(camera, centre)
+        for patch in patches:
+            if camera["id"] not in patch["views"]:
+                continue
+            patch_visible = _visible(camera, patch["centre"])
+            if not patch_visible:
+                continue
+            distance = float(np.linalg.norm(patch["centre"] - centre))
+            if patch["state"] == "support" and distance <= patch["radius"] + footprint_radius:
+                support_patches.append(patch)
+            if patch["state"] == "observed_empty" \
+                    and distance + footprint_radius <= patch["radius"]:
+                empty_patches.append(patch)
+        view_rows[camera["id"]] = {
+            "support": bool(support_patches),
+            "exclusion": bool(empty_patches),
+            "visibility": visible,
+            "patchIds": sorted({patch["id"] for patch in support_patches}
+                               | {patch["id"] for patch in empty_patches}),
+        }
+        shared_support.append({patch["id"] for patch in support_patches
+                               if all(other in patch["views"] for other in
+                                      [cam["id"] for cam in cameras])})
+        shared_empty.append({patch["id"] for patch in empty_patches
+                             if all(other in patch["views"] for other in
+                                    [cam["id"] for cam in cameras])})
+    shared_support_ids = set.intersection(*shared_support) if shared_support else set()
+    shared_empty_ids = set.intersection(*shared_empty) if shared_empty else set()
+    if shared_support_ids:
+        geometry = "hit"
+        reason = "the finite footprint meets the same observed disc in both masks"
+    elif shared_empty_ids:
+        geometry = "miss"
+        reason = "the observed-empty disc covers the entire footprint in both masks"
+    elif all(view_rows[cam["id"]]["support"] for cam in cameras):
+        geometry = "indeterminate"
+        reason = "support is on disjoint discs, not one observed disc in both views"
+    elif any(view_rows[cam["id"]]["exclusion"] for cam in cameras):
+        geometry = "indeterminate"
+        reason = "a partial observed-empty patch does not cover the whole footprint"
+    else:
+        geometry = "indeterminate"
+        reason = "the footprint is not observed by both cameras"
+    return {"geometry": geometry, "reason": reason,
+            "footprintRadiusM": round(footprint_radius, 6),
+            "centre": [round(float(value), 6) for value in centre],
+            "views": view_rows,
+            "sharedSupport": sorted(shared_support_ids),
+            "sharedEmpty": sorted(shared_empty_ids)}
 
 
 def run_overlap(scene):
-    """Direct-overlap verdict over the declared hypotheses. Pure, deterministic."""
+    """Finite two-view footprint over declared hypotheses; never verifies a shared base."""
     value = require_mapping(scene, "scene")
+    if value.get("schemaVersion") != SCHEMA_VERSION:
+        raise InvalidInput("overlap scene schemaVersion must be %d" % SCHEMA_VERSION)
     datum = value.get("datum")
     if not isinstance(datum, str) or not datum:
         raise InvalidInput("datum must be a non-empty string")
-    beam = require_mapping(value.get("beam"), "beam")
-    aperture = np.array(triple(beam.get("apertureM"), "beam.apertureM"), float)
-    half_angle = finite_number(beam.get("halfAngleRad"), "beam.halfAngleRad")
-    if half_angle < 0:
-        raise InvalidInput("beam.halfAngleRad must not be negative")
-    source = beam.get("source")
-    if source not in SOURCE_VALUES:
-        raise InvalidInput("beam.source must be one of %s" % (SOURCE_VALUES,))
-    clock = number_or_null(beam.get("clockBoundS"), "beam.clockBoundS")
-    if clock is not None and clock < 0:
-        raise InvalidInput("beam.clockBoundS must not be negative")
-    identity = beam.get("returnIdentity")
-    if identity not in RETURN_VALUES:
-        raise InvalidInput("beam.returnIdentity must be one of %s" % (RETURN_VALUES,))
-    direction = beam.get("direction", [0.0, 0.0, 1.0])
-    direction = np.array(triple(direction, "beam.direction"), float)
-    norm = float(np.linalg.norm(direction))
-    if not math.isfinite(norm) or norm <= 0:
-        raise InvalidInput("beam.direction must be a non-zero vector")
-    direction = direction / norm
+    cameras_value = require_list(value.get("cameras"), "cameras")
+    if len(cameras_value) != 2:
+        raise InvalidInput("overlap requires exactly two explicit camera records")
+    cameras = [_camera(cameras_value[0], "cameras[0]"),
+               _camera(cameras_value[1], "cameras[1]")]
+    if cameras[0]["id"] == cameras[1]["id"]:
+        raise InvalidInput("the two camera records need distinct ids")
+    beam_value = require_mapping(value.get("beam"), "beam")
+    beam_id = beam_value.get("id")
+    if not isinstance(beam_id, str) or not beam_id:
+        raise InvalidInput("beam.id must be a non-empty string")
+    beam = {"id": beam_id,
+            "apertureM": triple(beam_value.get("apertureM"), "beam.apertureM"),
+            "direction": triple(beam_value.get("direction"), "beam.direction"),
+            "halfAngleRad": finite_number(beam_value.get("halfAngleRad"),
+                                          "beam.halfAngleRad")}
+    hypotheses = _hypotheses(value.get("hypotheses"), beam)
+    if not hypotheses:
+        raise InvalidInput("at least one hypothesis is required")
+    patches = _patches(value.get("surfaces", []), "surfaces")
 
-    heights_value = value.get("heightHypothesesM")
-    heights = None
-    if heights_value is not None:
-        heights = [finite_number(h, "heightHypothesesM[%d]" % index)
-                   for index, h in enumerate(require_list(heights_value,
-                                                          "heightHypothesesM"))]
-        if not heights:
-            heights = None
-    poses_value = value.get("posePerturbationsRad")
-    poses = []
-    if poses_value is not None:
-        poses = [triple(item, "posePerturbationsRad[%d]" % index)
-                 for index, item in enumerate(require_list(poses_value,
-                                                           "posePerturbationsRad"))]
-    if not poses:
-        poses = [[0.0, 0.0, 0.0]]
+    results = []
+    for hypothesis in hypotheses:
+        assessment = _assess(hypothesis, cameras, patches)
+        window, window_state = _common_window(hypothesis["windows"],
+                                              [cam["id"] for cam in cameras])
+        assessment.update({"id": hypothesis["id"], "heightM": hypothesis["heightM"],
+                           "window": window, "windowState": window_state})
+        results.append(assessment)
 
-    surfaces = [_surface(item, "surfaces[%d]" % index)
-                for index, item in enumerate(require_list(value.get("surfaces", []),
-                                                          "surfaces"))]
-    declared = value.get("cameras")
-    if declared is not None:
-        cameras = list(require_list(declared, "cameras"))
-        if len(cameras) < 2 or len(set(cameras)) != len(cameras):
-            raise InvalidInput("cameras must list two distinct camera ids")
+    geometries = [item["geometry"] for item in results]
+    if all(geometry == "hit" for geometry in geometries):
+        geometric = "hit"
+    elif all(geometry == "miss" for geometry in geometries):
+        geometric = "miss"
     else:
-        cameras = []
-        for surface in surfaces:
-            for patch in surface["patches"]:
-                if patch["camera"] not in cameras:
-                    cameras.append(patch["camera"])
+        geometric = "indeterminate"
+    if geometric == "hit":
+        consistent = set.intersection(*[set(item["sharedSupport"]) for item in results])
+        if not consistent:
+            geometric = "indeterminate"
+    if geometric == "miss":
+        consistent = set.intersection(*[set(item["sharedEmpty"]) for item in results])
+        if not consistent:
+            geometric = "indeterminate"
+
+    acquisition_ok = all(item["windowState"] == "overlap" for item in results)
+    if geometric in ("hit", "miss") and acquisition_ok:
+        verdict = geometric
+    else:
+        verdict = "indeterminate"
 
     reasons = []
-    blocked = []
-    if heights is None:
-        blocked.append("the height hypothesis set is unbounded")
-    if clock is None:
-        blocked.append("the clock bound is unknown")
-    if identity == "unresolved":
-        blocked.append("the return identity is unresolved")
-    if len(cameras) < 2:
-        blocked.append("fewer than two camera views are declared, so a shared surface cannot "
-                       "be supported in both")
-    if source != "surveyed":
-        reasons.append("beam source is %s: geometric overlap only, not verified shared CBH"
-                       % source)
-    if clock is not None:
-        reasons.append("a bounded clock scalar is a declared hypothesis, not an overlapping "
-                       "acquisition/integration window")
-
-    hypotheses = []
-    for height in heights or []:
-        per_pose = []
-        pose_reasons = []
-        for pose in poses:
-            posed = _rotation(pose) @ direction
-            centre_radius, refusal = _footprint(aperture, posed, half_angle, height)
-            if centre_radius is None:
-                per_pose.append(None)
-                pose_reasons.append(refusal)
-                continue
-            centre, radius = centre_radius
-            # The patch must be on the SAME surface in every camera: support from camera 1 on
-            # one layer and camera 2 on another is not one shared surface. A camera's state at
-            # this footprint: support if a support patch covers it, empty if an observed
-            # no-return region covers it, otherwise uncovered. An uncovered footprint is not
-            # evidence of a miss (it may be a hole inside support).
-            by_camera = {}
-            for camera in cameras:
-                # The footprint is finite: its edge may meet a patch even when its centre
-                # does not; patches stay finite support regions, never inferred surfaces.
-                covered = [patch for surface in surfaces for patch in surface["patches"]
-                           if patch["camera"] == camera
-                           and float(np.linalg.norm(patch["centre"] - centre))
-                           <= patch["radius"] + radius]
-                by_camera[camera] = {
-                    "support": set(patch["surfaceId"] for patch in covered
-                                   if patch["state"] == "support"),
-                    "empty": set(patch["surfaceId"] for patch in covered
-                                 if patch["state"] == "no_return"),
-                }
-            shared_support = None
-            shared_empty = None
-            for camera in cameras:
-                shared_support = (by_camera[camera]["support"] if shared_support is None
-                                  else shared_support & by_camera[camera]["support"])
-                shared_empty = (by_camera[camera]["empty"] if shared_empty is None
-                                else shared_empty & by_camera[camera]["empty"])
-            shared_support = shared_support or set()
-            shared_empty = shared_empty or set()
-            states = {camera: ("support" if by_camera[camera]["support"] else
-                               "empty" if by_camera[camera]["empty"] else "uncovered")
-                      for camera in cameras}
-            if not cameras:
-                per_pose.append(None)
-                pose_reasons.append("no supported patch in any camera")
-            elif shared_support:
-                per_pose.append(True)
-            elif shared_empty:
-                per_pose.append(False)
-                pose_reasons.append("observed no-return footprint in every camera on one "
-                                    "surface at %.3f m under pose %s"
-                                    % (float(height), pose))
-            elif any(states[camera] == "uncovered" for camera in cameras):
-                per_pose.append(None)
-                pose_reasons.append("footprint not observed by %s at %.3f m under pose %s"
-                                    % (", ".join(camera for camera in cameras
-                                                 if states[camera] == "uncovered"),
-                                       float(height), pose))
-            else:
-                per_pose.append(None)
-                pose_reasons.append("no single surface is supported or observed empty by "
-                                    "every camera at %.3f m under pose %s"
-                                    % (float(height), pose))
-        if per_pose and all(item is True for item in per_pose):
-            hit = True
-            why = "footprint meets a supported patch in every camera under every pose"
-        elif per_pose and all(item is False for item in per_pose):
-            hit = False
-            why = "exclusion supported over the entire declared pose set"
-        else:
-            hit = None
-            why = "; ".join(pose_reasons) or "unsupported or uncovered hypothesis"
-        hypotheses.append({"heightM": round(float(height), 6),
-                           "hit": hit, "reason": why})
-
-    if blocked:
-        verdict = "indeterminate"
-        reasons.extend(blocked)
-    elif not hypotheses:
-        verdict = "indeterminate"
-        reasons.append("no height hypothesis was declared")
-    elif all(item["hit"] is True for item in hypotheses):
-        verdict = "hit"
-    elif all(item["hit"] is False for item in hypotheses):
-        verdict = "miss"
+    if geometric == "hit":
+        reasons.append("geometric hit: one observed disc supports the finite footprint in "
+                       "both masks under every hypothesis")
+    elif geometric == "miss":
+        reasons.append("geometric miss: observed-empty discs cover the whole footprint in "
+                       "both masks under every hypothesis")
     else:
-        verdict = "indeterminate"
-        reasons.append("the declared hypotheses mix hit, miss and uncovered cases")
-
-    # A beam-overlap hit is observability of a supported patch from both cameras under the
-    # declared hypotheses; it is NOT verification of a shared cloud base. Verification needs
-    # independently labeled keys and is reported only by the evaluation stage, so this stage
-    # never sets a verified claim, even for a surveyed beam with a bounded clock.
-    verified = False
-    if verdict == "hit":
-        reasons.append("a direct-overlap hit is observability, not a verified shared CBH")
-    return {
-        "schemaVersion": SCHEMA_VERSION,
-        "stage": "overlap",
-        "datum": datum,
-        "verdict": verdict,
-        "verified": bool(verified),
-        "hypotheses": hypotheses,
-        "reasons": reasons,
-    }
+        reasons.append("geometric verdict is indeterminate")
+    if not acquisition_ok:
+        reasons.append("acquisition windows are unknown, touching or disjoint; the "
+                       "acquisition-gated verdict is indeterminate")
+    reasons.append("verified is always false in the overlap stage")
+    output = []
+    for item in results:
+        output.append({
+            "id": item["id"], "heightM": item["heightM"],
+            "footprintRadiusM": item["footprintRadiusM"],
+            "footprintCenterM": item["centre"],
+            "window": item["window"], "windowState": item["windowState"],
+            "views": {camera["id"]: item["views"][camera["id"]] for camera in cameras},
+            "sharedSupport": item["sharedSupport"],
+            "sharedEmpty": item["sharedEmpty"],
+            "reason": item["reason"]})
+    return {"schemaVersion": SCHEMA_VERSION, "stage": "overlap", "datum": datum,
+            "geometricVerdict": geometric, "verdict": verdict, "verified": False,
+            "hypotheses": output, "reasons": reasons}
