@@ -4118,9 +4118,9 @@
  ],
  "counts": {
   "artifacts": 46,
-  "scripts_declaring_outputs": 71,
-  "scripts_scanned": 79,
-  "scripts_with_header": 72
+  "scripts_declaring_outputs": 72,
+  "scripts_scanned": 80,
+  "scripts_with_header": 73
  },
  "generator": {
   "deterministic": true,
@@ -5010,6 +5010,18 @@
    "header_outputs_line": 6,
    "path": "src/cbh/geometry/fit.py",
    "sha256": "04fefeb49998c172b79b72b07ca7c63505a02c7806379bf8126561f24011cafe"
+  },
+  {
+   "declared_inputs": [],
+   "declared_outputs": [
+    "predict_2d/residual_2d"
+   ],
+   "declares_outputs": true,
+   "has_header": true,
+   "header_inputs_line": 31,
+   "header_outputs_line": 34,
+   "path": "src/cbh/geometry/layers.py",
+   "sha256": "2377e1ef9c3da812ae4a455c0fe8424399ed150cbc387f97615770551a735760"
   },
   {
    "declared_inputs": [],
