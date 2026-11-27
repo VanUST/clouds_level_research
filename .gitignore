@@ -20,6 +20,10 @@ logs/
 # are kept under git-lfs (see experiments/matcher_cache/README.md). Everything else
 # matching *.npz stays out of the history.
 !experiments/matcher_cache/*.npz
+# The per-pixel map cache of optic_pattern.py is the same case one level down: the maps are a
+# function of the raw frames, they are the expensive half of the run, and the provenance
+# registry lists them as artifacts of the revision. Tracked by git-lfs.
+!experiments/v2/maps/*.npz
 
 # Tool state (taskboard, spill files) - session artefacts, not part of the project.
 .dsh/
