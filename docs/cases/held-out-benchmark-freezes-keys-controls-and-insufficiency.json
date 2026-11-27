@@ -1,0 +1,811 @@
+{
+  "schemaVersion": 1,
+  "id": "held-out-benchmark-freezes-keys-controls-and-insufficiency",
+  "title": "held-out benchmark freezes keys controls and insufficiency",
+  "requirement": "REQ-004 AC-1: fixed eligible UTC pair keys, independent labels, whole-day split, and reproducible controls prevent selection on a height residual; all candidate and scored denominators are emitted; zero shared bases yields no accuracy metric and an explicit insufficiency result.",
+  "kind": "regression",
+  "status": "verified",
+  "source": "agent",
+  "automated": true,
+  "testPath": "docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+  "runCommand": "python docs/cases/cbh-acceptance/test_cbh_acceptance.py --case AC-7",
+  "steps": [
+    "python docs/cases/cbh-acceptance/tools/build_fixtures.py",
+    "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+    "Read AC-7 checks: scoredKeys, height population, controls, insufficiency, denominators"
+  ],
+  "expected": "On evaluate_scored.json scoredKeys is exactly the three held-out shared bases, heights.n is 3, evidenceTier is archive_independent, the control common subset is 2 and the missing foreign-day control abstains. On evaluate_no_labels.json result is insufficient_independent_evidence, heights is null, precision and recall are null, and eligible/labeled/sharedBase denominators are still numbers. Two identical calls give identical output. CASE_SUMMARY failures == 0 and passed == 8.",
+  "tags": [],
+  "surfaceFiles": [
+    {
+      "path": "src/cbh/archive_benchmark/__init__.py",
+      "sha256": "a4d83de6ffce74713907627a2dbbdcdb3e1c1af46ed36617494e799aff1a9127"
+    },
+    {
+      "path": "src/cbh/archive_benchmark/_common.py",
+      "sha256": "3032d5927cac5e29492e8d2a87b12866c6bf2072bbfe2c7e55ff1280ac593417"
+    },
+    {
+      "path": "src/cbh/archive_benchmark/census.py",
+      "sha256": "dd4e99431327679dc01dc4adc11a318b224b13c482f2fce18c63049f293ffdbe"
+    },
+    {
+      "path": "src/cbh/archive_benchmark/local.py",
+      "sha256": "5ccadb85b3d390ad366871eb1ff485880402b30132950d4fd70cb01f8f25e3d7"
+    },
+    {
+      "path": "src/cbh/archive_benchmark/overlap.py",
+      "sha256": "9577ed4dd746599b1f47d72ceb0b7d50c4f464b4d1be265a1526770acf7c0869"
+    },
+    {
+      "path": "src/cbh/archive_benchmark/evaluate.py",
+      "sha256": "b5fb6715a86fbdb660dc9fd6807925c49353de9b3cf917a90d4a177e7863b1b3"
+    },
+    {
+      "path": "src/cbh/archive_benchmark/__main__.py",
+      "sha256": "4b30a656b8c3cad3eb8226b7e3338fafdc7f9186108c9cd197196fe1bd887f0c"
+    }
+  ],
+  "linkedTaskId": "task-mwyvakk1-9zmgts",
+  "criterionId": "AC-7",
+  "reqId": "REQ-004",
+  "authorRole": "tester",
+  "authorPreset": "tester",
+  "authorSessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+  "purpose": "acceptance",
+  "testHash": "12c109a2e950ce19408577892fa373540aa07316377488aa3d156a6271dbccbb",
+  "failsWhen": "The benchmark scores development keys or all keys, invents a height metric with zero independently labelled shared bases, reports precision/recall without denominators, or interpolates a missing control instead of recording an abstention.",
+  "trigger": "run_evaluate on evaluate_scored.json (held-out and development keys, three shared bases, one fabricated hit, a missing control) and on evaluate_no_labels.json where every label is unknown.",
+  "oracle": "docs/research/cbh-archive-benchmark-protocol.md §\"Evaluation and controls\" (all denominators emitted, zero labels prints insufficient_independent_evidence, missing controls are abstentions, common subset only) and REQ-004 AC-1.",
+  "realism": "The archive may have no independently labelled shared bases at all; the protocol requires that outcome to be a published obstruction rather than an accuracy table. The fixture includes development and held-out days, a missing control, and a zero-label variant.",
+  "realismReviewedBy": "orchestrator",
+  "realismReviewedAt": "2026-11-27T11:10:00Z",
+  "checks": [
+    {
+      "name": "failures",
+      "metric": "failures",
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "name": "passed",
+      "metric": "passed",
+      "op": ">=",
+      "threshold": 1
+    }
+  ],
+  "negativeControl": "poison_oracle",
+  "revision": 14,
+  "createdAt": "2026-11-27T11:07:56.936Z",
+  "updatedAt": "2026-11-27T11:19:58.422Z",
+  "createdBy": "tester",
+  "createdByKind": "agent",
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-27T11:07:56.936Z",
+      "editedBy": "agent",
+      "snapshot": {
+        "title": "held-out benchmark freezes keys controls and insufficiency",
+        "requirement": "REQ-004 AC-1: fixed eligible UTC pair keys, independent labels, whole-day split, and reproducible controls prevent selection on a height residual; all candidate and scored denominators are emitted; zero shared bases yields no accuracy metric and an explicit insufficiency result.",
+        "expected": "On evaluate_scored.json scoredKeys is exactly the three held-out shared bases, heights.n is 3, evidenceTier is archive_independent, the control common subset is 2 and the missing foreign-day control abstains. On evaluate_no_labels.json result is insufficient_independent_evidence, heights is null, precision and recall are null, and eligible/labeled/sharedBase denominators are still numbers. Two identical calls give identical output. CASE_SUMMARY failures == 0 and passed == 8.",
+        "steps": [
+          "python docs/cases/cbh-acceptance/tools/build_fixtures.py",
+          "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+          "Read AC-7 checks: scoredKeys, height population, controls, insufficiency, denominators"
+        ],
+        "automated": true,
+        "testPath": "docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+        "runCommand": "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+        "status": "unverified",
+        "checks": [
+          {
+            "name": "failures",
+            "metric": "failures",
+            "op": "==",
+            "threshold": 0
+          },
+          {
+            "name": "passed",
+            "metric": "passed",
+            "op": ">=",
+            "threshold": 8
+          }
+        ],
+        "negativeControl": "poison_oracle"
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-27T11:08:44.328Z",
+      "editedBy": "agent",
+      "action": "red",
+      "reason": "negative control \"poison_oracle\" failed as expected (exit 1)"
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-27T11:08:44.328Z",
+      "editedBy": "agent",
+      "snapshot": {
+        "title": "held-out benchmark freezes keys controls and insufficiency",
+        "requirement": "REQ-004 AC-1: fixed eligible UTC pair keys, independent labels, whole-day split, and reproducible controls prevent selection on a height residual; all candidate and scored denominators are emitted; zero shared bases yields no accuracy metric and an explicit insufficiency result.",
+        "expected": "On evaluate_scored.json scoredKeys is exactly the three held-out shared bases, heights.n is 3, evidenceTier is archive_independent, the control common subset is 2 and the missing foreign-day control abstains. On evaluate_no_labels.json result is insufficient_independent_evidence, heights is null, precision and recall are null, and eligible/labeled/sharedBase denominators are still numbers. Two identical calls give identical output. CASE_SUMMARY failures == 0 and passed == 8.",
+        "steps": [
+          "python docs/cases/cbh-acceptance/tools/build_fixtures.py",
+          "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+          "Read AC-7 checks: scoredKeys, height population, controls, insufficiency, denominators"
+        ],
+        "automated": true,
+        "testPath": "docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+        "runCommand": "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+        "status": "unverified",
+        "checks": [
+          {
+            "name": "failures",
+            "metric": "failures",
+            "op": "==",
+            "threshold": 0
+          },
+          {
+            "name": "passed",
+            "metric": "passed",
+            "op": ">=",
+            "threshold": 8
+          }
+        ],
+        "negativeControl": "poison_oracle"
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-27T11:11:32.968Z",
+      "editedBy": "agent",
+      "action": "red",
+      "reason": "negative control \"poison_oracle\" failed as expected (exit 1)"
+    },
+    {
+      "revision": 5,
+      "at": "2026-11-27T11:11:32.968Z",
+      "editedBy": "agent",
+      "snapshot": {
+        "title": "held-out benchmark freezes keys controls and insufficiency",
+        "requirement": "REQ-004 AC-1: fixed eligible UTC pair keys, independent labels, whole-day split, and reproducible controls prevent selection on a height residual; all candidate and scored denominators are emitted; zero shared bases yields no accuracy metric and an explicit insufficiency result.",
+        "expected": "On evaluate_scored.json scoredKeys is exactly the three held-out shared bases, heights.n is 3, evidenceTier is archive_independent, the control common subset is 2 and the missing foreign-day control abstains. On evaluate_no_labels.json result is insufficient_independent_evidence, heights is null, precision and recall are null, and eligible/labeled/sharedBase denominators are still numbers. Two identical calls give identical output. CASE_SUMMARY failures == 0 and passed == 8.",
+        "steps": [
+          "python docs/cases/cbh-acceptance/tools/build_fixtures.py",
+          "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+          "Read AC-7 checks: scoredKeys, height population, controls, insufficiency, denominators"
+        ],
+        "automated": true,
+        "testPath": "docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+        "runCommand": "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+        "status": "unverified",
+        "checks": [
+          {
+            "name": "failures",
+            "metric": "failures",
+            "op": "==",
+            "threshold": 0
+          },
+          {
+            "name": "passed",
+            "metric": "passed",
+            "op": ">=",
+            "threshold": 8
+          }
+        ],
+        "negativeControl": "poison_oracle"
+      }
+    },
+    {
+      "revision": 6,
+      "at": "2026-11-27T11:14:29.647Z",
+      "editedBy": "agent",
+      "action": "red",
+      "reason": "negative control \"poison_oracle\" failed as expected (exit 1)"
+    },
+    {
+      "revision": 7,
+      "at": "2026-11-27T11:15:22.157Z",
+      "editedBy": "agent",
+      "action": "ran-verified",
+      "reason": "1 run(s), 1 passed"
+    },
+    {
+      "revision": 8,
+      "at": "2026-11-27T11:15:22.157Z",
+      "editedBy": "agent",
+      "snapshot": {
+        "title": "held-out benchmark freezes keys controls and insufficiency",
+        "requirement": "REQ-004 AC-1: fixed eligible UTC pair keys, independent labels, whole-day split, and reproducible controls prevent selection on a height residual; all candidate and scored denominators are emitted; zero shared bases yields no accuracy metric and an explicit insufficiency result.",
+        "expected": "On evaluate_scored.json scoredKeys is exactly the three held-out shared bases, heights.n is 3, evidenceTier is archive_independent, the control common subset is 2 and the missing foreign-day control abstains. On evaluate_no_labels.json result is insufficient_independent_evidence, heights is null, precision and recall are null, and eligible/labeled/sharedBase denominators are still numbers. Two identical calls give identical output. CASE_SUMMARY failures == 0 and passed == 8.",
+        "steps": [
+          "python docs/cases/cbh-acceptance/tools/build_fixtures.py",
+          "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+          "Read AC-7 checks: scoredKeys, height population, controls, insufficiency, denominators"
+        ],
+        "automated": true,
+        "testPath": "docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+        "runCommand": "python docs/cases/cbh-acceptance/test_cbh_acceptance.py --case AC-7",
+        "status": "verified",
+        "checks": [
+          {
+            "name": "failures",
+            "metric": "failures",
+            "op": "==",
+            "threshold": 0
+          },
+          {
+            "name": "passed",
+            "metric": "passed",
+            "op": ">=",
+            "threshold": 1
+          }
+        ],
+        "negativeControl": "poison_oracle"
+      }
+    },
+    {
+      "revision": 9,
+      "at": "2026-11-27T11:17:25.726Z",
+      "editedBy": "agent",
+      "action": "red",
+      "reason": "negative control \"poison_oracle\" failed as expected (exit 1)"
+    },
+    {
+      "revision": 10,
+      "at": "2026-11-27T11:17:36.909Z",
+      "editedBy": "agent",
+      "action": "ran-verified",
+      "reason": "1 run(s), 1 passed"
+    },
+    {
+      "revision": 11,
+      "at": "2026-11-27T11:19:29.626Z",
+      "editedBy": "agent",
+      "action": "ran-verified",
+      "reason": "1 run(s), 1 passed"
+    },
+    {
+      "revision": 12,
+      "at": "2026-11-27T11:19:29.626Z",
+      "editedBy": "agent",
+      "snapshot": {
+        "title": "held-out benchmark freezes keys controls and insufficiency",
+        "requirement": "REQ-004 AC-1: fixed eligible UTC pair keys, independent labels, whole-day split, and reproducible controls prevent selection on a height residual; all candidate and scored denominators are emitted; zero shared bases yields no accuracy metric and an explicit insufficiency result.",
+        "expected": "On evaluate_scored.json scoredKeys is exactly the three held-out shared bases, heights.n is 3, evidenceTier is archive_independent, the control common subset is 2 and the missing foreign-day control abstains. On evaluate_no_labels.json result is insufficient_independent_evidence, heights is null, precision and recall are null, and eligible/labeled/sharedBase denominators are still numbers. Two identical calls give identical output. CASE_SUMMARY failures == 0 and passed == 8.",
+        "steps": [
+          "python docs/cases/cbh-acceptance/tools/build_fixtures.py",
+          "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+          "Read AC-7 checks: scoredKeys, height population, controls, insufficiency, denominators"
+        ],
+        "automated": true,
+        "testPath": "docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+        "runCommand": "python docs/cases/cbh-acceptance/test_cbh_acceptance.py --case AC-7",
+        "status": "verified",
+        "checks": [
+          {
+            "name": "failures",
+            "metric": "failures",
+            "op": "==",
+            "threshold": 0
+          },
+          {
+            "name": "passed",
+            "metric": "passed",
+            "op": ">=",
+            "threshold": 1
+          }
+        ],
+        "negativeControl": "poison_oracle"
+      }
+    },
+    {
+      "revision": 13,
+      "at": "2026-11-27T11:19:58.422Z",
+      "editedBy": "agent",
+      "action": "ran-verified",
+      "reason": "1 run(s), 1 passed"
+    }
+  ],
+  "evidence": {},
+  "lastVerified": {
+    "at": "2026-11-27T11:19:58.422Z",
+    "command": "python docs/cases/cbh-acceptance/test_cbh_acceptance.py --case AC-7",
+    "exitCode": 0,
+    "runId": "mwyw3brw-w89y0-1",
+    "source": "runner",
+    "commit": null,
+    "runBy": {
+      "preset": "tester",
+      "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+      "taskId": "task-mwyvakk1-9zmgts"
+    },
+    "cwd": "/tmp/cbh-product-snapshot-20261127T1418",
+    "cwdRelative": "../../../tmp/cbh-product-snapshot-20261127T1418"
+  },
+  "degraded": false,
+  "runs": [
+    {
+      "runId": "mwyvovzn-l5sdx-1",
+      "at": "2026-11-27T11:08:44.327Z",
+      "mode": "red",
+      "runBy": {
+        "preset": "tester",
+        "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+        "taskId": "task-mwyvakk1-9zmgts"
+      },
+      "control": "poison_oracle",
+      "redSource": "wrong-product",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 112,
+      "commandSha256": "c3573fdd06d7017b0c8231da01aad5cfc8474ac0a21504b7fc2ac21c5b1c34bf",
+      "cwd": "/tmp/cbh-wrong-product",
+      "cwdRelative": "../../../tmp/cbh-wrong-product",
+      "head": "c88b222788c4582df8da714fee55b4a2cceeb204",
+      "dirty": true,
+      "stdout": "docs/cases/runs/held-out-benchmark-freezes-keys-controls-and-insufficiency/mwyvovzn-l5sdx-1/stdout.log",
+      "stderr": "docs/cases/runs/held-out-benchmark-freezes-keys-controls-and-insufficiency/mwyvovzn-l5sdx-1/stderr.log",
+      "summary": "docs/cases/runs/held-out-benchmark-freezes-keys-controls-and-insufficiency/mwyvovzn-l5sdx-1/summary.json",
+      "summaryError": "no summary written (CASE_SUMMARY was not used)",
+      "metrics": {},
+      "checks": [
+        {
+          "name": "exit code",
+          "metric": "exitCode",
+          "op": "==",
+          "threshold": 0,
+          "measured": 1,
+          "pass": false,
+          "reason": "the command exited non-zero"
+        },
+        {
+          "name": "failures",
+          "metric": "failures",
+          "op": "==",
+          "measured": null,
+          "threshold": 0,
+          "pass": false,
+          "reason": "metric_missing: the summary has no numeric metric \"failures\" (no summary written (CASE_SUMMARY was not used))"
+        },
+        {
+          "name": "passed",
+          "metric": "passed",
+          "op": ">=",
+          "measured": null,
+          "threshold": 8,
+          "pass": false,
+          "reason": "metric_missing: the summary has no numeric metric \"passed\" (no summary written (CASE_SUMMARY was not used))"
+        }
+      ],
+      "passed": false,
+      "artifacts": []
+    },
+    {
+      "runId": "mwyvshx1-3iwbt-1",
+      "at": "2026-11-27T11:11:32.962Z",
+      "mode": "red",
+      "runBy": {
+        "preset": "tester",
+        "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+        "taskId": "task-mwyvakk1-9zmgts"
+      },
+      "control": "poison_oracle",
+      "redSource": "wrong-product",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 365,
+      "commandSha256": "c3573fdd06d7017b0c8231da01aad5cfc8474ac0a21504b7fc2ac21c5b1c34bf",
+      "cwd": "/tmp/cbh-wrong-product",
+      "cwdRelative": "../../../tmp/cbh-wrong-product",
+      "head": "0b3cff710f777053b78bfc0c91426589259f8d87",
+      "dirty": true,
+      "stdout": "docs/cases/runs/held-out-benchmark-freezes-keys-controls-and-insufficiency/mwyvshx1-3iwbt-1/stdout.log",
+      "stderr": "docs/cases/runs/held-out-benchmark-freezes-keys-controls-and-insufficiency/mwyvshx1-3iwbt-1/stderr.log",
+      "summary": "docs/cases/runs/held-out-benchmark-freezes-keys-controls-and-insufficiency/mwyvshx1-3iwbt-1/summary.json",
+      "summaryError": null,
+      "metrics": {
+        "failures": 8,
+        "passed": 0,
+        "total": 8
+      },
+      "checks": [
+        {
+          "name": "exit code",
+          "metric": "exitCode",
+          "op": "==",
+          "threshold": 0,
+          "measured": 1,
+          "pass": false,
+          "reason": "the command exited non-zero"
+        },
+        {
+          "name": "failures",
+          "metric": "failures",
+          "op": "==",
+          "measured": 8,
+          "threshold": 0,
+          "pass": false,
+          "reason": "8 is not == 0"
+        },
+        {
+          "name": "passed",
+          "metric": "passed",
+          "op": ">=",
+          "measured": 0,
+          "threshold": 8,
+          "pass": false,
+          "reason": "0 is not >= 8"
+        }
+      ],
+      "passed": false,
+      "artifacts": []
+    },
+    {
+      "runId": "mwyvwafy-d47as-1",
+      "at": "2026-11-27T11:14:29.641Z",
+      "mode": "red",
+      "runBy": {
+        "preset": "tester",
+        "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+        "taskId": "task-mwyvakk1-9zmgts"
+      },
+      "control": "poison_oracle",
+      "redSource": "wrong-product",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 105,
+      "commandSha256": "a747776019e1406ef866753e5d697ca5a597440b977b7bda9db206c1b34fbebc",
+      "cwd": "/tmp/cbh-wrong-product",
+      "cwdRelative": "../../../tmp/cbh-wrong-product",
+      "head": "8b96c63d99d4c1066115d35cf0aa4e0ce1e38806",
+      "dirty": true,
+      "stdout": "docs/cases/runs/held-out-benchmark-freezes-keys-controls-and-insufficiency/mwyvwafy-d47as-1/stdout.log",
+      "stderr": "docs/cases/runs/held-out-benchmark-freezes-keys-controls-and-insufficiency/mwyvwafy-d47as-1/stderr.log",
+      "summary": "docs/cases/runs/held-out-benchmark-freezes-keys-controls-and-insufficiency/mwyvwafy-d47as-1/summary.json",
+      "summaryError": null,
+      "metrics": {
+        "failures": 1,
+        "passed": 0,
+        "total": 1
+      },
+      "checks": [
+        {
+          "name": "exit code",
+          "metric": "exitCode",
+          "op": "==",
+          "threshold": 0,
+          "measured": 1,
+          "pass": false,
+          "reason": "the command exited non-zero"
+        },
+        {
+          "name": "failures",
+          "metric": "failures",
+          "op": "==",
+          "measured": 1,
+          "threshold": 0,
+          "pass": false,
+          "reason": "1 is not == 0"
+        },
+        {
+          "name": "passed",
+          "metric": "passed",
+          "op": ">=",
+          "measured": 0,
+          "threshold": 1,
+          "pass": false,
+          "reason": "0 is not >= 1"
+        }
+      ],
+      "passed": false,
+      "artifacts": []
+    },
+    {
+      "runId": "mwyvxemv-lyyut-1",
+      "at": "2026-11-27T11:15:22.152Z",
+      "mode": "green",
+      "runBy": {
+        "preset": "tester",
+        "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+        "taskId": "task-mwyvakk1-9zmgts"
+      },
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 512,
+      "commandSha256": "a747776019e1406ef866753e5d697ca5a597440b977b7bda9db206c1b34fbebc",
+      "cwd": "/home/iustimov/clouds",
+      "cwdRelative": ".",
+      "head": "c7b3e8a1abdca138220360e9d5f331269c3f3576",
+      "dirty": true,
+      "stdout": "docs/cases/runs/held-out-benchmark-freezes-keys-controls-and-insufficiency/mwyvxemv-lyyut-1/stdout.log",
+      "stderr": "docs/cases/runs/held-out-benchmark-freezes-keys-controls-and-insufficiency/mwyvxemv-lyyut-1/stderr.log",
+      "summary": "docs/cases/runs/held-out-benchmark-freezes-keys-controls-and-insufficiency/mwyvxemv-lyyut-1/summary.json",
+      "summaryError": null,
+      "metrics": {
+        "failures": 0,
+        "passed": 1,
+        "total": 1
+      },
+      "checks": [
+        {
+          "name": "exit code",
+          "metric": "exitCode",
+          "op": "==",
+          "threshold": 0,
+          "measured": 0,
+          "pass": true
+        },
+        {
+          "name": "failures",
+          "metric": "failures",
+          "op": "==",
+          "measured": 0,
+          "threshold": 0,
+          "pass": true
+        },
+        {
+          "name": "passed",
+          "metric": "passed",
+          "op": ">=",
+          "measured": 1,
+          "threshold": 1,
+          "pass": true
+        }
+      ],
+      "passed": true,
+      "artifacts": []
+    },
+    {
+      "runId": "mwyw02be-jyoi4-1",
+      "at": "2026-11-27T11:17:25.722Z",
+      "mode": "red",
+      "runBy": {
+        "preset": "tester",
+        "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+        "taskId": "task-mwyvakk1-9zmgts"
+      },
+      "control": "poison_oracle",
+      "redSource": "wrong-product",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 90,
+      "commandSha256": "a747776019e1406ef866753e5d697ca5a597440b977b7bda9db206c1b34fbebc",
+      "cwd": "/tmp/cbh-wrong-product",
+      "cwdRelative": "../../../tmp/cbh-wrong-product",
+      "head": "0b5c0f22d0ca434d99c9cd2328d67100dd482e0f",
+      "dirty": true,
+      "stdout": "docs/cases/runs/held-out-benchmark-freezes-keys-controls-and-insufficiency/mwyw02be-jyoi4-1/stdout.log",
+      "stderr": "docs/cases/runs/held-out-benchmark-freezes-keys-controls-and-insufficiency/mwyw02be-jyoi4-1/stderr.log",
+      "summary": "docs/cases/runs/held-out-benchmark-freezes-keys-controls-and-insufficiency/mwyw02be-jyoi4-1/summary.json",
+      "summaryError": null,
+      "metrics": {
+        "failures": 1,
+        "passed": 0,
+        "total": 1
+      },
+      "checks": [
+        {
+          "name": "exit code",
+          "metric": "exitCode",
+          "op": "==",
+          "threshold": 0,
+          "measured": 1,
+          "pass": false,
+          "reason": "the command exited non-zero"
+        },
+        {
+          "name": "failures",
+          "metric": "failures",
+          "op": "==",
+          "measured": 1,
+          "threshold": 0,
+          "pass": false,
+          "reason": "1 is not == 0"
+        },
+        {
+          "name": "passed",
+          "metric": "passed",
+          "op": ">=",
+          "measured": 0,
+          "threshold": 1,
+          "pass": false,
+          "reason": "0 is not >= 1"
+        }
+      ],
+      "passed": false,
+      "artifacts": []
+    },
+    {
+      "runId": "mwyw0amx-g0986-1",
+      "at": "2026-11-27T11:17:36.907Z",
+      "mode": "green",
+      "runBy": {
+        "preset": "tester",
+        "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+        "taskId": "task-mwyvakk1-9zmgts"
+      },
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 474,
+      "commandSha256": "a747776019e1406ef866753e5d697ca5a597440b977b7bda9db206c1b34fbebc",
+      "cwd": "/home/iustimov/clouds",
+      "cwdRelative": ".",
+      "head": "c7b3e8a1abdca138220360e9d5f331269c3f3576",
+      "dirty": true,
+      "stdout": "docs/cases/runs/held-out-benchmark-freezes-keys-controls-and-insufficiency/mwyw0amx-g0986-1/stdout.log",
+      "stderr": "docs/cases/runs/held-out-benchmark-freezes-keys-controls-and-insufficiency/mwyw0amx-g0986-1/stderr.log",
+      "summary": "docs/cases/runs/held-out-benchmark-freezes-keys-controls-and-insufficiency/mwyw0amx-g0986-1/summary.json",
+      "summaryError": null,
+      "metrics": {
+        "failures": 0,
+        "passed": 1,
+        "total": 1
+      },
+      "checks": [
+        {
+          "name": "exit code",
+          "metric": "exitCode",
+          "op": "==",
+          "threshold": 0,
+          "measured": 0,
+          "pass": true
+        },
+        {
+          "name": "failures",
+          "metric": "failures",
+          "op": "==",
+          "measured": 0,
+          "threshold": 0,
+          "pass": true
+        },
+        {
+          "name": "passed",
+          "metric": "passed",
+          "op": ">=",
+          "measured": 1,
+          "threshold": 1,
+          "pass": true
+        }
+      ],
+      "passed": true,
+      "artifacts": []
+    },
+    {
+      "runId": "mwyw2pnx-apw8f-1",
+      "at": "2026-11-27T11:19:29.621Z",
+      "mode": "green",
+      "runBy": {
+        "preset": "tester",
+        "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+        "taskId": "task-mwyvakk1-9zmgts"
+      },
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 411,
+      "commandSha256": "a747776019e1406ef866753e5d697ca5a597440b977b7bda9db206c1b34fbebc",
+      "cwd": "/tmp/cbh-product-snapshot-20261127T1418",
+      "cwdRelative": "../../../tmp/cbh-product-snapshot-20261127T1418",
+      "head": "333f7a2a8ebd43036e4d746217c335ca65c0359c",
+      "dirty": false,
+      "stdout": "docs/cases/runs/held-out-benchmark-freezes-keys-controls-and-insufficiency/mwyw2pnx-apw8f-1/stdout.log",
+      "stderr": "docs/cases/runs/held-out-benchmark-freezes-keys-controls-and-insufficiency/mwyw2pnx-apw8f-1/stderr.log",
+      "summary": "docs/cases/runs/held-out-benchmark-freezes-keys-controls-and-insufficiency/mwyw2pnx-apw8f-1/summary.json",
+      "summaryError": null,
+      "metrics": {
+        "failures": 0,
+        "passed": 1,
+        "total": 1
+      },
+      "checks": [
+        {
+          "name": "exit code",
+          "metric": "exitCode",
+          "op": "==",
+          "threshold": 0,
+          "measured": 0,
+          "pass": true
+        },
+        {
+          "name": "failures",
+          "metric": "failures",
+          "op": "==",
+          "measured": 0,
+          "threshold": 0,
+          "pass": true
+        },
+        {
+          "name": "passed",
+          "metric": "passed",
+          "op": ">=",
+          "measured": 1,
+          "threshold": 1,
+          "pass": true
+        }
+      ],
+      "passed": true,
+      "artifacts": []
+    },
+    {
+      "runId": "mwyw3brw-w89y0-1",
+      "at": "2026-11-27T11:19:58.416Z",
+      "mode": "green",
+      "runBy": {
+        "preset": "tester",
+        "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+        "taskId": "task-mwyvakk1-9zmgts"
+      },
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 564,
+      "commandSha256": "a747776019e1406ef866753e5d697ca5a597440b977b7bda9db206c1b34fbebc",
+      "cwd": "/tmp/cbh-product-snapshot-20261127T1418",
+      "cwdRelative": "../../../tmp/cbh-product-snapshot-20261127T1418",
+      "head": "333f7a2a8ebd43036e4d746217c335ca65c0359c",
+      "dirty": false,
+      "stdout": "docs/cases/runs/held-out-benchmark-freezes-keys-controls-and-insufficiency/mwyw3brw-w89y0-1/stdout.log",
+      "stderr": "docs/cases/runs/held-out-benchmark-freezes-keys-controls-and-insufficiency/mwyw3brw-w89y0-1/stderr.log",
+      "summary": "docs/cases/runs/held-out-benchmark-freezes-keys-controls-and-insufficiency/mwyw3brw-w89y0-1/summary.json",
+      "summaryError": null,
+      "metrics": {
+        "failures": 0,
+        "passed": 1,
+        "total": 1
+      },
+      "checks": [
+        {
+          "name": "exit code",
+          "metric": "exitCode",
+          "op": "==",
+          "threshold": 0,
+          "measured": 0,
+          "pass": true
+        },
+        {
+          "name": "failures",
+          "metric": "failures",
+          "op": "==",
+          "measured": 0,
+          "threshold": 0,
+          "pass": true
+        },
+        {
+          "name": "passed",
+          "metric": "passed",
+          "op": ">=",
+          "measured": 1,
+          "threshold": 1,
+          "pass": true
+        }
+      ],
+      "passed": true,
+      "artifacts": []
+    }
+  ],
+  "redFirst": {
+    "at": "2026-11-27T11:17:25.726Z",
+    "runId": "mwyw02be-jyoi4-1",
+    "exitCode": 1,
+    "control": "poison_oracle",
+    "command": "python docs/cases/cbh-acceptance/test_cbh_acceptance.py --case AC-7",
+    "source": "wrong-product",
+    "redSource": "runner",
+    "cwd": "/tmp/cbh-wrong-product",
+    "head": "0b5c0f22d0ca434d99c9cd2328d67100dd482e0f",
+    "dirty": true,
+    "runBy": {
+      "preset": "tester",
+      "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+      "taskId": "task-mwyvakk1-9zmgts"
+    }
+  }
+}

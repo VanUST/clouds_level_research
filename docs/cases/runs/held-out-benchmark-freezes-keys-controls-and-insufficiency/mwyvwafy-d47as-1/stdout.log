@@ -1,0 +1,10 @@
+FAIL AC-7: held-out benchmark freezes keys, controls and insufficiency (12 checks)
+    - only held-out shared bases are scored
+    - height population is the held-out shared bases
+    - controls compare on the explicit common subset
+    - a missing control is an abstention
+    - zero shared bases yield an explicit insufficiency
+    - zero shared bases yield no height metric
+    - no precision without labels
+    - no recall without labels
+CASE_SUMMARY {"suite": "cbh-acceptance", "total": 1, "passed": 0, "failures": 1, "cases": [{"id": "AC-7", "ok": false, "checks": 12}], "negativeControl": null, "selected": "AC-7"}

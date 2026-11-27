@@ -1,0 +1,61 @@
+{
+  "runId": "mwyvzz9x-qqwc0-1",
+  "at": "2026-11-27T11:17:21.795Z",
+  "mode": "red",
+  "runBy": {
+    "preset": "tester",
+    "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+    "taskId": "task-mwyvakk1-9zmgts"
+  },
+  "control": "poison_oracle",
+  "redSource": "wrong-product",
+  "exitCode": 1,
+  "signal": null,
+  "timedOut": false,
+  "durationMs": 104,
+  "commandSha256": "c91640b5537a9bd461dcc4151b00ee7c05d15f640b5d6ad4f871f70206c0c5d1",
+  "cwd": "/tmp/cbh-wrong-product",
+  "cwdRelative": "../../../tmp/cbh-wrong-product",
+  "head": "0b5c0f22d0ca434d99c9cd2328d67100dd482e0f",
+  "dirty": true,
+  "stdout": "docs/cases/runs/local-height-recovers-off-axis-fixture-and-refuses-bad-geome/mwyvzz9x-qqwc0-1/stdout.log",
+  "stderr": "docs/cases/runs/local-height-recovers-off-axis-fixture-and-refuses-bad-geome/mwyvzz9x-qqwc0-1/stderr.log",
+  "summary": "docs/cases/runs/local-height-recovers-off-axis-fixture-and-refuses-bad-geome/mwyvzz9x-qqwc0-1/summary.json",
+  "summaryError": null,
+  "metrics": {
+    "failures": 1,
+    "passed": 0,
+    "total": 1
+  },
+  "checks": [
+    {
+      "name": "exit code",
+      "metric": "exitCode",
+      "op": "==",
+      "threshold": 0,
+      "measured": 1,
+      "pass": false,
+      "reason": "the command exited non-zero"
+    },
+    {
+      "name": "failures",
+      "metric": "failures",
+      "op": "==",
+      "measured": 1,
+      "threshold": 0,
+      "pass": false,
+      "reason": "1 is not == 0"
+    },
+    {
+      "name": "passed",
+      "metric": "passed",
+      "op": ">=",
+      "measured": 0,
+      "threshold": 1,
+      "pass": false,
+      "reason": "0 is not >= 1"
+    }
+  ],
+  "passed": false,
+  "artifacts": []
+}

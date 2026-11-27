@@ -1,0 +1,814 @@
+{
+  "schemaVersion": 1,
+  "id": "beam-overlap-separates-hit-miss-and-indeterminate",
+  "title": "beam overlap separates hit miss and indeterminate",
+  "requirement": "REQ-003 AC-1: beam projection and patch support distinguish a robust direct hit, a robust miss and indeterminate across allowed height/pose/clock hypotheses; a hole or support in only one camera is not a hit.",
+  "kind": "regression",
+  "status": "verified",
+  "source": "agent",
+  "automated": true,
+  "testPath": "docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+  "runCommand": "python docs/cases/cbh-acceptance/test_cbh_acceptance.py --case AC-5",
+  "steps": [
+    "python docs/cases/cbh-acceptance/tools/build_fixtures.py",
+    "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+    "Read AC-5 checks: five overlap verdicts and per-hypothesis hit flags"
+  ],
+  "expected": "Verdicts are hit for overlap_hit, miss for overlap_miss (every hypothesis inside a positive no_return observation in both cameras), and indeterminate for overlap_mixed, overlap_hole, overlap_one_camera, overlap_disjoint (two separate surfaces each seen by one camera) and overlap_unbounded; for the hit fixture every declared hypothesis reports hit true, but verified is false because a geometric overlap is observability, not verified shared CBH. CASE_SUMMARY failures == 0 and passed >= 1.",
+  "tags": [],
+  "surfaceFiles": [
+    {
+      "path": "src/cbh/archive_benchmark/__init__.py",
+      "sha256": "a4d83de6ffce74713907627a2dbbdcdb3e1c1af46ed36617494e799aff1a9127"
+    },
+    {
+      "path": "src/cbh/archive_benchmark/_common.py",
+      "sha256": "3032d5927cac5e29492e8d2a87b12866c6bf2072bbfe2c7e55ff1280ac593417"
+    },
+    {
+      "path": "src/cbh/archive_benchmark/census.py",
+      "sha256": "dd4e99431327679dc01dc4adc11a318b224b13c482f2fce18c63049f293ffdbe"
+    },
+    {
+      "path": "src/cbh/archive_benchmark/local.py",
+      "sha256": "5ccadb85b3d390ad366871eb1ff485880402b30132950d4fd70cb01f8f25e3d7"
+    },
+    {
+      "path": "src/cbh/archive_benchmark/overlap.py",
+      "sha256": "9577ed4dd746599b1f47d72ceb0b7d50c4f464b4d1be265a1526770acf7c0869"
+    },
+    {
+      "path": "src/cbh/archive_benchmark/evaluate.py",
+      "sha256": "b5fb6715a86fbdb660dc9fd6807925c49353de9b3cf917a90d4a177e7863b1b3"
+    },
+    {
+      "path": "src/cbh/archive_benchmark/__main__.py",
+      "sha256": "4b30a656b8c3cad3eb8226b7e3338fafdc7f9186108c9cd197196fe1bd887f0c"
+    }
+  ],
+  "linkedTaskId": "task-mwyvakk1-9zmgts",
+  "criterionId": "AC-5",
+  "reqId": "REQ-003",
+  "authorRole": "tester",
+  "authorPreset": "tester",
+  "authorSessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+  "purpose": "acceptance",
+  "testHash": "12c109a2e950ce19408577892fa373540aa07316377488aa3d156a6271dbccbb",
+  "failsWhen": "Beam overlap calls a ring-enclosed hole, one-camera-only support or an unbounded height set a hit, or calls a beam that misses a finite cloud a direct hit.",
+  "trigger": "run_overlap on overlap_hit.json (finite support in both cameras at every hypothesis), overlap_miss.json (finite cloud elsewhere), overlap_hole.json (patches enclosing a gap), overlap_one_camera.json and overlap_unbounded.json.",
+  "oracle": "docs/research/cbh-archive-benchmark-protocol.md §\"Stereo and association\" 4 (test same-layer support in both cameras, not only the zenith cone or a global plane; a hole is not observed at its centre; uncovered/unbounded is indeterminate) and REQ-003 AC-1.",
+  "realism": "The DOL-2 beam is narrow and can sit in a gap between stereo cloud patches; the fixture encodes the three outcomes the protocol requires before any height comparison.",
+  "realismReviewedBy": "orchestrator",
+  "realismReviewedAt": "2026-11-27T11:10:00Z",
+  "checks": [
+    {
+      "name": "failures",
+      "metric": "failures",
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "name": "passed",
+      "metric": "passed",
+      "op": ">=",
+      "threshold": 1
+    }
+  ],
+  "negativeControl": "poison_oracle",
+  "revision": 14,
+  "createdAt": "2026-11-27T11:07:44.542Z",
+  "updatedAt": "2026-11-27T11:19:56.268Z",
+  "createdBy": "tester",
+  "createdByKind": "agent",
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-27T11:07:44.542Z",
+      "editedBy": "agent",
+      "snapshot": {
+        "title": "beam overlap separates hit miss and indeterminate",
+        "requirement": "REQ-003 AC-1: beam projection and patch support distinguish a robust direct hit, a robust miss and indeterminate across allowed height/pose/clock hypotheses; a hole or support in only one camera is not a hit.",
+        "expected": "Verdicts are hit for overlap_hit, miss for overlap_miss, and indeterminate for overlap_hole, overlap_one_camera and overlap_unbounded; for the hit fixture every declared height/pose hypothesis reports hit true. CASE_SUMMARY failures == 0 and passed == 8.",
+        "steps": [
+          "python docs/cases/cbh-acceptance/tools/build_fixtures.py",
+          "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+          "Read AC-5 checks: five overlap verdicts and per-hypothesis hit flags"
+        ],
+        "automated": true,
+        "testPath": "docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+        "runCommand": "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+        "status": "unverified",
+        "checks": [
+          {
+            "name": "failures",
+            "metric": "failures",
+            "op": "==",
+            "threshold": 0
+          },
+          {
+            "name": "passed",
+            "metric": "passed",
+            "op": ">=",
+            "threshold": 8
+          }
+        ],
+        "negativeControl": "poison_oracle"
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-27T11:08:42.787Z",
+      "editedBy": "agent",
+      "action": "red",
+      "reason": "negative control \"poison_oracle\" failed as expected (exit 1)"
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-27T11:08:42.787Z",
+      "editedBy": "agent",
+      "snapshot": {
+        "title": "beam overlap separates hit miss and indeterminate",
+        "requirement": "REQ-003 AC-1: beam projection and patch support distinguish a robust direct hit, a robust miss and indeterminate across allowed height/pose/clock hypotheses; a hole or support in only one camera is not a hit.",
+        "expected": "Verdicts are hit for overlap_hit, miss for overlap_miss, and indeterminate for overlap_hole, overlap_one_camera and overlap_unbounded; for the hit fixture every declared height/pose hypothesis reports hit true. CASE_SUMMARY failures == 0 and passed == 8.",
+        "steps": [
+          "python docs/cases/cbh-acceptance/tools/build_fixtures.py",
+          "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+          "Read AC-5 checks: five overlap verdicts and per-hypothesis hit flags"
+        ],
+        "automated": true,
+        "testPath": "docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+        "runCommand": "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+        "status": "unverified",
+        "checks": [
+          {
+            "name": "failures",
+            "metric": "failures",
+            "op": "==",
+            "threshold": 0
+          },
+          {
+            "name": "passed",
+            "metric": "passed",
+            "op": ">=",
+            "threshold": 8
+          }
+        ],
+        "negativeControl": "poison_oracle"
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-27T11:11:31.064Z",
+      "editedBy": "agent",
+      "action": "red",
+      "reason": "negative control \"poison_oracle\" failed as expected (exit 1)"
+    },
+    {
+      "revision": 5,
+      "at": "2026-11-27T11:11:31.064Z",
+      "editedBy": "agent",
+      "snapshot": {
+        "title": "beam overlap separates hit miss and indeterminate",
+        "requirement": "REQ-003 AC-1: beam projection and patch support distinguish a robust direct hit, a robust miss and indeterminate across allowed height/pose/clock hypotheses; a hole or support in only one camera is not a hit.",
+        "expected": "Verdicts are hit for overlap_hit, miss for overlap_miss, and indeterminate for overlap_hole, overlap_one_camera and overlap_unbounded; for the hit fixture every declared height/pose hypothesis reports hit true. CASE_SUMMARY failures == 0 and passed == 8.",
+        "steps": [
+          "python docs/cases/cbh-acceptance/tools/build_fixtures.py",
+          "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+          "Read AC-5 checks: five overlap verdicts and per-hypothesis hit flags"
+        ],
+        "automated": true,
+        "testPath": "docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+        "runCommand": "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+        "status": "unverified",
+        "checks": [
+          {
+            "name": "failures",
+            "metric": "failures",
+            "op": "==",
+            "threshold": 0
+          },
+          {
+            "name": "passed",
+            "metric": "passed",
+            "op": ">=",
+            "threshold": 8
+          }
+        ],
+        "negativeControl": "poison_oracle"
+      }
+    },
+    {
+      "revision": 6,
+      "at": "2026-11-27T11:14:28.085Z",
+      "editedBy": "agent",
+      "action": "red",
+      "reason": "negative control \"poison_oracle\" failed as expected (exit 1)"
+    },
+    {
+      "revision": 7,
+      "at": "2026-11-27T11:15:20.076Z",
+      "editedBy": "agent",
+      "action": "ran-verified",
+      "reason": "1 run(s), 1 passed"
+    },
+    {
+      "revision": 8,
+      "at": "2026-11-27T11:15:20.076Z",
+      "editedBy": "agent",
+      "snapshot": {
+        "title": "beam overlap separates hit miss and indeterminate",
+        "requirement": "REQ-003 AC-1: beam projection and patch support distinguish a robust direct hit, a robust miss and indeterminate across allowed height/pose/clock hypotheses; a hole or support in only one camera is not a hit.",
+        "expected": "Verdicts are hit for overlap_hit, miss for overlap_miss (every hypothesis inside a positive no_return observation in both cameras), and indeterminate for overlap_mixed (one hypothesis supported, others observed empty), overlap_hole, overlap_one_camera and overlap_unbounded; for the hit fixture every declared height/pose hypothesis reports hit true. CASE_SUMMARY failures == 0 and passed >= 1.",
+        "steps": [
+          "python docs/cases/cbh-acceptance/tools/build_fixtures.py",
+          "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+          "Read AC-5 checks: five overlap verdicts and per-hypothesis hit flags"
+        ],
+        "automated": true,
+        "testPath": "docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+        "runCommand": "python docs/cases/cbh-acceptance/test_cbh_acceptance.py --case AC-5",
+        "status": "verified",
+        "checks": [
+          {
+            "name": "failures",
+            "metric": "failures",
+            "op": "==",
+            "threshold": 0
+          },
+          {
+            "name": "passed",
+            "metric": "passed",
+            "op": ">=",
+            "threshold": 1
+          }
+        ],
+        "negativeControl": "poison_oracle"
+      }
+    },
+    {
+      "revision": 9,
+      "at": "2026-11-27T11:17:23.906Z",
+      "editedBy": "agent",
+      "action": "red",
+      "reason": "negative control \"poison_oracle\" failed as expected (exit 1)"
+    },
+    {
+      "revision": 10,
+      "at": "2026-11-27T11:17:34.425Z",
+      "editedBy": "agent",
+      "action": "ran-failed",
+      "reason": "1 run(s), 0 passed"
+    },
+    {
+      "revision": 11,
+      "at": "2026-11-27T11:19:27.742Z",
+      "editedBy": "agent",
+      "action": "ran-verified",
+      "reason": "1 run(s), 1 passed"
+    },
+    {
+      "revision": 12,
+      "at": "2026-11-27T11:19:27.742Z",
+      "editedBy": "agent",
+      "snapshot": {
+        "title": "beam overlap separates hit miss and indeterminate",
+        "requirement": "REQ-003 AC-1: beam projection and patch support distinguish a robust direct hit, a robust miss and indeterminate across allowed height/pose/clock hypotheses; a hole or support in only one camera is not a hit.",
+        "expected": "Verdicts are hit for overlap_hit, miss for overlap_miss (every hypothesis inside a positive no_return observation in both cameras), and indeterminate for overlap_mixed, overlap_hole, overlap_one_camera, overlap_disjoint (two separate surfaces each seen by one camera) and overlap_unbounded; for the hit fixture every declared hypothesis reports hit true, but verified is false because a geometric overlap is observability, not verified shared CBH. CASE_SUMMARY failures == 0 and passed >= 1.",
+        "steps": [
+          "python docs/cases/cbh-acceptance/tools/build_fixtures.py",
+          "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+          "Read AC-5 checks: five overlap verdicts and per-hypothesis hit flags"
+        ],
+        "automated": true,
+        "testPath": "docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+        "runCommand": "python docs/cases/cbh-acceptance/test_cbh_acceptance.py --case AC-5",
+        "status": "verified",
+        "checks": [
+          {
+            "name": "failures",
+            "metric": "failures",
+            "op": "==",
+            "threshold": 0
+          },
+          {
+            "name": "passed",
+            "metric": "passed",
+            "op": ">=",
+            "threshold": 1
+          }
+        ],
+        "negativeControl": "poison_oracle"
+      }
+    },
+    {
+      "revision": 13,
+      "at": "2026-11-27T11:19:56.268Z",
+      "editedBy": "agent",
+      "action": "ran-verified",
+      "reason": "1 run(s), 1 passed"
+    }
+  ],
+  "evidence": {},
+  "lastVerified": {
+    "at": "2026-11-27T11:19:56.268Z",
+    "command": "python docs/cases/cbh-acceptance/test_cbh_acceptance.py --case AC-5",
+    "exitCode": 0,
+    "runId": "mwyw3a8s-mnuh1-1",
+    "source": "runner",
+    "commit": null,
+    "runBy": {
+      "preset": "tester",
+      "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+      "taskId": "task-mwyvakk1-9zmgts"
+    },
+    "cwd": "/tmp/cbh-product-snapshot-20261127T1418",
+    "cwdRelative": "../../../tmp/cbh-product-snapshot-20261127T1418"
+  },
+  "degraded": false,
+  "runs": [
+    {
+      "runId": "mwyvour5-lkmbj-1",
+      "at": "2026-11-27T11:08:42.785Z",
+      "mode": "red",
+      "runBy": {
+        "preset": "tester",
+        "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+        "taskId": "task-mwyvakk1-9zmgts"
+      },
+      "control": "poison_oracle",
+      "redSource": "wrong-product",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 170,
+      "commandSha256": "c3573fdd06d7017b0c8231da01aad5cfc8474ac0a21504b7fc2ac21c5b1c34bf",
+      "cwd": "/tmp/cbh-wrong-product",
+      "cwdRelative": "../../../tmp/cbh-wrong-product",
+      "head": "c88b222788c4582df8da714fee55b4a2cceeb204",
+      "dirty": true,
+      "stdout": "docs/cases/runs/beam-overlap-separates-hit-miss-and-indeterminate/mwyvour5-lkmbj-1/stdout.log",
+      "stderr": "docs/cases/runs/beam-overlap-separates-hit-miss-and-indeterminate/mwyvour5-lkmbj-1/stderr.log",
+      "summary": "docs/cases/runs/beam-overlap-separates-hit-miss-and-indeterminate/mwyvour5-lkmbj-1/summary.json",
+      "summaryError": "no summary written (CASE_SUMMARY was not used)",
+      "metrics": {},
+      "checks": [
+        {
+          "name": "exit code",
+          "metric": "exitCode",
+          "op": "==",
+          "threshold": 0,
+          "measured": 1,
+          "pass": false,
+          "reason": "the command exited non-zero"
+        },
+        {
+          "name": "failures",
+          "metric": "failures",
+          "op": "==",
+          "measured": null,
+          "threshold": 0,
+          "pass": false,
+          "reason": "metric_missing: the summary has no numeric metric \"failures\" (no summary written (CASE_SUMMARY was not used))"
+        },
+        {
+          "name": "passed",
+          "metric": "passed",
+          "op": ">=",
+          "measured": null,
+          "threshold": 8,
+          "pass": false,
+          "reason": "metric_missing: the summary has no numeric metric \"passed\" (no summary written (CASE_SUMMARY was not used))"
+        }
+      ],
+      "passed": false,
+      "artifacts": []
+    },
+    {
+      "runId": "mwyvsgmn-5vvmt-1",
+      "at": "2026-11-27T11:11:31.058Z",
+      "mode": "red",
+      "runBy": {
+        "preset": "tester",
+        "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+        "taskId": "task-mwyvakk1-9zmgts"
+      },
+      "control": "poison_oracle",
+      "redSource": "wrong-product",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 113,
+      "commandSha256": "c3573fdd06d7017b0c8231da01aad5cfc8474ac0a21504b7fc2ac21c5b1c34bf",
+      "cwd": "/tmp/cbh-wrong-product",
+      "cwdRelative": "../../../tmp/cbh-wrong-product",
+      "head": "0b3cff710f777053b78bfc0c91426589259f8d87",
+      "dirty": true,
+      "stdout": "docs/cases/runs/beam-overlap-separates-hit-miss-and-indeterminate/mwyvsgmn-5vvmt-1/stdout.log",
+      "stderr": "docs/cases/runs/beam-overlap-separates-hit-miss-and-indeterminate/mwyvsgmn-5vvmt-1/stderr.log",
+      "summary": "docs/cases/runs/beam-overlap-separates-hit-miss-and-indeterminate/mwyvsgmn-5vvmt-1/summary.json",
+      "summaryError": null,
+      "metrics": {
+        "failures": 8,
+        "passed": 0,
+        "total": 8
+      },
+      "checks": [
+        {
+          "name": "exit code",
+          "metric": "exitCode",
+          "op": "==",
+          "threshold": 0,
+          "measured": 1,
+          "pass": false,
+          "reason": "the command exited non-zero"
+        },
+        {
+          "name": "failures",
+          "metric": "failures",
+          "op": "==",
+          "measured": 8,
+          "threshold": 0,
+          "pass": false,
+          "reason": "8 is not == 0"
+        },
+        {
+          "name": "passed",
+          "metric": "passed",
+          "op": ">=",
+          "measured": 0,
+          "threshold": 8,
+          "pass": false,
+          "reason": "0 is not >= 8"
+        }
+      ],
+      "passed": false,
+      "artifacts": []
+    },
+    {
+      "runId": "mwyvw95t-ko419-1",
+      "at": "2026-11-27T11:14:28.076Z",
+      "mode": "red",
+      "runBy": {
+        "preset": "tester",
+        "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+        "taskId": "task-mwyvakk1-9zmgts"
+      },
+      "control": "poison_oracle",
+      "redSource": "wrong-product",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 197,
+      "commandSha256": "33b6d44e60e74a62b6a44ee2739c7e14a0dc126aa14dd21b538abac2f5d061d9",
+      "cwd": "/tmp/cbh-wrong-product",
+      "cwdRelative": "../../../tmp/cbh-wrong-product",
+      "head": "8b96c63d99d4c1066115d35cf0aa4e0ce1e38806",
+      "dirty": true,
+      "stdout": "docs/cases/runs/beam-overlap-separates-hit-miss-and-indeterminate/mwyvw95t-ko419-1/stdout.log",
+      "stderr": "docs/cases/runs/beam-overlap-separates-hit-miss-and-indeterminate/mwyvw95t-ko419-1/stderr.log",
+      "summary": "docs/cases/runs/beam-overlap-separates-hit-miss-and-indeterminate/mwyvw95t-ko419-1/summary.json",
+      "summaryError": null,
+      "metrics": {
+        "failures": 1,
+        "passed": 0,
+        "total": 1
+      },
+      "checks": [
+        {
+          "name": "exit code",
+          "metric": "exitCode",
+          "op": "==",
+          "threshold": 0,
+          "measured": 1,
+          "pass": false,
+          "reason": "the command exited non-zero"
+        },
+        {
+          "name": "failures",
+          "metric": "failures",
+          "op": "==",
+          "measured": 1,
+          "threshold": 0,
+          "pass": false,
+          "reason": "1 is not == 0"
+        },
+        {
+          "name": "passed",
+          "metric": "passed",
+          "op": ">=",
+          "measured": 0,
+          "threshold": 1,
+          "pass": false,
+          "reason": "0 is not >= 1"
+        }
+      ],
+      "passed": false,
+      "artifacts": []
+    },
+    {
+      "runId": "mwyvxd0y-wiix9-1",
+      "at": "2026-11-27T11:15:20.071Z",
+      "mode": "green",
+      "runBy": {
+        "preset": "tester",
+        "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+        "taskId": "task-mwyvakk1-9zmgts"
+      },
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 513,
+      "commandSha256": "33b6d44e60e74a62b6a44ee2739c7e14a0dc126aa14dd21b538abac2f5d061d9",
+      "cwd": "/home/iustimov/clouds",
+      "cwdRelative": ".",
+      "head": "c7b3e8a1abdca138220360e9d5f331269c3f3576",
+      "dirty": true,
+      "stdout": "docs/cases/runs/beam-overlap-separates-hit-miss-and-indeterminate/mwyvxd0y-wiix9-1/stdout.log",
+      "stderr": "docs/cases/runs/beam-overlap-separates-hit-miss-and-indeterminate/mwyvxd0y-wiix9-1/stderr.log",
+      "summary": "docs/cases/runs/beam-overlap-separates-hit-miss-and-indeterminate/mwyvxd0y-wiix9-1/summary.json",
+      "summaryError": null,
+      "metrics": {
+        "failures": 0,
+        "passed": 1,
+        "total": 1
+      },
+      "checks": [
+        {
+          "name": "exit code",
+          "metric": "exitCode",
+          "op": "==",
+          "threshold": 0,
+          "measured": 0,
+          "pass": true
+        },
+        {
+          "name": "failures",
+          "metric": "failures",
+          "op": "==",
+          "measured": 0,
+          "threshold": 0,
+          "pass": true
+        },
+        {
+          "name": "passed",
+          "metric": "passed",
+          "op": ">=",
+          "measured": 1,
+          "threshold": 1,
+          "pass": true
+        }
+      ],
+      "passed": true,
+      "artifacts": []
+    },
+    {
+      "runId": "mwyw00tw-pzhz2-1",
+      "at": "2026-11-27T11:17:23.902Z",
+      "mode": "red",
+      "runBy": {
+        "preset": "tester",
+        "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+        "taskId": "task-mwyvakk1-9zmgts"
+      },
+      "control": "poison_oracle",
+      "redSource": "wrong-product",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 203,
+      "commandSha256": "33b6d44e60e74a62b6a44ee2739c7e14a0dc126aa14dd21b538abac2f5d061d9",
+      "cwd": "/tmp/cbh-wrong-product",
+      "cwdRelative": "../../../tmp/cbh-wrong-product",
+      "head": "0b5c0f22d0ca434d99c9cd2328d67100dd482e0f",
+      "dirty": true,
+      "stdout": "docs/cases/runs/beam-overlap-separates-hit-miss-and-indeterminate/mwyw00tw-pzhz2-1/stdout.log",
+      "stderr": "docs/cases/runs/beam-overlap-separates-hit-miss-and-indeterminate/mwyw00tw-pzhz2-1/stderr.log",
+      "summary": "docs/cases/runs/beam-overlap-separates-hit-miss-and-indeterminate/mwyw00tw-pzhz2-1/summary.json",
+      "summaryError": null,
+      "metrics": {
+        "failures": 1,
+        "passed": 0,
+        "total": 1
+      },
+      "checks": [
+        {
+          "name": "exit code",
+          "metric": "exitCode",
+          "op": "==",
+          "threshold": 0,
+          "measured": 1,
+          "pass": false,
+          "reason": "the command exited non-zero"
+        },
+        {
+          "name": "failures",
+          "metric": "failures",
+          "op": "==",
+          "measured": 1,
+          "threshold": 0,
+          "pass": false,
+          "reason": "1 is not == 0"
+        },
+        {
+          "name": "passed",
+          "metric": "passed",
+          "op": ">=",
+          "measured": 0,
+          "threshold": 1,
+          "pass": false,
+          "reason": "0 is not >= 1"
+        }
+      ],
+      "passed": false,
+      "artifacts": []
+    },
+    {
+      "runId": "mwyw08rt-29r77-1",
+      "at": "2026-11-27T11:17:34.420Z",
+      "mode": "green",
+      "runBy": {
+        "preset": "tester",
+        "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+        "taskId": "task-mwyvakk1-9zmgts"
+      },
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 410,
+      "commandSha256": "33b6d44e60e74a62b6a44ee2739c7e14a0dc126aa14dd21b538abac2f5d061d9",
+      "cwd": "/home/iustimov/clouds",
+      "cwdRelative": ".",
+      "head": "c7b3e8a1abdca138220360e9d5f331269c3f3576",
+      "dirty": true,
+      "stdout": "docs/cases/runs/beam-overlap-separates-hit-miss-and-indeterminate/mwyw08rt-29r77-1/stdout.log",
+      "stderr": "docs/cases/runs/beam-overlap-separates-hit-miss-and-indeterminate/mwyw08rt-29r77-1/stderr.log",
+      "summary": "docs/cases/runs/beam-overlap-separates-hit-miss-and-indeterminate/mwyw08rt-29r77-1/summary.json",
+      "summaryError": null,
+      "metrics": {
+        "failures": 1,
+        "passed": 0,
+        "total": 1
+      },
+      "checks": [
+        {
+          "name": "exit code",
+          "metric": "exitCode",
+          "op": "==",
+          "threshold": 0,
+          "measured": 1,
+          "pass": false,
+          "reason": "the command exited non-zero"
+        },
+        {
+          "name": "failures",
+          "metric": "failures",
+          "op": "==",
+          "measured": 1,
+          "threshold": 0,
+          "pass": false,
+          "reason": "1 is not == 0"
+        },
+        {
+          "name": "passed",
+          "metric": "passed",
+          "op": ">=",
+          "measured": 0,
+          "threshold": 1,
+          "pass": false,
+          "reason": "0 is not >= 1"
+        }
+      ],
+      "passed": false,
+      "artifacts": []
+    },
+    {
+      "runId": "mwyw2o88-87lgl-1",
+      "at": "2026-11-27T11:19:27.738Z",
+      "mode": "green",
+      "runBy": {
+        "preset": "tester",
+        "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+        "taskId": "task-mwyvakk1-9zmgts"
+      },
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 409,
+      "commandSha256": "33b6d44e60e74a62b6a44ee2739c7e14a0dc126aa14dd21b538abac2f5d061d9",
+      "cwd": "/tmp/cbh-product-snapshot-20261127T1418",
+      "cwdRelative": "../../../tmp/cbh-product-snapshot-20261127T1418",
+      "head": "333f7a2a8ebd43036e4d746217c335ca65c0359c",
+      "dirty": false,
+      "stdout": "docs/cases/runs/beam-overlap-separates-hit-miss-and-indeterminate/mwyw2o88-87lgl-1/stdout.log",
+      "stderr": "docs/cases/runs/beam-overlap-separates-hit-miss-and-indeterminate/mwyw2o88-87lgl-1/stderr.log",
+      "summary": "docs/cases/runs/beam-overlap-separates-hit-miss-and-indeterminate/mwyw2o88-87lgl-1/summary.json",
+      "summaryError": null,
+      "metrics": {
+        "failures": 0,
+        "passed": 1,
+        "total": 1
+      },
+      "checks": [
+        {
+          "name": "exit code",
+          "metric": "exitCode",
+          "op": "==",
+          "threshold": 0,
+          "measured": 0,
+          "pass": true
+        },
+        {
+          "name": "failures",
+          "metric": "failures",
+          "op": "==",
+          "measured": 0,
+          "threshold": 0,
+          "pass": true
+        },
+        {
+          "name": "passed",
+          "metric": "passed",
+          "op": ">=",
+          "measured": 1,
+          "threshold": 1,
+          "pass": true
+        }
+      ],
+      "passed": true,
+      "artifacts": []
+    },
+    {
+      "runId": "mwyw3a8s-mnuh1-1",
+      "at": "2026-11-27T11:19:56.261Z",
+      "mode": "green",
+      "runBy": {
+        "preset": "tester",
+        "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+        "taskId": "task-mwyvakk1-9zmgts"
+      },
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 398,
+      "commandSha256": "33b6d44e60e74a62b6a44ee2739c7e14a0dc126aa14dd21b538abac2f5d061d9",
+      "cwd": "/tmp/cbh-product-snapshot-20261127T1418",
+      "cwdRelative": "../../../tmp/cbh-product-snapshot-20261127T1418",
+      "head": "333f7a2a8ebd43036e4d746217c335ca65c0359c",
+      "dirty": false,
+      "stdout": "docs/cases/runs/beam-overlap-separates-hit-miss-and-indeterminate/mwyw3a8s-mnuh1-1/stdout.log",
+      "stderr": "docs/cases/runs/beam-overlap-separates-hit-miss-and-indeterminate/mwyw3a8s-mnuh1-1/stderr.log",
+      "summary": "docs/cases/runs/beam-overlap-separates-hit-miss-and-indeterminate/mwyw3a8s-mnuh1-1/summary.json",
+      "summaryError": null,
+      "metrics": {
+        "failures": 0,
+        "passed": 1,
+        "total": 1
+      },
+      "checks": [
+        {
+          "name": "exit code",
+          "metric": "exitCode",
+          "op": "==",
+          "threshold": 0,
+          "measured": 0,
+          "pass": true
+        },
+        {
+          "name": "failures",
+          "metric": "failures",
+          "op": "==",
+          "measured": 0,
+          "threshold": 0,
+          "pass": true
+        },
+        {
+          "name": "passed",
+          "metric": "passed",
+          "op": ">=",
+          "measured": 1,
+          "threshold": 1,
+          "pass": true
+        }
+      ],
+      "passed": true,
+      "artifacts": []
+    }
+  ],
+  "redFirst": {
+    "at": "2026-11-27T11:17:23.906Z",
+    "runId": "mwyw00tw-pzhz2-1",
+    "exitCode": 1,
+    "control": "poison_oracle",
+    "command": "python docs/cases/cbh-acceptance/test_cbh_acceptance.py --case AC-5",
+    "source": "wrong-product",
+    "redSource": "runner",
+    "cwd": "/tmp/cbh-wrong-product",
+    "head": "0b5c0f22d0ca434d99c9cd2328d67100dd482e0f",
+    "dirty": true,
+    "runBy": {
+      "preset": "tester",
+      "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+      "taskId": "task-mwyvakk1-9zmgts"
+    }
+  }
+}

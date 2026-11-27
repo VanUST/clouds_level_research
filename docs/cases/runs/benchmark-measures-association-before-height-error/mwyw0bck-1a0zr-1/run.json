@@ -1,0 +1,56 @@
+{
+  "runId": "mwyw0bck-1a0zr-1",
+  "at": "2026-11-27T11:17:37.721Z",
+  "mode": "green",
+  "runBy": {
+    "preset": "tester",
+    "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+    "taskId": "task-mwyvakk1-9zmgts"
+  },
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": false,
+  "durationMs": 373,
+  "commandSha256": "8ce35069bc93af80e2b8e6deb17ceceb65594d372592fa03450d76cec3a2fd85",
+  "cwd": "/home/iustimov/clouds",
+  "cwdRelative": ".",
+  "head": "c7b3e8a1abdca138220360e9d5f331269c3f3576",
+  "dirty": true,
+  "stdout": "docs/cases/runs/benchmark-measures-association-before-height-error/mwyw0bck-1a0zr-1/stdout.log",
+  "stderr": "docs/cases/runs/benchmark-measures-association-before-height-error/mwyw0bck-1a0zr-1/stderr.log",
+  "summary": "docs/cases/runs/benchmark-measures-association-before-height-error/mwyw0bck-1a0zr-1/summary.json",
+  "summaryError": null,
+  "metrics": {
+    "failures": 0,
+    "passed": 1,
+    "total": 1
+  },
+  "checks": [
+    {
+      "name": "exit code",
+      "metric": "exitCode",
+      "op": "==",
+      "threshold": 0,
+      "measured": 0,
+      "pass": true
+    },
+    {
+      "name": "failures",
+      "metric": "failures",
+      "op": "==",
+      "measured": 0,
+      "threshold": 0,
+      "pass": true
+    },
+    {
+      "name": "passed",
+      "metric": "passed",
+      "op": ">=",
+      "measured": 1,
+      "threshold": 1,
+      "pass": true
+    }
+  ],
+  "passed": true,
+  "artifacts": []
+}

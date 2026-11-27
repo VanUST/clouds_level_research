@@ -1,0 +1,13 @@
+FAIL AC-8: benchmark measures association before height error and separates evidence tiers (15 checks)
+    - association.tp == 3 (got 5)
+    - association.fp == 1 (got 0)
+    - association.tn == 1 (got 0)
+    - association.unknown == 1 (got 0)
+    - precision counts a fabricated hit as a false association
+    - height n matches the labelled hits
+    - median signed error is stereo minus reference
+    - mean absolute error
+    - RMSE
+    - synthetic evidence cannot verify archive CBH
+    - synthetic evidence tier
+CASE_SUMMARY {"suite": "cbh-acceptance", "total": 1, "passed": 0, "failures": 1, "cases": [{"id": "AC-8", "ok": false, "checks": 15}], "negativeControl": null, "selected": "AC-8"}

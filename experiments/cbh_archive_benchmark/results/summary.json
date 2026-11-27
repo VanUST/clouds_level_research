@@ -1,0 +1,165 @@
+{
+ "schemaVersion": 1,
+ "config": "experiments/cbh_archive_benchmark/config.json",
+ "sequence": [
+  "inventory",
+  "census",
+  "local_sample",
+  "direct_scenarios",
+  "locked_predictions",
+  "reference_read",
+  "controls",
+  "evaluate",
+  "smoke",
+  "report"
+ ],
+ "census": {
+  "counts": {
+   "archives": 23,
+   "listedPairs": 194191,
+   "decodedImages": 22120,
+   "decodeFailures": 0,
+   "processedPairs": 11060,
+   "cachedPairs": 11060,
+   "unavailable": 183131,
+   "reportRows": {
+    "total": 132448,
+    "noReturn": 71349,
+    "h1Only": 43406,
+    "h2Only": 0,
+    "both": 17693,
+    "invalidQuality": 0,
+    "malformed": 0,
+    "absentFile": 0
+   }
+  },
+  "ledgerChecksum": "sha256:f6fc6bd2090581487ea9f4d222167d855b02857c376aa78ed1b570b7cf10263f",
+  "heldout": [
+   "2025-05-17",
+   "2025-05-20",
+   "2025-05-23",
+   "2025-05-29",
+   "2025-06-01",
+   "2025-06-04",
+   "2025-06-07"
+  ]
+ },
+ "sample": {
+  "slots": 184,
+  "available": 184,
+  "siteSupported": 21,
+  "patchSupported": 63,
+  "keysWithSupport": 63
+ },
+ "direct": {
+  "scenarios": 73,
+  "available": 1
+ },
+ "controls": {
+  "direct_zero_lag": 0,
+  "footprint_zero_lag": 118,
+  "spatially_shifted_beam": 0,
+  "foreign_day_reference": 91,
+  "fixed_same_day_clock_shift": 99
+ },
+ "commonAll": 0,
+ "commonHeldout": 0,
+ "evaluation": {
+  "result": "insufficient_independent_evidence",
+  "evidenceTier": "archive_nominal",
+  "verifiedSharedCBH": false,
+  "heights": null,
+  "controls": {
+   "direct_zero_lag": {
+    "compared": 0,
+    "abstained": 0
+   },
+   "footprint_zero_lag": {
+    "compared": 0,
+    "abstained": 118
+   },
+   "spatially_shifted_beam": {
+    "compared": 0,
+    "abstained": 0
+   },
+   "foreign_day_reference": {
+    "compared": 0,
+    "abstained": 91
+   },
+   "fixed_same_day_clock_shift": {
+    "compared": 0,
+    "abstained": 99
+   },
+   "commonKeys": 0,
+   "commonKeysAll": 0
+  }
+ },
+ "smoke": {
+  "day": "2025-05-22",
+  "key": "2025-05-22T14:36:56Z",
+  "matches": 632,
+  "validPoints": 232,
+  "patchQueryM": [
+   1130.0924694999999,
+   325.21648
+  ],
+  "siteVerdict": "abstain",
+  "patchVerdict": "supported",
+  "siteCandidates": [],
+  "patchCandidates": [
+   {
+    "heightM": 2825.528233,
+    "supportRadiusM": 299.802636,
+    "spanM": 754.163337,
+    "nPoints": 115,
+    "cameras": [
+     "c1",
+     "c2"
+    ],
+    "reason": "supported: 115 points within 300.0 m, nearest 20.98 m, span 754.16 m"
+   }
+  ],
+  "siteEnvelope": {
+   "kind": "none",
+   "lowM": null,
+   "highM": null,
+   "widthM": null
+  },
+  "patchEnvelope": {
+   "kind": "conditional",
+   "lowM": 1771.53926,
+   "highM": 3564.448628,
+   "widthM": 1792.909368
+  },
+  "note": "single richest-match pair; a smoke test, not campaign coverage"
+ },
+ "artifacts": [
+  "inputs/inventory.json",
+  "results/census.json",
+  "results/campaign_local.json",
+  "results/campaign_direct.json",
+  "results/locked_predictions.json",
+  "results/campaign_controls.json",
+  "results/evaluate.json",
+  "results/smoke_site.json",
+  "results/smoke_patch.json",
+  "report.md"
+ ],
+ "repro": {
+  "identical": true,
+  "files": [
+   "census.json",
+   "campaign_local.json",
+   "campaign_direct.json",
+   "locked_predictions.json",
+   "campaign_controls.json",
+   "evaluate.json",
+   "smoke_site.json",
+   "smoke_patch.json",
+   "summary.json"
+  ],
+  "differing": [],
+  "first": "experiments/cbh_archive_benchmark/results/repro_a",
+  "second": "experiments/cbh_archive_benchmark/results/repro_b"
+ }
+}

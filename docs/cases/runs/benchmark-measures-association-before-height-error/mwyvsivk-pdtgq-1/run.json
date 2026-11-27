@@ -1,0 +1,61 @@
+{
+  "runId": "mwyvsivk-pdtgq-1",
+  "at": "2026-11-27T11:11:33.946Z",
+  "mode": "red",
+  "runBy": {
+    "preset": "tester",
+    "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+    "taskId": "task-mwyvakk1-9zmgts"
+  },
+  "control": "poison_oracle",
+  "redSource": "wrong-product",
+  "exitCode": 1,
+  "signal": null,
+  "timedOut": false,
+  "durationMs": 108,
+  "commandSha256": "c3573fdd06d7017b0c8231da01aad5cfc8474ac0a21504b7fc2ac21c5b1c34bf",
+  "cwd": "/tmp/cbh-wrong-product",
+  "cwdRelative": "../../../tmp/cbh-wrong-product",
+  "head": "0b3cff710f777053b78bfc0c91426589259f8d87",
+  "dirty": true,
+  "stdout": "docs/cases/runs/benchmark-measures-association-before-height-error/mwyvsivk-pdtgq-1/stdout.log",
+  "stderr": "docs/cases/runs/benchmark-measures-association-before-height-error/mwyvsivk-pdtgq-1/stderr.log",
+  "summary": "docs/cases/runs/benchmark-measures-association-before-height-error/mwyvsivk-pdtgq-1/summary.json",
+  "summaryError": null,
+  "metrics": {
+    "failures": 8,
+    "passed": 0,
+    "total": 8
+  },
+  "checks": [
+    {
+      "name": "exit code",
+      "metric": "exitCode",
+      "op": "==",
+      "threshold": 0,
+      "measured": 1,
+      "pass": false,
+      "reason": "the command exited non-zero"
+    },
+    {
+      "name": "failures",
+      "metric": "failures",
+      "op": "==",
+      "measured": 8,
+      "threshold": 0,
+      "pass": false,
+      "reason": "8 is not == 0"
+    },
+    {
+      "name": "passed",
+      "metric": "passed",
+      "op": ">=",
+      "measured": 0,
+      "threshold": 8,
+      "pass": false,
+      "reason": "0 is not >= 8"
+    }
+  ],
+  "passed": false,
+  "artifacts": []
+}

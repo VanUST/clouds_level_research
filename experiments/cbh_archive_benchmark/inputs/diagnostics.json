@@ -1,0 +1,415 @@
+{
+ "dolFiles": [
+  "Zve_Sci_250515.txt",
+  "Zve_Sci_250516.txt",
+  "Zve_Sci_250517.txt",
+  "Zve_Sci_250518.txt",
+  "Zve_Sci_250519.txt",
+  "Zve_Sci_250520.txt",
+  "Zve_Sci_250521.txt",
+  "Zve_Sci_250522.txt",
+  "Zve_Sci_250523.txt",
+  "Zve_Sci_250524.txt",
+  "Zve_Sci_250525.txt",
+  "Zve_Sci_250526.txt",
+  "Zve_Sci_250527.txt",
+  "Zve_Sci_250528.txt",
+  "Zve_Sci_250529.txt",
+  "Zve_Sci_250530.txt",
+  "Zve_Sci_250531.txt",
+  "Zve_Sci_250601.txt",
+  "Zve_Sci_250602.txt",
+  "Zve_Sci_250603.txt",
+  "Zve_Sci_250604.txt",
+  "Zve_Sci_250605.txt",
+  "Zve_Sci_250606.txt",
+  "Zve_Sci_250607.txt",
+  "Zve_Sci_250608.txt",
+  "Zve_Sci_250609.txt",
+  "Zve_Sci_250610.txt"
+ ],
+ "dolRowsParsed": 154902,
+ "dolRowsInCohort": 132448,
+ "dolRowsOutOfCohort": {
+  "2025-05-14": 720,
+  "2025-05-25": 5758,
+  "2025-05-26": 5179,
+  "2025-05-27": 5758,
+  "2025-06-10": 5039
+ },
+ "dolNonMatchingLines": 1,
+ "days": 23,
+ "archives": 23,
+ "cacheEntries": 11060,
+ "cacheUniquePairs": 11060,
+ "cacheFiles": [
+  "2025-05-15_kornia_loftr.npz",
+  "2025-05-16_kornia_loftr.npz",
+  "2025-05-17_kornia_loftr.npz",
+  "2025-05-18_kornia_loftr.npz",
+  "2025-05-19_kornia_loftr.npz",
+  "2025-05-20_kornia_loftr.npz",
+  "2025-05-21_kornia_loftr.npz",
+  "2025-05-22_kornia_loftr.npz",
+  "2025-05-23_kornia_loftr.npz",
+  "2025-05-24_kornia_loftr.npz",
+  "2025-05-28_kornia_loftr.npz",
+  "2025-05-29_kornia_loftr.npz",
+  "2025-05-30_kornia_loftr.npz",
+  "2025-05-31_kornia_loftr.npz",
+  "2025-06-01_kornia_loftr.npz",
+  "2025-06-02_kornia_loftr.npz",
+  "2025-06-03_kornia_loftr.npz",
+  "2025-06-04_kornia_loftr.npz",
+  "2025-06-05_kornia_loftr.npz",
+  "2025-06-06_kornia_loftr.npz",
+  "2025-06-07_kornia_loftr.npz",
+  "2025-06-08_kornia_loftr.npz",
+  "2025-06-09_kornia_loftr.npz"
+ ],
+ "perDay": [
+  {
+   "utcDay": "2025-05-15",
+   "archives": 1,
+   "dev1Frames": 8633,
+   "dev2Frames": 8631,
+   "nativePairs": 8629,
+   "nativePairsInWindow": 2875,
+   "cachedPairs": 479,
+   "cachedPairsInWindow": 479,
+   "cacheFiles": [
+    "2025-05-15_kornia_loftr.npz"
+   ],
+   "unpairedDev1": 4
+  },
+  {
+   "utcDay": "2025-05-16",
+   "archives": 1,
+   "dev1Frames": 8633,
+   "dev2Frames": 8633,
+   "nativePairs": 8633,
+   "nativePairsInWindow": 2877,
+   "cachedPairs": 481,
+   "cachedPairsInWindow": 480,
+   "cacheFiles": [
+    "2025-05-16_kornia_loftr.npz"
+   ],
+   "unpairedDev1": 0
+  },
+  {
+   "utcDay": "2025-05-17",
+   "archives": 1,
+   "dev1Frames": 8634,
+   "dev2Frames": 8632,
+   "nativePairs": 8632,
+   "nativePairsInWindow": 2877,
+   "cachedPairs": 480,
+   "cachedPairsInWindow": 480,
+   "cacheFiles": [
+    "2025-05-17_kornia_loftr.npz"
+   ],
+   "unpairedDev1": 2
+  },
+  {
+   "utcDay": "2025-05-18",
+   "archives": 1,
+   "dev1Frames": 8633,
+   "dev2Frames": 8633,
+   "nativePairs": 8632,
+   "nativePairsInWindow": 2877,
+   "cachedPairs": 481,
+   "cachedPairsInWindow": 481,
+   "cacheFiles": [
+    "2025-05-18_kornia_loftr.npz"
+   ],
+   "unpairedDev1": 1
+  },
+  {
+   "utcDay": "2025-05-19",
+   "archives": 1,
+   "dev1Frames": 8633,
+   "dev2Frames": 8632,
+   "nativePairs": 8631,
+   "nativePairsInWindow": 2878,
+   "cachedPairs": 481,
+   "cachedPairsInWindow": 481,
+   "cacheFiles": [
+    "2025-05-19_kornia_loftr.npz"
+   ],
+   "unpairedDev1": 2
+  },
+  {
+   "utcDay": "2025-05-20",
+   "archives": 1,
+   "dev1Frames": 8633,
+   "dev2Frames": 8633,
+   "nativePairs": 8633,
+   "nativePairsInWindow": 2878,
+   "cachedPairs": 481,
+   "cachedPairsInWindow": 481,
+   "cacheFiles": [
+    "2025-05-20_kornia_loftr.npz"
+   ],
+   "unpairedDev1": 0
+  },
+  {
+   "utcDay": "2025-05-21",
+   "archives": 1,
+   "dev1Frames": 8632,
+   "dev2Frames": 8632,
+   "nativePairs": 8632,
+   "nativePairsInWindow": 2877,
+   "cachedPairs": 481,
+   "cachedPairsInWindow": 481,
+   "cacheFiles": [
+    "2025-05-21_kornia_loftr.npz"
+   ],
+   "unpairedDev1": 0
+  },
+  {
+   "utcDay": "2025-05-22",
+   "archives": 1,
+   "dev1Frames": 8632,
+   "dev2Frames": 8632,
+   "nativePairs": 8631,
+   "nativePairsInWindow": 2876,
+   "cachedPairs": 481,
+   "cachedPairsInWindow": 480,
+   "cacheFiles": [
+    "2025-05-22_kornia_loftr.npz"
+   ],
+   "unpairedDev1": 1
+  },
+  {
+   "utcDay": "2025-05-23",
+   "archives": 1,
+   "dev1Frames": 8633,
+   "dev2Frames": 8632,
+   "nativePairs": 8632,
+   "nativePairsInWindow": 2877,
+   "cachedPairs": 481,
+   "cachedPairsInWindow": 481,
+   "cacheFiles": [
+    "2025-05-23_kornia_loftr.npz"
+   ],
+   "unpairedDev1": 1
+  },
+  {
+   "utcDay": "2025-05-24",
+   "archives": 1,
+   "dev1Frames": 8634,
+   "dev2Frames": 8634,
+   "nativePairs": 8634,
+   "nativePairsInWindow": 2878,
+   "cachedPairs": 481,
+   "cachedPairsInWindow": 481,
+   "cacheFiles": [
+    "2025-05-24_kornia_loftr.npz"
+   ],
+   "unpairedDev1": 0
+  },
+  {
+   "utcDay": "2025-05-28",
+   "archives": 1,
+   "dev1Frames": 8633,
+   "dev2Frames": 8633,
+   "nativePairs": 8633,
+   "nativePairsInWindow": 2878,
+   "cachedPairs": 481,
+   "cachedPairsInWindow": 481,
+   "cacheFiles": [
+    "2025-05-28_kornia_loftr.npz"
+   ],
+   "unpairedDev1": 0
+  },
+  {
+   "utcDay": "2025-05-29",
+   "archives": 1,
+   "dev1Frames": 8633,
+   "dev2Frames": 8633,
+   "nativePairs": 8633,
+   "nativePairsInWindow": 2878,
+   "cachedPairs": 481,
+   "cachedPairsInWindow": 481,
+   "cacheFiles": [
+    "2025-05-29_kornia_loftr.npz"
+   ],
+   "unpairedDev1": 0
+  },
+  {
+   "utcDay": "2025-05-30",
+   "archives": 1,
+   "dev1Frames": 8633,
+   "dev2Frames": 8633,
+   "nativePairs": 8633,
+   "nativePairsInWindow": 2878,
+   "cachedPairs": 481,
+   "cachedPairsInWindow": 481,
+   "cacheFiles": [
+    "2025-05-30_kornia_loftr.npz"
+   ],
+   "unpairedDev1": 0
+  },
+  {
+   "utcDay": "2025-05-31",
+   "archives": 1,
+   "dev1Frames": 8633,
+   "dev2Frames": 8633,
+   "nativePairs": 8633,
+   "nativePairsInWindow": 2878,
+   "cachedPairs": 481,
+   "cachedPairsInWindow": 481,
+   "cacheFiles": [
+    "2025-05-31_kornia_loftr.npz"
+   ],
+   "unpairedDev1": 0
+  },
+  {
+   "utcDay": "2025-06-01",
+   "archives": 1,
+   "dev1Frames": 8634,
+   "dev2Frames": 8632,
+   "nativePairs": 8632,
+   "nativePairsInWindow": 2877,
+   "cachedPairs": 481,
+   "cachedPairsInWindow": 481,
+   "cacheFiles": [
+    "2025-06-01_kornia_loftr.npz"
+   ],
+   "unpairedDev1": 2
+  },
+  {
+   "utcDay": "2025-06-02",
+   "archives": 1,
+   "dev1Frames": 8633,
+   "dev2Frames": 8633,
+   "nativePairs": 8633,
+   "nativePairsInWindow": 2878,
+   "cachedPairs": 481,
+   "cachedPairsInWindow": 481,
+   "cacheFiles": [
+    "2025-06-02_kornia_loftr.npz"
+   ],
+   "unpairedDev1": 0
+  },
+  {
+   "utcDay": "2025-06-03",
+   "archives": 1,
+   "dev1Frames": 8633,
+   "dev2Frames": 8633,
+   "nativePairs": 8633,
+   "nativePairsInWindow": 2878,
+   "cachedPairs": 481,
+   "cachedPairsInWindow": 481,
+   "cacheFiles": [
+    "2025-06-03_kornia_loftr.npz"
+   ],
+   "unpairedDev1": 0
+  },
+  {
+   "utcDay": "2025-06-04",
+   "archives": 1,
+   "dev1Frames": 8633,
+   "dev2Frames": 8633,
+   "nativePairs": 8633,
+   "nativePairsInWindow": 2877,
+   "cachedPairs": 481,
+   "cachedPairsInWindow": 481,
+   "cacheFiles": [
+    "2025-06-04_kornia_loftr.npz"
+   ],
+   "unpairedDev1": 0
+  },
+  {
+   "utcDay": "2025-06-05",
+   "archives": 1,
+   "dev1Frames": 8633,
+   "dev2Frames": 8633,
+   "nativePairs": 8633,
+   "nativePairsInWindow": 2877,
+   "cachedPairs": 481,
+   "cachedPairsInWindow": 480,
+   "cacheFiles": [
+    "2025-06-05_kornia_loftr.npz"
+   ],
+   "unpairedDev1": 0
+  },
+  {
+   "utcDay": "2025-06-06",
+   "archives": 1,
+   "dev1Frames": 8633,
+   "dev2Frames": 8633,
+   "nativePairs": 8633,
+   "nativePairsInWindow": 2878,
+   "cachedPairs": 481,
+   "cachedPairsInWindow": 481,
+   "cacheFiles": [
+    "2025-06-06_kornia_loftr.npz"
+   ],
+   "unpairedDev1": 0
+  },
+  {
+   "utcDay": "2025-06-07",
+   "archives": 1,
+   "dev1Frames": 8634,
+   "dev2Frames": 8634,
+   "nativePairs": 8634,
+   "nativePairsInWindow": 2878,
+   "cachedPairs": 481,
+   "cachedPairsInWindow": 481,
+   "cacheFiles": [
+    "2025-06-07_kornia_loftr.npz"
+   ],
+   "unpairedDev1": 0
+  },
+  {
+   "utcDay": "2025-06-08",
+   "archives": 1,
+   "dev1Frames": 8561,
+   "dev2Frames": 8633,
+   "nativePairs": 8559,
+   "nativePairsInWindow": 2877,
+   "cachedPairs": 481,
+   "cachedPairsInWindow": 480,
+   "cacheFiles": [
+    "2025-06-08_kornia_loftr.npz"
+   ],
+   "unpairedDev1": 2
+  },
+  {
+   "utcDay": "2025-06-09",
+   "archives": 1,
+   "dev1Frames": 5173,
+   "dev2Frames": 8633,
+   "nativePairs": 4350,
+   "nativePairsInWindow": 2874,
+   "cachedPairs": 481,
+   "cachedPairsInWindow": 480,
+   "cacheFiles": [
+    "2025-06-09_kornia_loftr.npz"
+   ],
+   "unpairedDev1": 823
+  }
+ ],
+ "window": {
+  "startUtc": "08:00:00",
+  "endUtc": "16:00:00"
+ },
+ "pairingRule": "devID1 in time order with the nearest unused devID2 within +-2 s (earlier devID2 on a tie); key is the devID1 UTC filename time",
+ "unavailableCampaignDays": [
+  "2025-05-25",
+  "2025-05-26"
+ ],
+ "nestedArchive": {
+  "utcDay": "2025-05-27",
+  "path": "~/clouds_data/CBH_Archives_2025-20261110T124227Z-1-021.zip -> CBH_Archives_2025/snapshots-2025-05-27.7z",
+  "evidence": "TASK-119 census: the nested partial day starts after 16:52 UTC, so it contributes 0 pairs in 08:00 <= UTC < 16:00",
+  "provenance": "reused census evidence; not re-listed in this run",
+  "status": "reported separately, not part of the 23-day cohort"
+ },
+ "notes": [
+  "The DOL-2 files are labelled by the instrument's MSK day; their rows are counted on the converted UTC day.",
+  "Rows for UTC days outside the 23-day cohort (2025-05-25..27 and the first hours of the first file) are excluded from the census and counted in dolRowsOutOfCohort.",
+  "Cache dumps cover the same 23 UTC days; the matcher is kornia_loftr at a 60 s cadence in the 08:00-16:00 UTC window."
+ ]
+}

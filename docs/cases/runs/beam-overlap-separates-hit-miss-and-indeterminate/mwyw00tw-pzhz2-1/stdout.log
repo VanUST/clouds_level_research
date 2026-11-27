@@ -1,0 +1,9 @@
+FAIL AC-5: beam overlap separates hit, robust miss and indeterminate (16 checks)
+    - overlap_miss verdict 'hit' == 'miss'
+    - overlap_mixed verdict 'hit' == 'indeterminate'
+    - overlap_hole verdict 'hit' == 'indeterminate'
+    - overlap_one_camera verdict 'hit' == 'indeterminate'
+    - overlap_disjoint verdict 'hit' == 'indeterminate'
+    - overlap_unbounded verdict 'hit' == 'indeterminate'
+    - a geometric overlap hit is observability, not verified shared CBH
+CASE_SUMMARY {"suite": "cbh-acceptance", "total": 1, "passed": 0, "failures": 1, "cases": [{"id": "AC-5", "ok": false, "checks": 16}], "negativeControl": null, "selected": "AC-5"}

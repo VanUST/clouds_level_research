@@ -1,0 +1,17 @@
+{
+ "identical": true,
+ "files": [
+  "census.json",
+  "campaign_local.json",
+  "campaign_direct.json",
+  "locked_predictions.json",
+  "campaign_controls.json",
+  "evaluate.json",
+  "smoke_site.json",
+  "smoke_patch.json",
+  "summary.json"
+ ],
+ "differing": [],
+ "first": "experiments/cbh_archive_benchmark/results/repro_a",
+ "second": "experiments/cbh_archive_benchmark/results/repro_b"
+}

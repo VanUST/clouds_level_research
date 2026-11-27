@@ -1,0 +1,2 @@
+PASS AC-1: census keeps DOL-2 row states, converts MSK once and joins exactly (93 checks)
+CASE_SUMMARY {"suite": "cbh-acceptance", "total": 1, "passed": 1, "failures": 0, "cases": [{"id": "AC-1", "ok": true, "checks": 93}], "negativeControl": null, "selected": "AC-1"}

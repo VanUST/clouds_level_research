@@ -1,0 +1,112 @@
+{
+  "datum": "fixture-local",
+  "heightUnit": "m",
+  "angleUnit": "rad",
+  "beam": {
+    "apertureM": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "halfAngleRad": 0.0045,
+    "source": "surveyed",
+    "clockBoundS": 2.0,
+    "returnIdentity": "resolved",
+    "direction": [
+      0.1,
+      0.05,
+      1.0
+    ]
+  },
+  "heightHypothesesM": [
+    900.0,
+    1000.0,
+    1100.0
+  ],
+  "posePerturbationsRad": [
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      0.001,
+      0,
+      0
+    ]
+  ],
+  "surfaces": [
+    {
+      "id": "observed_empty",
+      "heightM": 1000.0,
+      "patches": [
+        {
+          "camera": "c1",
+          "centerWorldM": [
+            100.0,
+            50.0,
+            1000.0
+          ],
+          "radiusM": 150,
+          "state": "no_return"
+        },
+        {
+          "camera": "c2",
+          "centerWorldM": [
+            100.0,
+            50.0,
+            1000.0
+          ],
+          "radiusM": 150,
+          "state": "no_return"
+        }
+      ]
+    },
+    {
+      "id": "cloud_elsewhere",
+      "heightM": 800.0,
+      "patches": [
+        {
+          "camera": "c1",
+          "centerWorldM": [
+            500,
+            400,
+            800
+          ],
+          "radiusM": 60,
+          "state": "support"
+        },
+        {
+          "camera": "c2",
+          "centerWorldM": [
+            500,
+            400,
+            800
+          ],
+          "radiusM": 60,
+          "state": "support"
+        },
+        {
+          "camera": "c1",
+          "centerWorldM": [
+            -500,
+            -400,
+            800
+          ],
+          "radiusM": 60,
+          "state": "support"
+        },
+        {
+          "camera": "c2",
+          "centerWorldM": [
+            -500,
+            -400,
+            800
+          ],
+          "radiusM": 60,
+          "state": "support"
+        }
+      ]
+    }
+  ]
+}

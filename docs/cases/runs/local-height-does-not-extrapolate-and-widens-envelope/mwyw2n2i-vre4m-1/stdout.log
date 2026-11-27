@@ -1,0 +1,2 @@
+PASS AC-4: local support does not extrapolate, keeps the lower layer and widens with uncertainty (12 checks)
+CASE_SUMMARY {"suite": "cbh-acceptance", "total": 1, "passed": 1, "failures": 0, "cases": [{"id": "AC-4", "ok": true, "checks": 12}], "negativeControl": null, "selected": "AC-4"}

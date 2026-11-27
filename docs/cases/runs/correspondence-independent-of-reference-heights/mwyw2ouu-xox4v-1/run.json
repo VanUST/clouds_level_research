@@ -1,0 +1,56 @@
+{
+  "runId": "mwyw2ouu-xox4v-1",
+  "at": "2026-11-27T11:19:28.629Z",
+  "mode": "green",
+  "runBy": {
+    "preset": "tester",
+    "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+    "taskId": "task-mwyvakk1-9zmgts"
+  },
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": false,
+  "durationMs": 475,
+  "commandSha256": "8740a2bf2319c48b96b9e36e2820fb5d74b4c958856453fe3e4a5a935cf33e80",
+  "cwd": "/tmp/cbh-product-snapshot-20261127T1418",
+  "cwdRelative": "../../../tmp/cbh-product-snapshot-20261127T1418",
+  "head": "333f7a2a8ebd43036e4d746217c335ca65c0359c",
+  "dirty": false,
+  "stdout": "docs/cases/runs/correspondence-independent-of-reference-heights/mwyw2ouu-xox4v-1/stdout.log",
+  "stderr": "docs/cases/runs/correspondence-independent-of-reference-heights/mwyw2ouu-xox4v-1/stderr.log",
+  "summary": "docs/cases/runs/correspondence-independent-of-reference-heights/mwyw2ouu-xox4v-1/summary.json",
+  "summaryError": null,
+  "metrics": {
+    "failures": 0,
+    "passed": 1,
+    "total": 1
+  },
+  "checks": [
+    {
+      "name": "exit code",
+      "metric": "exitCode",
+      "op": "==",
+      "threshold": 0,
+      "measured": 0,
+      "pass": true
+    },
+    {
+      "name": "failures",
+      "metric": "failures",
+      "op": "==",
+      "measured": 0,
+      "threshold": 0,
+      "pass": true
+    },
+    {
+      "name": "passed",
+      "metric": "passed",
+      "op": ">=",
+      "measured": 1,
+      "threshold": 1,
+      "pass": true
+    }
+  ],
+  "passed": true,
+  "artifacts": []
+}

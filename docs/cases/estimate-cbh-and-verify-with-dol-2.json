@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "estimate-cbh-and-verify-with-dol-2",
+  "title": "Estimate CBH and verify with DOL-2",
+  "requirement": "The owner asked for working algorithms and experiments that properly estimate cloud-base height and benchmark it using DOL-2 and the stereo campaign. Correspondence must be established independently before claiming height verification.",
+  "kind": "regression",
+  "status": "unverified",
+  "source": "human",
+  "automated": false,
+  "reason": "This intake records the owner's research outcome, not an observed test. The ability to verify it depends on independent field evidence and measured archive coverage; dedicated acceptance cases cover the runnable behavior.",
+  "steps": [
+    "Use the campaign footage to produce a reproducible cloud-base height estimate or state why the estimate is unavailable.",
+    "Determine which stereo and DOL-2 observations can be independently identified as the same cloud base.",
+    "Benchmark on held-out days or quantify how much of the campaign cannot be verified and why."
+  ],
+  "expected": "Working CBH estimation and a measured DOL-2 benchmark with independent same-base evidence, or a reproducible demonstration of what the archive cannot verify. Also protects REQ-001, REQ-002, and REQ-003.",
+  "tags": [
+    "owner-requirement",
+    "cbh",
+    "dol-2"
+  ],
+  "surfaceFiles": [],
+  "linkedTaskId": "task-mwyvakk1-9zmgts",
+  "reqId": "REQ-004",
+  "authorRole": "orchestrator",
+  "authorPreset": "orchestrator",
+  "authorSessionId": "session-827fd402-d39d-4e0c-ae99-82494f82c6f6",
+  "purpose": "acceptance",
+  "revision": 1,
+  "createdAt": "2026-11-27T10:59:17.468Z",
+  "updatedAt": "2026-11-27T10:59:17.468Z",
+  "createdBy": "orchestrator",
+  "createdByKind": "agent",
+  "history": [],
+  "evidence": {}
+}

@@ -1,0 +1,4 @@
+FAIL AC-4: local support does not extrapolate, keeps the lower layer and widens with uncertainty (12 checks)
+    - no support at the query abstains
+    - a dense ring enclosing a hole is not observed at the centre
+CASE_SUMMARY {"suite": "cbh-acceptance", "total": 1, "passed": 0, "failures": 1, "cases": [{"id": "AC-4", "ok": false, "checks": 12}], "negativeControl": null, "selected": "AC-4"}

@@ -1,0 +1,56 @@
+{
+  "runId": "mwyw3a8s-mnuh1-1",
+  "at": "2026-11-27T11:19:56.261Z",
+  "mode": "green",
+  "runBy": {
+    "preset": "tester",
+    "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+    "taskId": "task-mwyvakk1-9zmgts"
+  },
+  "exitCode": 0,
+  "signal": null,
+  "timedOut": false,
+  "durationMs": 398,
+  "commandSha256": "33b6d44e60e74a62b6a44ee2739c7e14a0dc126aa14dd21b538abac2f5d061d9",
+  "cwd": "/tmp/cbh-product-snapshot-20261127T1418",
+  "cwdRelative": "../../../tmp/cbh-product-snapshot-20261127T1418",
+  "head": "333f7a2a8ebd43036e4d746217c335ca65c0359c",
+  "dirty": false,
+  "stdout": "docs/cases/runs/beam-overlap-separates-hit-miss-and-indeterminate/mwyw3a8s-mnuh1-1/stdout.log",
+  "stderr": "docs/cases/runs/beam-overlap-separates-hit-miss-and-indeterminate/mwyw3a8s-mnuh1-1/stderr.log",
+  "summary": "docs/cases/runs/beam-overlap-separates-hit-miss-and-indeterminate/mwyw3a8s-mnuh1-1/summary.json",
+  "summaryError": null,
+  "metrics": {
+    "failures": 0,
+    "passed": 1,
+    "total": 1
+  },
+  "checks": [
+    {
+      "name": "exit code",
+      "metric": "exitCode",
+      "op": "==",
+      "threshold": 0,
+      "measured": 0,
+      "pass": true
+    },
+    {
+      "name": "failures",
+      "metric": "failures",
+      "op": "==",
+      "measured": 0,
+      "threshold": 0,
+      "pass": true
+    },
+    {
+      "name": "passed",
+      "metric": "passed",
+      "op": ">=",
+      "measured": 1,
+      "threshold": 1,
+      "pass": true
+    }
+  ],
+  "passed": true,
+  "artifacts": []
+}

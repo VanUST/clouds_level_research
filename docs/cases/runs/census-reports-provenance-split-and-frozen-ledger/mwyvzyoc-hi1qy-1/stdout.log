@@ -1,0 +1,6 @@
+FAIL AC-2: census reports provenance, split and frozen ledger reproducibly (10 checks)
+    - counts.decodedImages == 30 (got 15)
+    - counts reproduce from days
+    - the undecoded listed pair is reported as unavailable, not processed
+    - ledgerChecksum is the frozen day/key ledger digest
+CASE_SUMMARY {"suite": "cbh-acceptance", "total": 1, "passed": 0, "failures": 1, "cases": [{"id": "AC-2", "ok": false, "checks": 10}], "negativeControl": null, "selected": "AC-2"}

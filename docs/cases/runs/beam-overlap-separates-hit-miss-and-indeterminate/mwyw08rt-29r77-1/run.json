@@ -1,0 +1,59 @@
+{
+  "runId": "mwyw08rt-29r77-1",
+  "at": "2026-11-27T11:17:34.420Z",
+  "mode": "green",
+  "runBy": {
+    "preset": "tester",
+    "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+    "taskId": "task-mwyvakk1-9zmgts"
+  },
+  "exitCode": 1,
+  "signal": null,
+  "timedOut": false,
+  "durationMs": 410,
+  "commandSha256": "33b6d44e60e74a62b6a44ee2739c7e14a0dc126aa14dd21b538abac2f5d061d9",
+  "cwd": "/home/iustimov/clouds",
+  "cwdRelative": ".",
+  "head": "c7b3e8a1abdca138220360e9d5f331269c3f3576",
+  "dirty": true,
+  "stdout": "docs/cases/runs/beam-overlap-separates-hit-miss-and-indeterminate/mwyw08rt-29r77-1/stdout.log",
+  "stderr": "docs/cases/runs/beam-overlap-separates-hit-miss-and-indeterminate/mwyw08rt-29r77-1/stderr.log",
+  "summary": "docs/cases/runs/beam-overlap-separates-hit-miss-and-indeterminate/mwyw08rt-29r77-1/summary.json",
+  "summaryError": null,
+  "metrics": {
+    "failures": 1,
+    "passed": 0,
+    "total": 1
+  },
+  "checks": [
+    {
+      "name": "exit code",
+      "metric": "exitCode",
+      "op": "==",
+      "threshold": 0,
+      "measured": 1,
+      "pass": false,
+      "reason": "the command exited non-zero"
+    },
+    {
+      "name": "failures",
+      "metric": "failures",
+      "op": "==",
+      "measured": 1,
+      "threshold": 0,
+      "pass": false,
+      "reason": "1 is not == 0"
+    },
+    {
+      "name": "passed",
+      "metric": "passed",
+      "op": ">=",
+      "measured": 0,
+      "threshold": 1,
+      "pass": false,
+      "reason": "0 is not >= 1"
+    }
+  ],
+  "passed": false,
+  "artifacts": []
+}

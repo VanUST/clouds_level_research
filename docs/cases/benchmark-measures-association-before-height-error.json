@@ -1,0 +1,811 @@
+{
+  "schemaVersion": 1,
+  "id": "benchmark-measures-association-before-height-error",
+  "title": "benchmark measures association before height error",
+  "requirement": "REQ-004 AC-2: on labelled known-scene data the benchmark measures association before bias/absolute error/uncertainty of shared bases; a wrong beam, offset heights and fabricated matches expose failures; real evidence is reported separately from synthetic controls and prior historical fit.",
+  "kind": "regression",
+  "status": "verified",
+  "source": "agent",
+  "automated": true,
+  "testPath": "docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+  "runCommand": "python docs/cases/cbh-acceptance/test_cbh_acceptance.py --case AC-8",
+  "steps": [
+    "python docs/cases/cbh-acceptance/tools/build_fixtures.py",
+    "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+    "Read AC-8 checks: association counts, precision/recall, median/MAE/RMSE/coverage, synthetic tier"
+  ],
+  "expected": "Association on evaluate_scored.json is tp 4, fp 1, fn 1, tn 1, unknown 1: a fabricated hit is a false association, a known-positive abstention is a false negative counted against recall (abstainedKnownPositive 1), and only unlabelled keys are unknown. Precision 0.8, recall 0.8. Heights cover the three labelled held-out hits with a reference (median -5 m, MAE 8.333 m, RMSE 8.660 m, coverage 1.0); denominators.missingReference is 1 for the hit base without a reference, excluded from heights. Controls report commonKeys 2 over present controls and commonKeysAll 0 over all five. Synthetic evidence reports tier synthetic and verifiedSharedCBH false. CASE_SUMMARY failures == 0 and passed >= 1.",
+  "tags": [],
+  "surfaceFiles": [
+    {
+      "path": "src/cbh/archive_benchmark/__init__.py",
+      "sha256": "a4d83de6ffce74713907627a2dbbdcdb3e1c1af46ed36617494e799aff1a9127"
+    },
+    {
+      "path": "src/cbh/archive_benchmark/_common.py",
+      "sha256": "3032d5927cac5e29492e8d2a87b12866c6bf2072bbfe2c7e55ff1280ac593417"
+    },
+    {
+      "path": "src/cbh/archive_benchmark/census.py",
+      "sha256": "dd4e99431327679dc01dc4adc11a318b224b13c482f2fce18c63049f293ffdbe"
+    },
+    {
+      "path": "src/cbh/archive_benchmark/local.py",
+      "sha256": "5ccadb85b3d390ad366871eb1ff485880402b30132950d4fd70cb01f8f25e3d7"
+    },
+    {
+      "path": "src/cbh/archive_benchmark/overlap.py",
+      "sha256": "9577ed4dd746599b1f47d72ceb0b7d50c4f464b4d1be265a1526770acf7c0869"
+    },
+    {
+      "path": "src/cbh/archive_benchmark/evaluate.py",
+      "sha256": "b5fb6715a86fbdb660dc9fd6807925c49353de9b3cf917a90d4a177e7863b1b3"
+    },
+    {
+      "path": "src/cbh/archive_benchmark/__main__.py",
+      "sha256": "4b30a656b8c3cad3eb8226b7e3338fafdc7f9186108c9cd197196fe1bd887f0c"
+    }
+  ],
+  "linkedTaskId": "task-mwyvakk1-9zmgts",
+  "criterionId": "AC-8",
+  "reqId": "REQ-004",
+  "authorRole": "tester",
+  "authorPreset": "tester",
+  "authorSessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+  "purpose": "acceptance",
+  "testHash": "12c109a2e950ce19408577892fa373540aa07316377488aa3d156a6271dbccbb",
+  "failsWhen": "A fabricated hit on a not-shared key is counted as a true positive (precision 1.0), height error is reported before or without association, or synthetic evidence is presented as verified archive CBH.",
+  "trigger": "run_evaluate on evaluate_scored.json (three shared bases, one fabricated hit, one correct miss, one unknown, independent reference) and on evaluate_synthetic.json with the same rows but synthetic provenance.",
+  "oracle": "The fixture's independent labels and reference heights in evaluate_scored.json, with the error definitions in docs/research/cbh-archive-benchmark-protocol.md §\"Evaluation and controls\" (association first, stereo minus reference, median/MAE/RMSE/coverage, synthetic separate).",
+  "realism": "A wrong or shifted beam fabricates matches, which is exactly the failure the protocol says must show up as a false association before any height residual is read. The fixture has three true shared bases, one fabricated hit, one correct miss and one unknown.",
+  "realismReviewedBy": "orchestrator",
+  "realismReviewedAt": "2026-11-27T11:10:00Z",
+  "checks": [
+    {
+      "name": "failures",
+      "metric": "failures",
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "name": "passed",
+      "metric": "passed",
+      "op": ">=",
+      "threshold": 1
+    }
+  ],
+  "negativeControl": "poison_oracle",
+  "revision": 14,
+  "createdAt": "2026-11-27T11:07:57.408Z",
+  "updatedAt": "2026-11-27T11:19:59.581Z",
+  "createdBy": "tester",
+  "createdByKind": "agent",
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-27T11:07:57.408Z",
+      "editedBy": "agent",
+      "snapshot": {
+        "title": "benchmark measures association before height error",
+        "requirement": "REQ-004 AC-2: on labelled known-scene data the benchmark measures association before bias/absolute error/uncertainty of shared bases; a wrong beam, offset heights and fabricated matches expose failures; real evidence is reported separately from synthetic controls and prior historical fit.",
+        "expected": "Association on evaluate_scored.json is tp 3, fp 1, fn 0, tn 1, unknown 1 with precision 0.75 and recall 1.0; heights cover exactly the three labelled held-out hits with median signed error -5 m, MAE 8.333 m, RMSE 8.660 m and interval coverage 1.0; synthetic evidence reports evidenceTier synthetic and verifiedSharedCBH false. CASE_SUMMARY failures == 0 and passed == 8.",
+        "steps": [
+          "python docs/cases/cbh-acceptance/tools/build_fixtures.py",
+          "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+          "Read AC-8 checks: association counts, precision/recall, median/MAE/RMSE/coverage, synthetic tier"
+        ],
+        "automated": true,
+        "testPath": "docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+        "runCommand": "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+        "status": "unverified",
+        "checks": [
+          {
+            "name": "failures",
+            "metric": "failures",
+            "op": "==",
+            "threshold": 0
+          },
+          {
+            "name": "passed",
+            "metric": "passed",
+            "op": ">=",
+            "threshold": 8
+          }
+        ],
+        "negativeControl": "poison_oracle"
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-27T11:08:45.018Z",
+      "editedBy": "agent",
+      "action": "red",
+      "reason": "negative control \"poison_oracle\" failed as expected (exit 1)"
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-27T11:08:45.018Z",
+      "editedBy": "agent",
+      "snapshot": {
+        "title": "benchmark measures association before height error",
+        "requirement": "REQ-004 AC-2: on labelled known-scene data the benchmark measures association before bias/absolute error/uncertainty of shared bases; a wrong beam, offset heights and fabricated matches expose failures; real evidence is reported separately from synthetic controls and prior historical fit.",
+        "expected": "Association on evaluate_scored.json is tp 3, fp 1, fn 0, tn 1, unknown 1 with precision 0.75 and recall 1.0; heights cover exactly the three labelled held-out hits with median signed error -5 m, MAE 8.333 m, RMSE 8.660 m and interval coverage 1.0; synthetic evidence reports evidenceTier synthetic and verifiedSharedCBH false. CASE_SUMMARY failures == 0 and passed == 8.",
+        "steps": [
+          "python docs/cases/cbh-acceptance/tools/build_fixtures.py",
+          "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+          "Read AC-8 checks: association counts, precision/recall, median/MAE/RMSE/coverage, synthetic tier"
+        ],
+        "automated": true,
+        "testPath": "docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+        "runCommand": "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+        "status": "unverified",
+        "checks": [
+          {
+            "name": "failures",
+            "metric": "failures",
+            "op": "==",
+            "threshold": 0
+          },
+          {
+            "name": "passed",
+            "metric": "passed",
+            "op": ">=",
+            "threshold": 8
+          }
+        ],
+        "negativeControl": "poison_oracle"
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-27T11:11:33.952Z",
+      "editedBy": "agent",
+      "action": "red",
+      "reason": "negative control \"poison_oracle\" failed as expected (exit 1)"
+    },
+    {
+      "revision": 5,
+      "at": "2026-11-27T11:11:33.952Z",
+      "editedBy": "agent",
+      "snapshot": {
+        "title": "benchmark measures association before height error",
+        "requirement": "REQ-004 AC-2: on labelled known-scene data the benchmark measures association before bias/absolute error/uncertainty of shared bases; a wrong beam, offset heights and fabricated matches expose failures; real evidence is reported separately from synthetic controls and prior historical fit.",
+        "expected": "Association on evaluate_scored.json is tp 3, fp 1, fn 0, tn 1, unknown 1 with precision 0.75 and recall 1.0; heights cover exactly the three labelled held-out hits with median signed error -5 m, MAE 8.333 m, RMSE 8.660 m and interval coverage 1.0; synthetic evidence reports evidenceTier synthetic and verifiedSharedCBH false. CASE_SUMMARY failures == 0 and passed == 8.",
+        "steps": [
+          "python docs/cases/cbh-acceptance/tools/build_fixtures.py",
+          "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+          "Read AC-8 checks: association counts, precision/recall, median/MAE/RMSE/coverage, synthetic tier"
+        ],
+        "automated": true,
+        "testPath": "docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+        "runCommand": "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+        "status": "unverified",
+        "checks": [
+          {
+            "name": "failures",
+            "metric": "failures",
+            "op": "==",
+            "threshold": 0
+          },
+          {
+            "name": "passed",
+            "metric": "passed",
+            "op": ">=",
+            "threshold": 8
+          }
+        ],
+        "negativeControl": "poison_oracle"
+      }
+    },
+    {
+      "revision": 6,
+      "at": "2026-11-27T11:14:30.516Z",
+      "editedBy": "agent",
+      "action": "red",
+      "reason": "negative control \"poison_oracle\" failed as expected (exit 1)"
+    },
+    {
+      "revision": 7,
+      "at": "2026-11-27T11:15:23.169Z",
+      "editedBy": "agent",
+      "action": "ran-verified",
+      "reason": "1 run(s), 1 passed"
+    },
+    {
+      "revision": 8,
+      "at": "2026-11-27T11:15:23.169Z",
+      "editedBy": "agent",
+      "snapshot": {
+        "title": "benchmark measures association before height error",
+        "requirement": "REQ-004 AC-2: on labelled known-scene data the benchmark measures association before bias/absolute error/uncertainty of shared bases; a wrong beam, offset heights and fabricated matches expose failures; real evidence is reported separately from synthetic controls and prior historical fit.",
+        "expected": "Association on evaluate_scored.json is tp 3, fp 1, fn 0, tn 1, unknown 1 with precision 0.75 and recall 1.0; heights cover exactly the three labelled held-out hits with median signed error -5 m, MAE 8.333 m, RMSE 8.660 m and interval coverage 1.0; synthetic evidence reports evidenceTier synthetic and verifiedSharedCBH false. CASE_SUMMARY failures == 0 and passed == 8.",
+        "steps": [
+          "python docs/cases/cbh-acceptance/tools/build_fixtures.py",
+          "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+          "Read AC-8 checks: association counts, precision/recall, median/MAE/RMSE/coverage, synthetic tier"
+        ],
+        "automated": true,
+        "testPath": "docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+        "runCommand": "python docs/cases/cbh-acceptance/test_cbh_acceptance.py --case AC-8",
+        "status": "verified",
+        "checks": [
+          {
+            "name": "failures",
+            "metric": "failures",
+            "op": "==",
+            "threshold": 0
+          },
+          {
+            "name": "passed",
+            "metric": "passed",
+            "op": ">=",
+            "threshold": 1
+          }
+        ],
+        "negativeControl": "poison_oracle"
+      }
+    },
+    {
+      "revision": 9,
+      "at": "2026-11-27T11:17:26.493Z",
+      "editedBy": "agent",
+      "action": "red",
+      "reason": "negative control \"poison_oracle\" failed as expected (exit 1)"
+    },
+    {
+      "revision": 10,
+      "at": "2026-11-27T11:17:37.726Z",
+      "editedBy": "agent",
+      "action": "ran-verified",
+      "reason": "1 run(s), 1 passed"
+    },
+    {
+      "revision": 11,
+      "at": "2026-11-27T11:19:30.441Z",
+      "editedBy": "agent",
+      "action": "ran-verified",
+      "reason": "1 run(s), 1 passed"
+    },
+    {
+      "revision": 12,
+      "at": "2026-11-27T11:19:30.441Z",
+      "editedBy": "agent",
+      "snapshot": {
+        "title": "benchmark measures association before height error",
+        "requirement": "REQ-004 AC-2: on labelled known-scene data the benchmark measures association before bias/absolute error/uncertainty of shared bases; a wrong beam, offset heights and fabricated matches expose failures; real evidence is reported separately from synthetic controls and prior historical fit.",
+        "expected": "Association on evaluate_scored.json is tp 4, fp 1, fn 1, tn 1, unknown 1: a fabricated hit is a false association, a known-positive abstention is a false negative counted against recall (abstainedKnownPositive 1), and only unlabelled keys are unknown. Precision 0.8, recall 0.8. Heights cover the three labelled held-out hits with a reference (median -5 m, MAE 8.333 m, RMSE 8.660 m, coverage 1.0); denominators.missingReference is 1 for the hit base without a reference, excluded from heights. Controls report commonKeys 2 over present controls and commonKeysAll 0 over all five. Synthetic evidence reports tier synthetic and verifiedSharedCBH false. CASE_SUMMARY failures == 0 and passed >= 1.",
+        "steps": [
+          "python docs/cases/cbh-acceptance/tools/build_fixtures.py",
+          "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+          "Read AC-8 checks: association counts, precision/recall, median/MAE/RMSE/coverage, synthetic tier"
+        ],
+        "automated": true,
+        "testPath": "docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+        "runCommand": "python docs/cases/cbh-acceptance/test_cbh_acceptance.py --case AC-8",
+        "status": "verified",
+        "checks": [
+          {
+            "name": "failures",
+            "metric": "failures",
+            "op": "==",
+            "threshold": 0
+          },
+          {
+            "name": "passed",
+            "metric": "passed",
+            "op": ">=",
+            "threshold": 1
+          }
+        ],
+        "negativeControl": "poison_oracle"
+      }
+    },
+    {
+      "revision": 13,
+      "at": "2026-11-27T11:19:59.581Z",
+      "editedBy": "agent",
+      "action": "ran-verified",
+      "reason": "1 run(s), 1 passed"
+    }
+  ],
+  "evidence": {},
+  "lastVerified": {
+    "at": "2026-11-27T11:19:59.581Z",
+    "command": "python docs/cases/cbh-acceptance/test_cbh_acceptance.py --case AC-8",
+    "exitCode": 0,
+    "runId": "mwyw3cr9-xq6v6-1",
+    "source": "runner",
+    "commit": null,
+    "runBy": {
+      "preset": "tester",
+      "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+      "taskId": "task-mwyvakk1-9zmgts"
+    },
+    "cwd": "/tmp/cbh-product-snapshot-20261127T1418",
+    "cwdRelative": "../../../tmp/cbh-product-snapshot-20261127T1418"
+  },
+  "degraded": false,
+  "runs": [
+    {
+      "runId": "mwyvowi9-dzjon-1",
+      "at": "2026-11-27T11:08:45.017Z",
+      "mode": "red",
+      "runBy": {
+        "preset": "tester",
+        "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+        "taskId": "task-mwyvakk1-9zmgts"
+      },
+      "control": "poison_oracle",
+      "redSource": "wrong-product",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 109,
+      "commandSha256": "c3573fdd06d7017b0c8231da01aad5cfc8474ac0a21504b7fc2ac21c5b1c34bf",
+      "cwd": "/tmp/cbh-wrong-product",
+      "cwdRelative": "../../../tmp/cbh-wrong-product",
+      "head": "c88b222788c4582df8da714fee55b4a2cceeb204",
+      "dirty": true,
+      "stdout": "docs/cases/runs/benchmark-measures-association-before-height-error/mwyvowi9-dzjon-1/stdout.log",
+      "stderr": "docs/cases/runs/benchmark-measures-association-before-height-error/mwyvowi9-dzjon-1/stderr.log",
+      "summary": "docs/cases/runs/benchmark-measures-association-before-height-error/mwyvowi9-dzjon-1/summary.json",
+      "summaryError": "no summary written (CASE_SUMMARY was not used)",
+      "metrics": {},
+      "checks": [
+        {
+          "name": "exit code",
+          "metric": "exitCode",
+          "op": "==",
+          "threshold": 0,
+          "measured": 1,
+          "pass": false,
+          "reason": "the command exited non-zero"
+        },
+        {
+          "name": "failures",
+          "metric": "failures",
+          "op": "==",
+          "measured": null,
+          "threshold": 0,
+          "pass": false,
+          "reason": "metric_missing: the summary has no numeric metric \"failures\" (no summary written (CASE_SUMMARY was not used))"
+        },
+        {
+          "name": "passed",
+          "metric": "passed",
+          "op": ">=",
+          "measured": null,
+          "threshold": 8,
+          "pass": false,
+          "reason": "metric_missing: the summary has no numeric metric \"passed\" (no summary written (CASE_SUMMARY was not used))"
+        }
+      ],
+      "passed": false,
+      "artifacts": []
+    },
+    {
+      "runId": "mwyvsivk-pdtgq-1",
+      "at": "2026-11-27T11:11:33.946Z",
+      "mode": "red",
+      "runBy": {
+        "preset": "tester",
+        "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+        "taskId": "task-mwyvakk1-9zmgts"
+      },
+      "control": "poison_oracle",
+      "redSource": "wrong-product",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 108,
+      "commandSha256": "c3573fdd06d7017b0c8231da01aad5cfc8474ac0a21504b7fc2ac21c5b1c34bf",
+      "cwd": "/tmp/cbh-wrong-product",
+      "cwdRelative": "../../../tmp/cbh-wrong-product",
+      "head": "0b3cff710f777053b78bfc0c91426589259f8d87",
+      "dirty": true,
+      "stdout": "docs/cases/runs/benchmark-measures-association-before-height-error/mwyvsivk-pdtgq-1/stdout.log",
+      "stderr": "docs/cases/runs/benchmark-measures-association-before-height-error/mwyvsivk-pdtgq-1/stderr.log",
+      "summary": "docs/cases/runs/benchmark-measures-association-before-height-error/mwyvsivk-pdtgq-1/summary.json",
+      "summaryError": null,
+      "metrics": {
+        "failures": 8,
+        "passed": 0,
+        "total": 8
+      },
+      "checks": [
+        {
+          "name": "exit code",
+          "metric": "exitCode",
+          "op": "==",
+          "threshold": 0,
+          "measured": 1,
+          "pass": false,
+          "reason": "the command exited non-zero"
+        },
+        {
+          "name": "failures",
+          "metric": "failures",
+          "op": "==",
+          "measured": 8,
+          "threshold": 0,
+          "pass": false,
+          "reason": "8 is not == 0"
+        },
+        {
+          "name": "passed",
+          "metric": "passed",
+          "op": ">=",
+          "measured": 0,
+          "threshold": 8,
+          "pass": false,
+          "reason": "0 is not >= 8"
+        }
+      ],
+      "passed": false,
+      "artifacts": []
+    },
+    {
+      "runId": "mwyvwb30-sryfu-1",
+      "at": "2026-11-27T11:14:30.510Z",
+      "mode": "red",
+      "runBy": {
+        "preset": "tester",
+        "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+        "taskId": "task-mwyvakk1-9zmgts"
+      },
+      "control": "poison_oracle",
+      "redSource": "wrong-product",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 127,
+      "commandSha256": "8ce35069bc93af80e2b8e6deb17ceceb65594d372592fa03450d76cec3a2fd85",
+      "cwd": "/tmp/cbh-wrong-product",
+      "cwdRelative": "../../../tmp/cbh-wrong-product",
+      "head": "8b96c63d99d4c1066115d35cf0aa4e0ce1e38806",
+      "dirty": true,
+      "stdout": "docs/cases/runs/benchmark-measures-association-before-height-error/mwyvwb30-sryfu-1/stdout.log",
+      "stderr": "docs/cases/runs/benchmark-measures-association-before-height-error/mwyvwb30-sryfu-1/stderr.log",
+      "summary": "docs/cases/runs/benchmark-measures-association-before-height-error/mwyvwb30-sryfu-1/summary.json",
+      "summaryError": null,
+      "metrics": {
+        "failures": 1,
+        "passed": 0,
+        "total": 1
+      },
+      "checks": [
+        {
+          "name": "exit code",
+          "metric": "exitCode",
+          "op": "==",
+          "threshold": 0,
+          "measured": 1,
+          "pass": false,
+          "reason": "the command exited non-zero"
+        },
+        {
+          "name": "failures",
+          "metric": "failures",
+          "op": "==",
+          "measured": 1,
+          "threshold": 0,
+          "pass": false,
+          "reason": "1 is not == 0"
+        },
+        {
+          "name": "passed",
+          "metric": "passed",
+          "op": ">=",
+          "measured": 0,
+          "threshold": 1,
+          "pass": false,
+          "reason": "0 is not >= 1"
+        }
+      ],
+      "passed": false,
+      "artifacts": []
+    },
+    {
+      "runId": "mwyvxfem-fxknx-1",
+      "at": "2026-11-27T11:15:23.165Z",
+      "mode": "green",
+      "runBy": {
+        "preset": "tester",
+        "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+        "taskId": "task-mwyvakk1-9zmgts"
+      },
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 526,
+      "commandSha256": "8ce35069bc93af80e2b8e6deb17ceceb65594d372592fa03450d76cec3a2fd85",
+      "cwd": "/home/iustimov/clouds",
+      "cwdRelative": ".",
+      "head": "c7b3e8a1abdca138220360e9d5f331269c3f3576",
+      "dirty": true,
+      "stdout": "docs/cases/runs/benchmark-measures-association-before-height-error/mwyvxfem-fxknx-1/stdout.log",
+      "stderr": "docs/cases/runs/benchmark-measures-association-before-height-error/mwyvxfem-fxknx-1/stderr.log",
+      "summary": "docs/cases/runs/benchmark-measures-association-before-height-error/mwyvxfem-fxknx-1/summary.json",
+      "summaryError": null,
+      "metrics": {
+        "failures": 0,
+        "passed": 1,
+        "total": 1
+      },
+      "checks": [
+        {
+          "name": "exit code",
+          "metric": "exitCode",
+          "op": "==",
+          "threshold": 0,
+          "measured": 0,
+          "pass": true
+        },
+        {
+          "name": "failures",
+          "metric": "failures",
+          "op": "==",
+          "measured": 0,
+          "threshold": 0,
+          "pass": true
+        },
+        {
+          "name": "passed",
+          "metric": "passed",
+          "op": ">=",
+          "measured": 1,
+          "threshold": 1,
+          "pass": true
+        }
+      ],
+      "passed": true,
+      "artifacts": []
+    },
+    {
+      "runId": "mwyw02uh-ugexs-1",
+      "at": "2026-11-27T11:17:26.491Z",
+      "mode": "red",
+      "runBy": {
+        "preset": "tester",
+        "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+        "taskId": "task-mwyvakk1-9zmgts"
+      },
+      "control": "poison_oracle",
+      "redSource": "wrong-product",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 170,
+      "commandSha256": "8ce35069bc93af80e2b8e6deb17ceceb65594d372592fa03450d76cec3a2fd85",
+      "cwd": "/tmp/cbh-wrong-product",
+      "cwdRelative": "../../../tmp/cbh-wrong-product",
+      "head": "0b5c0f22d0ca434d99c9cd2328d67100dd482e0f",
+      "dirty": true,
+      "stdout": "docs/cases/runs/benchmark-measures-association-before-height-error/mwyw02uh-ugexs-1/stdout.log",
+      "stderr": "docs/cases/runs/benchmark-measures-association-before-height-error/mwyw02uh-ugexs-1/stderr.log",
+      "summary": "docs/cases/runs/benchmark-measures-association-before-height-error/mwyw02uh-ugexs-1/summary.json",
+      "summaryError": null,
+      "metrics": {
+        "failures": 1,
+        "passed": 0,
+        "total": 1
+      },
+      "checks": [
+        {
+          "name": "exit code",
+          "metric": "exitCode",
+          "op": "==",
+          "threshold": 0,
+          "measured": 1,
+          "pass": false,
+          "reason": "the command exited non-zero"
+        },
+        {
+          "name": "failures",
+          "metric": "failures",
+          "op": "==",
+          "measured": 1,
+          "threshold": 0,
+          "pass": false,
+          "reason": "1 is not == 0"
+        },
+        {
+          "name": "passed",
+          "metric": "passed",
+          "op": ">=",
+          "measured": 0,
+          "threshold": 1,
+          "pass": false,
+          "reason": "0 is not >= 1"
+        }
+      ],
+      "passed": false,
+      "artifacts": []
+    },
+    {
+      "runId": "mwyw0bck-1a0zr-1",
+      "at": "2026-11-27T11:17:37.721Z",
+      "mode": "green",
+      "runBy": {
+        "preset": "tester",
+        "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+        "taskId": "task-mwyvakk1-9zmgts"
+      },
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 373,
+      "commandSha256": "8ce35069bc93af80e2b8e6deb17ceceb65594d372592fa03450d76cec3a2fd85",
+      "cwd": "/home/iustimov/clouds",
+      "cwdRelative": ".",
+      "head": "c7b3e8a1abdca138220360e9d5f331269c3f3576",
+      "dirty": true,
+      "stdout": "docs/cases/runs/benchmark-measures-association-before-height-error/mwyw0bck-1a0zr-1/stdout.log",
+      "stderr": "docs/cases/runs/benchmark-measures-association-before-height-error/mwyw0bck-1a0zr-1/stderr.log",
+      "summary": "docs/cases/runs/benchmark-measures-association-before-height-error/mwyw0bck-1a0zr-1/summary.json",
+      "summaryError": null,
+      "metrics": {
+        "failures": 0,
+        "passed": 1,
+        "total": 1
+      },
+      "checks": [
+        {
+          "name": "exit code",
+          "metric": "exitCode",
+          "op": "==",
+          "threshold": 0,
+          "measured": 0,
+          "pass": true
+        },
+        {
+          "name": "failures",
+          "metric": "failures",
+          "op": "==",
+          "measured": 0,
+          "threshold": 0,
+          "pass": true
+        },
+        {
+          "name": "passed",
+          "metric": "passed",
+          "op": ">=",
+          "measured": 1,
+          "threshold": 1,
+          "pass": true
+        }
+      ],
+      "passed": true,
+      "artifacts": []
+    },
+    {
+      "runId": "mwyw2qbh-bb4w7-1",
+      "at": "2026-11-27T11:19:30.437Z",
+      "mode": "green",
+      "runBy": {
+        "preset": "tester",
+        "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+        "taskId": "task-mwyvakk1-9zmgts"
+      },
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 390,
+      "commandSha256": "8ce35069bc93af80e2b8e6deb17ceceb65594d372592fa03450d76cec3a2fd85",
+      "cwd": "/tmp/cbh-product-snapshot-20261127T1418",
+      "cwdRelative": "../../../tmp/cbh-product-snapshot-20261127T1418",
+      "head": "333f7a2a8ebd43036e4d746217c335ca65c0359c",
+      "dirty": false,
+      "stdout": "docs/cases/runs/benchmark-measures-association-before-height-error/mwyw2qbh-bb4w7-1/stdout.log",
+      "stderr": "docs/cases/runs/benchmark-measures-association-before-height-error/mwyw2qbh-bb4w7-1/stderr.log",
+      "summary": "docs/cases/runs/benchmark-measures-association-before-height-error/mwyw2qbh-bb4w7-1/summary.json",
+      "summaryError": null,
+      "metrics": {
+        "failures": 0,
+        "passed": 1,
+        "total": 1
+      },
+      "checks": [
+        {
+          "name": "exit code",
+          "metric": "exitCode",
+          "op": "==",
+          "threshold": 0,
+          "measured": 0,
+          "pass": true
+        },
+        {
+          "name": "failures",
+          "metric": "failures",
+          "op": "==",
+          "measured": 0,
+          "threshold": 0,
+          "pass": true
+        },
+        {
+          "name": "passed",
+          "metric": "passed",
+          "op": ">=",
+          "measured": 1,
+          "threshold": 1,
+          "pass": true
+        }
+      ],
+      "passed": true,
+      "artifacts": []
+    },
+    {
+      "runId": "mwyw3cr9-xq6v6-1",
+      "at": "2026-11-27T11:19:59.575Z",
+      "mode": "green",
+      "runBy": {
+        "preset": "tester",
+        "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+        "taskId": "task-mwyvakk1-9zmgts"
+      },
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 447,
+      "commandSha256": "8ce35069bc93af80e2b8e6deb17ceceb65594d372592fa03450d76cec3a2fd85",
+      "cwd": "/tmp/cbh-product-snapshot-20261127T1418",
+      "cwdRelative": "../../../tmp/cbh-product-snapshot-20261127T1418",
+      "head": "333f7a2a8ebd43036e4d746217c335ca65c0359c",
+      "dirty": false,
+      "stdout": "docs/cases/runs/benchmark-measures-association-before-height-error/mwyw3cr9-xq6v6-1/stdout.log",
+      "stderr": "docs/cases/runs/benchmark-measures-association-before-height-error/mwyw3cr9-xq6v6-1/stderr.log",
+      "summary": "docs/cases/runs/benchmark-measures-association-before-height-error/mwyw3cr9-xq6v6-1/summary.json",
+      "summaryError": null,
+      "metrics": {
+        "failures": 0,
+        "passed": 1,
+        "total": 1
+      },
+      "checks": [
+        {
+          "name": "exit code",
+          "metric": "exitCode",
+          "op": "==",
+          "threshold": 0,
+          "measured": 0,
+          "pass": true
+        },
+        {
+          "name": "failures",
+          "metric": "failures",
+          "op": "==",
+          "measured": 0,
+          "threshold": 0,
+          "pass": true
+        },
+        {
+          "name": "passed",
+          "metric": "passed",
+          "op": ">=",
+          "measured": 1,
+          "threshold": 1,
+          "pass": true
+        }
+      ],
+      "passed": true,
+      "artifacts": []
+    }
+  ],
+  "redFirst": {
+    "at": "2026-11-27T11:17:26.493Z",
+    "runId": "mwyw02uh-ugexs-1",
+    "exitCode": 1,
+    "control": "poison_oracle",
+    "command": "python docs/cases/cbh-acceptance/test_cbh_acceptance.py --case AC-8",
+    "source": "wrong-product",
+    "redSource": "runner",
+    "cwd": "/tmp/cbh-wrong-product",
+    "head": "0b5c0f22d0ca434d99c9cd2328d67100dd482e0f",
+    "dirty": true,
+    "runBy": {
+      "preset": "tester",
+      "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+      "taskId": "task-mwyvakk1-9zmgts"
+    }
+  }
+}

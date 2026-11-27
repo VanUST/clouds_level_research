@@ -1,0 +1,2 @@
+PASS AC-2: census reports provenance, split and frozen ledger reproducibly (10 checks)
+CASE_SUMMARY {"suite": "cbh-acceptance", "total": 1, "passed": 1, "failures": 0, "cases": [{"id": "AC-2", "ok": true, "checks": 10}], "negativeControl": null, "selected": "AC-2"}

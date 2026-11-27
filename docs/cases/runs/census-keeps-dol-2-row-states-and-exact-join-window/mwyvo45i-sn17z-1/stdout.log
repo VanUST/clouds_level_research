@@ -1,0 +1,98 @@
+FAIL AC-1: census keeps DOL-2 row states, converts MSK once and joins exactly (79 checks)
+    - counts.reportRows[noReturn] == 1 (got 0)
+    - counts.reportRows[h1Only] == 1 (got 0)
+    - counts.reportRows[h2Only] == 2 (got 0)
+    - counts.reportRows[both] == 9 (got 15)
+    - counts.reportRows[invalidQuality] == 1 (got 0)
+    - counts.reportRows[malformed] == 1 (got 0)
+    - 2025-06-01T06:00:00Z reportRow 4 == 0
+    - 2025-06-01T06:00:00Z delta 10800.0 == 0.0
+    - 2025-06-01T06:00:00Z reportTimeUtc '2025-06-01T09:00:00.000Z' == '2025-06-01T06:00:00.000Z'
+    - 2025-06-01T06:00:19Z disposition 'scored_candidate' == 'duplicate_slot'
+    - 2025-06-01T06:00:19Z reportRow 4 == 2
+    - 2025-06-01T06:00:19Z delta 10781.0 == 1.0
+    - 2025-06-01T06:00:19Z reportTimeUtc '2025-06-01T09:00:00.000Z' == '2025-06-01T06:00:20.000Z'
+    - 2025-06-01T06:00:20Z reportRow 4 == 2
+    - 2025-06-01T06:00:20Z delta 10780.0 == 0.0
+    - 2025-06-01T06:00:20Z reportTimeUtc '2025-06-01T09:00:00.000Z' == '2025-06-01T06:00:20.000Z'
+    - 2025-06-01T06:00:30Z disposition 'scored_candidate' == 'unmatched'
+    - 2025-06-01T06:00:30Z reportRow 4 == None
+    - 2025-06-01T06:00:30Z delta 10770.0 == None
+    - 2025-06-01T06:00:30Z reportTimeUtc '2025-06-01T09:00:00.000Z' == None
+    - 2025-06-01T06:00:07.500Z reportRow 4 == 11
+    - 2025-06-01T06:00:07.500Z delta 10792.5 == 0.0
+    - 2025-06-01T06:00:07.500Z reportTimeUtc '2025-06-01T09:00:00.000Z' == '2025-06-01T06:00:07.500Z'
+    - 2025-06-01T06:00:08Z disposition 'scored_candidate' == 'duplicate_slot'
+    - 2025-06-01T06:00:08Z reportRow 4 == 11
+    - 2025-06-01T06:00:08Z delta 10792.0 == 0.5
+    - 2025-06-01T06:00:08Z reportTimeUtc '2025-06-01T09:00:00.000Z' == '2025-06-01T06:00:07.500Z'
+    - 2025-06-01T20:59:57Z delta 21605.0 == 5.0
+    - 2025-06-01T20:59:57Z reportTimeUtc '2025-06-02T03:00:02.000Z' == '2025-06-01T21:00:02.000Z'
+    - 2025-06-03T12:00:00Z disposition 'scored_candidate' == 'unmatched'
+    - 2025-06-03T12:00:00Z reportRow 0 == None
+    - 2025-06-03T12:00:00Z delta 32400.0 == None
+    - 2025-06-03T12:00:00Z reportTimeUtc '2025-06-03T03:00:00.000Z' == None
+    - 2025-06-01T09:00:00Z reportRow 4 == 12
+    - 2025-06-01T06:02:05Z reportRow 4 == 8
+    - 2025-06-01T06:02:05Z delta 10675.0 == 5.0
+    - 2025-06-01T06:02:05Z reportTimeUtc '2025-06-01T09:00:00.000Z' == '2025-06-01T06:02:00.000Z'
+    - 2025-06-01T06:05:07.500Z reportRow 4 == 10
+    - 2025-06-01T06:05:07.500Z delta 10492.5 == 7.5
+    - 2025-06-01T06:05:07.500Z reportTimeUtc '2025-06-01T09:00:00.000Z' == '2025-06-01T06:05:00.000Z'
+    - 2025-06-01T06:05:08Z disposition 'scored_candidate' == 'unmatched'
+    - 2025-06-01T06:05:08Z reportRow 4 == None
+    - 2025-06-01T06:05:08Z delta 10492.0 == None
+    - 2025-06-01T06:05:08Z reportTimeUtc '2025-06-01T09:00:00.000Z' == None
+    - 2025-06-02T20:59:58Z disposition 'scored_candidate' == 'cross_split_excluded'
+    - 2025-06-02T20:59:58Z delta 21602.0 == 2.0
+    - 2025-06-02T20:59:58Z reportTimeUtc '2025-06-03T03:00:00.000Z' == '2025-06-02T21:00:00.000Z'
+    - 8 s is not filled by interpolation
+FAIL AC-2: census reports provenance, split and frozen ledger reproducibly (10 checks)
+    - counts reproduce from days
+    - the undecoded listed pair is reported as unavailable, not processed
+    - ledgerChecksum is the frozen day/key ledger digest
+FAIL AC-3: local heights recover off-axis geometry and refuse bad or degenerate input (18 checks)
+    - recovers the constructed height 1500.0 m +-5.0
+    - declared uncertainty gives a conditional envelope
+    - crop-origin lift keeps the same height
+    - incoherent matches abstain
+    - incoherent matches produce no supported candidate
+    - near-parallel rays abstain
+    - coherent lower layer is retained
+    - upper layer is retained separately, not averaged
+    - unbounded calibration is not called calibrated
+    - unbounded calibration envelope kind
+FAIL AC-4: local support does not extrapolate, keeps the lower layer and widens with uncertainty (7 checks)
+    - no support at the query abstains
+FAIL AC-5: beam overlap separates hit, robust miss and indeterminate (11 checks)
+    - overlap_miss verdict 'hit' == 'miss'
+    - overlap_hole verdict 'hit' == 'indeterminate'
+    - overlap_one_camera verdict 'hit' == 'indeterminate'
+    - overlap_unbounded verdict 'hit' == 'indeterminate'
+FAIL AC-6: correspondence needs bounded provenance and is independent of reference heights (18 checks)
+    - unknown clock cannot yield a hit
+    - nominal beam is not verified shared CBH
+    - nominal reference never verifies shared CBH
+    - evidence tier keeps nominal provenance separate
+FAIL AC-7: held-out benchmark freezes keys, controls and insufficiency (12 checks)
+    - only held-out shared bases are scored
+    - height population is the held-out shared bases
+    - controls compare on the explicit common subset
+    - a missing control is an abstention
+    - zero shared bases yield an explicit insufficiency
+    - zero shared bases yield no height metric
+    - no precision without labels
+    - no recall without labels
+FAIL AC-8: benchmark measures association before height error and separates evidence tiers (15 checks)
+    - association.tp == 3 (got 5)
+    - association.fp == 1 (got 0)
+    - association.tn == 1 (got 0)
+    - association.unknown == 1 (got 0)
+    - precision counts a fabricated hit as a false association
+    - height n matches the labelled hits
+    - median signed error is stereo minus reference
+    - mean absolute error
+    - RMSE
+    - synthetic evidence cannot verify archive CBH
+    - synthetic evidence tier
+CASE_SUMMARY {"suite": "cbh-acceptance", "cases": [{"id": "AC-1", "name": "census keeps DOL-2 row states, converts MSK once and joins exactly", "ok": false, "checks": 79, "failures": ["counts.reportRows[noReturn] == 1 (got 0)", "counts.reportRows[h1Only] == 1 (got 0)", "counts.reportRows[h2Only] == 2 (got 0)", "counts.reportRows[both] == 9 (got 15)", "counts.reportRows[invalidQuality] == 1 (got 0)", "counts.reportRows[malformed] == 1 (got 0)", "2025-06-01T06:00:00Z reportRow 4 == 0", "2025-06-01T06:00:00Z delta 10800.0 == 0.0", "2025-06-01T06:00:00Z reportTimeUtc '2025-06-01T09:00:00.000Z' == '2025-06-01T06:00:00.000Z'", "2025-06-01T06:00:19Z disposition 'scored_candidate' == 'duplicate_slot'", "2025-06-01T06:00:19Z reportRow 4 == 2", "2025-06-01T06:00:19Z delta 10781.0 == 1.0", "2025-06-01T06:00:19Z reportTimeUtc '2025-06-01T09:00:00.000Z' == '2025-06-01T06:00:20.000Z'", "2025-06-01T06:00:20Z reportRow 4 == 2", "2025-06-01T06:00:20Z delta 10780.0 == 0.0", "2025-06-01T06:00:20Z reportTimeUtc '2025-06-01T09:00:00.000Z' == '2025-06-01T06:00:20.000Z'", "2025-06-01T06:00:30Z disposition 'scored_candidate' == 'unmatched'", "2025-06-01T06:00:30Z reportRow 4 == None", "2025-06-01T06:00:30Z delta 10770.0 == None", "2025-06-01T06:00:30Z reportTimeUtc '2025-06-01T09:00:00.000Z' == None", "2025-06-01T06:00:07.500Z reportRow 4 == 11", "2025-06-01T06:00:07.500Z delta 10792.5 == 0.0", "2025-06-01T06:00:07.500Z reportTimeUtc '2025-06-01T09:00:00.000Z' == '2025-06-01T06:00:07.500Z'", "2025-06-01T06:00:08Z disposition 'scored_candidate' == 'duplicate_slot'", "2025-06-01T06:00:08Z reportRow 4 == 11", "2025-06-01T06:00:08Z delta 10792.0 == 0.5", "2025-06-01T06:00:08Z reportTimeUtc '2025-06-01T09:00:00.000Z' == '2025-06-01T06:00:07.500Z'", "2025-06-01T20:59:57Z delta 21605.0 == 5.0", "2025-06-01T20:59:57Z reportTimeUtc '2025-06-02T03:00:02.000Z' == '2025-06-01T21:00:02.000Z'", "2025-06-03T12:00:00Z disposition 'scored_candidate' == 'unmatched'", "2025-06-03T12:00:00Z reportRow 0 == None", "2025-06-03T12:00:00Z delta 32400.0 == None", "2025-06-03T12:00:00Z reportTimeUtc '2025-06-03T03:00:00.000Z' == None", "2025-06-01T09:00:00Z reportRow 4 == 12", "2025-06-01T06:02:05Z reportRow 4 == 8", "2025-06-01T06:02:05Z delta 10675.0 == 5.0", "2025-06-01T06:02:05Z reportTimeUtc '2025-06-01T09:00:00.000Z' == '2025-06-01T06:02:00.000Z'", "2025-06-01T06:05:07.500Z reportRow 4 == 10", "2025-06-01T06:05:07.500Z delta 10492.5 == 7.5", "2025-06-01T06:05:07.500Z reportTimeUtc '2025-06-01T09:00:00.000Z' == '2025-06-01T06:05:00.000Z'", "2025-06-01T06:05:08Z disposition 'scored_candidate' == 'unmatched'", "2025-06-01T06:05:08Z reportRow 4 == None", "2025-06-01T06:05:08Z delta 10492.0 == None", "2025-06-01T06:05:08Z reportTimeUtc '2025-06-01T09:00:00.000Z' == None", "2025-06-02T20:59:58Z disposition 'scored_candidate' == 'cross_split_excluded'", "2025-06-02T20:59:58Z delta 21602.0 == 2.0", "2025-06-02T20:59:58Z reportTimeUtc '2025-06-03T03:00:00.000Z' == '2025-06-02T21:00:00.000Z'", "8 s is not filled by interpolation"]}, {"id": "AC-2", "name": "census reports provenance, split and frozen ledger reproducibly", "ok": false, "checks": 10, "failures": ["counts reproduce from days", "the undecoded listed pair is reported as unavailable, not processed", "ledgerChecksum is the frozen day/key ledger digest"]}, {"id": "AC-3", "name": "local heights recover off-axis geometry and refuse bad or degenerate input", "ok": false, "checks": 18, "failures": ["recovers the constructed height 1500.0 m +-5.0", "declared uncertainty gives a conditional envelope", "crop-origin lift keeps the same height", "incoherent matches abstain", "incoherent matches produce no supported candidate", "near-parallel rays abstain", "coherent lower layer is retained", "upper layer is retained separately, not averaged", "unbounded calibration is not called calibrated", "unbounded calibration envelope kind"]}, {"id": "AC-4", "name": "local support does not extrapolate, keeps the lower layer and widens with uncertainty", "ok": false, "checks": 7, "failures": ["no support at the query abstains"]}, {"id": "AC-5", "name": "beam overlap separates hit, robust miss and indeterminate", "ok": false, "checks": 11, "failures": ["overlap_miss verdict 'hit' == 'miss'", "overlap_hole verdict 'hit' == 'indeterminate'", "overlap_one_camera verdict 'hit' == 'indeterminate'", "overlap_unbounded verdict 'hit' == 'indeterminate'"]}, {"id": "AC-6", "name": "correspondence needs bounded provenance and is independent of reference heights", "ok": false, "checks": 18, "failures": ["unknown clock cannot yield a hit", "nominal beam is not verified shared CBH", "nominal reference never verifies shared CBH", "evidence tier keeps nominal provenance separate"]}, {"id": "AC-7", "name": "held-out benchmark freezes keys, controls and insufficiency", "ok": false, "checks": 12, "failures": ["only held-out shared bases are scored", "height population is the held-out shared bases", "controls compare on the explicit common subset", "a missing control is an abstention", "zero shared bases yield an explicit insufficiency", "zero shared bases yield no height metric", "no precision without labels", "no recall without labels"]}, {"id": "AC-8", "name": "benchmark measures association before height error and separates evidence tiers", "ok": false, "checks": 15, "failures": ["association.tp == 3 (got 5)", "association.fp == 1 (got 0)", "association.tn == 1 (got 0)", "association.unknown == 1 (got 0)", "precision counts a fabricated hit as a false association", "height n matches the labelled hits", "median signed error is stereo minus reference", "mean absolute error", "RMSE", "synthetic evidence cannot verify archive CBH", "synthetic evidence tier"]}], "total": 8, "passed": 0, "failures": 8, "negativeControl": null}

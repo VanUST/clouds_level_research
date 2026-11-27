@@ -1,0 +1,7 @@
+FAIL AC-6: correspondence needs bounded provenance and is independent of reference heights (19 checks)
+    - unknown clock cannot yield a hit
+    - nominal beam is not verified shared CBH
+    - an unresolved return identity cannot yield a hit
+    - nominal reference never verifies shared CBH
+    - evidence tier keeps nominal provenance separate
+CASE_SUMMARY {"suite": "cbh-acceptance", "total": 1, "passed": 0, "failures": 1, "cases": [{"id": "AC-6", "ok": false, "checks": 19}], "negativeControl": null, "selected": "AC-6"}

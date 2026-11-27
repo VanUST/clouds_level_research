@@ -1,0 +1,2 @@
+PASS AC-6: correspondence needs bounded provenance and is independent of reference heights (19 checks)
+CASE_SUMMARY {"suite": "cbh-acceptance", "total": 1, "passed": 1, "failures": 0, "cases": [{"id": "AC-6", "ok": true, "checks": 19}], "negativeControl": null, "selected": "AC-6"}

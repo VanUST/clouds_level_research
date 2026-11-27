@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 2,
+  "datum": "fixture-local",
+  "cameras": [
+    {
+      "id": "c1",
+      "apertureM": [
+        -22.5,
+        0.0,
+        0.0
+      ],
+      "worldToCameraRotation": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "focalScalesPx": [
+        654.0,
+        654.0
+      ],
+      "principalPointPx": [
+        960.0,
+        960.0
+      ],
+      "fisheyeCoeffs": [
+        -0.3,
+        0,
+        0,
+        0
+      ],
+      "imageSizePx": [
+        1920,
+        1920
+      ],
+      "maskRadiusPx": 300.0
+    },
+    {
+      "id": "c2",
+      "apertureM": [
+        22.5,
+        0.0,
+        0.0
+      ],
+      "worldToCameraRotation": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "focalScalesPx": [
+        654.0,
+        654.0
+      ],
+      "principalPointPx": [
+        960.0,
+        960.0
+      ],
+      "fisheyeCoeffs": [
+        -0.3,
+        0,
+        0,
+        0
+      ],
+      "imageSizePx": [
+        1920,
+        1920
+      ],
+      "maskRadiusPx": 300.0
+    }
+  ],
+  "beam": {
+    "id": "dol2",
+    "apertureM": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "direction": [
+      0.1,
+      0.05,
+      1.0
+    ],
+    "halfAngleRad": 0.0045,
+    "source": "surveyed",
+    "returnIdentity": "resolved"
+  },
+  "hypotheses": [
+    {
+      "id": "h900",
+      "heightM": 900.0,
+      "apertureM": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "direction": [
+        0.1,
+        0.05,
+        1.0
+      ],
+      "halfAngleRad": 0.0045,
+      "windowsS": {
+        "c1": [
+          0.0,
+          1.0
+        ],
+        "c2": [
+          0.0,
+          1.0
+        ],
+        "beam": [
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "h1000",
+      "heightM": 1000.0,
+      "apertureM": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "direction": [
+        0.1,
+        0.05,
+        1.0
+      ],
+      "halfAngleRad": 0.0045,
+      "windowsS": {
+        "c1": [
+          0.0,
+          1.0
+        ],
+        "c2": [
+          0.0,
+          1.0
+        ],
+        "beam": [
+          0.0,
+          1.0
+        ]
+      }
+    },
+    {
+      "id": "h1100",
+      "heightM": 1100.0,
+      "apertureM": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "direction": [
+        0.1,
+        0.05,
+        1.0
+      ],
+      "halfAngleRad": 0.0045,
+      "windowsS": {
+        "c1": [
+          0.0,
+          1.0
+        ],
+        "c2": [
+          0.0,
+          1.0
+        ],
+        "beam": [
+          0.0,
+          1.0
+        ]
+      }
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "cloud",
+      "heightM": 1000.0,
+      "patches": [
+        {
+          "id": "p-c1",
+          "centerWorldM": [
+            100.0,
+            50.0,
+            1000.0
+          ],
+          "radiusM": 150.0,
+          "state": "support",
+          "views": [
+            "c1"
+          ]
+        },
+        {
+          "id": "p-c2",
+          "centerWorldM": [
+            160.0,
+            50.0,
+            1000.0
+          ],
+          "radiusM": 150.0,
+          "state": "support",
+          "views": [
+            "c2"
+          ]
+        }
+      ]
+    }
+  ]
+}

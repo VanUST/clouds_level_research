@@ -1,0 +1,12 @@
+FAIL AC-3: local heights recover off-axis geometry and refuse bad or degenerate input (18 checks)
+    - recovers the constructed height 1500.0 m +-5.0
+    - declared uncertainty gives a conditional envelope
+    - crop-origin lift keeps the same height
+    - incoherent matches abstain
+    - incoherent matches produce no supported candidate
+    - near-parallel rays abstain
+    - coherent lower layer is retained
+    - upper layer is retained separately, not averaged
+    - unbounded calibration is not called calibrated
+    - unbounded calibration envelope kind
+CASE_SUMMARY {"suite": "cbh-acceptance", "total": 1, "passed": 0, "failures": 1, "cases": [{"id": "AC-3", "ok": false, "checks": 18}], "negativeControl": null, "selected": "AC-3"}

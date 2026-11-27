@@ -1,0 +1,466 @@
+{
+  "census": {
+    "splitHeldout": [
+      "2025-06-03",
+      "2025-06-06"
+    ],
+    "reportRows": {
+      "total": 18,
+      "noReturn": 2,
+      "h1Only": 1,
+      "h2Only": 2,
+      "both": 11,
+      "invalidQuality": 1,
+      "malformed": 1,
+      "absentFile": 1
+    },
+    "daysReportRows": {
+      "2025-06-01": {
+        "total": 16,
+        "noReturn": 2,
+        "h1Only": 1,
+        "h2Only": 2,
+        "both": 9,
+        "invalidQuality": 1,
+        "malformed": 1,
+        "absentFile": 0
+      },
+      "2025-06-02": {
+        "total": 2,
+        "noReturn": 0,
+        "h1Only": 0,
+        "h2Only": 0,
+        "both": 2,
+        "invalidQuality": 0,
+        "malformed": 0,
+        "absentFile": 0
+      },
+      "2025-06-03": {
+        "total": 0,
+        "noReturn": 0,
+        "h1Only": 0,
+        "h2Only": 0,
+        "both": 0,
+        "invalidQuality": 0,
+        "malformed": 0,
+        "absentFile": 0
+      },
+      "2025-06-04": {
+        "total": 0,
+        "noReturn": 0,
+        "h1Only": 0,
+        "h2Only": 0,
+        "both": 0,
+        "invalidQuality": 0,
+        "malformed": 0,
+        "absentFile": 1
+      },
+      "2025-06-05": {
+        "total": 0,
+        "noReturn": 0,
+        "h1Only": 0,
+        "h2Only": 0,
+        "both": 0,
+        "invalidQuality": 0,
+        "malformed": 0,
+        "absentFile": 0
+      },
+      "2025-06-06": {
+        "total": 0,
+        "noReturn": 0,
+        "h1Only": 0,
+        "h2Only": 0,
+        "both": 0,
+        "invalidQuality": 0,
+        "malformed": 0,
+        "absentFile": 0
+      }
+    },
+    "joins": [
+      {
+        "key": "2025-06-01T06:00:00Z",
+        "utcDay": "2025-06-01",
+        "split": "development",
+        "reportFile": "dol-2025-06-01.csv",
+        "reportRow": 0,
+        "rowState": "h1Only",
+        "reportTimeUtc": "2025-06-01T06:00:00.000Z",
+        "deltaSeconds": 0.0,
+        "raw": {
+          "rawTime": "2025-06-01 09:00:00",
+          "h1M": 1200,
+          "h2M": 9999,
+          "quality": "ok",
+          "lM": 250,
+          "q": 1
+        },
+        "disposition": "scored_candidate"
+      },
+      {
+        "key": "2025-06-01T06:00:19Z",
+        "utcDay": "2025-06-01",
+        "split": "development",
+        "reportFile": "dol-2025-06-01.csv",
+        "reportRow": 2,
+        "rowState": "h2Only",
+        "reportTimeUtc": "2025-06-01T06:00:20.000Z",
+        "deltaSeconds": 1.0,
+        "raw": {
+          "rawTime": "2025-06-01 09:00:20",
+          "h1M": 9999,
+          "h2M": 1100,
+          "quality": "ok",
+          "lM": 250,
+          "q": 1
+        },
+        "disposition": "duplicate_slot"
+      },
+      {
+        "key": "2025-06-01T06:00:20Z",
+        "utcDay": "2025-06-01",
+        "split": "development",
+        "reportFile": "dol-2025-06-01.csv",
+        "reportRow": 2,
+        "rowState": "h2Only",
+        "reportTimeUtc": "2025-06-01T06:00:20.000Z",
+        "deltaSeconds": 0.0,
+        "raw": {
+          "rawTime": "2025-06-01 09:00:20",
+          "h1M": 9999,
+          "h2M": 1100,
+          "quality": "ok",
+          "lM": 250,
+          "q": 1
+        },
+        "disposition": "scored_candidate"
+      },
+      {
+        "key": "2025-06-01T06:00:30Z",
+        "utcDay": "2025-06-01",
+        "split": "development",
+        "reportFile": null,
+        "reportRow": null,
+        "rowState": null,
+        "reportTimeUtc": null,
+        "deltaSeconds": null,
+        "raw": null,
+        "disposition": "unmatched"
+      },
+      {
+        "key": "2025-06-01T06:00:07.500Z",
+        "utcDay": "2025-06-01",
+        "split": "development",
+        "reportFile": "dol-2025-06-01.csv",
+        "reportRow": 11,
+        "rowState": "both",
+        "reportTimeUtc": "2025-06-01T06:00:07.500Z",
+        "deltaSeconds": 0.0,
+        "raw": {
+          "rawTime": "2025-06-01 09:00:07.5",
+          "h1M": 1250,
+          "h2M": 1240,
+          "quality": "ok",
+          "lM": 250,
+          "q": 1
+        },
+        "disposition": "scored_candidate"
+      },
+      {
+        "key": "2025-06-01T06:00:08Z",
+        "utcDay": "2025-06-01",
+        "split": "development",
+        "reportFile": "dol-2025-06-01.csv",
+        "reportRow": 11,
+        "rowState": "both",
+        "reportTimeUtc": "2025-06-01T06:00:07.500Z",
+        "deltaSeconds": 0.5,
+        "raw": {
+          "rawTime": "2025-06-01 09:00:07.5",
+          "h1M": 1250,
+          "h2M": 1240,
+          "quality": "ok",
+          "lM": 250,
+          "q": 1
+        },
+        "disposition": "duplicate_slot"
+      },
+      {
+        "key": "2025-06-01T20:59:57Z",
+        "utcDay": "2025-06-01",
+        "split": "development",
+        "reportFile": "dol-2025-06-02.csv",
+        "reportRow": 0,
+        "rowState": "both",
+        "reportTimeUtc": "2025-06-01T21:00:02.000Z",
+        "deltaSeconds": 5.0,
+        "raw": {
+          "rawTime": "2025-06-02 00:00:02",
+          "h1M": 1300,
+          "h2M": 1290,
+          "quality": "ok",
+          "lM": 250,
+          "q": 1
+        },
+        "disposition": "scored_candidate"
+      },
+      {
+        "key": "2025-06-03T12:00:00Z",
+        "utcDay": "2025-06-03",
+        "split": "heldout",
+        "reportFile": null,
+        "reportRow": null,
+        "rowState": null,
+        "reportTimeUtc": null,
+        "deltaSeconds": null,
+        "raw": null,
+        "disposition": "unmatched"
+      },
+      {
+        "key": "2025-06-01T09:00:00Z",
+        "utcDay": "2025-06-01",
+        "split": "development",
+        "reportFile": "dol-2025-06-01.csv",
+        "reportRow": 12,
+        "rowState": "both",
+        "reportTimeUtc": "2025-06-01T09:00:00.000Z",
+        "deltaSeconds": 0.0,
+        "raw": {
+          "rawTime": "2025-06-01T09:00:00Z",
+          "h1M": 1450,
+          "h2M": 1440,
+          "quality": "ok",
+          "lM": 250,
+          "q": 1
+        },
+        "disposition": "scored_candidate"
+      },
+      {
+        "key": "2025-06-01T06:02:05Z",
+        "utcDay": "2025-06-01",
+        "split": "development",
+        "reportFile": "dol-2025-06-01.csv",
+        "reportRow": 8,
+        "rowState": "both",
+        "reportTimeUtc": "2025-06-01T06:02:00.000Z",
+        "deltaSeconds": 5.0,
+        "raw": {
+          "rawTime": "2025-06-01 09:02:00",
+          "h1M": 1050,
+          "h2M": 1040,
+          "quality": "ok",
+          "lM": 250,
+          "q": 1
+        },
+        "disposition": "scored_candidate"
+      },
+      {
+        "key": "2025-06-01T06:05:07.500Z",
+        "utcDay": "2025-06-01",
+        "split": "development",
+        "reportFile": "dol-2025-06-01.csv",
+        "reportRow": 10,
+        "rowState": "both",
+        "reportTimeUtc": "2025-06-01T06:05:00.000Z",
+        "deltaSeconds": 7.5,
+        "raw": {
+          "rawTime": "2025-06-01 09:05:00",
+          "h1M": 1200,
+          "h2M": 1190,
+          "quality": "ok",
+          "lM": 250,
+          "q": 1
+        },
+        "disposition": "scored_candidate"
+      },
+      {
+        "key": "2025-06-01T06:05:08Z",
+        "utcDay": "2025-06-01",
+        "split": "development",
+        "reportFile": null,
+        "reportRow": null,
+        "rowState": null,
+        "reportTimeUtc": null,
+        "deltaSeconds": null,
+        "raw": null,
+        "disposition": "unmatched"
+      },
+      {
+        "key": "2025-06-02T20:59:58Z",
+        "utcDay": "2025-06-02",
+        "split": "development",
+        "reportFile": "dol-2025-06-03.csv",
+        "reportRow": 0,
+        "rowState": "both",
+        "reportTimeUtc": "2025-06-02T21:00:00.000Z",
+        "deltaSeconds": 2.0,
+        "raw": {
+          "rawTime": "2025-06-03 00:00:00",
+          "h1M": 1400,
+          "h2M": 1390,
+          "quality": "ok",
+          "lM": 250,
+          "q": 1
+        },
+        "disposition": "scored_candidate"
+      },
+      {
+        "key": "2025-06-03T00:00:00Z",
+        "utcDay": "2025-06-03",
+        "split": "heldout",
+        "reportFile": "dol-2025-06-03.csv",
+        "reportRow": 1,
+        "rowState": "both",
+        "reportTimeUtc": "2025-06-02T23:59:58.000Z",
+        "deltaSeconds": 2.0,
+        "raw": {
+          "rawTime": "2025-06-03 02:59:58",
+          "h1M": 1350,
+          "h2M": 1340,
+          "quality": "ok",
+          "lM": 250,
+          "q": 1
+        },
+        "disposition": "cross_split_excluded"
+      },
+      {
+        "key": "2025-06-01T06:03:01Z",
+        "utcDay": "2025-06-01",
+        "split": "development",
+        "reportFile": "dol-2025-06-01.csv",
+        "reportRow": 13,
+        "rowState": "noReturn",
+        "reportTimeUtc": "2025-06-01T06:03:00.000Z",
+        "deltaSeconds": 1.0,
+        "raw": {
+          "rawTime": "2025-06-01 09:03:00",
+          "h1M": 9999,
+          "h2M": 9999,
+          "quality": "ok",
+          "lM": 3,
+          "q": 2
+        },
+        "disposition": "scored_candidate"
+      }
+    ]
+  },
+  "local_valid": {
+    "heightM": 1500.0,
+    "tolM": 5.0,
+    "verdict": "supported",
+    "envelopeKind": "conditional"
+  },
+  "local_shifted_crop": {
+    "heightM": 1500.0,
+    "tolM": 5.0,
+    "verdict": "supported"
+  },
+  "local_bad_matches": {
+    "verdict": "abstain",
+    "noCandidates": true
+  },
+  "local_degenerate": {
+    "verdict": "abstain"
+  },
+  "local_two_layers": {
+    "lowerM": 900.0,
+    "upperM": 1400.0,
+    "tolM": 20.0
+  },
+  "local_gap": {
+    "verdict": "abstain",
+    "noCandidateAtQuery": true
+  },
+  "local_ring": {
+    "verdict": "abstain",
+    "noCandidateAtQuery": true
+  },
+  "local_unbounded": {
+    "forbiddenEnvelopeKinds": [
+      "calibrated"
+    ]
+  },
+  "overlap_hit": {
+    "verdict": "hit",
+    "verified": true
+  },
+  "overlap_hole": {
+    "verdict": "indeterminate"
+  },
+  "overlap_one_camera": {
+    "verdict": "indeterminate"
+  },
+  "overlap_disjoint": {
+    "verdict": "indeterminate"
+  },
+  "overlap_miss": {
+    "verdict": "miss"
+  },
+  "overlap_mixed": {
+    "verdict": "indeterminate"
+  },
+  "overlap_unbounded": {
+    "verdict": "indeterminate"
+  },
+  "overlap_unknown_clock": {
+    "verdict": "indeterminate"
+  },
+  "overlap_unresolved": {
+    "verdict": "indeterminate"
+  },
+  "overlap_nominal": {
+    "verified": false,
+    "forbidVerified": true
+  },
+  "evaluate_scored": {
+    "result": "scored",
+    "tp": 4,
+    "fp": 1,
+    "fn": 1,
+    "tn": 1,
+    "unknown": 1,
+    "precision": 0.8,
+    "recall": 0.8,
+    "heightsN": 3,
+    "abstainedKnownPositive": 1,
+    "missingReference": 1,
+    "scoredKeys": [
+      "2025-06-03T06:00:00Z",
+      "2025-06-03T06:10:00Z",
+      "2025-06-03T06:20:00Z"
+    ],
+    "commonKeys": 2,
+    "evidenceTier": "archive_independent",
+    "verifiedSharedCBH": true
+  },
+  "evaluate_no_labels": {
+    "result": "insufficient_independent_evidence",
+    "heights": null,
+    "precision": null,
+    "recall": null
+  },
+  "evaluate_nominal_reference": {
+    "verifiedSharedCBH": false,
+    "evidenceTier": "archive_nominal"
+  },
+  "evaluate_synthetic": {
+    "verifiedSharedCBH": false,
+    "evidenceTier": "synthetic"
+  },
+  "reference_invariance": {
+    "associationKeys": [
+      "tp",
+      "fp",
+      "fn",
+      "tn",
+      "unknown"
+    ],
+    "denominatorKeys": [
+      "eligible",
+      "labeled",
+      "sharedBase",
+      "heldoutEligible"
+    ],
+    "controlKey": "commonKeys",
+    "medianDeltaM": -200.0
+  }
+}

@@ -1,0 +1,811 @@
+{
+  "schemaVersion": 1,
+  "id": "correspondence-independent-of-reference-heights",
+  "title": "correspondence independent of reference heights",
+  "requirement": "REQ-003 AC-2: a nominal/map-only beam or unknown clock, optical overlap alone, an unresolved return identity, or missing base visibility must not yield verified shared CBH; changing reference heights cannot improve or change correspondence decisions.",
+  "kind": "regression",
+  "status": "verified",
+  "source": "agent",
+  "automated": true,
+  "testPath": "docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+  "runCommand": "python docs/cases/cbh-acceptance/test_cbh_acceptance.py --case AC-6",
+  "steps": [
+    "python docs/cases/cbh-acceptance/tools/build_fixtures.py",
+    "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+    "Read AC-6 checks: unknown clock, nominal beam, reference-height invariance, nominal reference tier"
+  ],
+  "expected": "An unknown clock or an unresolved return identity yields indeterminate; a nominal beam and a nominal reference never report verifiedSharedCBH true; raising every reference height by 200 m leaves tp/fp/fn/tn/unknown, precision/recall/proposalRate, denominators and the control common subset unchanged while the median signed error falls by 200 m within 1e-6. CASE_SUMMARY failures == 0 and passed >= 1.",
+  "tags": [],
+  "surfaceFiles": [
+    {
+      "path": "src/cbh/archive_benchmark/__init__.py",
+      "sha256": "a4d83de6ffce74713907627a2dbbdcdb3e1c1af46ed36617494e799aff1a9127"
+    },
+    {
+      "path": "src/cbh/archive_benchmark/_common.py",
+      "sha256": "3032d5927cac5e29492e8d2a87b12866c6bf2072bbfe2c7e55ff1280ac593417"
+    },
+    {
+      "path": "src/cbh/archive_benchmark/census.py",
+      "sha256": "dd4e99431327679dc01dc4adc11a318b224b13c482f2fce18c63049f293ffdbe"
+    },
+    {
+      "path": "src/cbh/archive_benchmark/local.py",
+      "sha256": "5ccadb85b3d390ad366871eb1ff485880402b30132950d4fd70cb01f8f25e3d7"
+    },
+    {
+      "path": "src/cbh/archive_benchmark/overlap.py",
+      "sha256": "9577ed4dd746599b1f47d72ceb0b7d50c4f464b4d1be265a1526770acf7c0869"
+    },
+    {
+      "path": "src/cbh/archive_benchmark/evaluate.py",
+      "sha256": "b5fb6715a86fbdb660dc9fd6807925c49353de9b3cf917a90d4a177e7863b1b3"
+    },
+    {
+      "path": "src/cbh/archive_benchmark/__main__.py",
+      "sha256": "4b30a656b8c3cad3eb8226b7e3338fafdc7f9186108c9cd197196fe1bd887f0c"
+    }
+  ],
+  "linkedTaskId": "task-mwyvakk1-9zmgts",
+  "criterionId": "AC-6",
+  "reqId": "REQ-003",
+  "authorRole": "tester",
+  "authorPreset": "tester",
+  "authorSessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+  "purpose": "acceptance",
+  "testHash": "12c109a2e950ce19408577892fa373540aa07316377488aa3d156a6271dbccbb",
+  "failsWhen": "Correspondence or its metrics change when only reference heights change, or a nominal/map-only beam, unknown clock or nominal reference still reports verified shared CBH.",
+  "trigger": "run_overlap on overlap_unknown_clock.json and overlap_nominal.json, then run_evaluate on evaluate_scored.json and evaluate_shifted_reference.json, which differ only by +200 m in every reference height.",
+  "oracle": "docs/research/cbh-archive-benchmark-protocol.md §\"Stereo and association\" 4-5 and §\"Evaluation and controls\" (freeze association before scoring, no fitting to the height agreement); REQ-003 AC-2.",
+  "realism": "The archive has an unknown rig calibration and clock; the protocol forbids using reference heights to select correspondence, and this case is the direct test of that independence.",
+  "realismReviewedBy": "orchestrator",
+  "realismReviewedAt": "2026-11-27T11:10:00Z",
+  "checks": [
+    {
+      "name": "failures",
+      "metric": "failures",
+      "op": "==",
+      "threshold": 0
+    },
+    {
+      "name": "passed",
+      "metric": "passed",
+      "op": ">=",
+      "threshold": 1
+    }
+  ],
+  "negativeControl": "poison_oracle",
+  "revision": 14,
+  "createdAt": "2026-11-27T11:07:54.716Z",
+  "updatedAt": "2026-11-27T11:19:57.175Z",
+  "createdBy": "tester",
+  "createdByKind": "agent",
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-27T11:07:54.716Z",
+      "editedBy": "agent",
+      "snapshot": {
+        "title": "correspondence independent of reference heights",
+        "requirement": "REQ-003 AC-2: a nominal/map-only beam or unknown clock, optical overlap alone, an unresolved return identity, or missing base visibility must not yield verified shared CBH; changing reference heights cannot improve or change correspondence decisions.",
+        "expected": "An unknown clock yields indeterminate; a nominal beam and a nominal reference never report verifiedSharedCBH true; raising every reference height by 200 m leaves tp/fp/fn/tn/unknown, precision/recall/proposalRate, denominators and the control common subset unchanged while the median signed error falls by 200 m within 1e-6. CASE_SUMMARY failures == 0 and passed == 8.",
+        "steps": [
+          "python docs/cases/cbh-acceptance/tools/build_fixtures.py",
+          "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+          "Read AC-6 checks: unknown clock, nominal beam, reference-height invariance, nominal reference tier"
+        ],
+        "automated": true,
+        "testPath": "docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+        "runCommand": "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+        "status": "unverified",
+        "checks": [
+          {
+            "name": "failures",
+            "metric": "failures",
+            "op": "==",
+            "threshold": 0
+          },
+          {
+            "name": "passed",
+            "metric": "passed",
+            "op": ">=",
+            "threshold": 8
+          }
+        ],
+        "negativeControl": "poison_oracle"
+      }
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-27T11:08:43.445Z",
+      "editedBy": "agent",
+      "action": "red",
+      "reason": "negative control \"poison_oracle\" failed as expected (exit 1)"
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-27T11:08:43.445Z",
+      "editedBy": "agent",
+      "snapshot": {
+        "title": "correspondence independent of reference heights",
+        "requirement": "REQ-003 AC-2: a nominal/map-only beam or unknown clock, optical overlap alone, an unresolved return identity, or missing base visibility must not yield verified shared CBH; changing reference heights cannot improve or change correspondence decisions.",
+        "expected": "An unknown clock yields indeterminate; a nominal beam and a nominal reference never report verifiedSharedCBH true; raising every reference height by 200 m leaves tp/fp/fn/tn/unknown, precision/recall/proposalRate, denominators and the control common subset unchanged while the median signed error falls by 200 m within 1e-6. CASE_SUMMARY failures == 0 and passed == 8.",
+        "steps": [
+          "python docs/cases/cbh-acceptance/tools/build_fixtures.py",
+          "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+          "Read AC-6 checks: unknown clock, nominal beam, reference-height invariance, nominal reference tier"
+        ],
+        "automated": true,
+        "testPath": "docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+        "runCommand": "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+        "status": "unverified",
+        "checks": [
+          {
+            "name": "failures",
+            "metric": "failures",
+            "op": "==",
+            "threshold": 0
+          },
+          {
+            "name": "passed",
+            "metric": "passed",
+            "op": ">=",
+            "threshold": 8
+          }
+        ],
+        "negativeControl": "poison_oracle"
+      }
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-27T11:11:31.726Z",
+      "editedBy": "agent",
+      "action": "red",
+      "reason": "negative control \"poison_oracle\" failed as expected (exit 1)"
+    },
+    {
+      "revision": 5,
+      "at": "2026-11-27T11:11:31.726Z",
+      "editedBy": "agent",
+      "snapshot": {
+        "title": "correspondence independent of reference heights",
+        "requirement": "REQ-003 AC-2: a nominal/map-only beam or unknown clock, optical overlap alone, an unresolved return identity, or missing base visibility must not yield verified shared CBH; changing reference heights cannot improve or change correspondence decisions.",
+        "expected": "An unknown clock yields indeterminate; a nominal beam and a nominal reference never report verifiedSharedCBH true; raising every reference height by 200 m leaves tp/fp/fn/tn/unknown, precision/recall/proposalRate, denominators and the control common subset unchanged while the median signed error falls by 200 m within 1e-6. CASE_SUMMARY failures == 0 and passed == 8.",
+        "steps": [
+          "python docs/cases/cbh-acceptance/tools/build_fixtures.py",
+          "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+          "Read AC-6 checks: unknown clock, nominal beam, reference-height invariance, nominal reference tier"
+        ],
+        "automated": true,
+        "testPath": "docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+        "runCommand": "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+        "status": "unverified",
+        "checks": [
+          {
+            "name": "failures",
+            "metric": "failures",
+            "op": "==",
+            "threshold": 0
+          },
+          {
+            "name": "passed",
+            "metric": "passed",
+            "op": ">=",
+            "threshold": 8
+          }
+        ],
+        "negativeControl": "poison_oracle"
+      }
+    },
+    {
+      "revision": 6,
+      "at": "2026-11-27T11:14:28.989Z",
+      "editedBy": "agent",
+      "action": "red",
+      "reason": "negative control \"poison_oracle\" failed as expected (exit 1)"
+    },
+    {
+      "revision": 7,
+      "at": "2026-11-27T11:15:21.189Z",
+      "editedBy": "agent",
+      "action": "ran-verified",
+      "reason": "1 run(s), 1 passed"
+    },
+    {
+      "revision": 8,
+      "at": "2026-11-27T11:15:21.189Z",
+      "editedBy": "agent",
+      "snapshot": {
+        "title": "correspondence independent of reference heights",
+        "requirement": "REQ-003 AC-2: a nominal/map-only beam or unknown clock, optical overlap alone, an unresolved return identity, or missing base visibility must not yield verified shared CBH; changing reference heights cannot improve or change correspondence decisions.",
+        "expected": "An unknown clock or an unresolved return identity yields indeterminate; a nominal beam and a nominal reference never report verifiedSharedCBH true; raising every reference height by 200 m leaves tp/fp/fn/tn/unknown, precision/recall/proposalRate, denominators and the control common subset unchanged while the median signed error falls by 200 m within 1e-6. CASE_SUMMARY failures == 0 and passed >= 1.",
+        "steps": [
+          "python docs/cases/cbh-acceptance/tools/build_fixtures.py",
+          "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+          "Read AC-6 checks: unknown clock, nominal beam, reference-height invariance, nominal reference tier"
+        ],
+        "automated": true,
+        "testPath": "docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+        "runCommand": "python docs/cases/cbh-acceptance/test_cbh_acceptance.py --case AC-6",
+        "status": "verified",
+        "checks": [
+          {
+            "name": "failures",
+            "metric": "failures",
+            "op": "==",
+            "threshold": 0
+          },
+          {
+            "name": "passed",
+            "metric": "passed",
+            "op": ">=",
+            "threshold": 1
+          }
+        ],
+        "negativeControl": "poison_oracle"
+      }
+    },
+    {
+      "revision": 9,
+      "at": "2026-11-27T11:17:25.025Z",
+      "editedBy": "agent",
+      "action": "red",
+      "reason": "negative control \"poison_oracle\" failed as expected (exit 1)"
+    },
+    {
+      "revision": 10,
+      "at": "2026-11-27T11:17:35.950Z",
+      "editedBy": "agent",
+      "action": "ran-verified",
+      "reason": "1 run(s), 1 passed"
+    },
+    {
+      "revision": 11,
+      "at": "2026-11-27T11:19:28.631Z",
+      "editedBy": "agent",
+      "action": "ran-verified",
+      "reason": "1 run(s), 1 passed"
+    },
+    {
+      "revision": 12,
+      "at": "2026-11-27T11:19:28.631Z",
+      "editedBy": "agent",
+      "snapshot": {
+        "title": "correspondence independent of reference heights",
+        "requirement": "REQ-003 AC-2: a nominal/map-only beam or unknown clock, optical overlap alone, an unresolved return identity, or missing base visibility must not yield verified shared CBH; changing reference heights cannot improve or change correspondence decisions.",
+        "expected": "An unknown clock or an unresolved return identity yields indeterminate; a nominal beam and a nominal reference never report verifiedSharedCBH true; raising every reference height by 200 m leaves tp/fp/fn/tn/unknown, precision/recall/proposalRate, denominators and the control common subset unchanged while the median signed error falls by 200 m within 1e-6. CASE_SUMMARY failures == 0 and passed >= 1.",
+        "steps": [
+          "python docs/cases/cbh-acceptance/tools/build_fixtures.py",
+          "python docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+          "Read AC-6 checks: unknown clock, nominal beam, reference-height invariance, nominal reference tier"
+        ],
+        "automated": true,
+        "testPath": "docs/cases/cbh-acceptance/test_cbh_acceptance.py",
+        "runCommand": "python docs/cases/cbh-acceptance/test_cbh_acceptance.py --case AC-6",
+        "status": "verified",
+        "checks": [
+          {
+            "name": "failures",
+            "metric": "failures",
+            "op": "==",
+            "threshold": 0
+          },
+          {
+            "name": "passed",
+            "metric": "passed",
+            "op": ">=",
+            "threshold": 1
+          }
+        ],
+        "negativeControl": "poison_oracle"
+      }
+    },
+    {
+      "revision": 13,
+      "at": "2026-11-27T11:19:57.175Z",
+      "editedBy": "agent",
+      "action": "ran-verified",
+      "reason": "1 run(s), 1 passed"
+    }
+  ],
+  "evidence": {},
+  "lastVerified": {
+    "at": "2026-11-27T11:19:57.175Z",
+    "command": "python docs/cases/cbh-acceptance/test_cbh_acceptance.py --case AC-6",
+    "exitCode": 0,
+    "runId": "mwyw3awf-d2eo3-1",
+    "source": "runner",
+    "commit": null,
+    "runBy": {
+      "preset": "tester",
+      "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+      "taskId": "task-mwyvakk1-9zmgts"
+    },
+    "cwd": "/tmp/cbh-product-snapshot-20261127T1418",
+    "cwdRelative": "../../../tmp/cbh-product-snapshot-20261127T1418"
+  },
+  "degraded": false,
+  "runs": [
+    {
+      "runId": "mwyvovbe-jn7lj-1",
+      "at": "2026-11-27T11:08:43.443Z",
+      "mode": "red",
+      "runBy": {
+        "preset": "tester",
+        "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+        "taskId": "task-mwyvakk1-9zmgts"
+      },
+      "control": "poison_oracle",
+      "redSource": "wrong-product",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 102,
+      "commandSha256": "c3573fdd06d7017b0c8231da01aad5cfc8474ac0a21504b7fc2ac21c5b1c34bf",
+      "cwd": "/tmp/cbh-wrong-product",
+      "cwdRelative": "../../../tmp/cbh-wrong-product",
+      "head": "c88b222788c4582df8da714fee55b4a2cceeb204",
+      "dirty": true,
+      "stdout": "docs/cases/runs/correspondence-independent-of-reference-heights/mwyvovbe-jn7lj-1/stdout.log",
+      "stderr": "docs/cases/runs/correspondence-independent-of-reference-heights/mwyvovbe-jn7lj-1/stderr.log",
+      "summary": "docs/cases/runs/correspondence-independent-of-reference-heights/mwyvovbe-jn7lj-1/summary.json",
+      "summaryError": "no summary written (CASE_SUMMARY was not used)",
+      "metrics": {},
+      "checks": [
+        {
+          "name": "exit code",
+          "metric": "exitCode",
+          "op": "==",
+          "threshold": 0,
+          "measured": 1,
+          "pass": false,
+          "reason": "the command exited non-zero"
+        },
+        {
+          "name": "failures",
+          "metric": "failures",
+          "op": "==",
+          "measured": null,
+          "threshold": 0,
+          "pass": false,
+          "reason": "metric_missing: the summary has no numeric metric \"failures\" (no summary written (CASE_SUMMARY was not used))"
+        },
+        {
+          "name": "passed",
+          "metric": "passed",
+          "op": ">=",
+          "measured": null,
+          "threshold": 8,
+          "pass": false,
+          "reason": "metric_missing: the summary has no numeric metric \"passed\" (no summary written (CASE_SUMMARY was not used))"
+        }
+      ],
+      "passed": false,
+      "artifacts": []
+    },
+    {
+      "runId": "mwyvsh67-d55k8-1",
+      "at": "2026-11-27T11:11:31.719Z",
+      "mode": "red",
+      "runBy": {
+        "preset": "tester",
+        "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+        "taskId": "task-mwyvakk1-9zmgts"
+      },
+      "control": "poison_oracle",
+      "redSource": "wrong-product",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 95,
+      "commandSha256": "c3573fdd06d7017b0c8231da01aad5cfc8474ac0a21504b7fc2ac21c5b1c34bf",
+      "cwd": "/tmp/cbh-wrong-product",
+      "cwdRelative": "../../../tmp/cbh-wrong-product",
+      "head": "0b3cff710f777053b78bfc0c91426589259f8d87",
+      "dirty": true,
+      "stdout": "docs/cases/runs/correspondence-independent-of-reference-heights/mwyvsh67-d55k8-1/stdout.log",
+      "stderr": "docs/cases/runs/correspondence-independent-of-reference-heights/mwyvsh67-d55k8-1/stderr.log",
+      "summary": "docs/cases/runs/correspondence-independent-of-reference-heights/mwyvsh67-d55k8-1/summary.json",
+      "summaryError": null,
+      "metrics": {
+        "failures": 8,
+        "passed": 0,
+        "total": 8
+      },
+      "checks": [
+        {
+          "name": "exit code",
+          "metric": "exitCode",
+          "op": "==",
+          "threshold": 0,
+          "measured": 1,
+          "pass": false,
+          "reason": "the command exited non-zero"
+        },
+        {
+          "name": "failures",
+          "metric": "failures",
+          "op": "==",
+          "measured": 8,
+          "threshold": 0,
+          "pass": false,
+          "reason": "8 is not == 0"
+        },
+        {
+          "name": "passed",
+          "metric": "passed",
+          "op": ">=",
+          "measured": 0,
+          "threshold": 8,
+          "pass": false,
+          "reason": "0 is not >= 8"
+        }
+      ],
+      "passed": false,
+      "artifacts": []
+    },
+    {
+      "runId": "mwyvw9xk-al8sc-1",
+      "at": "2026-11-27T11:14:28.984Z",
+      "mode": "red",
+      "runBy": {
+        "preset": "tester",
+        "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+        "taskId": "task-mwyvakk1-9zmgts"
+      },
+      "control": "poison_oracle",
+      "redSource": "wrong-product",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 104,
+      "commandSha256": "8740a2bf2319c48b96b9e36e2820fb5d74b4c958856453fe3e4a5a935cf33e80",
+      "cwd": "/tmp/cbh-wrong-product",
+      "cwdRelative": "../../../tmp/cbh-wrong-product",
+      "head": "8b96c63d99d4c1066115d35cf0aa4e0ce1e38806",
+      "dirty": true,
+      "stdout": "docs/cases/runs/correspondence-independent-of-reference-heights/mwyvw9xk-al8sc-1/stdout.log",
+      "stderr": "docs/cases/runs/correspondence-independent-of-reference-heights/mwyvw9xk-al8sc-1/stderr.log",
+      "summary": "docs/cases/runs/correspondence-independent-of-reference-heights/mwyvw9xk-al8sc-1/summary.json",
+      "summaryError": null,
+      "metrics": {
+        "failures": 1,
+        "passed": 0,
+        "total": 1
+      },
+      "checks": [
+        {
+          "name": "exit code",
+          "metric": "exitCode",
+          "op": "==",
+          "threshold": 0,
+          "measured": 1,
+          "pass": false,
+          "reason": "the command exited non-zero"
+        },
+        {
+          "name": "failures",
+          "metric": "failures",
+          "op": "==",
+          "measured": 1,
+          "threshold": 0,
+          "pass": false,
+          "reason": "1 is not == 0"
+        },
+        {
+          "name": "passed",
+          "metric": "passed",
+          "op": ">=",
+          "measured": 0,
+          "threshold": 1,
+          "pass": false,
+          "reason": "0 is not >= 1"
+        }
+      ],
+      "passed": false,
+      "artifacts": []
+    },
+    {
+      "runId": "mwyvxduo-gld9u-1",
+      "at": "2026-11-27T11:15:21.184Z",
+      "mode": "green",
+      "runBy": {
+        "preset": "tester",
+        "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+        "taskId": "task-mwyvakk1-9zmgts"
+      },
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 492,
+      "commandSha256": "8740a2bf2319c48b96b9e36e2820fb5d74b4c958856453fe3e4a5a935cf33e80",
+      "cwd": "/home/iustimov/clouds",
+      "cwdRelative": ".",
+      "head": "c7b3e8a1abdca138220360e9d5f331269c3f3576",
+      "dirty": true,
+      "stdout": "docs/cases/runs/correspondence-independent-of-reference-heights/mwyvxduo-gld9u-1/stdout.log",
+      "stderr": "docs/cases/runs/correspondence-independent-of-reference-heights/mwyvxduo-gld9u-1/stderr.log",
+      "summary": "docs/cases/runs/correspondence-independent-of-reference-heights/mwyvxduo-gld9u-1/summary.json",
+      "summaryError": null,
+      "metrics": {
+        "failures": 0,
+        "passed": 1,
+        "total": 1
+      },
+      "checks": [
+        {
+          "name": "exit code",
+          "metric": "exitCode",
+          "op": "==",
+          "threshold": 0,
+          "measured": 0,
+          "pass": true
+        },
+        {
+          "name": "failures",
+          "metric": "failures",
+          "op": "==",
+          "measured": 0,
+          "threshold": 0,
+          "pass": true
+        },
+        {
+          "name": "passed",
+          "metric": "passed",
+          "op": ">=",
+          "measured": 1,
+          "threshold": 1,
+          "pass": true
+        }
+      ],
+      "passed": true,
+      "artifacts": []
+    },
+    {
+      "runId": "mwyw01s1-x8z2y-1",
+      "at": "2026-11-27T11:17:25.020Z",
+      "mode": "red",
+      "runBy": {
+        "preset": "tester",
+        "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+        "taskId": "task-mwyvakk1-9zmgts"
+      },
+      "control": "poison_oracle",
+      "redSource": "wrong-product",
+      "exitCode": 1,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 87,
+      "commandSha256": "8740a2bf2319c48b96b9e36e2820fb5d74b4c958856453fe3e4a5a935cf33e80",
+      "cwd": "/tmp/cbh-wrong-product",
+      "cwdRelative": "../../../tmp/cbh-wrong-product",
+      "head": "0b5c0f22d0ca434d99c9cd2328d67100dd482e0f",
+      "dirty": true,
+      "stdout": "docs/cases/runs/correspondence-independent-of-reference-heights/mwyw01s1-x8z2y-1/stdout.log",
+      "stderr": "docs/cases/runs/correspondence-independent-of-reference-heights/mwyw01s1-x8z2y-1/stderr.log",
+      "summary": "docs/cases/runs/correspondence-independent-of-reference-heights/mwyw01s1-x8z2y-1/summary.json",
+      "summaryError": null,
+      "metrics": {
+        "failures": 1,
+        "passed": 0,
+        "total": 1
+      },
+      "checks": [
+        {
+          "name": "exit code",
+          "metric": "exitCode",
+          "op": "==",
+          "threshold": 0,
+          "measured": 1,
+          "pass": false,
+          "reason": "the command exited non-zero"
+        },
+        {
+          "name": "failures",
+          "metric": "failures",
+          "op": "==",
+          "measured": 1,
+          "threshold": 0,
+          "pass": false,
+          "reason": "1 is not == 0"
+        },
+        {
+          "name": "passed",
+          "metric": "passed",
+          "op": ">=",
+          "measured": 0,
+          "threshold": 1,
+          "pass": false,
+          "reason": "0 is not >= 1"
+        }
+      ],
+      "passed": false,
+      "artifacts": []
+    },
+    {
+      "runId": "mwyw09y4-4fhal-1",
+      "at": "2026-11-27T11:17:35.945Z",
+      "mode": "green",
+      "runBy": {
+        "preset": "tester",
+        "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+        "taskId": "task-mwyvakk1-9zmgts"
+      },
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 432,
+      "commandSha256": "8740a2bf2319c48b96b9e36e2820fb5d74b4c958856453fe3e4a5a935cf33e80",
+      "cwd": "/home/iustimov/clouds",
+      "cwdRelative": ".",
+      "head": "c7b3e8a1abdca138220360e9d5f331269c3f3576",
+      "dirty": true,
+      "stdout": "docs/cases/runs/correspondence-independent-of-reference-heights/mwyw09y4-4fhal-1/stdout.log",
+      "stderr": "docs/cases/runs/correspondence-independent-of-reference-heights/mwyw09y4-4fhal-1/stderr.log",
+      "summary": "docs/cases/runs/correspondence-independent-of-reference-heights/mwyw09y4-4fhal-1/summary.json",
+      "summaryError": null,
+      "metrics": {
+        "failures": 0,
+        "passed": 1,
+        "total": 1
+      },
+      "checks": [
+        {
+          "name": "exit code",
+          "metric": "exitCode",
+          "op": "==",
+          "threshold": 0,
+          "measured": 0,
+          "pass": true
+        },
+        {
+          "name": "failures",
+          "metric": "failures",
+          "op": "==",
+          "measured": 0,
+          "threshold": 0,
+          "pass": true
+        },
+        {
+          "name": "passed",
+          "metric": "passed",
+          "op": ">=",
+          "measured": 1,
+          "threshold": 1,
+          "pass": true
+        }
+      ],
+      "passed": true,
+      "artifacts": []
+    },
+    {
+      "runId": "mwyw2ouu-xox4v-1",
+      "at": "2026-11-27T11:19:28.629Z",
+      "mode": "green",
+      "runBy": {
+        "preset": "tester",
+        "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+        "taskId": "task-mwyvakk1-9zmgts"
+      },
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 475,
+      "commandSha256": "8740a2bf2319c48b96b9e36e2820fb5d74b4c958856453fe3e4a5a935cf33e80",
+      "cwd": "/tmp/cbh-product-snapshot-20261127T1418",
+      "cwdRelative": "../../../tmp/cbh-product-snapshot-20261127T1418",
+      "head": "333f7a2a8ebd43036e4d746217c335ca65c0359c",
+      "dirty": false,
+      "stdout": "docs/cases/runs/correspondence-independent-of-reference-heights/mwyw2ouu-xox4v-1/stdout.log",
+      "stderr": "docs/cases/runs/correspondence-independent-of-reference-heights/mwyw2ouu-xox4v-1/stderr.log",
+      "summary": "docs/cases/runs/correspondence-independent-of-reference-heights/mwyw2ouu-xox4v-1/summary.json",
+      "summaryError": null,
+      "metrics": {
+        "failures": 0,
+        "passed": 1,
+        "total": 1
+      },
+      "checks": [
+        {
+          "name": "exit code",
+          "metric": "exitCode",
+          "op": "==",
+          "threshold": 0,
+          "measured": 0,
+          "pass": true
+        },
+        {
+          "name": "failures",
+          "metric": "failures",
+          "op": "==",
+          "measured": 0,
+          "threshold": 0,
+          "pass": true
+        },
+        {
+          "name": "passed",
+          "metric": "passed",
+          "op": ">=",
+          "measured": 1,
+          "threshold": 1,
+          "pass": true
+        }
+      ],
+      "passed": true,
+      "artifacts": []
+    },
+    {
+      "runId": "mwyw3awf-d2eo3-1",
+      "at": "2026-11-27T11:19:57.169Z",
+      "mode": "green",
+      "runBy": {
+        "preset": "tester",
+        "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+        "taskId": "task-mwyvakk1-9zmgts"
+      },
+      "exitCode": 0,
+      "signal": null,
+      "timedOut": false,
+      "durationMs": 446,
+      "commandSha256": "8740a2bf2319c48b96b9e36e2820fb5d74b4c958856453fe3e4a5a935cf33e80",
+      "cwd": "/tmp/cbh-product-snapshot-20261127T1418",
+      "cwdRelative": "../../../tmp/cbh-product-snapshot-20261127T1418",
+      "head": "333f7a2a8ebd43036e4d746217c335ca65c0359c",
+      "dirty": false,
+      "stdout": "docs/cases/runs/correspondence-independent-of-reference-heights/mwyw3awf-d2eo3-1/stdout.log",
+      "stderr": "docs/cases/runs/correspondence-independent-of-reference-heights/mwyw3awf-d2eo3-1/stderr.log",
+      "summary": "docs/cases/runs/correspondence-independent-of-reference-heights/mwyw3awf-d2eo3-1/summary.json",
+      "summaryError": null,
+      "metrics": {
+        "failures": 0,
+        "passed": 1,
+        "total": 1
+      },
+      "checks": [
+        {
+          "name": "exit code",
+          "metric": "exitCode",
+          "op": "==",
+          "threshold": 0,
+          "measured": 0,
+          "pass": true
+        },
+        {
+          "name": "failures",
+          "metric": "failures",
+          "op": "==",
+          "measured": 0,
+          "threshold": 0,
+          "pass": true
+        },
+        {
+          "name": "passed",
+          "metric": "passed",
+          "op": ">=",
+          "measured": 1,
+          "threshold": 1,
+          "pass": true
+        }
+      ],
+      "passed": true,
+      "artifacts": []
+    }
+  ],
+  "redFirst": {
+    "at": "2026-11-27T11:17:25.025Z",
+    "runId": "mwyw01s1-x8z2y-1",
+    "exitCode": 1,
+    "control": "poison_oracle",
+    "command": "python docs/cases/cbh-acceptance/test_cbh_acceptance.py --case AC-6",
+    "source": "wrong-product",
+    "redSource": "runner",
+    "cwd": "/tmp/cbh-wrong-product",
+    "head": "0b5c0f22d0ca434d99c9cd2328d67100dd482e0f",
+    "dirty": true,
+    "runBy": {
+      "preset": "tester",
+      "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+      "taskId": "task-mwyvakk1-9zmgts"
+    }
+  }
+}

@@ -1,0 +1,2 @@
+PASS AC-8: benchmark measures association before height error and separates evidence tiers (18 checks)
+CASE_SUMMARY {"suite": "cbh-acceptance", "total": 1, "passed": 1, "failures": 0, "cases": [{"id": "AC-8", "ok": true, "checks": 18}], "negativeControl": null, "selected": "AC-8"}

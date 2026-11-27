@@ -1,0 +1,57 @@
+{
+  "runId": "mwyvou9k-e6fu5-1",
+  "at": "2026-11-27T11:08:42.074Z",
+  "mode": "red",
+  "runBy": {
+    "preset": "tester",
+    "sessionId": "6e435fc2-5de2-4cc3-be0d-b555594dc2c7",
+    "taskId": "task-mwyvakk1-9zmgts"
+  },
+  "control": "poison_oracle",
+  "redSource": "wrong-product",
+  "exitCode": 1,
+  "signal": null,
+  "timedOut": false,
+  "durationMs": 107,
+  "commandSha256": "c3573fdd06d7017b0c8231da01aad5cfc8474ac0a21504b7fc2ac21c5b1c34bf",
+  "cwd": "/tmp/cbh-wrong-product",
+  "cwdRelative": "../../../tmp/cbh-wrong-product",
+  "head": "c88b222788c4582df8da714fee55b4a2cceeb204",
+  "dirty": true,
+  "stdout": "docs/cases/runs/local-height-does-not-extrapolate-and-widens-envelope/mwyvou9k-e6fu5-1/stdout.log",
+  "stderr": "docs/cases/runs/local-height-does-not-extrapolate-and-widens-envelope/mwyvou9k-e6fu5-1/stderr.log",
+  "summary": "docs/cases/runs/local-height-does-not-extrapolate-and-widens-envelope/mwyvou9k-e6fu5-1/summary.json",
+  "summaryError": "no summary written (CASE_SUMMARY was not used)",
+  "metrics": {},
+  "checks": [
+    {
+      "name": "exit code",
+      "metric": "exitCode",
+      "op": "==",
+      "threshold": 0,
+      "measured": 1,
+      "pass": false,
+      "reason": "the command exited non-zero"
+    },
+    {
+      "name": "failures",
+      "metric": "failures",
+      "op": "==",
+      "measured": null,
+      "threshold": 0,
+      "pass": false,
+      "reason": "metric_missing: the summary has no numeric metric \"failures\" (no summary written (CASE_SUMMARY was not used))"
+    },
+    {
+      "name": "passed",
+      "metric": "passed",
+      "op": ">=",
+      "measured": null,
+      "threshold": 8,
+      "pass": false,
+      "reason": "metric_missing: the summary has no numeric metric \"passed\" (no summary written (CASE_SUMMARY was not used))"
+    }
+  ],
+  "passed": false,
+  "artifacts": []
+}

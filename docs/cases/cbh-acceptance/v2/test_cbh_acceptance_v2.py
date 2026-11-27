@@ -1,0 +1,475 @@
+#!/usr/bin/env python3
+"""Acceptance driver for CONTRACT.md v2 (schemaVersion 2).
+
+PROOF:
+Behavior: The v2 public surface keeps a checksummed census ledger with separate
+denominators and raw row fields, refuses malformed/duplicate/contradictory
+input, decides a finite tilted/masked footprint on two explicit cameras and the
+same observed disc, and evaluates only a locked, independently labelled
+benchmark with per-day, per-proposal and per-control accounting.
+Fails when: a product flattens denominators, accepts a bad ledger/lock checksum
+or duplicate identity, calls a partial/one-view/disjoint/touching-window overlap
+a hit, verifies CBH in the overlap stage, or scores heights without the selected
+return's comparable independent evidence.
+Production path: cbh.archive_benchmark and `python -m cbh.archive_benchmark`
+(see docs/cases/cbh-acceptance/CONTRACT.md#v2-decisions).
+
+Run: python docs/cases/cbh-acceptance/v2/test_cbh_acceptance_v2.py --case AC-1
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import subprocess
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[4]
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "src"))
+CONTROL = os.environ.get("CASE_NEGATIVE_CONTROL", "")
+
+try:
+    from cbh import archive_benchmark as product
+    IMPORT_ERROR = None
+except Exception as exc:  # noqa: BLE001
+    product = None
+    IMPORT_ERROR = "%s: %s" % (type(exc).__name__, exc)
+
+
+def canon(value):
+    return json.dumps(value, sort_keys=True, ensure_ascii=False, allow_nan=False,
+                      separators=(",", ":"))
+
+
+def digest(value):
+    return "sha256:" + hashlib.sha256(canon(value).encode()).hexdigest()
+
+
+def relock(bench):
+    bench = json.loads(json.dumps(bench))
+    bench.pop("lockChecksum", None)
+    bench["lockChecksum"] = digest(bench)
+    return bench
+
+
+def load(name):
+    return json.loads((HERE / "fixtures" / name).read_text())
+
+
+CASES = []
+
+
+def case(cid, name, fn):
+    checks = []
+    try:
+        if product is None:
+            raise AssertionError("product import failed: " + str(IMPORT_ERROR))
+        fn(checks)
+    except Exception as exc:  # noqa: BLE001
+        checks.append((False, "%s: %s" % (type(exc).__name__, exc)))
+    if CONTROL:
+        checks.append((False, "negative control active: " + CONTROL))
+    CASES.append({"id": cid, "name": name, "checks": len(checks),
+                  "ok": all(c[0] for c in checks),
+                  "failures": [m for ok, m in checks if not ok]})
+
+
+def check(checks, cond, msg):
+    checks.append((bool(cond), msg))
+
+
+def refuses(fn):
+    try:
+        fn()
+    except Exception:
+        return True
+    return False
+
+
+def parse_report_time(raw):
+    if raw.endswith("Z"):
+        return datetime.fromisoformat(raw.replace("Z", "+00:00"))
+    try:
+        dt = datetime.strptime(raw, "%Y-%m-%d %H:%M:%S.%f")
+    except ValueError:
+        dt = datetime.strptime(raw, "%Y-%m-%d %H:%M:%S")
+    return (dt.replace(tzinfo=timezone.utc) - timedelta(hours=3)).astimezone(timezone.utc)
+
+
+def raw_rows(inv):
+    rows = []
+    for report in inv["reports"]:
+        for i, row in enumerate(report.get("rows", [])):
+            try:
+                utc = parse_report_time(row["rawTime"])
+            except ValueError:
+                utc = None
+            rows.append((report["file"], i, utc, row))
+    return rows
+
+
+# ---------------- AC-1 / AC-2 ----------------
+
+def run_ac1(checks):
+    inv = load("census.json")
+    out = product.run_census(inv)
+    check(checks, out.get("schemaVersion") == 2, "schemaVersion 2")
+    check(checks, out.get("stage") == "census", "stage census")
+    check(checks, out.get("split", {}).get("order") == sorted({d["utcDay"] for d in inv["days"]}),
+          "split order is sorted unique UTC days before any dedup of keys")
+    day_rows = out.get("days") or []
+    check(checks, [d.get("utcDay") for d in day_rows].count("2025-06-01") == 1,
+          "duplicate day entries with disjoint keys collapse to one day")
+    june1 = [d for d in day_rows if d.get("utcDay") == "2025-06-01"]
+    check(checks, june1 and june1[0].get("listedPairs") == 6,
+          "collapsed day unions the disjoint native keys")
+    published = out.get("reportRows") or []
+    source_rows = raw_rows(inv)
+    check(checks, len(published) == len(source_rows), "one published row per raw report row")
+    fields = {"file", "row", "rawTime", "reportTimeUtc", "rowStatus",
+              "h1Present", "h2Present", "qualityStatus", "raw"}
+    check(checks, published and fields <= set(published[0]),
+          "published row keeps status/presence/quality/raw separately")
+    # independent conflict count: same normalized UTC instance, disagreeing content
+    slots = {}
+    for _, _, utc, row in source_rows:
+        if utc is None:
+            continue
+        slots.setdefault(utc, []).append(row)
+    conflicts = 0
+    for group in slots.values():
+        contents = {(r.get("h1M"), r.get("h2M"), r.get("quality")) for r in group}
+        if len(group) > 1 and len(contents) > 1:
+            conflicts += len(group)
+    check(checks, len([r for r in published if r.get("rowStatus") == "conflicting_slot"]) == conflicts,
+          "conflicting_slot count follows independent normalization (%d)" % conflicts)
+    raw_q = [r for r in published if (r.get("raw") or {}).get("q") == 9
+             and (r.get("raw") or {}).get("lM") == 9999]
+    check(checks, raw_q and raw_q[0].get("h1Present") in (True, False),
+          "raw Q/L preserved and return presence is a separate boolean")
+    check(checks, len(out.get("missingFiles") or []) == 1,
+          "declared missing file kept separate from absent slots")
+    ledger = out.get("ledger") or {}
+    check(checks, out.get("ledgerChecksum") == digest(ledger),
+          "ledgerChecksum is canonical JSON of the published ledger")
+    check(checks, "labels" not in canon(ledger) and "predictions" not in canon(ledger),
+          "no labels or predictions in the ledger")
+    joins = {j.get("key"): j for j in out.get("joins", [])}
+    cross = joins.get("2025-06-03T00:00:00Z") or {}
+    check(checks, cross.get("disposition") not in (None, "scored_candidate")
+          and cross.get("reportTimeUtc") == "2025-06-02T23:59:58.000Z",
+          "UTC-midnight cross-split join retained and excluded, not bypassed")
+    conflict_key = joins.get("2025-06-01T06:00:00Z") or {}
+    check(checks, conflict_key.get("disposition") not in (None, "scored_candidate")
+          and conflict_key.get("reason"),
+          "a conflicting slot is not bypassed for a valid-looking member")
+
+
+def run_ac2(checks):
+    inv = load("census.json")
+    out = product.run_census(inv)
+    counts = out.get("denominators") or {}
+    expected = {"listedPairs": 20, "cacheMembers": 1, "testedDecodes": 38,
+                "decodeFailures": 0, "processedPairs": 19, "decodedImages": 38}
+    for key, value in expected.items():
+        check(checks, counts.get(key) == value,
+              "denominators.%s == %r (got %r)" % (key, value, counts.get(key)))
+    days = out.get("days") or []
+    for key in ("listedPairs", "cacheMembers", "testedDecodes", "decodeFailures",
+                "processedPairs"):
+        check(checks, sum(d.get(key, 0) for d in days) == expected[key],
+              "day %s sums to the total" % key)
+    check(checks, refuses(lambda: product.run_census(load("census_bad_duplicate.json"))),
+          "duplicate decoded-image identity is invalid input")
+    check(checks, counts.get("testedDecodes") != counts.get("cacheMembers"),
+          "a cache entry is not counted as a decode")
+
+
+# ---------------- AC-3 / AC-4 ----------------
+
+def run_ac3(checks):
+    scene = load("local_complete.json")
+    out = product.run_local(scene)
+    check(checks, out.get("schemaVersion") == 2, "schemaVersion 2")
+    ids = [p.get("id") for p in out.get("points", [])]
+    all_ids = {m["id"] for m in scene["matches"]}
+    check(checks, ids and set(ids) <= all_ids, "point ids are actual input match identities")
+    check(checks, not (set(ids) & set(scene["rejectedMatchIds"])),
+          "rejected matches do not survive as 3D points")
+    est = out.get("estimateM")
+    check(checks, est is not None and abs(est - scene["expectedHeightM"]) <= scene["tolM"],
+          "independent off-axis height recovered within %.1f m" % scene["tolM"])
+    check(checks, out.get("envelope", {}).get("incomplete") is False,
+          "complete perturbation set gives a complete envelope")
+    check(checks, out.get("envelope", {}).get("widthM", 0) > 0,
+          "declared perturbation gives a positive width")
+
+
+def run_ac4(checks):
+    incomplete = load("local_incomplete.json")
+    out = product.run_local(incomplete)
+    check(checks, out.get("envelope", {}).get("incomplete") is True,
+          "a lost pose makes the envelope incomplete, not narrower")
+    sens = {p.get("id"): p for p in out.get("sensitivity", [])}
+    check(checks, sens.get("pose_lost", {}).get("complete") is False,
+          "pose-lost perturbation is exposed as incomplete")
+    complete = load("local_complete.json")
+    out2 = product.run_local(complete)
+    s2 = {p.get("id"): p for p in out2.get("sensitivity", [])}
+    nominal, wide = s2.get("nominal", {}), s2.get("wide", {})
+    check(checks, nominal.get("widthM") is not None and wide.get("widthM") is not None,
+          "nominal and widened envelopes are measured separately")
+    if nominal.get("widthM") is not None and wide.get("widthM") is not None:
+        check(checks, wide["widthM"] >= nominal["widthM"],
+              "widening perturbation cannot narrow the envelope")
+    layers = product.run_local(load("local_two_layers.json"))
+    heights = [c.get("heightM") for c in layers.get("candidates", [])
+               if c.get("heightM") is not None]
+    for want in load("local_two_layers.json")["expectedLayersM"]:
+        check(checks, any(abs(h - want) <= 20.0 for h in heights),
+              "locally distinct layer %.0f m retained" % want)
+    hole = product.run_local(load("local_hole.json"))
+    check(checks, hole.get("verdict") == "abstain",
+          "sampled ring around an empty centre abstains")
+
+
+# ---------------- AC-5 / AC-6 ----------------
+
+def run_ac5(checks):
+    verdicts = {"overlap_hit": "hit", "overlap_tilted_hit": "hit",
+                "overlap_partial_empty": "indeterminate",
+                "overlap_full_empty": "miss", "overlap_disjoint": "indeterminate",
+                "overlap_mask_edge": "indeterminate",
+                "overlap_mixed_window": "indeterminate",
+                "overlap_touching_window": "indeterminate",
+                "overlap_common_window": "hit"}
+    for name, want in verdicts.items():
+        out = product.run_overlap(load(name + ".json"))
+        check(checks, out.get("verdict") == want,
+              "%s verdict %r == %r" % (name, out.get("verdict"), want))
+    hit = product.run_overlap(load("overlap_hit.json"))
+    tilted = product.run_overlap(load("overlap_tilted_hit.json"))
+    h = (hit.get("hypotheses") or [{}])[0].get("footprintRadiusM")
+    t = (tilted.get("hypotheses") or [{}])[0].get("footprintRadiusM")
+    check(checks, h and t and t > 1.15 * h,
+          "tilted cone section is wider than the untilted footprint (got %r vs %r)" % (h, t))
+    check(checks, (hit.get("hypotheses") or [{}])[0].get("views", {}).get("c1", {}).get("support") is True
+          and (hit.get("hypotheses") or [{}])[0].get("views", {}).get("c2", {}).get("support") is True,
+          "per-camera support on the same observed disc")
+
+
+def run_ac6(checks):
+    out = product.run_overlap(load("overlap_unknown_window.json"))
+    check(checks, out.get("geometricVerdict") == "hit",
+          "geometry is tabulated under map assumptions")
+    check(checks, out.get("verdict") == "indeterminate",
+          "unknown acquisition window gates the acquisition verdict")
+    check(checks, out.get("verified") is False, "overlap never verifies CBH")
+    one_view = {"schemaVersion": 2, "datum": "fixture-local",
+                "cameras": [load("overlap_hit.json")["cameras"][0]],
+                "beam": load("overlap_hit.json")["beam"],
+                "hypotheses": load("overlap_hit.json")["hypotheses"],
+                "surfaces": load("overlap_hit.json")["surfaces"]}
+    check(checks, refuses(lambda: product.run_overlap(one_view)),
+          "exactly two explicit cameras are required")
+
+
+# ---------------- AC-7 / AC-8 ----------------
+
+def run_ac7(checks):
+    bench, ref = load("benchmark.json"), load("reference.json")
+    out = product.run_evaluate(bench, ref)
+    check(checks, out.get("inferenceUnit") == "day", "inference unit is day")
+    check(checks, out.get("perDay") and out["perDay"][0].get("utcDay") == "2025-06-03",
+          "per-day counts emitted")
+    props = out.get("association", {}).get("proposals") or {}
+    check(checks, (props.get("hit"), props.get("miss"), props.get("indeterminate"),
+                   props.get("missing")) == (5, 1, 1, 2),
+          "proposal counts including missing predictions (got %r)" % (props,))
+    check(checks, refuses(lambda: product.run_evaluate(load("benchmark_bad_checksum.json"), ref)),
+          "bad lockChecksum refused")
+    check(checks, refuses(lambda: product.run_evaluate(
+        load("benchmark_archive_inline_reference.json"), ref)),
+        "archive benchmark with inline reference refused")
+    check(checks, refuses(lambda: product.run_evaluate(
+        load("benchmark_duplicate_label.json"), ref)),
+        "duplicate label identity refused")
+    zero = load("benchmark.json")
+    for lab in zero["labels"]:
+        lab["label"] = "unknown"
+        lab["evidence"] = {"source": "independent", "reason": "unresolved return identity"}
+    ins = product.run_evaluate(relock(zero), ref)
+    check(checks, ins.get("result") == "insufficient_independent_evidence",
+          "zero shared bases give an explicit insufficiency")
+    check(checks, ins.get("heights") is None and ins.get("verifiedSharedCBH") is False,
+          "no height metric and no verification without evidence")
+    # CLI read order: bad lock with an absent reference must fail on the lock first
+    env = dict(os.environ, PYTHONPATH=str(ROOT / "src"))
+    bad = subprocess.run([sys.executable, "-m", "cbh.archive_benchmark", "evaluate",
+                          "--input", str(HERE / "fixtures" / "benchmark_bad_checksum.json"),
+                          "--reference", "/nonexistent/reference.json"],
+                         cwd=str(ROOT), env=env, text=True, capture_output=True)
+    msg = ((bad.stdout or "") + (bad.stderr or "")).lower()
+    check(checks, bad.returncode == 2 and ("lock" in msg or "integrity" in msg
+                                           or "checksum" in msg)
+          and "reference file" not in msg and "does not exist" not in msg,
+          "bad lock message names the integrity check, not the absent reference path")
+    good = subprocess.run([sys.executable, "-m", "cbh.archive_benchmark", "evaluate",
+                           "--input", str(HERE / "fixtures" / "benchmark.json"),
+                           "--reference", "/nonexistent/reference.json"],
+                          cwd=str(ROOT), env=env, text=True, capture_output=True)
+    gmsg = ((good.stdout or "") + (good.stderr or "")).lower()
+    check(checks, good.returncode == 2 and ("reference" in gmsg or "no such file" in gmsg),
+          "a valid lock then fails on the missing reference")
+
+
+def enumerate_association(bench):
+    labels = {row["key"]: row for row in bench["labels"]}
+    preds = {row["key"]: row for row in bench["predictions"]}
+    tp = fp = fn = tn = unknown = pos_abs = neg_abs = missing = 0
+    for key in [row["key"] for row in bench["ledger"]["keys"]]:
+        label = labels.get(key, {}).get("label", "unknown")
+        pred = preds.get(key)
+        if pred is None:
+            missing += 1
+            if label == "shared_base":
+                fn += 1
+                pos_abs += 1
+            elif label != "unknown":
+                neg_abs += 1
+            else:
+                unknown += 1
+            continue
+        hit = pred.get("proposal") == "hit"
+        if label == "unknown":
+            unknown += 1
+        elif label == "shared_base":
+            if hit and pred.get("surfaceId") == labels[key]["evidence"].get("surfaceId"):
+                tp += 1
+            else:
+                fn += 1
+                if pred.get("proposal") == "indeterminate":
+                    pos_abs += 1
+        else:
+            if hit:
+                fp += 1
+            else:
+                if pred.get("proposal") == "indeterminate":
+                    neg_abs += 1
+                else:
+                    tn += 1
+    return {"tp": tp, "fp": fp, "fn": fn, "tn": tn, "unknown": unknown,
+            "positiveAbstentions": pos_abs, "negativeAbstentions": neg_abs,
+            "missing": missing}
+
+
+def run_ac8(checks):
+    bench, ref = load("benchmark.json"), load("reference.json")
+    out = product.run_evaluate(bench, ref)
+    exp = enumerate_association(bench)
+    a = out.get("association") or {}
+    for key in ("tp", "fp", "fn", "tn", "unknown"):
+        check(checks, a.get(key) == exp[key],
+              "association.%s == %r (got %r)" % (key, exp[key], a.get(key)))
+    check(checks, a.get("positiveAbstentions") == exp["positiveAbstentions"],
+          "positive abstention counted against recall")
+    check(checks, a.get("negativeAbstentions") == exp["negativeAbstentions"],
+          "negative abstention is not a true negative")
+    precision = exp["tp"] / (exp["tp"] + exp["fp"])
+    recall = exp["tp"] / (exp["tp"] + exp["fn"])
+    check(checks, abs((a.get("precision") or 0) - precision) < 1e-9,
+          "precision independently enumerated")
+    check(checks, abs((a.get("recall") or 0) - recall) < 1e-9,
+          "recall independently enumerated")
+    heights = out.get("heights") or {}
+    check(checks, heights.get("n") == 3,
+          "only correct comparable hits enter heights (selected H2 missing is excluded)")
+    check(checks, abs((heights.get("medianSignedErrorM") or 0) - (-5.0)) < 1e-6,
+          "median signed error is stereo minus reference")
+    check(checks, heights.get("intervalCount") == 3
+          and heights.get("intervalCoverageMeaning"),
+          "interval count and meaning published")
+    # all-arm common keys computed independently from the control rows
+    arms = bench["controls"]
+    held = set(bench["ledger"]["split"]["heldout"])
+    pred_by_key = {row["key"]: row for row in bench["predictions"]}
+    report_by_key = {row["key"]: row for row in bench["ledger"]["keys"]}
+    usable = {key for key in pred_by_key
+              if pred_by_key[key].get("proposal") in ("hit", "miss")
+              and report_by_key.get(key, {}).get("reportTimeUtc") is not None
+              and key[:10] in held}
+    sets = [{row["key"] for row in arm["rows"] if row["key"] in usable}
+            for arm in arms.values()]
+    common = set.intersection(*sets) if sets else set()
+    got = out.get("controls", {}).get("commonKeys")
+    got_set = set(got if isinstance(got, list) else
+                  [row.get("key") for row in (got or []) if isinstance(row, dict)])
+    check(checks, got_set == common,
+          "all-arm common keys independently intersected (%r)" % sorted(common))
+    # independently vary binding: a misbound evidence slot cannot be a known label
+    misbound = product.run_evaluate(load("benchmark_misbound_label.json"), ref)
+    check(checks, (misbound.get("association") or {}).get("tp") == exp["tp"] - 1,
+          "misbound key/slot evidence becomes unknown, not a true positive")
+    nominal = product.run_evaluate(load("benchmark_nominal_evidence.json"), ref)
+    check(checks, nominal.get("verifiedSharedCBH") is False,
+          "nominal evidence never verifies")
+    synth = product.run_evaluate(load("benchmark_synthetic.json"), ref)
+    check(checks, synth.get("verifiedSharedCBH") is False,
+          "synthetic evidence never verifies archive CBH")
+    # +100 m bias: association unchanged, height error shifts by 100 m
+    biased = json.loads(json.dumps(bench))
+    for pred in biased["predictions"]:
+        if pred.get("heightM") is not None:
+            pred["heightM"] += 100.0
+    b = product.run_evaluate(relock(biased), ref)
+    bh = b.get("heights") or {}
+    check(checks, abs((bh.get("medianSignedErrorM") or 0)
+                      - ((heights.get("medianSignedErrorM") or 0) + 100.0)) < 1e-6,
+          "bias shifts median signed error by 100 m")
+    check(checks, (b.get("association") or {}).get("tp") == a.get("tp"),
+          "bias leaves locked association unchanged")
+
+
+SPECS = [("AC-1", "census v2 keeps rows, conflicts and the ledger", run_ac1),
+         ("AC-2", "census v2 keeps denominators separate and refuses duplicates", run_ac2),
+         ("AC-3", "local v2 keeps real identities and a complete envelope", run_ac3),
+         ("AC-4", "local v2 exposes incomplete perturbations and distinct layers", run_ac4),
+         ("AC-5", "finite tilted/masked footprint separates hit, exclusion and indeterminate", run_ac5),
+         ("AC-6", "overlap gates on acquisition and never verifies", run_ac6),
+         ("AC-7", "locked evaluation refuses bad input and isolates the reference", run_ac7),
+         ("AC-8", "locked evaluation enumerates association before height error", run_ac8)]
+
+
+def main():
+    selected = ""
+    if "--case" in sys.argv:
+        selected = sys.argv[sys.argv.index("--case") + 1].upper()
+    chosen = [s for s in SPECS if not selected or s[0] == selected]
+    if not chosen:
+        print("no such case: " + selected)
+        return 2
+    for cid, name, fn in chosen:
+        case(cid, name, fn)
+    failures = sum(1 for c in CASES if not c["ok"])
+    for c in CASES:
+        print("%s %s: %s (%d checks)" % ("PASS" if c["ok"] else "FAIL",
+                                         c["id"], c["name"], c["checks"]))
+        for message in c["failures"]:
+            print("    - " + message)
+    path = os.environ.get("CASE_SUMMARY")
+    if path:
+        Path(path).write_text(json.dumps({"metrics": {
+            "failures": failures, "passed": len(CASES) - failures,
+            "total": len(CASES)}}) + "\n")
+    print("CASE_SUMMARY " + json.dumps({"suite": "cbh-acceptance-v2",
+                                        "total": len(CASES),
+                                        "passed": len(CASES) - failures,
+                                        "failures": failures}))
+    return 1 if failures else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

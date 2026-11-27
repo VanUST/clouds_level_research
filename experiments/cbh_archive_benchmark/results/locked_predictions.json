@@ -1,0 +1,3136 @@
+{
+ "ledgerChecksum": "sha256:f6fc6bd2090581487ea9f4d222167d855b02857c376aa78ed1b570b7cf10263f",
+ "writtenBeforeReferenceRead": true,
+ "keys": [
+  "2025-05-15T08:00:08Z",
+  "2025-05-15T09:00:01Z",
+  "2025-05-15T10:00:04Z",
+  "2025-05-15T11:00:57Z",
+  "2025-05-15T12:00:00Z",
+  "2025-05-15T13:00:03Z",
+  "2025-05-15T14:00:55Z",
+  "2025-05-15T15:00:58Z",
+  "2025-05-16T08:00:07Z",
+  "2025-05-16T09:00:00Z",
+  "2025-05-16T10:00:03Z",
+  "2025-05-16T11:00:56Z",
+  "2025-05-16T12:00:59Z",
+  "2025-05-16T13:00:02Z",
+  "2025-05-16T14:00:04Z",
+  "2025-05-16T15:00:57Z",
+  "2025-05-17T08:00:01Z",
+  "2025-05-17T09:00:04Z",
+  "2025-05-17T10:00:56Z",
+  "2025-05-17T11:00:59Z",
+  "2025-05-17T12:00:02Z",
+  "2025-05-17T13:00:55Z",
+  "2025-05-17T14:00:58Z",
+  "2025-05-17T15:00:00Z",
+  "2025-05-18T08:00:09Z",
+  "2025-05-18T09:00:02Z",
+  "2025-05-18T10:00:55Z",
+  "2025-05-18T11:00:57Z",
+  "2025-05-18T12:00:00Z",
+  "2025-05-18T13:00:03Z",
+  "2025-05-18T14:00:56Z",
+  "2025-05-18T15:00:59Z",
+  "2025-05-19T08:00:07Z",
+  "2025-05-19T09:00:00Z",
+  "2025-05-19T10:00:02Z",
+  "2025-05-19T11:00:55Z",
+  "2025-05-19T12:00:58Z",
+  "2025-05-19T13:00:01Z",
+  "2025-05-19T14:00:04Z",
+  "2025-05-19T15:00:56Z",
+  "2025-05-20T08:00:05Z",
+  "2025-05-20T09:00:58Z",
+  "2025-05-20T10:00:01Z",
+  "2025-05-20T11:00:04Z",
+  "2025-05-20T12:00:57Z",
+  "2025-05-20T13:00:00Z",
+  "2025-05-20T14:00:02Z",
+  "2025-05-20T15:00:56Z",
+  "2025-05-21T08:00:07Z",
+  "2025-05-21T09:00:01Z",
+  "2025-05-21T10:00:04Z",
+  "2025-05-21T11:00:58Z",
+  "2025-05-21T12:00:01Z",
+  "2025-05-21T13:00:04Z",
+  "2025-05-21T14:00:57Z",
+  "2025-05-21T15:00:00Z",
+  "2025-05-22T08:00:02Z",
+  "2025-05-22T09:00:55Z",
+  "2025-05-22T10:00:58Z",
+  "2025-05-22T11:00:03Z",
+  "2025-05-22T12:00:59Z",
+  "2025-05-22T13:00:01Z",
+  "2025-05-22T14:00:04Z",
+  "2025-05-22T15:00:58Z",
+  "2025-05-23T08:00:00Z",
+  "2025-05-23T09:00:03Z",
+  "2025-05-23T10:00:56Z",
+  "2025-05-23T11:00:59Z",
+  "2025-05-23T12:00:01Z",
+  "2025-05-23T13:00:04Z",
+  "2025-05-23T14:00:57Z",
+  "2025-05-23T15:00:00Z",
+  "2025-05-24T08:00:03Z",
+  "2025-05-24T09:00:56Z",
+  "2025-05-24T10:00:59Z",
+  "2025-05-24T11:00:02Z",
+  "2025-05-24T12:00:55Z",
+  "2025-05-24T13:00:58Z",
+  "2025-05-24T14:00:00Z",
+  "2025-05-24T15:00:03Z",
+  "2025-05-28T08:00:05Z",
+  "2025-05-28T09:00:58Z",
+  "2025-05-28T10:00:01Z",
+  "2025-05-28T11:00:04Z",
+  "2025-05-28T12:00:57Z",
+  "2025-05-28T13:00:00Z",
+  "2025-05-28T14:00:02Z",
+  "2025-05-28T15:00:55Z",
+  "2025-05-29T08:00:05Z",
+  "2025-05-29T09:00:58Z",
+  "2025-05-29T10:00:01Z",
+  "2025-05-29T11:00:04Z",
+  "2025-05-29T12:00:57Z",
+  "2025-05-29T13:00:00Z",
+  "2025-05-29T14:00:03Z",
+  "2025-05-29T15:00:56Z",
+  "2025-05-30T08:00:05Z",
+  "2025-05-30T09:00:58Z",
+  "2025-05-30T10:00:01Z",
+  "2025-05-30T11:00:04Z",
+  "2025-05-30T12:00:57Z",
+  "2025-05-30T13:00:00Z",
+  "2025-05-30T14:00:03Z",
+  "2025-05-30T15:00:56Z",
+  "2025-05-31T08:00:06Z",
+  "2025-05-31T09:00:59Z",
+  "2025-05-31T10:00:02Z",
+  "2025-05-31T11:00:55Z",
+  "2025-05-31T12:00:58Z",
+  "2025-05-31T13:00:01Z",
+  "2025-05-31T14:00:04Z",
+  "2025-05-31T15:00:56Z",
+  "2025-06-01T08:00:00Z",
+  "2025-06-01T09:00:03Z",
+  "2025-06-01T10:00:56Z",
+  "2025-06-01T11:00:59Z",
+  "2025-06-01T12:00:02Z",
+  "2025-06-01T13:00:55Z",
+  "2025-06-01T14:00:58Z",
+  "2025-06-01T15:00:00Z",
+  "2025-06-02T08:00:00Z",
+  "2025-06-02T09:00:03Z",
+  "2025-06-02T10:00:56Z",
+  "2025-06-02T11:00:59Z",
+  "2025-06-02T12:00:01Z",
+  "2025-06-02T13:00:04Z",
+  "2025-06-02T14:00:57Z",
+  "2025-06-02T15:00:00Z",
+  "2025-06-03T08:00:00Z",
+  "2025-06-03T09:00:02Z",
+  "2025-06-03T10:00:55Z",
+  "2025-06-03T11:00:58Z",
+  "2025-06-03T12:00:01Z",
+  "2025-06-03T13:00:04Z",
+  "2025-06-03T14:00:57Z",
+  "2025-06-03T15:00:00Z",
+  "2025-06-04T08:00:09Z",
+  "2025-06-04T09:00:02Z",
+  "2025-06-04T10:00:04Z",
+  "2025-06-04T11:00:57Z",
+  "2025-06-04T12:00:00Z",
+  "2025-06-04T13:00:03Z",
+  "2025-06-04T14:00:56Z",
+  "2025-06-04T15:00:59Z",
+  "2025-06-05T08:00:07Z",
+  "2025-06-05T09:00:00Z",
+  "2025-06-05T10:00:03Z",
+  "2025-06-05T11:00:56Z",
+  "2025-06-05T12:00:59Z",
+  "2025-06-05T13:00:02Z",
+  "2025-06-05T14:00:04Z",
+  "2025-06-05T15:00:57Z",
+  "2025-06-06T08:00:05Z",
+  "2025-06-06T09:00:58Z",
+  "2025-06-06T10:00:01Z",
+  "2025-06-06T11:00:04Z",
+  "2025-06-06T12:00:57Z",
+  "2025-06-06T13:00:00Z",
+  "2025-06-06T14:00:02Z",
+  "2025-06-06T15:00:55Z",
+  "2025-06-07T08:00:04Z",
+  "2025-06-07T09:00:56Z",
+  "2025-06-07T10:00:59Z",
+  "2025-06-07T11:00:02Z",
+  "2025-06-07T12:00:55Z",
+  "2025-06-07T13:00:58Z",
+  "2025-06-07T14:00:00Z",
+  "2025-06-07T15:00:03Z",
+  "2025-06-08T08:00:07Z",
+  "2025-06-08T09:00:00Z",
+  "2025-06-08T10:00:03Z",
+  "2025-06-08T11:00:56Z",
+  "2025-06-08T12:00:59Z",
+  "2025-06-08T13:00:02Z",
+  "2025-06-08T14:00:55Z",
+  "2025-06-08T15:00:58Z",
+  "2025-06-09T08:00:08Z",
+  "2025-06-09T09:00:00Z",
+  "2025-06-09T10:00:03Z",
+  "2025-06-09T11:00:56Z",
+  "2025-06-09T12:00:59Z",
+  "2025-06-09T13:00:02Z",
+  "2025-06-09T14:00:55Z",
+  "2025-06-09T15:00:57Z"
+ ],
+ "proposals": [
+  {
+   "key": "2025-05-15T08:00:08Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2921.5236055
+    }
+   }
+  },
+  {
+   "key": "2025-05-15T09:00:01Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 3882.833653
+    }
+   }
+  },
+  {
+   "key": "2025-05-15T10:00:04Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2629.204174
+    }
+   }
+  },
+  {
+   "key": "2025-05-15T11:00:57Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2826.6022350000003
+    }
+   }
+  },
+  {
+   "key": "2025-05-15T12:00:00Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2078.618425
+    }
+   }
+  },
+  {
+   "key": "2025-05-15T13:00:03Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-05-15T14:00:55Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-05-15T15:00:58Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 3301.2344665
+    }
+   }
+  },
+  {
+   "key": "2025-05-16T08:00:07Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-05-16T09:00:00Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2988.698679
+    }
+   }
+  },
+  {
+   "key": "2025-05-16T10:00:03Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2689.4266740000003
+    }
+   }
+  },
+  {
+   "key": "2025-05-16T11:00:56Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1715.2179615
+    }
+   }
+  },
+  {
+   "key": "2025-05-16T12:00:59Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2025.090436
+    }
+   }
+  },
+  {
+   "key": "2025-05-16T13:00:02Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1687.567338
+    }
+   }
+  },
+  {
+   "key": "2025-05-16T14:00:04Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2618.823355
+    }
+   }
+  },
+  {
+   "key": "2025-05-16T15:00:57Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-05-17T08:00:01Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1254.9173905
+    }
+   }
+  },
+  {
+   "key": "2025-05-17T09:00:04Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2155.308652
+    }
+   }
+  },
+  {
+   "key": "2025-05-17T10:00:56Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1697.370245
+    }
+   }
+  },
+  {
+   "key": "2025-05-17T11:00:59Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1533.7754305
+    }
+   }
+  },
+  {
+   "key": "2025-05-17T12:00:02Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2764.925747
+    }
+   }
+  },
+  {
+   "key": "2025-05-17T13:00:55Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-05-17T14:00:58Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-05-17T15:00:00Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1546.803034
+    }
+   }
+  },
+  {
+   "key": "2025-05-18T08:00:09Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1888.51613
+    }
+   }
+  },
+  {
+   "key": "2025-05-18T09:00:02Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2010.601924
+    }
+   }
+  },
+  {
+   "key": "2025-05-18T10:00:55Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1780.7586019999999
+    }
+   }
+  },
+  {
+   "key": "2025-05-18T11:00:57Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2677.369203
+    }
+   }
+  },
+  {
+   "key": "2025-05-18T12:00:00Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-05-18T13:00:03Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2842.713566
+    }
+   }
+  },
+  {
+   "key": "2025-05-18T14:00:56Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 3727.990129
+    }
+   }
+  },
+  {
+   "key": "2025-05-18T15:00:59Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-05-19T08:00:07Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-05-19T09:00:00Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-05-19T10:00:02Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-05-19T11:00:55Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-05-19T12:00:58Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 4302.070107
+    }
+   }
+  },
+  {
+   "key": "2025-05-19T13:00:01Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-05-19T14:00:04Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 9113.590026
+    }
+   }
+  },
+  {
+   "key": "2025-05-19T15:00:56Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 3364.4861069999997
+    }
+   }
+  },
+  {
+   "key": "2025-05-20T08:00:05Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 3092.815414
+    }
+   }
+  },
+  {
+   "key": "2025-05-20T09:00:58Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2774.1157905
+    }
+   }
+  },
+  {
+   "key": "2025-05-20T10:00:01Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2603.917924
+    }
+   }
+  },
+  {
+   "key": "2025-05-20T11:00:04Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 3479.7278195
+    }
+   }
+  },
+  {
+   "key": "2025-05-20T12:00:57Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-05-20T13:00:00Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 3151.430285
+    }
+   }
+  },
+  {
+   "key": "2025-05-20T14:00:02Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1321.79641
+    }
+   }
+  },
+  {
+   "key": "2025-05-20T15:00:56Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2506.190092
+    }
+   }
+  },
+  {
+   "key": "2025-05-21T08:00:07Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 3080.287613
+    }
+   }
+  },
+  {
+   "key": "2025-05-21T09:00:01Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 3214.796326
+    }
+   }
+  },
+  {
+   "key": "2025-05-21T10:00:04Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2719.384534
+    }
+   }
+  },
+  {
+   "key": "2025-05-21T11:00:58Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1918.385416
+    }
+   }
+  },
+  {
+   "key": "2025-05-21T12:00:01Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 3362.300624
+    }
+   }
+  },
+  {
+   "key": "2025-05-21T13:00:04Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 3078.105003
+    }
+   }
+  },
+  {
+   "key": "2025-05-21T14:00:57Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1950.2174185
+    }
+   }
+  },
+  {
+   "key": "2025-05-21T15:00:00Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 3974.476166
+    }
+   }
+  },
+  {
+   "key": "2025-05-22T08:00:02Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-05-22T09:00:55Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-05-22T10:00:58Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-05-22T11:00:03Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-05-22T12:00:59Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-05-22T13:00:01Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-05-22T14:00:04Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-05-22T15:00:58Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-05-23T08:00:00Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2119.7510395
+    }
+   }
+  },
+  {
+   "key": "2025-05-23T09:00:03Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1856.9961385000001
+    }
+   }
+  },
+  {
+   "key": "2025-05-23T10:00:56Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1824.5722255
+    }
+   }
+  },
+  {
+   "key": "2025-05-23T11:00:59Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1141.388034
+    }
+   }
+  },
+  {
+   "key": "2025-05-23T12:00:01Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1829.0149000000001
+    }
+   }
+  },
+  {
+   "key": "2025-05-23T13:00:04Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2694.65382
+    }
+   }
+  },
+  {
+   "key": "2025-05-23T14:00:57Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1139.2705139999998
+    }
+   }
+  },
+  {
+   "key": "2025-05-23T15:00:00Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1657.204763
+    }
+   }
+  },
+  {
+   "key": "2025-05-24T08:00:03Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 5194.056705
+    }
+   }
+  },
+  {
+   "key": "2025-05-24T09:00:56Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 3230.628613
+    }
+   }
+  },
+  {
+   "key": "2025-05-24T10:00:59Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1772.2765635
+    }
+   }
+  },
+  {
+   "key": "2025-05-24T11:00:02Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1319.3594665
+    }
+   }
+  },
+  {
+   "key": "2025-05-24T12:00:55Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2875.134576
+    }
+   }
+  },
+  {
+   "key": "2025-05-24T13:00:58Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-05-24T14:00:00Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2483.922608
+    }
+   }
+  },
+  {
+   "key": "2025-05-24T15:00:03Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1360.6973805
+    }
+   }
+  },
+  {
+   "key": "2025-05-28T08:00:05Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-05-28T09:00:58Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-05-28T10:00:01Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-05-28T11:00:04Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-05-28T12:00:57Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-05-28T13:00:00Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-05-28T14:00:02Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-05-28T15:00:55Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-05-29T08:00:05Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1316.6505945
+    }
+   }
+  },
+  {
+   "key": "2025-05-29T09:00:58Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1109.352141
+    }
+   }
+  },
+  {
+   "key": "2025-05-29T10:00:01Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2647.788437
+    }
+   }
+  },
+  {
+   "key": "2025-05-29T11:00:04Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2475.328113
+    }
+   }
+  },
+  {
+   "key": "2025-05-29T12:00:57Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2399.295927
+    }
+   }
+  },
+  {
+   "key": "2025-05-29T13:00:00Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2414.530288
+    }
+   }
+  },
+  {
+   "key": "2025-05-29T14:00:03Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1947.73535
+    }
+   }
+  },
+  {
+   "key": "2025-05-29T15:00:56Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1449.827516
+    }
+   }
+  },
+  {
+   "key": "2025-05-30T08:00:05Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-05-30T09:00:58Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2815.200153
+    }
+   }
+  },
+  {
+   "key": "2025-05-30T10:00:01Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2082.2119855
+    }
+   }
+  },
+  {
+   "key": "2025-05-30T11:00:04Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1937.6094405
+    }
+   }
+  },
+  {
+   "key": "2025-05-30T12:00:57Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 3116.603337
+    }
+   }
+  },
+  {
+   "key": "2025-05-30T13:00:00Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1719.6869219999999
+    }
+   }
+  },
+  {
+   "key": "2025-05-30T14:00:03Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-05-30T15:00:56Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2804.9589625
+    }
+   }
+  },
+  {
+   "key": "2025-05-31T08:00:06Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 3779.662895
+    }
+   }
+  },
+  {
+   "key": "2025-05-31T09:00:59Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-05-31T10:00:02Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2188.884884
+    }
+   }
+  },
+  {
+   "key": "2025-05-31T11:00:55Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2523.484644
+    }
+   }
+  },
+  {
+   "key": "2025-05-31T12:00:58Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1549.066581
+    }
+   }
+  },
+  {
+   "key": "2025-05-31T13:00:01Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2858.922169
+    }
+   }
+  },
+  {
+   "key": "2025-05-31T14:00:04Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1405.552847
+    }
+   }
+  },
+  {
+   "key": "2025-05-31T15:00:56Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1248.7454475
+    }
+   }
+  },
+  {
+   "key": "2025-06-01T08:00:00Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2521.5768865
+    }
+   }
+  },
+  {
+   "key": "2025-06-01T09:00:03Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2575.6197955
+    }
+   }
+  },
+  {
+   "key": "2025-06-01T10:00:56Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-06-01T11:00:59Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-06-01T12:00:02Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 3367.896407
+    }
+   }
+  },
+  {
+   "key": "2025-06-01T13:00:55Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 9010.471668999999
+    }
+   }
+  },
+  {
+   "key": "2025-06-01T14:00:58Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 920.339359
+    }
+   }
+  },
+  {
+   "key": "2025-06-01T15:00:00Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 3629.0658144999998
+    }
+   }
+  },
+  {
+   "key": "2025-06-02T08:00:00Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-06-02T09:00:03Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-06-02T10:00:56Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-06-02T11:00:59Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-06-02T12:00:01Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-06-02T13:00:04Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-06-02T14:00:57Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-06-02T15:00:00Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1231.073859
+    }
+   }
+  },
+  {
+   "key": "2025-06-03T08:00:00Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1076.1508685
+    }
+   }
+  },
+  {
+   "key": "2025-06-03T09:00:02Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 6441.432043
+    }
+   }
+  },
+  {
+   "key": "2025-06-03T10:00:55Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-06-03T11:00:58Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 7214.946567
+    }
+   }
+  },
+  {
+   "key": "2025-06-03T12:00:01Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1495.949387
+    }
+   }
+  },
+  {
+   "key": "2025-06-03T13:00:04Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-06-03T14:00:57Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-06-03T15:00:00Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-06-04T08:00:09Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-06-04T09:00:02Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 9987.62919
+    }
+   }
+  },
+  {
+   "key": "2025-06-04T10:00:04Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 3251.618194
+    }
+   }
+  },
+  {
+   "key": "2025-06-04T11:00:57Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 3009.0148040000004
+    }
+   }
+  },
+  {
+   "key": "2025-06-04T12:00:00Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 3282.766949
+    }
+   }
+  },
+  {
+   "key": "2025-06-04T13:00:03Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2800.341766
+    }
+   }
+  },
+  {
+   "key": "2025-06-04T14:00:56Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2966.2441635
+    }
+   }
+  },
+  {
+   "key": "2025-06-04T15:00:59Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-06-05T08:00:07Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-06-05T09:00:00Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-06-05T10:00:03Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-06-05T11:00:56Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-06-05T12:00:59Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-06-05T13:00:02Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-06-05T14:00:04Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1568.548809
+    }
+   }
+  },
+  {
+   "key": "2025-06-05T15:00:57Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1444.901419
+    }
+   }
+  },
+  {
+   "key": "2025-06-06T08:00:05Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 3443.498497
+    }
+   }
+  },
+  {
+   "key": "2025-06-06T09:00:58Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 8440.798912
+    }
+   }
+  },
+  {
+   "key": "2025-06-06T10:00:01Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 3473.617585
+    }
+   }
+  },
+  {
+   "key": "2025-06-06T11:00:04Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 12518.180804
+    }
+   }
+  },
+  {
+   "key": "2025-06-06T12:00:57Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-06-06T13:00:00Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 3882.4888284999997
+    }
+   }
+  },
+  {
+   "key": "2025-06-06T14:00:02Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1803.058164
+    }
+   }
+  },
+  {
+   "key": "2025-06-06T15:00:55Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-06-07T08:00:04Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 13497.6834015
+    }
+   }
+  },
+  {
+   "key": "2025-06-07T09:00:56Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1226.985147
+    }
+   }
+  },
+  {
+   "key": "2025-06-07T10:00:59Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1831.503972
+    }
+   }
+  },
+  {
+   "key": "2025-06-07T11:00:02Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-06-07T12:00:55Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-06-07T13:00:58Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1060.744811
+    }
+   }
+  },
+  {
+   "key": "2025-06-07T14:00:00Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-06-07T15:00:03Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-06-08T08:00:07Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1841.357448
+    }
+   }
+  },
+  {
+   "key": "2025-06-08T09:00:00Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1479.8759855
+    }
+   }
+  },
+  {
+   "key": "2025-06-08T10:00:03Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1641.841344
+    }
+   }
+  },
+  {
+   "key": "2025-06-08T11:00:56Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2089.165135
+    }
+   }
+  },
+  {
+   "key": "2025-06-08T12:00:59Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 2431.35637
+    }
+   }
+  },
+  {
+   "key": "2025-06-08T13:00:02Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1683.8513145
+    }
+   }
+  },
+  {
+   "key": "2025-06-08T14:00:55Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 1827.8967185000001
+    }
+   }
+  },
+  {
+   "key": "2025-06-08T15:00:58Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-06-09T08:00:08Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-06-09T09:00:00Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 4706.9481
+    }
+   }
+  },
+  {
+   "key": "2025-06-09T10:00:03Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-06-09T11:00:56Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 3554.795865
+    }
+   }
+  },
+  {
+   "key": "2025-06-09T12:00:59Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 3613.161218
+    }
+   }
+  },
+  {
+   "key": "2025-06-09T13:00:02Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": "indeterminate",
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": 3055.917629
+    }
+   }
+  },
+  {
+   "key": "2025-06-09T14:00:55Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  },
+  {
+   "key": "2025-06-09T15:00:57Z",
+   "arms": {
+    "direct_zero_lag": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "spatially_shifted_beam": {
+     "proposal": null,
+     "stageVerdict": "indeterminate"
+    },
+    "footprint_zero_lag": {
+     "heightM": null
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,3287 @@
+{
+ "schemaVersion": 1,
+ "stage": "local",
+ "datum": "campaign-nominal-rig",
+ "points": [
+  {
+   "id": "m0088",
+   "worldM": [
+    -92.183818,
+    -0.494374,
+    1802.269361
+   ],
+   "cameraDepthsM": [
+    1804.621384,
+    1805.170032
+   ],
+   "intersectionAngleRad": 0.024568523256,
+   "reprojectionErrorPx": 1.382175138
+  },
+  {
+   "id": "m0193",
+   "worldM": [
+    26.419735,
+    -476.777631,
+    1775.118611
+   ],
+   "cameraDepthsM": [
+    1838.219492,
+    1827.064835
+   ],
+   "intersectionAngleRad": 0.023534944278,
+   "reprojectionErrorPx": 1.12637217
+  },
+  {
+   "id": "m0281",
+   "worldM": [
+    378.31207,
+    42.638269,
+    3454.249792
+   ],
+   "cameraDepthsM": [
+    3475.162811,
+    3476.006186
+   ],
+   "intersectionAngleRad": 0.012646293199,
+   "reprojectionErrorPx": 0.89477981
+  },
+  {
+   "id": "m0282",
+   "worldM": [
+    342.900196,
+    0.962742,
+    3096.452231
+   ],
+   "cameraDepthsM": [
+    3115.380821,
+    3115.71971
+   ],
+   "intersectionAngleRad": 0.014440128418,
+   "reprojectionErrorPx": 0.099306782
+  },
+  {
+   "id": "m0285",
+   "worldM": [
+    691.028672,
+    313.141568,
+    2698.545441
+   ],
+   "cameraDepthsM": [
+    2803.163228,
+    2808.546211
+   ],
+   "intersectionAngleRad": 0.015896052056,
+   "reprojectionErrorPx": 0.284222714
+  },
+  {
+   "id": "m0286",
+   "worldM": [
+    695.756304,
+    280.559731,
+    2724.759844
+   ],
+   "cameraDepthsM": [
+    2826.146241,
+    2830.967671
+   ],
+   "intersectionAngleRad": 0.015750817894,
+   "reprojectionErrorPx": 0.446825198
+  },
+  {
+   "id": "m0287",
+   "worldM": [
+    772.552117,
+    272.653207,
+    3028.462598
+   ],
+   "cameraDepthsM": [
+    3137.31713,
+    3141.547798
+   ],
+   "intersectionAngleRad": 0.014220904018,
+   "reprojectionErrorPx": 0.365504207
+  },
+  {
+   "id": "m0293",
+   "worldM": [
+    685.634459,
+    296.394615,
+    2550.465145
+   ],
+   "cameraDepthsM": [
+    2657.592324,
+    2662.98657
+   ],
+   "intersectionAngleRad": 0.016455785681,
+   "reprojectionErrorPx": 1.019100336
+  },
+  {
+   "id": "m0294",
+   "worldM": [
+    723.463473,
+    277.993742,
+    2690.686465
+   ],
+   "cameraDepthsM": [
+    2800.082654,
+    2804.907718
+   ],
+   "intersectionAngleRad": 0.015793178029,
+   "reprojectionErrorPx": 0.711591882
+  },
+  {
+   "id": "m0295",
+   "worldM": [
+    736.368162,
+    247.609796,
+    2748.064091
+   ],
+   "cameraDepthsM": [
+    2855.763029,
+    2860.016147
+   ],
+   "intersectionAngleRad": 0.01532085183,
+   "reprojectionErrorPx": 1.011136277
+  },
+  {
+   "id": "m0299",
+   "worldM": [
+    724.70479,
+    364.158196,
+    2533.673301
+   ],
+   "cameraDepthsM": [
+    2660.32115,
+    2666.85355
+   ],
+   "intersectionAngleRad": 0.016715701163,
+   "reprojectionErrorPx": 0.013651764
+  },
+  {
+   "id": "m0300",
+   "worldM": [
+    748.476106,
+    342.927148,
+    2633.993086
+   ],
+   "cameraDepthsM": [
+    2759.660285,
+    2765.612651
+   ],
+   "intersectionAngleRad": 0.015979507404,
+   "reprojectionErrorPx": 0.69783777
+  },
+  {
+   "id": "m0301",
+   "worldM": [
+    744.398264,
+    307.060889,
+    2625.772785
+   ],
+   "cameraDepthsM": [
+    2746.467965,
+    2751.862417
+   ],
+   "intersectionAngleRad": 0.016060728566,
+   "reprojectionErrorPx": 0.748923909
+  },
+  {
+   "id": "m0302",
+   "worldM": [
+    741.841584,
+    272.098721,
+    2621.422479
+   ],
+   "cameraDepthsM": [
+    2737.92093,
+    2742.75863
+   ],
+   "intersectionAngleRad": 0.016138595168,
+   "reprojectionErrorPx": 0.747285975
+  },
+  {
+   "id": "m0303",
+   "worldM": [
+    724.062351,
+    232.244024,
+    2570.56489
+   ],
+   "cameraDepthsM": [
+    2680.667069,
+    2684.940017
+   ],
+   "intersectionAngleRad": 0.016165285152,
+   "reprojectionErrorPx": 1.26665266
+  },
+  {
+   "id": "m0304",
+   "worldM": [
+    767.406507,
+    211.114119,
+    2724.979369
+   ],
+   "cameraDepthsM": [
+    2838.832361,
+    2842.533104
+   ],
+   "intersectionAngleRad": 0.015385436999,
+   "reprojectionErrorPx": 1.07411819
+  },
+  {
+   "id": "m0305",
+   "worldM": [
+    719.596625,
+    164.320456,
+    2565.838293
+   ],
+   "cameraDepthsM": [
+    2669.887027,
+    2673.033965
+   ],
+   "intersectionAngleRad": 0.015949316269,
+   "reprojectionErrorPx": 1.608560175
+  },
+  {
+   "id": "m0306",
+   "worldM": [
+    680.688082,
+    93.121282,
+    2430.8449
+   ],
+   "cameraDepthsM": [
+    2526.058444,
+    2528.117319
+   ],
+   "intersectionAngleRad": 0.017005471209,
+   "reprojectionErrorPx": 1.592756674
+  },
+  {
+   "id": "m0309",
+   "worldM": [
+    790.083832,
+    449.130384,
+    2618.585544
+   ],
+   "cameraDepthsM": [
+    2771.811595,
+    2779.457906
+   ],
+   "intersectionAngleRad": 0.01595581163,
+   "reprojectionErrorPx": 0.246221279
+  },
+  {
+   "id": "m0310",
+   "worldM": [
+    752.112396,
+    395.071902,
+    2502.806526
+   ],
+   "cameraDepthsM": [
+    2643.064772,
+    2650.164686
+   ],
+   "intersectionAngleRad": 0.016722260206,
+   "reprojectionErrorPx": 0.451558713
+  },
+  {
+   "id": "m0311",
+   "worldM": [
+    788.633649,
+    379.930816,
+    2632.605745
+   ],
+   "cameraDepthsM": [
+    2774.328188,
+    2780.848012
+   ],
+   "intersectionAngleRad": 0.015923666887,
+   "reprojectionErrorPx": 0.552912027
+  },
+  {
+   "id": "m0312",
+   "worldM": [
+    807.033037,
+    353.677797,
+    2704.331857
+   ],
+   "cameraDepthsM": [
+    2844.254963,
+    2850.200396
+   ],
+   "intersectionAngleRad": 0.015431554693,
+   "reprojectionErrorPx": 0.808762123
+  },
+  {
+   "id": "m0313",
+   "worldM": [
+    818.37691,
+    322.788244,
+    2744.454915
+   ],
+   "cameraDepthsM": [
+    2882.005839,
+    2887.39218
+   ],
+   "intersectionAngleRad": 0.01536070969,
+   "reprojectionErrorPx": 0.593790939
+  },
+  {
+   "id": "m0314",
+   "worldM": [
+    786.32621,
+    275.805419,
+    2641.298721
+   ],
+   "cameraDepthsM": [
+    2769.62628,
+    2774.468817
+   ],
+   "intersectionAngleRad": 0.016030283129,
+   "reprojectionErrorPx": 0.563392409
+  },
+  {
+   "id": "m0315",
+   "worldM": [
+    797.168794,
+    244.678958,
+    2689.384666
+   ],
+   "cameraDepthsM": [
+    2815.690381,
+    2819.957168
+   ],
+   "intersectionAngleRad": 0.015522185226,
+   "reprojectionErrorPx": 1.032844073
+  },
+  {
+   "id": "m0316",
+   "worldM": [
+    803.48131,
+    211.319581,
+    2716.12187
+   ],
+   "cameraDepthsM": [
+    2840.339211,
+    2844.041244
+   ],
+   "intersectionAngleRad": 0.01531179572,
+   "reprojectionErrorPx": 1.147982454
+  },
+  {
+   "id": "m0317",
+   "worldM": [
+    784.204575,
+    171.912431,
+    2654.386225
+   ],
+   "cameraDepthsM": [
+    2773.133201,
+    2776.286165
+   ],
+   "intersectionAngleRad": 0.015702664572,
+   "reprojectionErrorPx": 1.174514704
+  },
+  {
+   "id": "m0318",
+   "worldM": [
+    754.102989,
+    131.859436,
+    2559.004953
+   ],
+   "cameraDepthsM": [
+    2671.052657,
+    2673.651931
+   ],
+   "intersectionAngleRad": 0.01609137727,
+   "reprojectionErrorPx": 1.471743107
+  },
+  {
+   "id": "m0319",
+   "worldM": [
+    754.228773,
+    98.826006,
+    2561.13274
+   ],
+   "cameraDepthsM": [
+    2671.70108,
+    2673.743818
+   ],
+   "intersectionAngleRad": 0.016107516255,
+   "reprojectionErrorPx": 1.467046333
+  },
+  {
+   "id": "m0320",
+   "worldM": [
+    700.355904,
+    60.820441,
+    2381.776565
+   ],
+   "cameraDepthsM": [
+    2483.346827,
+    2484.856193
+   ],
+   "intersectionAngleRad": 0.017268460602,
+   "reprojectionErrorPx": 1.652040598
+  },
+  {
+   "id": "m0321",
+   "worldM": [
+    715.497908,
+    30.28345,
+    2435.87004
+   ],
+   "cameraDepthsM": [
+    2538.948542,
+    2539.883896
+   ],
+   "intersectionAngleRad": 0.016680043782,
+   "reprojectionErrorPx": 1.81930567
+  },
+  {
+   "id": "m0322",
+   "worldM": [
+    697.266097,
+    -1.465331,
+    2375.789403
+   ],
+   "cameraDepthsM": [
+    2475.983278,
+    2476.365546
+   ],
+   "intersectionAngleRad": 0.016980408056,
+   "reprojectionErrorPx": 1.977659501
+  },
+  {
+   "id": "m0326",
+   "worldM": [
+    944.087447,
+    554.349389,
+    2978.404299
+   ],
+   "cameraDepthsM": [
+    3173.245625,
+    3181.415447
+   ],
+   "intersectionAngleRad": 0.013802936676,
+   "reprojectionErrorPx": 0.548464084
+  },
+  {
+   "id": "m0327",
+   "worldM": [
+    903.647565,
+    492.934316,
+    2861.727252
+   ],
+   "cameraDepthsM": [
+    3041.222431,
+    3048.839609
+   ],
+   "intersectionAngleRad": 0.014383988479,
+   "reprojectionErrorPx": 0.675810374
+  },
+  {
+   "id": "m0328",
+   "worldM": [
+    839.298457,
+    422.468323,
+    2661.865208
+   ],
+   "cameraDepthsM": [
+    2822.839572,
+    2829.924097
+   ],
+   "intersectionAngleRad": 0.015650901704,
+   "reprojectionErrorPx": 0.44663522
+  },
+  {
+   "id": "m0329",
+   "worldM": [
+    852.148422,
+    392.947685,
+    2705.750353
+   ],
+   "cameraDepthsM": [
+    2863.852089,
+    2870.372638
+   ],
+   "intersectionAngleRad": 0.015514148392,
+   "reprojectionErrorPx": 0.207571645
+  },
+  {
+   "id": "m0330",
+   "worldM": [
+    819.39359,
+    344.095048,
+    2615.745261
+   ],
+   "cameraDepthsM": [
+    2762.592825,
+    2768.557868
+   ],
+   "intersectionAngleRad": 0.015941980196,
+   "reprojectionErrorPx": 0.725648888
+  },
+  {
+   "id": "m0331",
+   "worldM": [
+    850.798566,
+    321.619286,
+    2720.903916
+   ],
+   "cameraDepthsM": [
+    2868.903028,
+    2874.295622
+   ],
+   "intersectionAngleRad": 0.015390257126,
+   "reprojectionErrorPx": 0.677909962
+  },
+  {
+   "id": "m0332",
+   "worldM": [
+    870.236289,
+    292.365023,
+    2782.560045
+   ],
+   "cameraDepthsM": [
+    2930.089809,
+    2934.921488
+   ],
+   "intersectionAngleRad": 0.015216662233,
+   "reprojectionErrorPx": 0.329916733
+  },
+  {
+   "id": "m0333",
+   "worldM": [
+    811.136595,
+    238.647343,
+    2607.191612
+   ],
+   "cameraDepthsM": [
+    2740.861891,
+    2745.14611
+   ],
+   "intersectionAngleRad": 0.01601340939,
+   "reprojectionErrorPx": 0.956060982
+  },
+  {
+   "id": "m0334",
+   "worldM": [
+    819.44256,
+    206.826614,
+    2635.439185
+   ],
+   "cameraDepthsM": [
+    2767.632342,
+    2771.358543
+   ],
+   "intersectionAngleRad": 0.01596132402,
+   "reprojectionErrorPx": 0.815333065
+  },
+  {
+   "id": "m0335",
+   "worldM": [
+    809.434207,
+    170.102015,
+    2610.898989
+   ],
+   "cameraDepthsM": [
+    2738.774357,
+    2741.937118
+   ],
+   "intersectionAngleRad": 0.015936016207,
+   "reprojectionErrorPx": 1.134839529
+  },
+  {
+   "id": "m0336",
+   "worldM": [
+    806.390479,
+    135.111161,
+    2607.74796
+   ],
+   "cameraDepthsM": [
+    2732.915431,
+    2735.509415
+   ],
+   "intersectionAngleRad": 0.015710113843,
+   "reprojectionErrorPx": 1.445018067
+  },
+  {
+   "id": "m0337",
+   "worldM": [
+    785.346539,
+    98.356774,
+    2543.299207
+   ],
+   "cameraDepthsM": [
+    2663.600006,
+    2665.64103
+   ],
+   "intersectionAngleRad": 0.016029858024,
+   "reprojectionErrorPx": 1.583249759
+  },
+  {
+   "id": "m0338",
+   "worldM": [
+    789.053366,
+    65.750499,
+    2556.048364
+   ],
+   "cameraDepthsM": [
+    2675.867052,
+    2677.350747
+   ],
+   "intersectionAngleRad": 0.016001649788,
+   "reprojectionErrorPx": 1.546313087
+  },
+  {
+   "id": "m0339",
+   "worldM": [
+    739.929881,
+    29.695243,
+    2402.315624
+   ],
+   "cameraDepthsM": [
+    2513.848277,
+    2514.782443
+   ],
+   "intersectionAngleRad": 0.016700759265,
+   "reprojectionErrorPx": 1.945865828
+  },
+  {
+   "id": "m0344",
+   "worldM": [
+    1098.442866,
+    619.201614,
+    3309.099054
+   ],
+   "cameraDepthsM": [
+    3541.201539,
+    3549.346628
+   ],
+   "intersectionAngleRad": 0.012283170299,
+   "reprojectionErrorPx": 0.648793463
+  },
+  {
+   "id": "m0345",
+   "worldM": [
+    965.350868,
+    505.281965,
+    2914.716615
+   ],
+   "cameraDepthsM": [
+    3111.716276,
+    3119.339443
+   ],
+   "intersectionAngleRad": 0.014134589107,
+   "reprojectionErrorPx": 0.495340371
+  },
+  {
+   "id": "m0346",
+   "worldM": [
+    930.25254,
+    449.595187,
+    2817.349561
+   ],
+   "cameraDepthsM": [
+    3000.826025,
+    3007.897173
+   ],
+   "intersectionAngleRad": 0.014681989336,
+   "reprojectionErrorPx": 0.529709222
+  },
+  {
+   "id": "m0347",
+   "worldM": [
+    887.877341,
+    393.425564,
+    2695.374491
+   ],
+   "cameraDepthsM": [
+    2864.986542,
+    2871.512004
+   ],
+   "intersectionAngleRad": 0.015435311981,
+   "reprojectionErrorPx": 0.486322948
+  },
+  {
+   "id": "m0348",
+   "worldM": [
+    877.630313,
+    353.673934,
+    2671.11187
+   ],
+   "cameraDepthsM": [
+    2833.752378,
+    2839.719739
+   ],
+   "intersectionAngleRad": 0.015623442227,
+   "reprojectionErrorPx": 0.522061068
+  },
+  {
+   "id": "m0349",
+   "worldM": [
+    896.98038,
+    325.459297,
+    2736.252037
+   ],
+   "cameraDepthsM": [
+    2897.855315,
+    2903.253651
+   ],
+   "intersectionAngleRad": 0.015288676527,
+   "reprojectionErrorPx": 0.55168392
+  },
+  {
+   "id": "m0350",
+   "worldM": [
+    890.264519,
+    287.28728,
+    2721.908303
+   ],
+   "cameraDepthsM": [
+    2878.173136,
+    2883.012567
+   ],
+   "intersectionAngleRad": 0.015389470786,
+   "reprojectionErrorPx": 0.619184953
+  },
+  {
+   "id": "m0351",
+   "worldM": [
+    826.71174,
+    233.277731,
+    2540.010064
+   ],
+   "cameraDepthsM": [
+    2681.322723,
+    2685.611949
+   ],
+   "intersectionAngleRad": 0.01617977823,
+   "reprojectionErrorPx": 1.214960909
+  },
+  {
+   "id": "m0352",
+   "worldM": [
+    850.900342,
+    205.891852,
+    2616.902358
+   ],
+   "cameraDepthsM": [
+    2759.451524,
+    2763.173534
+   ],
+   "intersectionAngleRad": 0.01578076643,
+   "reprojectionErrorPx": 1.13756608
+  },
+  {
+   "id": "m0353",
+   "worldM": [
+    846.219886,
+    170.548483,
+    2606.973578
+   ],
+   "cameraDepthsM": [
+    2746.170632,
+    2749.332192
+   ],
+   "intersectionAngleRad": 0.015792971487,
+   "reprojectionErrorPx": 1.241438396
+  },
+  {
+   "id": "m0354",
+   "worldM": [
+    825.20626,
+    132.923237,
+    2546.144179
+   ],
+   "cameraDepthsM": [
+    2679.822179,
+    2682.430801
+   ],
+   "intersectionAngleRad": 0.016125897519,
+   "reprojectionErrorPx": 1.355085772
+  },
+  {
+   "id": "m0355",
+   "worldM": [
+    823.464901,
+    99.173083,
+    2544.400718
+   ],
+   "cameraDepthsM": [
+    2676.165098,
+    2678.210262
+   ],
+   "intersectionAngleRad": 0.016023978021,
+   "reprojectionErrorPx": 1.498422902
+  },
+  {
+   "id": "m0356",
+   "worldM": [
+    775.358679,
+    61.255476,
+    2401.704545
+   ],
+   "cameraDepthsM": [
+    2524.490735,
+    2525.983267
+   ],
+   "intersectionAngleRad": 0.016634657058,
+   "reprojectionErrorPx": 1.909375096
+  },
+  {
+   "id": "m0357",
+   "worldM": [
+    776.315671,
+    29.817444,
+    2405.936535
+   ],
+   "cameraDepthsM": [
+    2528.24389,
+    2529.174912
+   ],
+   "intersectionAngleRad": 0.016543215457,
+   "reprojectionErrorPx": 1.97014813
+  },
+  {
+   "id": "m0364",
+   "worldM": [
+    1324.357063,
+    717.274643,
+    3806.041347
+   ],
+   "cameraDepthsM": [
+    4093.207706,
+    4101.332593
+   ],
+   "intersectionAngleRad": 0.010736605241,
+   "reprojectionErrorPx": 0.345396296
+  },
+  {
+   "id": "m0365",
+   "worldM": [
+    928.274871,
+    466.716825,
+    2673.880069
+   ],
+   "cameraDepthsM": [
+    2868.649961,
+    2876.313981
+   ],
+   "intersectionAngleRad": 0.015423739466,
+   "reprojectionErrorPx": 0.188296571
+  },
+  {
+   "id": "m0366",
+   "worldM": [
+    997.861512,
+    463.699777,
+    2888.217389
+   ],
+   "cameraDepthsM": [
+    3090.71785,
+    3097.788696
+   ],
+   "intersectionAngleRad": 0.014246613618,
+   "reprojectionErrorPx": 0.529909024
+  },
+  {
+   "id": "m0367",
+   "worldM": [
+    974.596125,
+    415.26455,
+    2828.450971
+   ],
+   "cameraDepthsM": [
+    3020.332674,
+    3026.84791
+   ],
+   "intersectionAngleRad": 0.014611582892,
+   "reprojectionErrorPx": 0.534863989
+  },
+  {
+   "id": "m0368",
+   "worldM": [
+    952.161353,
+    368.98411,
+    2771.169833
+   ],
+   "cameraDepthsM": [
+    2953.325776,
+    2959.284831
+   ],
+   "intersectionAngleRad": 0.014941210141,
+   "reprojectionErrorPx": 0.61244669
+  },
+  {
+   "id": "m0369",
+   "worldM": [
+    952.92751,
+    332.461598,
+    2782.595179
+   ],
+   "cameraDepthsM": [
+    2959.969581,
+    2965.361102
+   ],
+   "intersectionAngleRad": 0.01481202993,
+   "reprojectionErrorPx": 0.826070656
+  },
+  {
+   "id": "m0370",
+   "worldM": [
+    946.616157,
+    293.691542,
+    2768.730219
+   ],
+   "cameraDepthsM": [
+    2940.78027,
+    2945.614679
+   ],
+   "intersectionAngleRad": 0.014966945236,
+   "reprojectionErrorPx": 0.778001378
+  },
+  {
+   "id": "m0371",
+   "worldM": [
+    882.622474,
+    239.565926,
+    2589.976144
+   ],
+   "cameraDepthsM": [
+    2746.700786,
+    2750.990938
+   ],
+   "intersectionAngleRad": 0.015876840603,
+   "reprojectionErrorPx": 1.076667085
+  },
+  {
+   "id": "m0372",
+   "worldM": [
+    901.890021,
+    209.922775,
+    2649.700969
+   ],
+   "cameraDepthsM": [
+    2806.842344,
+    2810.566134
+   ],
+   "intersectionAngleRad": 0.015573603101,
+   "reprojectionErrorPx": 1.034524027
+  },
+  {
+   "id": "m0373",
+   "worldM": [
+    845.318447,
+    163.51384,
+    2491.692468
+   ],
+   "cameraDepthsM": [
+    2636.245325,
+    2639.418622
+   ],
+   "intersectionAngleRad": 0.016292405711,
+   "reprojectionErrorPx": 1.448094857
+  },
+  {
+   "id": "m0374",
+   "worldM": [
+    894.258344,
+    138.310106,
+    2637.830387
+   ],
+   "cameraDepthsM": [
+    2788.71525,
+    2791.30895
+   ],
+   "intersectionAngleRad": 0.01538291268,
+   "reprojectionErrorPx": 1.406080636
+  },
+  {
+   "id": "m0375",
+   "worldM": [
+    849.350626,
+    98.096013,
+    2509.742132
+   ],
+   "cameraDepthsM": [
+    2651.371866,
+    2653.417874
+   ],
+   "intersectionAngleRad": 0.016050525461,
+   "reprojectionErrorPx": 1.613629248
+  },
+  {
+   "id": "m0376",
+   "worldM": [
+    818.781418,
+    62.41813,
+    2422.851496
+   ],
+   "cameraDepthsM": [
+    2558.211857,
+    2559.705166
+   ],
+   "intersectionAngleRad": 0.016490944182,
+   "reprojectionErrorPx": 1.808655514
+  },
+  {
+   "id": "m0385",
+   "worldM": [
+    1161.567592,
+    907.071362,
+    3092.015988
+   ],
+   "cameraDepthsM": [
+    3425.285452,
+    3437.476088
+   ],
+   "intersectionAngleRad": 0.012621759559,
+   "reprojectionErrorPx": 0.067512393
+  },
+  {
+   "id": "m0386",
+   "worldM": [
+    1402.557665,
+    1044.75356,
+    3762.732082
+   ],
+   "cameraDepthsM": [
+    4149.315196,
+    4160.873637
+   ],
+   "intersectionAngleRad": 0.01030930507,
+   "reprojectionErrorPx": 0.506413314
+  },
+  {
+   "id": "m0387",
+   "worldM": [
+    1199.998991,
+    847.001182,
+    3223.617816
+   ],
+   "cameraDepthsM": [
+    3542.473633,
+    3553.50173
+   ],
+   "intersectionAngleRad": 0.012284174312,
+   "reprojectionErrorPx": 0.159894033
+  },
+  {
+   "id": "m0388",
+   "worldM": [
+    1072.318433,
+    716.749639,
+    2892.751762
+   ],
+   "cameraDepthsM": [
+    3167.271339,
+    3177.757102
+   ],
+   "intersectionAngleRad": 0.013766735268,
+   "reprojectionErrorPx": 0.252178885
+  },
+  {
+   "id": "m0389",
+   "worldM": [
+    961.864933,
+    606.979145,
+    2605.013298
+   ],
+   "cameraDepthsM": [
+    2842.481207,
+    2852.429234
+   ],
+   "intersectionAngleRad": 0.015369443958,
+   "reprojectionErrorPx": 0.336905637
+  },
+  {
+   "id": "m0390",
+   "worldM": [
+    932.769511,
+    521.108668,
+    2554.935717
+   ],
+   "cameraDepthsM": [
+    2769.351499,
+    2778.170712
+   ],
+   "intersectionAngleRad": 0.015876413938,
+   "reprojectionErrorPx": 0.293090343
+  },
+  {
+   "id": "m0391",
+   "worldM": [
+    1182.594461,
+    616.765162,
+    3251.117511
+   ],
+   "cameraDepthsM": [
+    3514.070308,
+    3522.24701
+   ],
+   "intersectionAngleRad": 0.012528249124,
+   "reprojectionErrorPx": 0.321298955
+  },
+  {
+   "id": "m0392",
+   "worldM": [
+    1089.885674,
+    527.772049,
+    3004.427485
+   ],
+   "cameraDepthsM": [
+    3239.286493,
+    3246.921845
+   ],
+   "intersectionAngleRad": 0.013651590854,
+   "reprojectionErrorPx": 0.228739479
+  },
+  {
+   "id": "m0393",
+   "worldM": [
+    1001.897645,
+    447.863431,
+    2769.151466
+   ],
+   "cameraDepthsM": [
+    2978.687571,
+    2985.785048
+   ],
+   "intersectionAngleRad": 0.014889428851,
+   "reprojectionErrorPx": 0.167490831
+  },
+  {
+   "id": "m0394",
+   "worldM": [
+    1032.525125,
+    423.456371,
+    2864.064765
+   ],
+   "cameraDepthsM": [
+    3073.806653,
+    3080.328458
+   ],
+   "intersectionAngleRad": 0.014425138561,
+   "reprojectionErrorPx": 0.32978109
+  },
+  {
+   "id": "m0395",
+   "worldM": [
+    1032.116231,
+    385.138248,
+    2874.977571
+   ],
+   "cameraDepthsM": [
+    3078.81133,
+    3084.763629
+   ],
+   "intersectionAngleRad": 0.014294970227,
+   "reprojectionErrorPx": 0.655072376
+  },
+  {
+   "id": "m0396",
+   "worldM": [
+    1022.824533,
+    343.59635,
+    2857.580831
+   ],
+   "cameraDepthsM": [
+    3054.50137,
+    3059.890078
+   ],
+   "intersectionAngleRad": 0.014346682501,
+   "reprojectionErrorPx": 0.803981518
+  },
+  {
+   "id": "m0397",
+   "worldM": [
+    1038.659552,
+    310.212922,
+    2908.186864
+   ],
+   "cameraDepthsM": [
+    3103.639098,
+    3108.459395
+   ],
+   "intersectionAngleRad": 0.014100545797,
+   "reprojectionErrorPx": 0.853068789
+  },
+  {
+   "id": "m0398",
+   "worldM": [
+    969.22504,
+    253.131209,
+    2722.514208
+   ],
+   "cameraDepthsM": [
+    2900.952097,
+    2905.224583
+   ],
+   "intersectionAngleRad": 0.01491265462,
+   "reprojectionErrorPx": 1.151674505
+  },
+  {
+   "id": "m0399",
+   "worldM": [
+    925.715545,
+    207.357671,
+    2603.976513
+   ],
+   "cameraDepthsM": [
+    2771.391466,
+    2775.121231
+   ],
+   "intersectionAngleRad": 0.015689292074,
+   "reprojectionErrorPx": 1.140157888
+  },
+  {
+   "id": "m0400",
+   "worldM": [
+    923.113995,
+    172.408612,
+    2599.632035
+   ],
+   "cameraDepthsM": [
+    2764.04096,
+    2767.212352
+   ],
+   "intersectionAngleRad": 0.01576555605,
+   "reprojectionErrorPx": 1.125717157
+  },
+  {
+   "id": "m0401",
+   "worldM": [
+    935.859977,
+    139.970274,
+    2637.619529
+   ],
+   "cameraDepthsM": [
+    2802.21967,
+    2804.827518
+   ],
+   "intersectionAngleRad": 0.015585287722,
+   "reprojectionErrorPx": 1.089033296
+  },
+  {
+   "id": "m0410",
+   "worldM": [
+    1301.438585,
+    1020.223903,
+    3279.540935
+   ],
+   "cameraDepthsM": [
+    3672.86684,
+    3685.620161
+   ],
+   "intersectionAngleRad": 0.011252081253,
+   "reprojectionErrorPx": 0.986051109
+  },
+  {
+   "id": "m0411",
+   "worldM": [
+    1275.986432,
+    960.16573,
+    3248.416845
+   ],
+   "cameraDepthsM": [
+    3619.705971,
+    3631.901876
+   ],
+   "intersectionAngleRad": 0.011943043903,
+   "reprojectionErrorPx": 0.083278093
+  },
+  {
+   "id": "m0412",
+   "worldM": [
+    1272.490496,
+    910.653357,
+    3252.618294
+   ],
+   "cameraDepthsM": [
+    3609.437961,
+    3621.053189
+   ],
+   "intersectionAngleRad": 0.011962113914,
+   "reprojectionErrorPx": 0.356513943
+  },
+  {
+   "id": "m0413",
+   "worldM": [
+    1111.449066,
+    756.299696,
+    2857.618268
+   ],
+   "cameraDepthsM": [
+    3158.051455,
+    3169.12937
+   ],
+   "intersectionAngleRad": 0.013765959537,
+   "reprojectionErrorPx": 0.217194769
+  },
+  {
+   "id": "m0414",
+   "worldM": [
+    1086.504678,
+    699.407698,
+    2803.068789
+   ],
+   "cameraDepthsM": [
+    3086.559832,
+    3097.066885
+   ],
+   "intersectionAngleRad": 0.014054680591,
+   "reprojectionErrorPx": 0.482090205
+  },
+  {
+   "id": "m0415",
+   "worldM": [
+    1092.1596,
+    664.880255,
+    2833.323388
+   ],
+   "cameraDepthsM": [
+    3108.471905,
+    3118.406935
+   ],
+   "intersectionAngleRad": 0.014065036511,
+   "reprojectionErrorPx": 0.27352192
+  },
+  {
+   "id": "m0416",
+   "worldM": [
+    1084.556422,
+    621.540777,
+    2825.528233
+   ],
+   "cameraDepthsM": [
+    3089.689857,
+    3099.055837
+   ],
+   "intersectionAngleRad": 0.014195444169,
+   "reprojectionErrorPx": 0.260954022
+  },
+  {
+   "id": "m0417",
+   "worldM": [
+    1100.103252,
+    591.747686,
+    2880.04985
+   ],
+   "cameraDepthsM": [
+    3139.28009,
+    3148.072708
+   ],
+   "intersectionAngleRad": 0.014036629637,
+   "reprojectionErrorPx": 0.06882812
+  },
+  {
+   "id": "m0418",
+   "worldM": [
+    1195.922134,
+    601.174277,
+    3146.313881
+   ],
+   "cameraDepthsM": [
+    3419.200218,
+    3427.398549
+   ],
+   "intersectionAngleRad": 0.012909850062,
+   "reprojectionErrorPx": 0.180600188
+  },
+  {
+   "id": "m0419",
+   "worldM": [
+    1177.573544,
+    550.066343,
+    3110.847683
+   ],
+   "cameraDepthsM": [
+    3371.442095,
+    3379.075727
+   ],
+   "intersectionAngleRad": 0.013086382051,
+   "reprojectionErrorPx": 0.335604315
+  },
+  {
+   "id": "m0420",
+   "worldM": [
+    1125.699718,
+    485.233939,
+    2979.892397
+   ],
+   "cameraDepthsM": [
+    3222.174699,
+    3229.257786
+   ],
+   "intersectionAngleRad": 0.013766309775,
+   "reprojectionErrorPx": 0.152839185
+  },
+  {
+   "id": "m0421",
+   "worldM": [
+    1106.713152,
+    437.784295,
+    2942.05623
+   ],
+   "cameraDepthsM": [
+    3173.666372,
+    3180.186131
+   ],
+   "intersectionAngleRad": 0.013934360541,
+   "reprojectionErrorPx": 0.430164316
+  },
+  {
+   "id": "m0422",
+   "worldM": [
+    1075.684857,
+    387.053513,
+    2870.035851
+   ],
+   "cameraDepthsM": [
+    3089.336774,
+    3095.296677
+   ],
+   "intersectionAngleRad": 0.01424293875,
+   "reprojectionErrorPx": 0.651528562
+  },
+  {
+   "id": "m0423",
+   "worldM": [
+    1091.31061,
+    353.526579,
+    2918.650428
+   ],
+   "cameraDepthsM": [
+    3135.992082,
+    3141.383251
+   ],
+   "intersectionAngleRad": 0.014034830679,
+   "reprojectionErrorPx": 0.679727456
+  },
+  {
+   "id": "m0424",
+   "worldM": [
+    1051.631288,
+    302.931437,
+    2819.660716
+   ],
+   "cameraDepthsM": [
+    3024.593384,
+    3029.431294
+   ],
+   "intersectionAngleRad": 0.014523257598,
+   "reprojectionErrorPx": 0.787231268
+  },
+  {
+   "id": "m0425",
+   "worldM": [
+    999.018473,
+    251.765224,
+    2686.326691
+   ],
+   "cameraDepthsM": [
+    2877.107724,
+    2881.394233
+   ],
+   "intersectionAngleRad": 0.015151602302,
+   "reprojectionErrorPx": 1.016032042
+  },
+  {
+   "id": "m0426",
+   "worldM": [
+    1035.409638,
+    223.976739,
+    2785.258438
+   ],
+   "cameraDepthsM": [
+    2979.913795,
+    2983.633545
+   ],
+   "intersectionAngleRad": 0.014783072473,
+   "reprojectionErrorPx": 0.797938546
+  },
+  {
+   "id": "m0427",
+   "worldM": [
+    1022.570512,
+    184.109138,
+    2758.230413
+   ],
+   "cameraDepthsM": [
+    2947.43112,
+    2950.583845
+   ],
+   "intersectionAngleRad": 0.014739470483,
+   "reprojectionErrorPx": 1.098890404
+  },
+  {
+   "id": "m0428",
+   "worldM": [
+    1003.136218,
+    144.045179,
+    2711.909392
+   ],
+   "cameraDepthsM": [
+    2895.071208,
+    2897.658773
+   ],
+   "intersectionAngleRad": 0.014778517308,
+   "reprojectionErrorPx": 1.367341973
+  },
+  {
+   "id": "m0429",
+   "worldM": [
+    919.838832,
+    98.783057,
+    2490.739038
+   ],
+   "cameraDepthsM": [
+    2656.98944,
+    2659.042752
+   ],
+   "intersectionAngleRad": 0.016060029302,
+   "reprojectionErrorPx": 1.543696728
+  },
+  {
+   "id": "m0430",
+   "worldM": [
+    963.485545,
+    68.429977,
+    2611.251583
+   ],
+   "cameraDepthsM": [
+    2784.16249,
+    2785.63179
+   ],
+   "intersectionAngleRad": 0.015142837056,
+   "reprojectionErrorPx": 1.642264171
+  },
+  {
+   "id": "m0431",
+   "worldM": [
+    974.763904,
+    34.616668,
+    2640.781038
+   ],
+   "cameraDepthsM": [
+    2815.14412,
+    2816.056981
+   ],
+   "intersectionAngleRad": 0.015151697292,
+   "reprojectionErrorPx": 1.485279688
+  },
+  {
+   "id": "m0441",
+   "worldM": [
+    1232.970692,
+    894.015928,
+    3001.22647
+   ],
+   "cameraDepthsM": [
+    3365.536232,
+    3377.768577
+   ],
+   "intersectionAngleRad": 0.012742264781,
+   "reprojectionErrorPx": 0.46284886
+  },
+  {
+   "id": "m0442",
+   "worldM": [
+    1188.880564,
+    819.524424,
+    2905.958
+   ],
+   "cameraDepthsM": [
+    3244.939308,
+    3256.595355
+   ],
+   "intersectionAngleRad": 0.013112350716,
+   "reprojectionErrorPx": 0.760442155
+  },
+  {
+   "id": "m0443",
+   "worldM": [
+    1185.171322,
+    778.308361,
+    2918.439324
+   ],
+   "cameraDepthsM": [
+    3244.638641,
+    3255.726134
+   ],
+   "intersectionAngleRad": 0.013374192611,
+   "reprojectionErrorPx": 0.311383866
+  },
+  {
+   "id": "m0444",
+   "worldM": [
+    1088.418352,
+    677.044959,
+    2692.67096
+   ],
+   "cameraDepthsM": [
+    2982.200154,
+    2992.737343
+   ],
+   "intersectionAngleRad": 0.014590295132,
+   "reprojectionErrorPx": 0.359254798
+  },
+  {
+   "id": "m0445",
+   "worldM": [
+    1210.424758,
+    711.865069,
+    3010.898974
+   ],
+   "cameraDepthsM": [
+    3322.25698,
+    3332.189115
+   ],
+   "intersectionAngleRad": 0.013175449035,
+   "reprojectionErrorPx": 0.184375968
+  },
+  {
+   "id": "m0446",
+   "worldM": [
+    1219.666634,
+    674.025389,
+    3042.256522
+   ],
+   "cameraDepthsM": [
+    3346.223819,
+    3355.577615
+   ],
+   "intersectionAngleRad": 0.013029479877,
+   "reprojectionErrorPx": 0.481356221
+  },
+  {
+   "id": "m0447",
+   "worldM": [
+    1183.028941,
+    613.884888,
+    2966.021741
+   ],
+   "cameraDepthsM": [
+    3251.721871,
+    3260.516794
+   ],
+   "intersectionAngleRad": 0.013526251769,
+   "reprojectionErrorPx": 0.246682088
+  },
+  {
+   "id": "m0448",
+   "worldM": [
+    1145.884286,
+    555.256634,
+    2884.245833
+   ],
+   "cameraDepthsM": [
+    3152.81361,
+    3161.049154
+   ],
+   "intersectionAngleRad": 0.013998038375,
+   "reprojectionErrorPx": 0.189402374
+  },
+  {
+   "id": "m0449",
+   "worldM": [
+    1378.037923,
+    620.893073,
+    3484.383365
+   ],
+   "cameraDepthsM": [
+    3798.081633,
+    3805.696975
+   ],
+   "intersectionAngleRad": 0.01166479801,
+   "reprojectionErrorPx": 0.038227403
+  },
+  {
+   "id": "m0450",
+   "worldM": [
+    1245.670113,
+    518.572337,
+    3162.334875
+   ],
+   "cameraDepthsM": [
+    3438.163966,
+    3445.238448
+   ],
+   "intersectionAngleRad": 0.012890146443,
+   "reprojectionErrorPx": 0.214878882
+  },
+  {
+   "id": "m0451",
+   "worldM": [
+    1210.914275,
+    462.507757,
+    3086.801019
+   ],
+   "cameraDepthsM": [
+    3347.918706,
+    3354.431451
+   ],
+   "intersectionAngleRad": 0.013183542001,
+   "reprojectionErrorPx": 0.467246797
+  },
+  {
+   "id": "m0452",
+   "worldM": [
+    1208.079191,
+    419.649391,
+    3088.357747
+   ],
+   "cameraDepthsM": [
+    3342.679282,
+    3348.62632
+   ],
+   "intersectionAngleRad": 0.013201396035,
+   "reprojectionErrorPx": 0.527582212
+  },
+  {
+   "id": "m0453",
+   "worldM": [
+    1147.564207,
+    358.859089,
+    2944.31444
+   ],
+   "cameraDepthsM": [
+    3180.353914,
+    3185.745334
+   ],
+   "intersectionAngleRad": 0.013752085191,
+   "reprojectionErrorPx": 0.794702764
+  },
+  {
+   "id": "m0454",
+   "worldM": [
+    1098.413768,
+    305.272447,
+    2826.716626
+   ],
+   "cameraDepthsM": [
+    3047.950486,
+    3052.78589
+   ],
+   "intersectionAngleRad": 0.014238890728,
+   "reprojectionErrorPx": 0.998303494
+  },
+  {
+   "id": "m0455",
+   "worldM": [
+    1086.885609,
+    264.477561,
+    2801.329641
+   ],
+   "cameraDepthsM": [
+    3016.403667,
+    3020.681887
+   ],
+   "intersectionAngleRad": 0.014460150183,
+   "reprojectionErrorPx": 0.949827814
+  },
+  {
+   "id": "m0456",
+   "worldM": [
+    1067.737267,
+    222.912408,
+    2755.416199
+   ],
+   "cameraDepthsM": [
+    2963.452311,
+    2967.176557
+   ],
+   "intersectionAngleRad": 0.014794482027,
+   "reprojectionErrorPx": 0.894848209
+  },
+  {
+   "id": "m0457",
+   "worldM": [
+    1036.053719,
+    179.995181,
+    2680.607135
+   ],
+   "cameraDepthsM": [
+    2879.48351,
+    2882.646327
+   ],
+   "intersectionAngleRad": 0.015031297917,
+   "reprojectionErrorPx": 1.173810454
+  },
+  {
+   "id": "m0458",
+   "worldM": [
+    1015.234699,
+    140.55613,
+    2632.824638
+   ],
+   "cameraDepthsM": [
+    2825.273703,
+    2827.869613
+   ],
+   "intersectionAngleRad": 0.015059382423,
+   "reprojectionErrorPx": 1.46225123
+  },
+  {
+   "id": "m0459",
+   "worldM": [
+    1018.562374,
+    105.17467,
+    2645.346134
+   ],
+   "cameraDepthsM": [
+    2836.604147,
+    2838.62886
+   ],
+   "intersectionAngleRad": 0.014803273671,
+   "reprojectionErrorPx": 1.631933282
+  },
+  {
+   "id": "m0460",
+   "worldM": [
+    1028.335076,
+    69.927866,
+    2673.736444
+   ],
+   "cameraDepthsM": [
+    2865.510737,
+    2866.961857
+   ],
+   "intersectionAngleRad": 0.014435862001,
+   "reprojectionErrorPx": 1.789266045
+  },
+  {
+   "id": "m0461",
+   "worldM": [
+    968.848289,
+    32.045272,
+    2521.124175
+   ],
+   "cameraDepthsM": [
+    2701.052295,
+    2701.960876
+   ],
+   "intersectionAngleRad": 0.015325660828,
+   "reprojectionErrorPx": 1.901350715
+  },
+  {
+   "id": "m0474",
+   "worldM": [
+    1164.353835,
+    813.868891,
+    2711.371808
+   ],
+   "cameraDepthsM": [
+    3060.982732,
+    3073.253729
+   ],
+   "intersectionAngleRad": 0.013746183317,
+   "reprojectionErrorPx": 0.92895687
+  },
+  {
+   "id": "m0475",
+   "worldM": [
+    1245.636781,
+    829.221992,
+    2917.4377
+   ],
+   "cameraDepthsM": [
+    3278.816199,
+    3290.484865
+   ],
+   "intersectionAngleRad": 0.01284529408,
+   "reprojectionErrorPx": 0.921477799
+  },
+  {
+   "id": "m0476",
+   "worldM": [
+    1162.33098,
+    735.05737,
+    2736.626356
+   ],
+   "cameraDepthsM": [
+    3062.747421,
+    3073.857825
+   ],
+   "intersectionAngleRad": 0.013838125281,
+   "reprojectionErrorPx": 0.938825933
+  },
+  {
+   "id": "m0477",
+   "worldM": [
+    1179.392586,
+    709.578721,
+    2799.515296
+   ],
+   "cameraDepthsM": [
+    3119.575687,
+    3130.118137
+   ],
+   "intersectionAngleRad": 0.013967002788,
+   "reprojectionErrorPx": 0.2710565
+  },
+  {
+   "id": "m0478",
+   "worldM": [
+    1272.461101,
+    723.326134,
+    3035.349404
+   ],
+   "cameraDepthsM": [
+    3369.822285,
+    3379.767239
+   ],
+   "intersectionAngleRad": 0.01298130254,
+   "reprojectionErrorPx": 0.219074489
+  },
+  {
+   "id": "m0479",
+   "worldM": [
+    1233.133313,
+    659.931996,
+    2954.74078
+   ],
+   "cameraDepthsM": [
+    3269.03959,
+    3278.420157
+   ],
+   "intersectionAngleRad": 0.013426707204,
+   "reprojectionErrorPx": 0.191760096
+  },
+  {
+   "id": "m0480",
+   "worldM": [
+    1207.773397,
+    607.424794,
+    2914.222744
+   ],
+   "cameraDepthsM": [
+    3212.533391,
+    3221.345064
+   ],
+   "intersectionAngleRad": 0.013649024375,
+   "reprojectionErrorPx": 0.379942359
+  },
+  {
+   "id": "m0481",
+   "worldM": [
+    1303.634412,
+    610.829206,
+    3148.699838
+   ],
+   "cameraDepthsM": [
+    3462.208089,
+    3470.430014
+   ],
+   "intersectionAngleRad": 0.012752946859,
+   "reprojectionErrorPx": 0.147415805
+  },
+  {
+   "id": "m0482",
+   "worldM": [
+    1450.646411,
+    631.54206,
+    3517.086756
+   ],
+   "cameraDepthsM": [
+    3856.568339,
+    3864.19243
+   ],
+   "intersectionAngleRad": 0.011485178588,
+   "reprojectionErrorPx": 0.077060765
+  },
+  {
+   "id": "m0483",
+   "worldM": [
+    1428.881129,
+    571.897257,
+    3464.565118
+   ],
+   "cameraDepthsM": [
+    3791.036442,
+    3798.085446
+   ],
+   "intersectionAngleRad": 0.011450013394,
+   "reprojectionErrorPx": 0.71296919
+  },
+  {
+   "id": "m0484",
+   "worldM": [
+    1306.243693,
+    482.262004,
+    3194.232779
+   ],
+   "cameraDepthsM": [
+    3484.5323,
+    3491.044819
+   ],
+   "intersectionAngleRad": 0.012676872795,
+   "reprojectionErrorPx": 0.421666505
+  },
+  {
+   "id": "m0485",
+   "worldM": [
+    1234.029433,
+    414.394754,
+    3027.464694
+   ],
+   "cameraDepthsM": [
+    3295.464085,
+    3301.424551
+   ],
+   "intersectionAngleRad": 0.013377928213,
+   "reprojectionErrorPx": 0.551808775
+  },
+  {
+   "id": "m0486",
+   "worldM": [
+    1214.189416,
+    366.942646,
+    2990.231653
+   ],
+   "cameraDepthsM": [
+    3248.13227,
+    3253.52318
+   ],
+   "intersectionAngleRad": 0.013395180095,
+   "reprojectionErrorPx": 0.859605461
+  },
+  {
+   "id": "m0487",
+   "worldM": [
+    1138.537683,
+    306.00871,
+    2809.947693
+   ],
+   "cameraDepthsM": [
+    3047.243468,
+    3052.090847
+   ],
+   "intersectionAngleRad": 0.01433383417,
+   "reprojectionErrorPx": 0.876237977
+  },
+  {
+   "id": "m0488",
+   "worldM": [
+    1160.282553,
+    272.825928,
+    2870.220712
+   ],
+   "cameraDepthsM": [
+    3107.865331,
+    3112.138533
+   ],
+   "intersectionAngleRad": 0.013972661749,
+   "reprojectionErrorPx": 0.984823976
+  },
+  {
+   "id": "m0489",
+   "worldM": [
+    1134.485221,
+    228.977742,
+    2809.071139
+   ],
+   "cameraDepthsM": [
+    3038.148582,
+    3041.871102
+   ],
+   "intersectionAngleRad": 0.014434934847,
+   "reprojectionErrorPx": 0.858036424
+  },
+  {
+   "id": "m0490",
+   "worldM": [
+    1179.5393,
+    197.729307,
+    2929.45056
+   ],
+   "cameraDepthsM": [
+    3164.181166,
+    3167.311651
+   ],
+   "intersectionAngleRad": 0.013488376723,
+   "reprojectionErrorPx": 1.241265583
+  },
+  {
+   "id": "m0491",
+   "worldM": [
+    1183.631066,
+    159.155571,
+    2940.602576
+   ],
+   "cameraDepthsM": [
+    3173.865149,
+    3176.439671
+   ],
+   "intersectionAngleRad": 0.013627790308,
+   "reprojectionErrorPx": 1.080923993
+  },
+  {
+   "id": "m0492",
+   "worldM": [
+    1104.696901,
+    111.020821,
+    2749.823698
+   ],
+   "cameraDepthsM": [
+    2965.495428,
+    2967.520852
+   ],
+   "intersectionAngleRad": 0.014414605738,
+   "reprojectionErrorPx": 1.334411093
+  },
+  {
+   "id": "m0493",
+   "worldM": [
+    1049.543333,
+    69.201309,
+    2618.301668
+   ],
+   "cameraDepthsM": [
+    2821.659303,
+    2823.121383
+   ],
+   "intersectionAngleRad": 0.014750380076,
+   "reprojectionErrorPx": 1.735530991
+  },
+  {
+   "id": "m0509",
+   "worldM": [
+    1323.73798,
+    853.21929,
+    2975.623495
+   ],
+   "cameraDepthsM": [
+    3366.686051,
+    3378.370865
+   ],
+   "intersectionAngleRad": 0.012531089186,
+   "reprojectionErrorPx": 0.861166764
+  },
+  {
+   "id": "m0510",
+   "worldM": [
+    1328.188272,
+    814.347355,
+    3004.546347
+   ],
+   "cameraDepthsM": [
+    3384.453951,
+    3395.562517
+   ],
+   "intersectionAngleRad": 0.012646565372,
+   "reprojectionErrorPx": 0.668730749
+  },
+  {
+   "id": "m0511",
+   "worldM": [
+    1237.825906,
+    718.764554,
+    2813.585393
+   ],
+   "cameraDepthsM": [
+    3156.751726,
+    3167.300944
+   ],
+   "intersectionAngleRad": 0.013590448138,
+   "reprojectionErrorPx": 0.737152166
+  },
+  {
+   "id": "m0512",
+   "worldM": [
+    1240.457792,
+    680.578703,
+    2833.758823
+   ],
+   "cameraDepthsM": [
+    3167.34865,
+    3177.321915
+   ],
+   "intersectionAngleRad": 0.013622546916,
+   "reprojectionErrorPx": 0.682151543
+  },
+  {
+   "id": "m0513",
+   "worldM": [
+    1202.831201,
+    623.086078,
+    2766.86375
+   ],
+   "cameraDepthsM": [
+    3080.677414,
+    3090.093215
+   ],
+   "intersectionAngleRad": 0.014249790042,
+   "reprojectionErrorPx": 0.165293689
+  },
+  {
+   "id": "m0514",
+   "worldM": [
+    1207.907024,
+    587.336274,
+    2793.327346
+   ],
+   "cameraDepthsM": [
+    3099.464596,
+    3108.305977
+   ],
+   "intersectionAngleRad": 0.014213205706,
+   "reprojectionErrorPx": 0.070698959
+  },
+  {
+   "id": "m0515",
+   "worldM": [
+    1361.535253,
+    618.353627,
+    3163.021214
+   ],
+   "cameraDepthsM": [
+    3498.691282,
+    3506.924224
+   ],
+   "intersectionAngleRad": 0.012604650522,
+   "reprojectionErrorPx": 0.220547344
+  },
+  {
+   "id": "m0516",
+   "worldM": [
+    1499.479476,
+    631.380803,
+    3488.221811
+   ],
+   "cameraDepthsM": [
+    3848.995947,
+    3856.633127
+   ],
+   "intersectionAngleRad": 0.011486763097,
+   "reprojectionErrorPx": 0.206479502
+  },
+  {
+   "id": "m0517",
+   "worldM": [
+    1320.660223,
+    512.776241,
+    3078.80169
+   ],
+   "cameraDepthsM": [
+    3389.114354,
+    3396.214211
+   ],
+   "intersectionAngleRad": 0.013009509128,
+   "reprojectionErrorPx": 0.428621759
+  },
+  {
+   "id": "m0518",
+   "worldM": [
+    1482.723418,
+    529.13818,
+    3473.75158
+   ],
+   "cameraDepthsM": [
+    3813.843989,
+    3820.347289
+   ],
+   "intersectionAngleRad": 0.011665184788,
+   "reprojectionErrorPx": 0.018769054
+  },
+  {
+   "id": "m0519",
+   "worldM": [
+    1252.515549,
+    407.04719,
+    2951.599549
+   ],
+   "cameraDepthsM": [
+    3232.090565,
+    3238.065575
+   ],
+   "intersectionAngleRad": 0.013604294714,
+   "reprojectionErrorPx": 0.617426398
+  },
+  {
+   "id": "m0520",
+   "worldM": [
+    1185.070937,
+    346.69118,
+    2801.873678
+   ],
+   "cameraDepthsM": [
+    3061.872633,
+    3067.293796
+   ],
+   "intersectionAngleRad": 0.014282108553,
+   "reprojectionErrorPx": 0.806793705
+  },
+  {
+   "id": "m0521",
+   "worldM": [
+    1249.942261,
+    324.973663,
+    2962.982958
+   ],
+   "cameraDepthsM": [
+    3232.213301,
+    3237.047336
+   ],
+   "intersectionAngleRad": 0.013428775098,
+   "reprojectionErrorPx": 0.918794414
+  },
+  {
+   "id": "m0522",
+   "worldM": [
+    1230.376171,
+    280.007096,
+    2922.241813
+   ],
+   "cameraDepthsM": [
+    3183.032798,
+    3187.306611
+   ],
+   "intersectionAngleRad": 0.01365290885,
+   "reprojectionErrorPx": 0.939136089
+  },
+  {
+   "id": "m0523",
+   "worldM": [
+    1196.157336,
+    233.207252,
+    2847.4437
+   ],
+   "cameraDepthsM": [
+    3097.269254,
+    3100.982181
+   ],
+   "intersectionAngleRad": 0.013931411605,
+   "reprojectionErrorPx": 1.092871696
+  },
+  {
+   "id": "m0524",
+   "worldM": [
+    1220.953885,
+    198.54017,
+    2909.641312
+   ],
+   "cameraDepthsM": [
+    3161.664813,
+    3164.809316
+   ],
+   "intersectionAngleRad": 0.013692905439,
+   "reprojectionErrorPx": 1.043601701
+  },
+  {
+   "id": "m0525",
+   "worldM": [
+    1181.178359,
+    152.939753,
+    2822.024879
+   ],
+   "cameraDepthsM": [
+    3063.06061,
+    3065.636945
+   ],
+   "intersectionAngleRad": 0.013808154926,
+   "reprojectionErrorPx": 1.389510752
+  },
+  {
+   "id": "m0526",
+   "worldM": [
+    1144.791361,
+    110.611001,
+    2739.27448
+   ],
+   "cameraDepthsM": [
+    2970.915585,
+    2972.931113
+   ],
+   "intersectionAngleRad": 0.014082908205,
+   "reprojectionErrorPx": 1.565820744
+  },
+  {
+   "id": "m0527",
+   "worldM": [
+    1082.322367,
+    69.591378,
+    2591.4519
+   ],
+   "cameraDepthsM": [
+    2809.239644,
+    2810.714429
+   ],
+   "intersectionAngleRad": 0.015022383925,
+   "reprojectionErrorPx": 1.56889949
+  },
+  {
+   "id": "m0528",
+   "worldM": [
+    1095.428083,
+    34.163444,
+    2625.557573
+   ],
+   "cameraDepthsM": [
+    2845.101936,
+    2845.998021
+   ],
+   "intersectionAngleRad": 0.014552319938,
+   "reprojectionErrorPx": 1.769228861
+  },
+  {
+   "id": "m0545",
+   "worldM": [
+    1286.953561,
+    722.911714,
+    2806.349439
+   ],
+   "cameraDepthsM": [
+    3170.870428,
+    3181.43149
+   ],
+   "intersectionAngleRad": 0.013352704788,
+   "reprojectionErrorPx": 0.960945064
+  },
+  {
+   "id": "m0546",
+   "worldM": [
+    1246.422203,
+    660.369295,
+    2729.148283
+   ],
+   "cameraDepthsM": [
+    3072.111363,
+    3082.097737
+   ],
+   "intersectionAngleRad": 0.013684559792,
+   "reprojectionErrorPx": 1.150132417
+  },
+  {
+   "id": "m0547",
+   "worldM": [
+    1207.469193,
+    602.74993,
+    2657.263394
+   ],
+   "cameraDepthsM": [
+    2980.320382,
+    2989.746155
+   ],
+   "intersectionAngleRad": 0.014300441222,
+   "reprojectionErrorPx": 1.01833975
+  },
+  {
+   "id": "m0548",
+   "worldM": [
+    1236.200194,
+    581.989319,
+    2743.871592
+   ],
+   "cameraDepthsM": [
+    3065.246094,
+    3074.10762
+   ],
+   "intersectionAngleRad": 0.014369924799,
+   "reprojectionErrorPx": 0.076190034
+  },
+  {
+   "id": "m0549",
+   "worldM": [
+    1530.899081,
+    673.664712,
+    3417.310552
+   ],
+   "cameraDepthsM": [
+    3804.666047,
+    3812.891102
+   ],
+   "intersectionAngleRad": 0.011570371571,
+   "reprojectionErrorPx": 0.278048646
+  },
+  {
+   "id": "m0550",
+   "worldM": [
+    1335.776031,
+    503.258687,
+    2995.527405
+   ],
+   "cameraDepthsM": [
+    3318.245048,
+    3325.367421
+   ],
+   "intersectionAngleRad": 0.013360647391,
+   "reprojectionErrorPx": 0.178140893
+  },
+  {
+   "id": "m0551",
+   "worldM": [
+    1357.913025,
+    470.075408,
+    3065.957922
+   ],
+   "cameraDepthsM": [
+    3385.998084,
+    3392.538108
+   ],
+   "intersectionAngleRad": 0.01295451957,
+   "reprojectionErrorPx": 0.591452265
+  },
+  {
+   "id": "m0552",
+   "worldM": [
+    1243.943569,
+    391.640415,
+    2817.376628
+   ],
+   "cameraDepthsM": [
+    3104.573093,
+    3110.570161
+   ],
+   "intersectionAngleRad": 0.014136650361,
+   "reprojectionErrorPx": 0.674135338
+  },
+  {
+   "id": "m0553",
+   "worldM": [
+    1222.858843,
+    346.53834,
+    2778.434829
+   ],
+   "cameraDepthsM": [
+    3055.347921,
+    3060.778392
+   ],
+   "intersectionAngleRad": 0.014285730305,
+   "reprojectionErrorPx": 0.832656336
+  },
+  {
+   "id": "m0554",
+   "worldM": [
+    1291.743019,
+    325.641469,
+    2938.918835
+   ],
+   "cameraDepthsM": [
+    3226.743079,
+    3231.594595
+   ],
+   "intersectionAngleRad": 0.013639323344,
+   "reprojectionErrorPx": 0.665905372
+  },
+  {
+   "id": "m0555",
+   "worldM": [
+    1280.062305,
+    282.28412,
+    2920.828682
+   ],
+   "cameraDepthsM": [
+    3201.477359,
+    3205.758546
+   ],
+   "intersectionAngleRad": 0.013605276555,
+   "reprojectionErrorPx": 0.886674737
+  },
+  {
+   "id": "m0556",
+   "worldM": [
+    1297.744213,
+    245.48173,
+    2965.654841
+   ],
+   "cameraDepthsM": [
+    3246.457133,
+    3250.169576
+   ],
+   "intersectionAngleRad": 0.013444015426,
+   "reprojectionErrorPx": 0.865412527
+  },
+  {
+   "id": "m0557",
+   "worldM": [
+    1217.240746,
+    191.333384,
+    2790.07411
+   ],
+   "cameraDepthsM": [
+    3050.041039,
+    3053.194285
+   ],
+   "intersectionAngleRad": 0.014011753247,
+   "reprojectionErrorPx": 1.241710223
+  },
+  {
+   "id": "m0558",
+   "worldM": [
+    1232.03977,
+    154.573657,
+    2828.428944
+   ],
+   "cameraDepthsM": [
+    3088.97526,
+    3091.553782
+   ],
+   "intersectionAngleRad": 0.0136900808,
+   "reprojectionErrorPx": 1.364094916
+  },
+  {
+   "id": "m0559",
+   "worldM": [
+    1204.821001,
+    113.222065,
+    2768.777224
+   ],
+   "cameraDepthsM": [
+    3021.668791,
+    3023.689347
+   ],
+   "intersectionAngleRad": 0.013994275726,
+   "reprojectionErrorPx": 1.408902355
+  },
+  {
+   "id": "m0560",
+   "worldM": [
+    1117.094486,
+    33.427942,
+    2573.963112
+   ],
+   "cameraDepthsM": [
+    2806.103837,
+    2807.00058
+   ],
+   "intersectionAngleRad": 0.014624799037,
+   "reprojectionErrorPx": 1.863627358
+  },
+  {
+   "id": "m0568",
+   "worldM": [
+    1156.742504,
+    557.911632,
+    2441.53039
+   ],
+   "cameraDepthsM": [
+    2758.683796,
+    2768.135354
+   ],
+   "intersectionAngleRad": 0.01502458921,
+   "reprojectionErrorPx": 1.510240588
+  },
+  {
+   "id": "m0569",
+   "worldM": [
+    1666.805018,
+    608.774784,
+    3591.958262
+   ],
+   "cameraDepthsM": [
+    4006.370758,
+    4013.455043
+   ],
+   "intersectionAngleRad": 0.011046169941,
+   "reprojectionErrorPx": 0.244863642
+  },
+  {
+   "id": "m0570",
+   "worldM": [
+    1434.508032,
+    481.549148,
+    3112.362172
+   ],
+   "cameraDepthsM": [
+    3460.706595,
+    3467.254614
+   ],
+   "intersectionAngleRad": 0.012708850084,
+   "reprojectionErrorPx": 0.513822273
+  },
+  {
+   "id": "m0571",
+   "worldM": [
+    1394.000237,
+    425.511608,
+    3035.363228
+   ],
+   "cameraDepthsM": [
+    3367.151339,
+    3373.133437
+   ],
+   "intersectionAngleRad": 0.012984607757,
+   "reprojectionErrorPx": 0.686489663
+  },
+  {
+   "id": "m0572",
+   "worldM": [
+    1377.122462,
+    378.422124,
+    3006.975286
+   ],
+   "cameraDepthsM": [
+    3328.895962,
+    3334.31122
+   ],
+   "intersectionAngleRad": 0.013115088632,
+   "reprojectionErrorPx": 0.75165468
+  },
+  {
+   "id": "m0573",
+   "worldM": [
+    1410.260624,
+    344.773393,
+    3083.964449
+   ],
+   "cameraDepthsM": [
+    3408.595893,
+    3413.441162
+   ],
+   "intersectionAngleRad": 0.012924682358,
+   "reprojectionErrorPx": 0.602976862
+  },
+  {
+   "id": "m0574",
+   "worldM": [
+    1375.822123,
+    294.112869,
+    3018.641947
+   ],
+   "cameraDepthsM": [
+    3330.39894,
+    3334.674235
+   ],
+   "intersectionAngleRad": 0.013020338932,
+   "reprojectionErrorPx": 0.906045328
+  },
+  {
+   "id": "m0575",
+   "worldM": [
+    1394.058937,
+    255.826148,
+    3061.946224
+   ],
+   "cameraDepthsM": [
+    3374.068563,
+    3377.778563
+   ],
+   "intersectionAngleRad": 0.012972269084,
+   "reprojectionErrorPx": 0.77808414
+  },
+  {
+   "id": "m0576",
+   "worldM": [
+    1307.23078,
+    199.349057,
+    2880.133405
+   ],
+   "cameraDepthsM": [
+    3169.18206,
+    3172.330585
+   ],
+   "intersectionAngleRad": 0.013497730371,
+   "reprojectionErrorPx": 1.169368853
+  },
+  {
+   "id": "m0577",
+   "worldM": [
+    1172.999441,
+    141.638019,
+    2593.270587
+   ],
+   "cameraDepthsM": [
+    2849.729789,
+    2852.320511
+   ],
+   "intersectionAngleRad": 0.014429443893,
+   "reprojectionErrorPx": 1.756197908
+  },
+  {
+   "id": "m0578",
+   "worldM": [
+    1188.003412,
+    34.31999,
+    2631.95031
+   ],
+   "cameraDepthsM": [
+    2887.836646,
+    2888.721914
+   ],
+   "intersectionAngleRad": 0.014092028336,
+   "reprojectionErrorPx": 1.868331574
+  },
+  {
+   "id": "m0585",
+   "worldM": [
+    1564.995073,
+    552.420002,
+    3234.842377
+   ],
+   "cameraDepthsM": [
+    3635.732704,
+    3642.841624
+   ],
+   "intersectionAngleRad": 0.011828594893,
+   "reprojectionErrorPx": 0.841405374
+  },
+  {
+   "id": "m0586",
+   "worldM": [
+    1387.363578,
+    451.677547,
+    2888.238221
+   ],
+   "cameraDepthsM": [
+    3235.847688,
+    3242.435233
+   ],
+   "intersectionAngleRad": 0.013742136237,
+   "reprojectionErrorPx": 0.041643346
+  },
+  {
+   "id": "m0587",
+   "worldM": [
+    1446.512746,
+    428.576236,
+    3028.925803
+   ],
+   "cameraDepthsM": [
+    3383.851431,
+    3389.844741
+   ],
+   "intersectionAngleRad": 0.012931572579,
+   "reprojectionErrorPx": 0.657613482
+  },
+  {
+   "id": "m0588",
+   "worldM": [
+    1458.297756,
+    388.699967,
+    3064.483625
+   ],
+   "cameraDepthsM": [
+    3415.954862,
+    3421.367507
+   ],
+   "intersectionAngleRad": 0.012637834074,
+   "reprojectionErrorPx": 0.882036501
+  },
+  {
+   "id": "m0589",
+   "worldM": [
+    1431.089552,
+    338.970736,
+    3015.599401
+   ],
+   "cameraDepthsM": [
+    3355.103396,
+    3359.948089
+   ],
+   "intersectionAngleRad": 0.012789263316,
+   "reprojectionErrorPx": 0.997330128
+  },
+  {
+   "id": "m0590",
+   "worldM": [
+    1410.69375,
+    292.49122,
+    2978.53142
+   ],
+   "cameraDepthsM": [
+    3308.658203,
+    3312.939528
+   ],
+   "intersectionAngleRad": 0.013003817461,
+   "reprojectionErrorPx": 1.000554213
+  },
+  {
+   "id": "m0591",
+   "worldM": [
+    1376.915031,
+    244.672812,
+    2913.085248
+   ],
+   "cameraDepthsM": [
+    3231.374868,
+    3235.093367
+   ],
+   "intersectionAngleRad": 0.013279802822,
+   "reprojectionErrorPx": 1.076847023
+  },
+  {
+   "id": "m0592",
+   "worldM": [
+    1342.741768,
+    198.248285,
+    2847.677745
+   ],
+   "cameraDepthsM": [
+    3154.594527,
+    3157.741911
+   ],
+   "intersectionAngleRad": 0.013352975099,
+   "reprojectionErrorPx": 1.327993394
+  },
+  {
+   "id": "m0593",
+   "worldM": [
+    1286.109838,
+    151.077144,
+    2733.424053
+   ],
+   "cameraDepthsM": [
+    3024.637546,
+    3027.218893
+   ],
+   "intersectionAngleRad": 0.013657960413,
+   "reprojectionErrorPx": 1.593276996
+  },
+  {
+   "id": "m0599",
+   "worldM": [
+    1566.254984,
+    540.449214,
+    3129.19713
+   ],
+   "cameraDepthsM": [
+    3540.778586,
+    3547.925932
+   ],
+   "intersectionAngleRad": 0.012513357474,
+   "reprojectionErrorPx": 0.192961566
+  },
+  {
+   "id": "m0600",
+   "worldM": [
+    1655.839801,
+    523.680916,
+    3315.986304
+   ],
+   "cameraDepthsM": [
+    3743.23554,
+    3749.795807
+   ],
+   "intersectionAngleRad": 0.011882830248,
+   "reprojectionErrorPx": 0.011695217
+  },
+  {
+   "id": "m0601",
+   "worldM": [
+    1550.129591,
+    446.192892,
+    3121.885326
+   ],
+   "cameraDepthsM": [
+    3513.992375,
+    3519.989314
+   ],
+   "intersectionAngleRad": 0.012482716373,
+   "reprojectionErrorPx": 0.58178456
+  },
+  {
+   "id": "m0602",
+   "worldM": [
+    1440.262747,
+    373.140219,
+    2910.826144
+   ],
+   "cameraDepthsM": [
+    3269.017528,
+    3274.459226
+   ],
+   "intersectionAngleRad": 0.01332583227,
+   "reprojectionErrorPx": 0.776713497
+  },
+  {
+   "id": "m0603",
+   "worldM": [
+    1417.715028,
+    326.245514,
+    2874.726128
+   ],
+   "cameraDepthsM": [
+    3221.857306,
+    3226.724593
+   ],
+   "intersectionAngleRad": 0.013339728123,
+   "reprojectionErrorPx": 1.002406187
+  },
+  {
+   "id": "m0604",
+   "worldM": [
+    1418.825578,
+    285.472716,
+    2884.268837
+   ],
+   "cameraDepthsM": [
+    3226.998601,
+    3231.29038
+   ],
+   "intersectionAngleRad": 0.013199940517,
+   "reprojectionErrorPx": 1.127473676
+  },
+  {
+   "id": "m0605",
+   "worldM": [
+    1384.080731,
+    238.20401,
+    2820.765395
+   ],
+   "cameraDepthsM": [
+    3151.043654,
+    3154.764567
+   ],
+   "intersectionAngleRad": 0.01331914759,
+   "reprojectionErrorPx": 1.329983824
+  },
+  {
+   "id": "m0606",
+   "worldM": [
+    1343.943355,
+    192.98888,
+    2742.350311
+   ],
+   "cameraDepthsM": [
+    3060.04263,
+    3063.209901
+   ],
+   "intersectionAngleRad": 0.01387237924,
+   "reprojectionErrorPx": 1.266828112
+  },
+  {
+   "id": "m0607",
+   "worldM": [
+    1367.910444,
+    155.973529,
+    2797.61998
+   ],
+   "cameraDepthsM": [
+    3118.028376,
+    3120.603078
+   ],
+   "intersectionAngleRad": 0.013159965783,
+   "reprojectionErrorPx": 1.584075749
+  },
+  {
+   "id": "m0608",
+   "worldM": [
+    1319.920412,
+    112.539269,
+    2702.438794
+   ],
+   "cameraDepthsM": [
+    3009.642653,
+    3011.661075
+   ],
+   "intersectionAngleRad": 0.01367437249,
+   "reprojectionErrorPx": 1.629669409
+  },
+  {
+   "id": "m0611",
+   "worldM": [
+    1595.919882,
+    446.662707,
+    3092.589859
+   ],
+   "cameraDepthsM": [
+    3508.641693,
+    3514.653777
+   ],
+   "intersectionAngleRad": 0.012528030378,
+   "reprojectionErrorPx": 0.533270969
+  },
+  {
+   "id": "m0612",
+   "worldM": [
+    1489.988184,
+    375.329021,
+    2897.994622
+   ],
+   "cameraDepthsM": [
+    3280.135127,
+    3285.588389
+   ],
+   "intersectionAngleRad": 0.013288656247,
+   "reprojectionErrorPx": 0.751727692
+  },
+  {
+   "id": "m0613",
+   "worldM": [
+    1548.696352,
+    346.72923,
+    3020.558706
+   ],
+   "cameraDepthsM": [
+    3412.099833,
+    3416.965891
+   ],
+   "intersectionAngleRad": 0.012687030149,
+   "reprojectionErrorPx": 0.844690996
+  },
+  {
+   "id": "m0614",
+   "worldM": [
+    1491.633638,
+    292.266249,
+    2916.251863
+   ],
+   "cameraDepthsM": [
+    3288.598726,
+    3292.903057
+   ],
+   "intersectionAngleRad": 0.013145173875,
+   "reprojectionErrorPx": 0.917224045
+  },
+  {
+   "id": "m0615",
+   "worldM": [
+    1373.312381,
+    228.787972,
+    2697.012214
+   ],
+   "cameraDepthsM": [
+    3035.147241,
+    3038.870628
+   ],
+   "intersectionAngleRad": 0.01342928038,
+   "reprojectionErrorPx": 1.625432228
+  },
+  {
+   "id": "m0616",
+   "worldM": [
+    1442.375199,
+    200.293508,
+    2835.639398
+   ],
+   "cameraDepthsM": [
+    3187.684358,
+    3190.827946
+   ],
+   "intersectionAngleRad": 0.012864838056,
+   "reprojectionErrorPx": 1.517349432
+  },
+  {
+   "id": "m0617",
+   "worldM": [
+    1331.742572,
+    147.56199,
+    2622.648594
+   ],
+   "cameraDepthsM": [
+    2945.083473,
+    2947.680825
+   ],
+   "intersectionAngleRad": 0.013957004961,
+   "reprojectionErrorPx": 1.638695449
+  },
+  {
+   "id": "m0618",
+   "worldM": [
+    1372.933683,
+    113.305062,
+    2706.866487
+   ],
+   "cameraDepthsM": [
+    3037.238214,
+    3039.249648
+   ],
+   "intersectionAngleRad": 0.013330683614,
+   "reprojectionErrorPx": 1.730553517
+  },
+  {
+   "id": "m0619",
+   "worldM": [
+    1358.148018,
+    73.525458,
+    2680.661577
+   ],
+   "cameraDepthsM": [
+    3005.962422,
+    3007.399604
+   ],
+   "intersectionAngleRad": 0.013258754036,
+   "reprojectionErrorPx": 1.885530467
+  },
+  {
+   "id": "m0623",
+   "worldM": [
+    1528.936489,
+    249.268965,
+    2886.130497
+   ],
+   "cameraDepthsM": [
+    3275.587875,
+    3279.31931
+   ],
+   "intersectionAngleRad": 0.012911127763,
+   "reprojectionErrorPx": 1.168536608
+  },
+  {
+   "id": "m0624",
+   "worldM": [
+    1632.93267,
+    221.836128,
+    3086.727999
+   ],
+   "cameraDepthsM": [
+    3499.072821,
+    3502.213708
+   ],
+   "intersectionAngleRad": 0.012042381438,
+   "reprojectionErrorPx": 1.143767131
+  },
+  {
+   "id": "m0625",
+   "worldM": [
+    1485.186632,
+    160.460346,
+    2814.420527
+   ],
+   "cameraDepthsM": [
+    3186.284649,
+    3188.867557
+   ],
+   "intersectionAngleRad": 0.012930313028,
+   "reprojectionErrorPx": 1.474203394
+  },
+  {
+   "id": "m0626",
+   "worldM": [
+    1441.741519,
+    115.819577,
+    2736.610144
+   ],
+   "cameraDepthsM": [
+    3095.314418,
+    3097.32467
+   ],
+   "intersectionAngleRad": 0.013058774893,
+   "reprojectionErrorPx": 1.688005871
+  }
+ ],
+ "candidates": [
+  {
+   "heightM": 2825.528233,
+   "supportRadiusM": 299.802636,
+   "spanM": 754.163337,
+   "nPoints": 115,
+   "cameras": [
+    "c1",
+    "c2"
+   ],
+   "reason": "supported: 115 points within 300.0 m, nearest 20.98 m, span 754.16 m"
+  }
+ ],
+ "verdict": "supported",
+ "reasons": [
+  "gate: 632 matches, 232 points passed forward-depth, intersection-angle and 2.0 px reprojection gates, 400 rejected",
+  "group at 1775.1 m (n=1): only 0 points inside maxRadiusM=300.0 m",
+  "group at 1802.3 m (n=1): only 0 points inside maxRadiusM=300.0 m",
+  "group at 2405.9 m (n=9): only 1 points inside maxRadiusM=300.0 m",
+  "group at 3417.3 m (n=1): only 0 points inside maxRadiusM=300.0 m",
+  "group at 3479.1 m (n=6): only 0 points inside maxRadiusM=300.0 m",
+  "group at 3592.0 m (n=1): only 0 points inside maxRadiusM=300.0 m",
+  "group at 3762.7 m (n=1): only 0 points inside maxRadiusM=300.0 m",
+  "group at 3806.0 m (n=1): only 0 points inside maxRadiusM=300.0 m",
+  "conditional envelope over one-at-a-time focal 0.01, pointing 0.001 rad and aperture 0.5 m perturbations; the supported points kept the same forward support under every perturbation. This is a sensitivity range, not a calibrated interval or a continuous bound."
+ ],
+ "envelope": {
+  "kind": "conditional",
+  "lowM": 1771.53926,
+  "highM": 3564.448628,
+  "widthM": 1792.909368
+ }
+}

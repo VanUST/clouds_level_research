@@ -1,0 +1,447 @@
+{
+  "schemaVersion": 2,
+  "datum": "fixture-local",
+  "source": "archive",
+  "ledger": {
+    "split": {
+      "order": [
+        "2025-06-01",
+        "2025-06-03"
+      ],
+      "heldout": [
+        "2025-06-03"
+      ]
+    },
+    "keys": [
+      {
+        "key": "2025-06-03T06:00:00Z",
+        "utcDay": "2025-06-03",
+        "disposition": "target",
+        "reportTimeUtc": "2025-06-03T09:00:00.000Z"
+      },
+      {
+        "key": "2025-06-03T06:10:00Z",
+        "utcDay": "2025-06-03",
+        "disposition": "target",
+        "reportTimeUtc": "2025-06-03T09:10:00.000Z"
+      },
+      {
+        "key": "2025-06-03T06:20:00Z",
+        "utcDay": "2025-06-03",
+        "disposition": "target",
+        "reportTimeUtc": "2025-06-03T09:20:00.000Z"
+      },
+      {
+        "key": "2025-06-03T06:30:00Z",
+        "utcDay": "2025-06-03",
+        "disposition": "target",
+        "reportTimeUtc": "2025-06-03T09:30:00.000Z"
+      },
+      {
+        "key": "2025-06-03T06:40:00Z",
+        "utcDay": "2025-06-03",
+        "disposition": "target",
+        "reportTimeUtc": "2025-06-03T09:40:00.000Z"
+      },
+      {
+        "key": "2025-06-03T06:50:00Z",
+        "utcDay": "2025-06-03",
+        "disposition": "target",
+        "reportTimeUtc": "2025-06-03T09:50:00.000Z"
+      },
+      {
+        "key": "2025-06-03T07:00:00Z",
+        "utcDay": "2025-06-03",
+        "disposition": "target",
+        "reportTimeUtc": "2025-06-03T09:60:00.000Z"
+      },
+      {
+        "key": "2025-06-03T07:10:00Z",
+        "utcDay": "2025-06-03",
+        "disposition": "target",
+        "reportTimeUtc": "2025-06-03T09:70:00.000Z"
+      },
+      {
+        "key": "2025-06-03T07:20:00Z",
+        "utcDay": "2025-06-03",
+        "disposition": "target",
+        "reportTimeUtc": "2025-06-03T09:80:00.000Z"
+      }
+    ],
+    "exclusions": []
+  },
+  "ledgerChecksum": "sha256:7de3e492af143b73afd48f893964c001e90bfbc9b7a41beb8f80e74fb13460dc",
+  "labels": [
+    {
+      "key": "2025-06-03T06:00:00Z",
+      "label": "shared_base",
+      "evidence": {
+        "source": "independent",
+        "datum": "fixture-local",
+        "reportTimeUtc": "2025-06-03T09:00:00.000Z",
+        "returnIdentity": "H1",
+        "surfaceId": "surf-low",
+        "rigRecord": "rig/1",
+        "beamRecord": "beam/1",
+        "timingRecord": "timing/1",
+        "surfaceRecord": "surf-low",
+        "lowestSharedBase": true,
+        "excludesSharedBase": false
+      }
+    },
+    {
+      "key": "2025-06-03T06:10:00Z",
+      "label": "shared_base",
+      "evidence": {
+        "source": "independent",
+        "datum": "fixture-local",
+        "reportTimeUtc": "2025-06-03T09:10:00.000Z",
+        "returnIdentity": "H1",
+        "surfaceId": "surf-low",
+        "rigRecord": "rig/1",
+        "beamRecord": "beam/1",
+        "timingRecord": "timing/1",
+        "surfaceRecord": "surf-low",
+        "lowestSharedBase": true,
+        "excludesSharedBase": false
+      }
+    },
+    {
+      "key": "2025-06-03T06:20:00Z",
+      "label": "shared_base",
+      "evidence": {
+        "source": "independent",
+        "datum": "fixture-local",
+        "reportTimeUtc": "2025-06-03T09:20:00.000Z",
+        "returnIdentity": "H1",
+        "surfaceId": "surf-low",
+        "rigRecord": "rig/1",
+        "beamRecord": "beam/1",
+        "timingRecord": "timing/1",
+        "surfaceRecord": "surf-low",
+        "lowestSharedBase": true,
+        "excludesSharedBase": false
+      }
+    },
+    {
+      "key": "2025-06-03T06:30:00Z",
+      "label": "not_shared",
+      "evidence": {
+        "source": "independent",
+        "datum": "fixture-local",
+        "reportTimeUtc": "2025-06-03T09:30:00.000Z",
+        "returnIdentity": "H1",
+        "surfaceId": "surf-other",
+        "rigRecord": "rig/1",
+        "beamRecord": "beam/1",
+        "timingRecord": "timing/1",
+        "surfaceRecord": "surf-other",
+        "lowestSharedBase": false,
+        "excludesSharedBase": true
+      }
+    },
+    {
+      "key": "2025-06-03T06:40:00Z",
+      "label": "shared_base",
+      "evidence": {
+        "source": "independent",
+        "datum": "fixture-local",
+        "reportTimeUtc": "2025-06-03T09:40:00.000Z",
+        "returnIdentity": "H1",
+        "surfaceId": "surf-low",
+        "rigRecord": "rig/1",
+        "beamRecord": "beam/1",
+        "timingRecord": "timing/1",
+        "surfaceRecord": "surf-low",
+        "lowestSharedBase": true,
+        "excludesSharedBase": false
+      }
+    },
+    {
+      "key": "2025-06-03T07:10:00Z",
+      "label": "not_shared",
+      "evidence": {
+        "source": "independent",
+        "datum": "fixture-local",
+        "reportTimeUtc": "2025-06-03T09:70:00.000Z",
+        "returnIdentity": "H1",
+        "surfaceId": "surf-other",
+        "rigRecord": "rig/1",
+        "beamRecord": "beam/1",
+        "timingRecord": "timing/1",
+        "surfaceRecord": "surf-other",
+        "lowestSharedBase": false,
+        "excludesSharedBase": true
+      }
+    },
+    {
+      "key": "2025-06-03T06:50:00Z",
+      "label": "shared_base",
+      "evidence": {
+        "source": "independent",
+        "datum": "fixture-local",
+        "reportTimeUtc": "2025-06-03T09:50:00.000Z",
+        "returnIdentity": "H2",
+        "surfaceId": "surf-low",
+        "rigRecord": "rig/1",
+        "beamRecord": "beam/1",
+        "timingRecord": "timing/1",
+        "surfaceRecord": "surf-low",
+        "lowestSharedBase": true,
+        "excludesSharedBase": false
+      }
+    }
+  ],
+  "predictions": [
+    {
+      "key": "2025-06-03T06:00:00Z",
+      "proposal": "hit",
+      "surfaceId": "surf-low",
+      "heightM": 1000.0,
+      "intervalM": [
+        980,
+        1020
+      ]
+    },
+    {
+      "key": "2025-06-03T06:10:00Z",
+      "proposal": "hit",
+      "surfaceId": "surf-low",
+      "heightM": 1100.0,
+      "intervalM": [
+        1080,
+        1120
+      ]
+    },
+    {
+      "key": "2025-06-03T06:20:00Z",
+      "proposal": "hit",
+      "surfaceId": "surf-low",
+      "heightM": 900.0,
+      "intervalM": [
+        885,
+        915
+      ]
+    },
+    {
+      "key": "2025-06-03T06:30:00Z",
+      "proposal": "hit",
+      "surfaceId": "surf-other",
+      "heightM": 1050.0,
+      "intervalM": [
+        1030,
+        1070
+      ]
+    },
+    {
+      "key": "2025-06-03T06:40:00Z",
+      "proposal": "indeterminate",
+      "surfaceId": null,
+      "heightM": null,
+      "intervalM": null
+    },
+    {
+      "key": "2025-06-03T06:50:00Z",
+      "proposal": "hit",
+      "surfaceId": "surf-low",
+      "heightM": 1010.0,
+      "intervalM": [
+        990,
+        1030
+      ]
+    },
+    {
+      "key": "2025-06-03T07:00:00Z",
+      "proposal": "miss",
+      "surfaceId": null,
+      "heightM": null,
+      "intervalM": null
+    },
+    {
+      "key": "2025-06-03T07:20:00Z",
+      "proposal": "indeterminate",
+      "surfaceId": null,
+      "heightM": null,
+      "intervalM": null
+    }
+  ],
+  "controls": {
+    "direct_zero_lag": {
+      "definition": {
+        "offsetS": 0
+      },
+      "rows": [
+        {
+          "key": "2025-06-03T06:00:00Z",
+          "reportTimeUtc": "2025-06-03T09:00:00.000Z",
+          "proposal": "hit",
+          "surfaceId": "surf-low",
+          "heightM": 1000.0,
+          "intervalM": [
+            980,
+            1020
+          ],
+          "reason": null
+        },
+        {
+          "key": "2025-06-03T06:10:00Z",
+          "reportTimeUtc": "2025-06-03T09:10:00.000Z",
+          "proposal": "hit",
+          "surfaceId": "surf-low",
+          "heightM": 1000.0,
+          "intervalM": [
+            980,
+            1020
+          ],
+          "reason": null
+        }
+      ]
+    },
+    "footprint_zero_lag": {
+      "definition": {
+        "offsetS": 0
+      },
+      "rows": [
+        {
+          "key": "2025-06-03T06:00:00Z",
+          "reportTimeUtc": "2025-06-03T09:00:00.000Z",
+          "proposal": "hit",
+          "surfaceId": "surf-low",
+          "heightM": 1000.0,
+          "intervalM": [
+            980,
+            1020
+          ],
+          "reason": null
+        },
+        {
+          "key": "2025-06-03T06:10:00Z",
+          "reportTimeUtc": "2025-06-03T09:10:00.000Z",
+          "proposal": "hit",
+          "surfaceId": "surf-low",
+          "heightM": 1000.0,
+          "intervalM": [
+            980,
+            1020
+          ],
+          "reason": null
+        },
+        {
+          "key": "2025-06-03T06:20:00Z",
+          "reportTimeUtc": "2025-06-03T09:20:00.000Z",
+          "proposal": "hit",
+          "surfaceId": "surf-low",
+          "heightM": 1000.0,
+          "intervalM": [
+            980,
+            1020
+          ],
+          "reason": null
+        }
+      ]
+    },
+    "spatially_shifted_beam": {
+      "definition": {
+        "shiftM": 50.0
+      },
+      "rows": [
+        {
+          "key": "2025-06-03T06:00:00Z",
+          "reportTimeUtc": "2025-06-03T09:00:00.000Z",
+          "proposal": "hit",
+          "surfaceId": "surf-low",
+          "heightM": 1000.0,
+          "intervalM": [
+            980,
+            1020
+          ],
+          "reason": null
+        },
+        {
+          "key": "2025-06-03T06:10:00Z",
+          "reportTimeUtc": "2025-06-03T09:10:00.000Z",
+          "proposal": "hit",
+          "surfaceId": "surf-low",
+          "heightM": 1000.0,
+          "intervalM": [
+            980,
+            1020
+          ],
+          "reason": null
+        }
+      ]
+    },
+    "foreign_day_reference": {
+      "definition": {
+        "donorUtcDay": "2025-06-01"
+      },
+      "rows": [
+        {
+          "key": "2025-06-03T06:00:00Z",
+          "reportTimeUtc": "2025-06-03T09:00:00.000Z",
+          "proposal": "hit",
+          "surfaceId": "surf-low",
+          "heightM": 1000.0,
+          "intervalM": [
+            980,
+            1020
+          ],
+          "reason": null
+        }
+      ]
+    },
+    "same_day_clock_shift": {
+      "definition": {
+        "offsetS": 2.0
+      },
+      "rows": [
+        {
+          "key": "2025-06-03T06:00:00Z",
+          "reportTimeUtc": "2025-06-03T09:00:00.000Z",
+          "proposal": "hit",
+          "surfaceId": "surf-low",
+          "heightM": 1000.0,
+          "intervalM": [
+            980,
+            1020
+          ],
+          "reason": null
+        },
+        {
+          "key": "2025-06-03T06:10:00Z",
+          "reportTimeUtc": "2025-06-03T09:10:00.000Z",
+          "proposal": "hit",
+          "surfaceId": "surf-low",
+          "heightM": 1000.0,
+          "intervalM": [
+            980,
+            1020
+          ],
+          "reason": null
+        }
+      ]
+    }
+  },
+  "reference": {
+    "datum": "fixture-local",
+    "heightsM": {
+      "2025-06-03T09:00:00.000Z": {
+        "H1": 990.0,
+        "H2": null
+      },
+      "2025-06-03T09:10:00.000Z": {
+        "H1": 1110.0,
+        "H2": null
+      },
+      "2025-06-03T09:20:00.000Z": {
+        "H1": 905.0,
+        "H2": null
+      },
+      "2025-06-03T09:50:00.000Z": {
+        "H1": 1000.0,
+        "H2": null
+      }
+    }
+  },
+  "lockChecksum": "sha256:1105b1ac12cdd313ba915e44666855a9a44ee9dff304bc0a467e75828037b2c7"
+}

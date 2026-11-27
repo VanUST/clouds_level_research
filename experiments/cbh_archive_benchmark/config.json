@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 2,
+  "dataRoot": "~/clouds_data",
+  "cacheDumps": "~/.cache/cbh/v2/dumps",
+  "scilometerDir": "~/clouds_data/Звенигород/scilometer",
+  "calibrationDir": "archive/v1/configs/calib",
+  "calibrationId": "2025-05-22_affine_old",
+  "matcher": "kornia_loftr",
+  "pairToleranceSeconds": 2.0,
+  "window": {
+    "startUtc": "08:00:00",
+    "endUtc": "16:00:00"
+  },
+  "qualityPolicy": {
+    "acceptedMinQ": 1,
+    "noReturnSentinel": 9999,
+    "note": "A row with a reported return is ok when Q >= acceptedMinQ, invalid when Q < acceptedMinQ, unknown when Q cannot be read. A row with no return is classified by return presence; its Q carries no detection to qualify."
+  },
+  "nominalCamera": {
+    "focalPx": 654.0,
+    "fisheyeCoeffs": [-0.30, 0.0, 0.0, 0.0],
+    "baselineM": 45.0,
+    "principalPointCamera1Px": [960.0, 960.0],
+    "principalPointCamera2Rule": "affine(principalPointCamera1Px)",
+    "rotationRule": "camera 1 identity; camera 2 Rz(atan2(M[1,0], M[0,0]))",
+    "provenance": "nominal constants plus the borrowed archive/v1/configs/calib/2025-05-22_affine_old.json affine; map displacement is explicitly not calibration"
+  },
+  "sensitivity": {
+    "focalRelative": 0.01,
+    "rotationRad": 0.001,
+    "apertureM": 0.5
+  },
+  "supportSite": {
+    "maxRadiusM": 1500.0,
+    "minPoints": 10
+  },
+  "supportPatch": {
+    "maxRadiusM": 300.0,
+    "minPoints": 10
+  },
+  "supportCellM": 50.0,
+  "local": {
+    "day": "2025-05-22",
+    "pairRule": "cached pair on the day with the most matches; ties by earliest UTC stamp",
+    "siteQueryM": [0.0, 0.0],
+    "patchQueryRule": "horizontal median of the valid triangulated points of the site run"
+  },
+  "sample": {
+    "hoursUtc": [8, 9, 10, 11, 12, 13, 14, 15],
+    "directHourUtc": 12,
+    "rule": "on every listed day, the earliest cached 60 s key at or after each whole UTC hour; deterministic and chosen without any height"
+  },
+  "mapGeometry": {
+    "azimuthDeg": 141.2,
+    "horizontalDistanceM": [500.0, 700.0, 900.0],
+    "provenance": "map estimate 500-900 m at 141.2 deg is not a survey (docs/research/cbh-independent-measurement-plan.md); the rig heading to the map is unknown"
+  },
+  "rigHeadingHypothesesDeg": [0.0, 45.0, 90.0, 135.0, 180.0, 225.0, 270.0, 315.0],
+  "beam": {
+    "apertureM": [0.0, 0.0, 0.0],
+    "direction": [0.0, 0.0, 1.0],
+    "halfAngleRad": 0.0045,
+    "source": "nominal",
+    "clockBoundS": null,
+    "returnIdentity": "unresolved",
+    "provenance": "nominal vertical beam with an assumed half-angle; the DOL-2 site, pointing, clock bound and return identity are not surveyed"
+  },
+  "controls": {
+    "directDistanceM": 700.0,
+    "shiftedAzimuthDeg": 10.0,
+    "foreignDayOffset": -1,
+    "clockShiftS": -60.0,
+    "note": "fixed offsets chosen before any reference height is read"
+  },
+  "heightHypothesesM": [500.0, 600.0, 700.0, 800.0, 900.0, 1000.0, 1100.0, 1200.0, 1300.0, 1400.0, 1500.0, 1600.0, 1700.0, 1800.0, 1900.0, 2000.0, 2100.0, 2200.0, 2300.0, 2400.0, 2500.0, 2600.0, 2700.0, 2800.0, 2900.0, 3000.0, 3100.0, 3200.0, 3300.0, 3400.0, 3500.0, 3600.0, 3700.0, 3800.0, 3900.0, 4000.0],
+  "posePerturbationsRad": [[0.0, 0.0, 0.0], [0.001, 0.0, 0.0]]
+}

@@ -1,0 +1,34 @@
+{
+  "census": {
+    "listedPairs": 19,
+    "decodedImages": 36,
+    "cacheOnly": 1,
+    "conflictRows": 2,
+    "checksumRule": "ledger canonical JSON"
+  },
+  "overlap": {
+    "hit": "hit",
+    "partial_empty": "indeterminate",
+    "full_empty": "miss",
+    "disjoint": "indeterminate",
+    "unknown_window": {
+      "geometric": "hit",
+      "verdict": "indeterminate"
+    }
+  },
+  "benchmark": {
+    "tp": 4,
+    "fp": 1,
+    "fn": 1,
+    "tn": 0,
+    "unknown": 1,
+    "knownPositiveAbstention": 1,
+    "negativeAbstentions": 1,
+    "missingPrediction": 1,
+    "referenceMissing": 1,
+    "perDay": [
+      "2025-06-03"
+    ],
+    "inferenceUnit": "day"
+  }
+}

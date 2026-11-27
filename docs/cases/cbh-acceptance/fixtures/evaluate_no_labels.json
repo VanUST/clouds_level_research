@@ -1,0 +1,214 @@
+{
+  "datum": "fixture-local",
+  "source": "archive",
+  "split": {
+    "heldout": [
+      "2025-06-03",
+      "2025-06-06"
+    ]
+  },
+  "keys": [
+    {
+      "key": "2025-06-01T06:00:00Z",
+      "utcDay": "2025-06-01",
+      "split": "development",
+      "processed": true
+    },
+    {
+      "key": "2025-06-03T06:00:00Z",
+      "utcDay": "2025-06-03",
+      "split": "heldout",
+      "processed": true
+    },
+    {
+      "key": "2025-06-03T06:10:00Z",
+      "utcDay": "2025-06-03",
+      "split": "heldout",
+      "processed": true
+    },
+    {
+      "key": "2025-06-03T06:20:00Z",
+      "utcDay": "2025-06-03",
+      "split": "heldout",
+      "processed": true
+    },
+    {
+      "key": "2025-06-03T06:30:00Z",
+      "utcDay": "2025-06-03",
+      "split": "heldout",
+      "processed": true
+    },
+    {
+      "key": "2025-06-03T06:40:00Z",
+      "utcDay": "2025-06-03",
+      "split": "heldout",
+      "processed": true
+    },
+    {
+      "key": "2025-06-03T06:50:00Z",
+      "utcDay": "2025-06-03",
+      "split": "heldout",
+      "processed": true
+    },
+    {
+      "key": "2025-06-03T07:00:00Z",
+      "utcDay": "2025-06-03",
+      "split": "heldout",
+      "processed": true
+    },
+    {
+      "key": "2025-06-03T07:10:00Z",
+      "utcDay": "2025-06-03",
+      "split": "heldout",
+      "processed": true
+    }
+  ],
+  "labels": [
+    {
+      "key": "2025-06-03T06:00:00Z",
+      "label": "unknown"
+    },
+    {
+      "key": "2025-06-03T06:10:00Z",
+      "label": "unknown"
+    },
+    {
+      "key": "2025-06-03T06:20:00Z",
+      "label": "unknown"
+    },
+    {
+      "key": "2025-06-03T06:30:00Z",
+      "label": "unknown"
+    },
+    {
+      "key": "2025-06-03T06:40:00Z",
+      "label": "unknown"
+    },
+    {
+      "key": "2025-06-03T06:50:00Z",
+      "label": "unknown"
+    },
+    {
+      "key": "2025-06-03T07:00:00Z",
+      "label": "unknown"
+    },
+    {
+      "key": "2025-06-03T07:10:00Z",
+      "label": "unknown"
+    },
+    {
+      "key": "2025-06-01T06:00:00Z",
+      "label": "unknown"
+    }
+  ],
+  "predictions": [
+    {
+      "key": "2025-06-03T06:00:00Z",
+      "proposal": "hit",
+      "heightM": 1000.0,
+      "intervalM": [
+        980,
+        1020
+      ]
+    },
+    {
+      "key": "2025-06-03T06:10:00Z",
+      "proposal": "hit",
+      "heightM": 1100.0,
+      "intervalM": [
+        1080,
+        1120
+      ]
+    },
+    {
+      "key": "2025-06-03T06:20:00Z",
+      "proposal": "hit",
+      "heightM": 900.0,
+      "intervalM": [
+        885,
+        915
+      ]
+    },
+    {
+      "key": "2025-06-03T06:30:00Z",
+      "proposal": "hit",
+      "heightM": 1050.0,
+      "intervalM": [
+        1030,
+        1070
+      ]
+    },
+    {
+      "key": "2025-06-03T06:40:00Z",
+      "proposal": "miss",
+      "heightM": null,
+      "intervalM": null
+    },
+    {
+      "key": "2025-06-03T06:50:00Z",
+      "proposal": "hit",
+      "heightM": 1200.0,
+      "intervalM": [
+        1180,
+        1220
+      ]
+    },
+    {
+      "key": "2025-06-03T07:00:00Z",
+      "proposal": "indeterminate",
+      "heightM": null,
+      "intervalM": null
+    },
+    {
+      "key": "2025-06-03T07:10:00Z",
+      "proposal": "hit",
+      "heightM": 1010.0,
+      "intervalM": [
+        990,
+        1030
+      ]
+    },
+    {
+      "key": "2025-06-01T06:00:00Z",
+      "proposal": "hit",
+      "heightM": 990.0,
+      "intervalM": [
+        970,
+        1010
+      ]
+    }
+  ],
+  "controls": {
+    "direct_zero_lag": [
+      "2025-06-03T06:00:00Z",
+      "2025-06-03T06:10:00Z",
+      "2025-06-03T06:20:00Z"
+    ],
+    "footprint_zero_lag": [
+      "2025-06-03T06:00:00Z",
+      "2025-06-03T06:10:00Z",
+      "2025-06-03T06:30:00Z"
+    ],
+    "spatially_shifted_beam": [
+      "2025-06-03T06:00:00Z",
+      "2025-06-03T06:10:00Z",
+      "2025-06-03T06:40:00Z"
+    ],
+    "foreign_day_reference": null,
+    "fixed_same_day_clock_shift": [
+      "2025-06-03T06:00:00Z",
+      "2025-06-03T06:10:00Z",
+      "2025-06-03T06:50:00Z"
+    ]
+  },
+  "reference": {
+    "provenance": "independent",
+    "heightsM": {
+      "2025-06-03T06:00:00Z": 990.0,
+      "2025-06-03T06:10:00Z": 1110.0,
+      "2025-06-03T06:20:00Z": 905.0,
+      "2025-06-03T06:30:00Z": 1040.0,
+      "2025-06-01T06:00:00Z": 985.0
+    }
+  }
+}

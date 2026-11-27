@@ -1,0 +1,580 @@
+{
+  "schemaVersion": 1,
+  "id": "cbh-archive-benchmark",
+  "rev": 18,
+  "status": "ready",
+  "createdAt": "2026-11-27T10:55:29.048Z",
+  "updatedAt": "2026-11-27T19:16:58.433Z",
+  "updatedBy": "agent",
+  "title": "Stereo cloud-base height and DOL-2 archive benchmark",
+  "requestedSolution": "Develop working stereo cloud-base height (CBH) algorithms and experiments. Use the 2025 stereo archive and DOL-2 to test same-surface correspondence before comparing heights.",
+  "businessOutcome": {
+    "problem": "Past comparisons paired a broad stereo estimate with a narrow, displaced DOL-2 beam. An unknown rig calibration, clock error, and layer ambiguity can each produce disagreement. Agreement alone would not prove that both saw the same base.",
+    "outcome": "Determine what CBH the stereopair can estimate and what the archive can independently verify. Deliver measured coverage, calibration sensitivity, uncertainty or abstention, and either a defensible held-out comparison or quantified missing evidence.",
+    "successMetrics": [
+      "Per-day counts through the eligibility stages, with missing evidence separate from negative observations.",
+      "Known-scene geometry acceptance and sensitivity to meaningful perturbations, then real stereo results labeled by calibration provenance.",
+      "Held-out association coverage, precision and controls where labels exist; signed/absolute height error and interval coverage only at independently identified shared bases."
+    ]
+  },
+  "process": {
+    "current": [
+      {
+        "id": "old-global-comparison",
+        "name": "Archived comparison",
+        "actors": [
+          "Research"
+        ],
+        "steps": [
+          "Load camera-pair matches and warp; estimate footprint-wide layer heights.",
+          "Collapse DOL-2 returns and try time shifts; reported diagnostics do not establish shared surfaces."
+        ]
+      }
+    ],
+    "target": [
+      {
+        "id": "audit",
+        "name": "Census and freeze inputs",
+        "actors": [
+          "REVIEWER",
+          "BACKEND",
+          "Orchestrator"
+        ],
+        "steps": [
+          "Record image/match availability and provenance per UTC day; ingest original DOL-2 row states and keep both returns.",
+          "Separate independent site, camera, clock and layer evidence from hypotheses; freeze whole-day split and evaluation before scoring."
+        ]
+      },
+      {
+        "id": "local",
+        "name": "Estimate local layer heights and geometric overlap",
+        "actors": [
+          "BACKEND",
+          "TESTER"
+        ],
+        "steps": [
+          "Invert the saved image-coordinate transforms, reconstruct using per-camera ray models and 3-D poses, reject ill-conditioned solutions and incompatible local layers.",
+          "Project beam hypotheses in the same vertical datum over an externally fixed height range; test finite support in both views without extrapolation.",
+          "Combine independent correspondence evidence, not agreement, with optical support; withhold physical base status if lower-layer visibility or the return identity is uncertain."
+        ]
+      },
+      {
+        "id": "score",
+        "name": "Measure held-out verification or explain why it is impossible",
+        "actors": [
+          "TESTER",
+          "REVIEWER",
+          "Orchestrator"
+        ],
+        "steps": [
+          "Freeze predicted keys and eligible independently labeled keys; compare association first and evaluate height on confirmed shared bases only.",
+          "Run fixed-key footprint-wide, wrong-beam, foreign-day, and same-day shift controls and check metrics against injected defects.",
+          "Publish reproducible output, day-level uncertainty or insufficient sample, and the additional evidence needed for any unverified claim."
+        ]
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "id": "archive-inputs",
+      "kind": "FR",
+      "text": "Account for the stereo campaign and DOL-2 evidence at native cadence without flattening returns or treating unavailable evidence as a physical observation.",
+      "acceptance": [
+        "AC-1: The input census retains missing rows, no returns, H1 only, H2 only, both and invalid or unknown quality separately, converts MSK to UTC once, and uses an exact bounded nearest-row join without filling gaps.",
+        "AC-2: Per-day image-pair and cache provenance, instrument assumptions and unavailable evidence are reported separately; split membership and eligible key counts reproduce from input inventory."
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "local-height",
+      "kind": "FR",
+      "text": "Estimate local optical cloud layer heights from calibrated stereo with uncertainty or an explicit abstention; only call a physical base where lower-surface visibility is supported.",
+      "acceptance": [
+        "AC-1: Independent off-axis fixtures with separate camera models, nonzero pose, and archived pixel-transform conventions recover known heights; bad correspondences, nearly parallel rays, ambiguous layers, and unbounded calibration do not get a calibrated physical CBH.",
+        "AC-2: Local predictions do not extrapolate across gaps; a coherent lower layer supported at the query is not replaced by a dominant higher layer, and widening a declared common calibration uncertainty cannot falsely narrow the reported envelope."
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "same-surface",
+      "kind": "FR",
+      "text": "Decide whether the projected DOL-2 beam can observe the same cloud surface as stereo before any height comparison.",
+      "acceptance": [
+        "AC-1: Beam projection and patch support distinguish a robust direct hit, a robust miss and indeterminate across allowed height/pose/clock hypotheses; a hole or support in only one camera is not a hit.",
+        "AC-2: A nominal/map-only beam or unknown clock, optical overlap alone, an unresolved return identity, or missing base visibility must not yield verified shared CBH. Changing reference heights cannot improve or change correspondence decisions."
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "heldout-benchmark",
+      "kind": "BR",
+      "text": "Benchmark DOL-2 correspondence and CBH on frozen whole days, or measure and report why the archive cannot verify them.",
+      "acceptance": [
+        "AC-1: Fixed eligible UTC pair keys, independent labels, whole-day split, and reproducible controls prevent selection on a height residual. All candidate and scored denominators are emitted; zero shared bases yields no accuracy metric and an explicit insufficiency result.",
+        "AC-2: On labeled known-scene data the benchmark measures association before bias/absolute error/uncertainty of shared bases; a wrong beam, offset heights and fabricated matches expose failures. Real evidence is reported separately from synthetic controls and prior historical fit."
+      ],
+      "status": "planned"
+    }
+  ],
+  "architecture": {
+    "contractImpact": "additive",
+    "components": [
+      {
+        "id": "archive",
+        "name": "Input census and provenance",
+        "responsibility": "Normalize UTC identities and native rows and declare which calibration, pose, timing and labeling evidence exists.",
+        "owner": "BACKEND",
+        "owns": [
+          "inventory",
+          "physical-evidence"
+        ],
+        "dependsOn": []
+      },
+      {
+        "id": "stereo",
+        "name": "Local stereo estimator",
+        "responsibility": "Compute valid 3-D optical supports and reference-blind local height estimates or reasons to abstain.",
+        "owner": "BACKEND",
+        "owns": [
+          "local-results"
+        ],
+        "dependsOn": [
+          "archive"
+        ]
+      },
+      {
+        "id": "association",
+        "name": "Beam overlap and correspondence",
+        "responsibility": "Evaluate simultaneous finite support across declared hypotheses; authorize verification only with independently observed evidence.",
+        "owner": "BACKEND",
+        "owns": [
+          "decisions"
+        ],
+        "dependsOn": [
+          "archive",
+          "stereo"
+        ]
+      },
+      {
+        "id": "benchmark",
+        "name": "Held-out benchmark",
+        "responsibility": "After predictions and labels are locked, measure association, height errors and controls or quantify ineligibility.",
+        "owner": "BACKEND",
+        "owns": [
+          "measurements"
+        ],
+        "dependsOn": [
+          "archive",
+          "stereo",
+          "association"
+        ]
+      }
+    ]
+  },
+  "data": [
+    {
+      "id": "inventory",
+      "name": "UTC-day input inventory and split",
+      "owner": "BACKEND",
+      "ownerComponentId": "archive",
+      "description": "Hashes or fingerprints, UTC timestamps and stage counts for images, matches and DOL reports; formal split chosen without residuals."
+    },
+    {
+      "id": "physical-evidence",
+      "name": "Site, pointing, calibration, time, and label provenance",
+      "owner": "BACKEND",
+      "ownerComponentId": "archive",
+      "description": "Inventory of source, applicability, datum and bounded uncertainty or explicit missing status. Truth labels come from independent observations, not the estimator."
+    },
+    {
+      "id": "local-results",
+      "name": "Stereo support and height estimates",
+      "owner": "BACKEND",
+      "ownerComponentId": "stereo",
+      "description": "Canonical 3-D frame, pixel support and conditional intervals, evidence tier and reason per attempted key."
+    },
+    {
+      "id": "decisions",
+      "name": "Association decisions",
+      "owner": "BACKEND",
+      "ownerComponentId": "association",
+      "description": "Fixed keys, robust/miss/indeterminate optical support, and independently sourced shared-layer/base status distinct from optical support."
+    },
+    {
+      "id": "measurements",
+      "name": "Benchmark counts, error and controls",
+      "owner": "BACKEND",
+      "ownerComponentId": "benchmark",
+      "description": "Cohorts, counts, day blocks and metrics (null if undefined), with checksums, protocol version, controls and failure reasons."
+    }
+  ],
+  "contracts": [
+    {
+      "id": "inputs-v1",
+      "name": "Input census and evidence",
+      "between": [
+        "archive",
+        "stereo",
+        "association",
+        "benchmark"
+      ],
+      "change": "additive",
+      "description": "The v2 public record in docs/cases/cbh-acceptance/CONTRACT.md preserves one native join per listed key, counts actually decoded identities separately from cache, and closes the nearest-row join over normalized UTC slots even when conflict or known invalid. Freeze sorted unique UTC days and a canonical key/slot disposition ledger; MSK file date is only file provenance."
+    },
+    {
+      "id": "local-v1",
+      "name": "Stereo support and estimates",
+      "between": [
+        "stereo",
+        "association"
+      ],
+      "change": "additive",
+      "description": "Separate camera intrinsics, shared vertical datum and cached warp. Expose spatially distinct local supports, retained layers, plausibility gates and conditional perturbation envelopes with invalid scenarios accounted for. A point support radius is not an observed filled patch. No DOL-2 heights enter the estimator."
+    },
+    {
+      "id": "association-v1",
+      "name": "Reference-blind association and label import",
+      "between": [
+        "association",
+        "benchmark"
+      ],
+      "change": "additive",
+      "description": "V2 enumerates explicit finite cone, height and co-acquisition window scenarios with both camera masks. Common support belongs to one measured patch of the same surface across the declared scenarios. Report nominal geometric diagnostics separately from an acquisition-gated proposal; overlap never verifies. Labels are independent per-key records binding calibration, beam, exposure and lowest physical surface/return identity in the same datum."
+    },
+    {
+      "id": "benchmark-v1",
+      "name": "Experiment runner and score artifacts",
+      "between": [
+        "archive",
+        "benchmark"
+      ],
+      "change": "additive",
+      "description": "Lock the sorted UTC split and key/slot ledger, proposals, independent labels and actual fixed control definitions/rows separately from reference heights. Check SHA-256 integrity before reference is opened and record run provenance separately. Score only applicable per-key independent shared lowest base and identified comparable return; negative abstention is no true negative. Report per-day denominators, fixed all-arm held-out common keys and null metrics when undefined. See docs/cases/cbh-acceptance/CONTRACT.md#v2-decisions."
+    }
+  ],
+  "invariants": [
+    {
+      "id": "no-height-leak",
+      "text": "No reference height residual may select a beam, lag, calibration, association, split, threshold, or layer.",
+      "scope": "Inputs, predictions and evaluation"
+    },
+    {
+      "id": "no-proxy-truth",
+      "text": "Nominal geometry, 2-D optical support, DOL-2 return rank and numerical agreement do not independently identify a shared physical base.",
+      "scope": "Association and claims"
+    },
+    {
+      "id": "no-imputation",
+      "text": "Keep camera timing convention, independent clock uncertainty, and advection separate. Never manufacture a DOL-2 row, profile, pose, calibration, or label.",
+      "scope": "Input normalization and benchmarking"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "direct-first",
+      "decision": "Test simultaneous direct overlap first. Only consider layer-specific advection if independent evidence and measured tracking coverage justify it.",
+      "rationale": "Trying overall lags or estimating the beam from height agreement would not be independently testable.",
+      "alternatives": [
+        "Footprint-wide matching",
+        "Tune a signed lag per day"
+      ]
+    },
+    {
+      "id": "conditional-estimates",
+      "decision": "Allow archived nominal geometry for labeled sensitivity and research diagnostics, but require independently bounded calibration and association to claim CBH verification.",
+      "rationale": "Synthetic recovery does not calibrate historical camera apertures, poses or clocks.",
+      "alternatives": [
+        "Treat the reused affine as a survey",
+        "Tune the rig to DOL-2 heights"
+      ]
+    },
+    {
+      "id": "honest-withheld-result",
+      "decision": "Use fixed whole days and keys for a new protocol; acknowledge historical reuse. If there is no independent truth, publish count-based obstruction instead of height accuracy.",
+      "rationale": "Frame-level split and post-hoc pairing can make an unverified estimator look accurate.",
+      "alternatives": [
+        "Frame-random validation",
+        "Publish matched-height correlation as validation"
+      ]
+    }
+  ],
+  "openQuestions": [],
+  "sizing": {
+    "class": "L2",
+    "reasons": [
+      "Additive experiment contracts cross geometry, reference ingest, association and benchmark.",
+      "Scientific validation is an independent evidence gate, not a local bug fix."
+    ]
+  },
+  "designRef": null,
+  "goalId": "goal-03bac9e0-4bee-4113-897c-8277d3cb28df",
+  "goalHistory": [],
+  "trace": [
+    {
+      "requirementId": "archive-inputs",
+      "processId": "audit",
+      "componentId": "archive",
+      "contractIds": [
+        "inputs-v1"
+      ],
+      "dataIds": [
+        "inventory",
+        "physical-evidence"
+      ],
+      "status": "planned",
+      "tasks": [
+        {
+          "taskId": "task-mwyvakvv-p9xmh1",
+          "role": "TESTER",
+          "at": "2026-11-27T10:59:39.146Z",
+          "evidence": []
+        },
+        {
+          "taskId": "task-mwyvakk1-9zmgts",
+          "role": "BACKEND",
+          "at": "2026-11-27T11:04:14.257Z",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "requirementId": "local-height",
+      "processId": "local",
+      "componentId": "stereo",
+      "contractIds": [
+        "inputs-v1",
+        "local-v1"
+      ],
+      "dataIds": [
+        "physical-evidence",
+        "local-results"
+      ],
+      "status": "planned",
+      "tasks": [
+        {
+          "taskId": "task-mwyvakvv-p9xmh1",
+          "role": "TESTER",
+          "at": "2026-11-27T10:59:39.146Z",
+          "evidence": []
+        },
+        {
+          "taskId": "task-mwyvakk1-9zmgts",
+          "role": "BACKEND",
+          "at": "2026-11-27T11:04:14.257Z",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "requirementId": "same-surface",
+      "processId": "local",
+      "componentId": "association",
+      "contractIds": [
+        "inputs-v1",
+        "local-v1",
+        "association-v1"
+      ],
+      "dataIds": [
+        "physical-evidence",
+        "local-results",
+        "decisions"
+      ],
+      "status": "planned",
+      "tasks": [
+        {
+          "taskId": "task-mwyvakvv-p9xmh1",
+          "role": "TESTER",
+          "at": "2026-11-27T10:59:39.146Z",
+          "evidence": []
+        },
+        {
+          "taskId": "task-mwyvakk1-9zmgts",
+          "role": "BACKEND",
+          "at": "2026-11-27T11:04:14.257Z",
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "requirementId": "heldout-benchmark",
+      "processId": "score",
+      "componentId": "benchmark",
+      "contractIds": [
+        "inputs-v1",
+        "local-v1",
+        "association-v1",
+        "benchmark-v1"
+      ],
+      "dataIds": [
+        "inventory",
+        "physical-evidence",
+        "local-results",
+        "decisions",
+        "measurements"
+      ],
+      "status": "planned",
+      "tasks": [
+        {
+          "taskId": "task-mwyvakvv-p9xmh1",
+          "role": "TESTER",
+          "at": "2026-11-27T10:59:39.146Z",
+          "evidence": []
+        },
+        {
+          "taskId": "task-mwyvakk1-9zmgts",
+          "role": "BACKEND",
+          "at": "2026-11-27T11:04:14.257Z",
+          "evidence": []
+        }
+      ]
+    }
+  ],
+  "pendingImpacts": [],
+  "fingerprint": "cebdc42fd91cc414c2aa05e48e30b83f70736a01f8e3079bb897de4df0fee12e",
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-27T10:55:29.048Z",
+      "editedBy": "agent",
+      "action": "create",
+      "status": "draft",
+      "summary": ""
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-27T10:57:17.896Z",
+      "editedBy": "agent",
+      "action": "upsert",
+      "status": "ready",
+      "summary": ""
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-27T10:59:39.146Z",
+      "editedBy": "agent",
+      "action": "link_task",
+      "status": "ready",
+      "summary": "task-mwyvakvv-p9xmh1 -> archive-inputs, local-height, same-surface, heldout-benchmark"
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-27T11:04:14.257Z",
+      "editedBy": "agent",
+      "action": "link_task",
+      "status": "ready",
+      "summary": "task-mwyvakk1-9zmgts -> archive-inputs, local-height, same-surface, heldout-benchmark"
+    },
+    {
+      "revision": 5,
+      "at": "2026-11-27T11:07:32.789Z",
+      "editedBy": "agent",
+      "action": "impact",
+      "status": "draft",
+      "summary": "Correct the fixture contract to apply UTC day for split exclusion after conversion; MSK report filename dates never determine the UTC split."
+    },
+    {
+      "revision": 6,
+      "at": "2026-11-27T11:07:40.044Z",
+      "editedBy": "agent",
+      "action": "upsert",
+      "status": "draft",
+      "summary": ""
+    },
+    {
+      "revision": 7,
+      "at": "2026-11-27T11:12:18.829Z",
+      "editedBy": "agent",
+      "action": "upsert",
+      "status": "ready",
+      "summary": ""
+    },
+    {
+      "revision": 8,
+      "at": "2026-11-27T11:17:07.538Z",
+      "editedBy": "agent",
+      "action": "impact",
+      "status": "draft",
+      "summary": "Reconcile the public fixture schema with the frozen protocol: overlap is a two-camera geometry and timing proposal, never independent verification; evaluation requires per-key evidence of the return identity and lowest shared surface."
+    },
+    {
+      "revision": 9,
+      "at": "2026-11-27T11:17:31.923Z",
+      "editedBy": "agent",
+      "action": "upsert",
+      "status": "draft",
+      "summary": ""
+    },
+    {
+      "revision": 10,
+      "at": "2026-11-27T11:17:42.121Z",
+      "editedBy": "agent",
+      "action": "upsert",
+      "status": "ready",
+      "summary": ""
+    },
+    {
+      "revision": 11,
+      "at": "2026-11-27T11:18:52.780Z",
+      "editedBy": "agent",
+      "action": "link_task",
+      "status": "ready",
+      "summary": "task-mwyvakvv-p9xmh1 -> archive-inputs, local-height, same-surface, heldout-benchmark"
+    },
+    {
+      "revision": 12,
+      "at": "2026-11-27T11:25:31.992Z",
+      "editedBy": "agent",
+      "action": "link_task",
+      "status": "ready",
+      "summary": "task-mwyvakvv-p9xmh1 -> archive-inputs, local-height, same-surface, heldout-benchmark"
+    },
+    {
+      "revision": 13,
+      "at": "2026-11-27T11:29:14.376Z",
+      "editedBy": "agent",
+      "action": "impact",
+      "status": "draft",
+      "summary": "Freeze the public schema for the existing no-leakage and independent-evidence requirements: native slot ledger, same-patch and exposure-window evidence, per-key label provenance, a locked decision artifact and explicit control arms."
+    },
+    {
+      "revision": 14,
+      "at": "2026-11-27T11:30:45.158Z",
+      "editedBy": "agent",
+      "action": "upsert",
+      "status": "draft",
+      "summary": ""
+    },
+    {
+      "revision": 15,
+      "at": "2026-11-27T11:30:51.830Z",
+      "editedBy": "agent",
+      "action": "upsert",
+      "status": "ready",
+      "summary": ""
+    },
+    {
+      "revision": 16,
+      "at": "2026-11-27T11:31:27.776Z",
+      "editedBy": "agent",
+      "action": "link_task",
+      "status": "ready",
+      "summary": "task-mwyvakvv-p9xmh1 -> archive-inputs, local-height, same-surface, heldout-benchmark"
+    },
+    {
+      "revision": 17,
+      "at": "2026-11-27T11:37:14.116Z",
+      "editedBy": "agent",
+      "action": "link_task",
+      "status": "ready",
+      "summary": "task-mwyvakvv-p9xmh1 -> archive-inputs, local-height, same-surface, heldout-benchmark"
+    },
+    {
+      "revision": 18,
+      "at": "2026-11-27T19:16:58.433Z",
+      "editedBy": "agent",
+      "action": "link_task",
+      "status": "ready",
+      "summary": "task-mwyvakk1-9zmgts -> archive-inputs, local-height, same-surface, heldout-benchmark"
+    }
+  ]
+}

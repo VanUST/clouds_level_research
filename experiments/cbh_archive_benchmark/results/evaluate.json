@@ -1,0 +1,51 @@
+{
+ "schemaVersion": 1,
+ "stage": "evaluate",
+ "result": "insufficient_independent_evidence",
+ "denominators": {
+  "eligible": 184,
+  "labeled": 0,
+  "sharedBase": 0,
+  "heldoutEligible": 56,
+  "missingReference": 0,
+  "scoredKeys": []
+ },
+ "association": {
+  "tp": 0,
+  "fp": 0,
+  "fn": 0,
+  "tn": 0,
+  "unknown": 56,
+  "precision": null,
+  "recall": null,
+  "proposalRate": 0.0,
+  "abstainedKnownPositive": 0
+ },
+ "heights": null,
+ "controls": {
+  "direct_zero_lag": {
+   "compared": 0,
+   "abstained": 0
+  },
+  "footprint_zero_lag": {
+   "compared": 0,
+   "abstained": 118
+  },
+  "spatially_shifted_beam": {
+   "compared": 0,
+   "abstained": 0
+  },
+  "foreign_day_reference": {
+   "compared": 0,
+   "abstained": 91
+  },
+  "fixed_same_day_clock_shift": {
+   "compared": 0,
+   "abstained": 99
+  },
+  "commonKeys": 0,
+  "commonKeysAll": 0
+ },
+ "verifiedSharedCBH": false,
+ "evidenceTier": "archive_nominal"
+}
