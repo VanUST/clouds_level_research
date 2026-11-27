@@ -1366,6 +1366,171 @@
    "weak_digests": []
   },
   {
+   "declared_inputs": [],
+   "digest_kind": "sha256",
+   "execution_context_keys": [
+    "seed"
+   ],
+   "inputs_from": null,
+   "kind": "json",
+   "missing": [
+    "producer: ни один скрипт не объявляет этот путь в шапке OUTPUTS"
+   ],
+   "params": {
+    "entries": [
+     {
+      "digest": "c761c14ea8c62e5648435c7c846d713e94b07ce47e375aeb1fcc9ca417bf613b",
+      "pointer": "/declared",
+      "preview": "{26 keys: bin_px, range_px, background_px, min_matches_per_peak, min_prominence_fraction, min_width_px, min_separation_px, smoothing_kernel...}"
+     }
+    ],
+    "missing_reason": null,
+    "present": true,
+    "unlisted_scalar_blocks": [
+     {
+      "digest": "98a423e0d31bdc19980c3a144f088384f4dbb76d7036f45b152cefa1891c3df4",
+      "pointer": "/mode_gap",
+      "preview": "{frames=4228, median_gap_m=1383.7, iqr_gap_m=639.3, p10_p90_gap_m=[590.5,2039.7], median_fwhm_m=680.9, median_gap_over_fwhm=2.04, share_gap_above_2fwhm=0.56, du_gap_median_px=6.82}"
+     }
+    ]
+   },
+   "path": "experiments/v2/disparity_modes.json",
+   "producer": null,
+   "producers": [],
+   "selection": {
+    "denominators": [
+     {
+      "digest": "2a2d50c86e3f17530f2acf77f0bacccfd6fbb5748c8e22fae4b366e3cc0d9533",
+      "pointer": "/population",
+      "preview": "{3 keys: frames_in_series, frames_in_population, dropped}"
+     }
+    ],
+    "missing_reason": null,
+    "present": true,
+    "rules": [
+     {
+      "digest": "7f376e00501125f14a05208240a1faa93afeb1c4dc3481b9f8c1614c1dcc2caf",
+      "pointer": "/declared/range_px",
+      "preview": "[2 items: [-40.0,160.0]]"
+     },
+     {
+      "digest": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4",
+      "pointer": "/declared/min_matches_per_peak",
+      "preview": "30"
+     },
+     {
+      "digest": "14be4b45f18e0d8c67b4f719b5144eee88497e413709d11d85b096d8e2346310",
+      "pointer": "/declared/min_prominence_fraction",
+      "preview": "0.1"
+     },
+     {
+      "digest": "9f29a130438b81170b92a42650f9a94291ecad60bd47af2a3886e75f7f728725",
+      "pointer": "/declared/min_width_px",
+      "preview": "1.5"
+     },
+     {
+      "digest": "d84bdb34d4eeef4034d77e5403f850e35bc4a51b1143e3a83510e1aaad839748",
+      "pointer": "/declared/min_separation_px",
+      "preview": "2.0"
+     },
+     {
+      "digest": "d84bdb34d4eeef4034d77e5403f850e35bc4a51b1143e3a83510e1aaad839748",
+      "pointer": "/declared/mode_select_px",
+      "preview": "2.0"
+     },
+     {
+      "digest": "983bd614bb5afece5ab3b6023f71147cd7b6bc2314f9d27af7422541c6558389",
+      "pointer": "/declared/frame_min_matches",
+      "preview": "300"
+     },
+     {
+      "digest": "742b9a4c61ec39f08bc935930819c22a8e47023579f41c53ae754960d6be807d",
+      "pointer": "/declared/height_range_m",
+      "preview": "[2 items: [300.0,10000.0]]"
+     },
+     {
+      "digest": "184999fc4112ff83be6e918533470be97f00217c85101d9543ef8d3c81e1f181",
+      "pointer": "/declared/max_neighbour_dt_s",
+      "preview": "120.0"
+     },
+     {
+      "digest": "d59eced1ded07f84c145592f65bdf854358e009c5cd705f5215bf18697fed103",
+      "pointer": "/declared/n_null_draws",
+      "preview": "40"
+     },
+     {
+      "digest": "fd03be226ae9af8bfc4b952f4338048101b9c560f594fd4e6fbadfbaa0ec25dd",
+      "pointer": "/declared/null_shuffle",
+      "preview": "\"disparity values permuted across the matches of the frame\""
+     },
+     {
+      "digest": "cd6d035ed9ce2245d21e6cca3ddf9c7bd3cbe3246d45673239ff872301447eb2",
+      "pointer": "/declared/null_single_layer",
+      "preview": "\"du* = du_model(u, v, f*B/median(du)) + N(0, sigma), sigma = 1.4826*MAD of the frame's residual: one plane plus the frame's own noise, the only null that can yield one mode\""
+     },
+     {
+      "digest": "d67971eda3e36ff57bc60af7c21b260a23f9a1f880979090457439c08d31c81c",
+      "pointer": "/declared/stability_null",
+      "preview": "\"frame order shuffled inside the day, adjacent pairs re-formed\""
+     },
+     {
+      "digest": "ae3b9262b23943d5bcff231e227687f16cdbbb016798aa4d32ea923b3abf0268",
+      "pointer": "/declared/verdict_rules",
+      "preview": "{multilayer=\"the field is multilayer if the observed share of frames with >= 2 significant modes is at least 10x the single-layer null's pooled share of draws with >= 2 modes AND at least half of the frames individually reject the null a..."
+     },
+     {
+      "digest": "2a2d50c86e3f17530f2acf77f0bacccfd6fbb5748c8e22fae4b366e3cc0d9533",
+      "pointer": "/population",
+      "preview": "{3 keys: frames_in_series, frames_in_population, dropped}"
+     },
+     {
+      "digest": "4c2851992b0703ad86b3124544cd6cd5dc8835191cdc72b5090df6fb3f8a4edf",
+      "pointer": "/null",
+      "preview": "{2 keys: shuffle, single_layer}"
+     }
+    ]
+   },
+   "sha256": "05154f3d3cfb13c15a8673ec975ec50e86813f3d8b27471d53275a7e53198cfb",
+   "size_bytes": 3105587,
+   "status": "отсутствует",
+   "stored_fields": [
+    "declared",
+    "population",
+    "days",
+    "mode_counts",
+    "null",
+    "mode_gap",
+    "reference",
+    "stability",
+    "verdict",
+    "frames"
+   ],
+   "stored_fields_note": null,
+   "undeclared_mentions": [
+    {
+     "line": 36,
+     "script": "experiments/v2/inversion_decomposition.py",
+     "text": "MODES = REPO / \"experiments\" / \"v2\" / \"disparity_modes.json\""
+    },
+    {
+     "line": 12,
+     "script": "experiments/v2/layer_tracking_real.py",
+     "text": "#         (the reference series and the frame keys), experiments/v2/disparity_modes.json (the prior"
+    },
+    {
+     "line": 34,
+     "script": "experiments/v2/layer_tracking_real.py",
+     "text": "MODES = REPO / \"experiments\" / \"v2\" / \"disparity_modes.json\""
+    },
+    {
+     "line": 275,
+     "script": "experiments/v2/layer_tracking_real.py",
+     "text": "\"one_dimensional\": {\"source\": \"experiments/v2/disparity_modes.json frames[].n_modes\","
+    }
+   ],
+   "weak_digests": []
+  },
+  {
    "declared_inputs": [
     {
      "declared": "~/.cache/cbh/v2/dumps",
@@ -1774,6 +1939,163 @@
   {
    "declared_inputs": [
     {
+     "declared": "~/.cache/cbh/v2/dumps/*_kornia_loftr.npz",
+     "digest": {
+      "bytes": 176987575,
+      "kind": "glob-sha256",
+      "matches": 23,
+      "value": "b35bed1fec9ca8e4ce6b9e97406b937cc4d64c2fafbe672fa487d23962fe681d"
+     },
+     "exists": true,
+     "kind": "glob",
+     "matches": 23,
+     "note": null,
+     "resolved": "~/.cache/cbh/v2/dumps/*_kornia_loftr.npz",
+     "sample": [
+      "~/.cache/cbh/v2/dumps/2025-05-15_kornia_loftr.npz",
+      "~/.cache/cbh/v2/dumps/2025-05-16_kornia_loftr.npz",
+      "~/.cache/cbh/v2/dumps/2025-05-17_kornia_loftr.npz",
+      "~/.cache/cbh/v2/dumps/2025-05-18_kornia_loftr.npz",
+      "~/.cache/cbh/v2/dumps/2025-05-19_kornia_loftr.npz"
+     ],
+     "size_bytes": null
+    },
+    {
+     "declared": "experiments/v2/layer_tracking_real.json",
+     "digest": {
+      "bytes": 5628008,
+      "kind": "sha256",
+      "value": "6ad8f582149525d73cbf5865b7b10184ea5ed874460f845f43bf0e7a8777bb1b"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/layer_tracking_real.json",
+     "size_bytes": 5628008
+    },
+    {
+     "declared": "experiments/v2/series_23days_v2.json",
+     "digest": {
+      "bytes": 2220581,
+      "kind": "sha256",
+      "value": "da5829a11cc737904353698e1dc0a18e35d8b80e5d09d34b044675d77e53e845"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/series_23days_v2.json",
+     "size_bytes": 2220581
+    },
+    {
+     "declared": "archive/v1/configs/calib",
+     "digest": {
+      "bytes": 3966,
+      "entries": 3,
+      "kind": "dir-sha256",
+      "note": "каталог идентифицирован хешами содержимого всех файлов",
+      "value": "ced6b72b73569e5f4e058d9dec2455e1dfe22ab2dc2a69d91ccbf4be5d72bb28"
+     },
+     "exists": true,
+     "kind": "directory",
+     "note": null,
+     "resolved": "archive/v1/configs/calib",
+     "size_bytes": 3966
+    }
+   ],
+   "digest_kind": "sha256",
+   "execution_context_keys": [
+    "command",
+    "cwd",
+    "environment"
+   ],
+   "inputs_from": {
+    "header_field": "INPUTS",
+    "header_line": 12,
+    "rule": "входы объявлены шапкой INPUTS самого производящего скрипта",
+    "script": "experiments/v2/inversion_decomposition.py"
+   },
+   "kind": "json",
+   "missing": [],
+   "params": {
+    "entries": [
+     {
+      "digest": "d5308c9a21067e6264d015b60ac12a030bcf32e0171ef8ef2d4f4f8d86772e36",
+      "pointer": "/declared",
+      "preview": "{instrument=\"cbh.geometry.layers.fit_frame, unchanged: gate_px 3.0, two planes, min_inliers 25, iterations 12 (experiments/v2/layer_tracking_real.json declared block)\", sample=\"frames that carry two planes in the layer run AND have a ref..."
+     }
+    ],
+    "missing_reason": null,
+    "present": true,
+    "unlisted_scalar_blocks": [
+     {
+      "digest": "f602a070e95da1945e26fa201b0ae3c0bf8f61200705f12e21440f34cd83e7e3",
+      "pointer": "/class_check",
+      "preview": "{frames_rebuilt=5349, frames_with_mismatching_class_counts=0, note=\"the classes are recomputed from the stored dumps with the public residual; their counts are compared with the layer run's own counts as a consistency check\"}"
+     },
+     {
+      "digest": "ec651379a4176f12448563f66cda7305e5c8ed01888f95e2d76ffe0ad6b3a8d2",
+      "pointer": "/verdict",
+      "preview": "{share_of_inversion_from_outliers=-0.0404, share_of_inversion_from_mixture=-0.3198, unexplained_remainder=-0.1576, explained_fraction=0.6955, larger_level_term=\"mixture\", level_terms_larger=\"what remains on the planes\", increment_terms_l..."
+     }
+    ]
+   },
+   "path": "experiments/v2/inversion_decomposition.json",
+   "producer": "experiments/v2/inversion_decomposition.py",
+   "producers": [
+    {
+     "declared_output": "experiments/v2/inversion_decomposition.json",
+     "outputs_header_line": 15,
+     "script": "experiments/v2/inversion_decomposition.py"
+    }
+   ],
+   "selection": {
+    "denominators": [],
+    "missing_reason": null,
+    "present": true,
+    "rules": [
+     {
+      "digest": "3460bffba4611a945acf99b234df32dd8475c38ea86e9dab9741ae55e4c63d77",
+      "pointer": "/declared/third_plane_rule",
+      "preview": "\"an outlier set forms a third plane only when a grid height at least 400 m away from both found planes both catches >= 25 outliers inside the 3 px gate AND explains >= 25 % of them; the count alone is reported as well, because a frame wi..."
+     },
+     {
+      "digest": "02aa580a55b979a6a46376e4e34f1a477736e0be4ffa7f1ad4a14a99ecf1c2bb",
+      "pointer": "/declared/angular_rule",
+      "preview": "\"8 azimuth sectors around camera 2's centre and two rings (0-150, 150-288 px); the concentration index is max sector share / (1/8), and a chi-square over the 8 sectors is compared with the 99 % critical value 18.475 for 7 degrees of free..."
+     },
+     {
+      "digest": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4",
+      "pointer": "/declared/min_layer_frames",
+      "preview": "30"
+     },
+     {
+      "digest": "57e4f790085e1e267548e16064f0a22b70863f8449757fc735c90c32a413eb25",
+      "pointer": "/outlier_share",
+      "preview": "{10 keys: frames, mean, p10, p25, median, p75, p90, share_frames_above_half...}"
+     }
+    ]
+   },
+   "sha256": "cd7d776325f130b72dc3a15aad707cd2b8d88daf765e156aa878f3abf9c9530d",
+   "size_bytes": 5934626,
+   "status": "полное",
+   "stored_fields": [
+    "schema",
+    "declared",
+    "provenance",
+    "outlier_share",
+    "class_check",
+    "outlier_structure",
+    "decomposition",
+    "verdict",
+    "frames"
+   ],
+   "stored_fields_note": null,
+   "undeclared_mentions": null,
+   "weak_digests": []
+  },
+  {
+   "declared_inputs": [
+    {
      "declared": "experiments/v2/series_23days.json",
      "digest": {
       "bytes": 2207006,
@@ -1920,6 +2242,186 @@
    "stored_fields": [
     "days",
     "declared"
+   ],
+   "stored_fields_note": null,
+   "undeclared_mentions": null,
+   "weak_digests": []
+  },
+  {
+   "declared_inputs": [
+    {
+     "declared": "~/.cache/cbh/v2/dumps/*_kornia_loftr.npz",
+     "digest": {
+      "bytes": 176987575,
+      "kind": "glob-sha256",
+      "matches": 23,
+      "value": "b35bed1fec9ca8e4ce6b9e97406b937cc4d64c2fafbe672fa487d23962fe681d"
+     },
+     "exists": true,
+     "kind": "glob",
+     "matches": 23,
+     "note": null,
+     "resolved": "~/.cache/cbh/v2/dumps/*_kornia_loftr.npz",
+     "sample": [
+      "~/.cache/cbh/v2/dumps/2025-05-15_kornia_loftr.npz",
+      "~/.cache/cbh/v2/dumps/2025-05-16_kornia_loftr.npz",
+      "~/.cache/cbh/v2/dumps/2025-05-17_kornia_loftr.npz",
+      "~/.cache/cbh/v2/dumps/2025-05-18_kornia_loftr.npz",
+      "~/.cache/cbh/v2/dumps/2025-05-19_kornia_loftr.npz"
+     ],
+     "size_bytes": null
+    },
+    {
+     "declared": "experiments/v2/series_23days_v2.json",
+     "digest": {
+      "bytes": 2220581,
+      "kind": "sha256",
+      "value": "da5829a11cc737904353698e1dc0a18e35d8b80e5d09d34b044675d77e53e845"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/series_23days_v2.json",
+     "size_bytes": 2220581
+    },
+    {
+     "declared": "experiments/v2/disparity_modes.json",
+     "digest": {
+      "bytes": 3105587,
+      "kind": "sha256",
+      "value": "05154f3d3cfb13c15a8673ec975ec50e86813f3d8b27471d53275a7e53198cfb"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/disparity_modes.json",
+     "size_bytes": 3105587
+    },
+    {
+     "declared": "archive/v1/configs/calib",
+     "digest": {
+      "bytes": 3966,
+      "entries": 3,
+      "kind": "dir-sha256",
+      "note": "каталог идентифицирован хешами содержимого всех файлов",
+      "value": "ced6b72b73569e5f4e058d9dec2455e1dfe22ab2dc2a69d91ccbf4be5d72bb28"
+     },
+     "exists": true,
+     "kind": "directory",
+     "note": null,
+     "resolved": "archive/v1/configs/calib",
+     "size_bytes": 3966
+    }
+   ],
+   "digest_kind": "sha256",
+   "execution_context_keys": [
+    "command",
+    "cwd",
+    "environment",
+    "seed"
+   ],
+   "inputs_from": {
+    "header_field": "INPUTS",
+    "header_line": 11,
+    "rule": "входы объявлены шапкой INPUTS самого производящего скрипта",
+    "script": "experiments/v2/layer_tracking_real.py"
+   },
+   "kind": "json",
+   "missing": [],
+   "params": {
+    "entries": [
+     {
+      "digest": "3bc8be14083a5cd1300f04f10c3a56baf0a0448cca348cb10acc2fcf9482d8b0",
+      "pointer": "/declared",
+      "preview": "{instrument=\"cbh.geometry.layers (fit_frame, LayerTracker, layer_lag); constants unchanged from experiments/v2/layer_tracking_blind.json\", gate_px=3.0, n_layers=2, min_inliers=25, iterations=12, frame_min_matches=50, track_gate_m=\"max(60..."
+     }
+    ],
+    "missing_reason": null,
+    "present": true,
+    "unlisted_scalar_blocks": [
+     {
+      "digest": "cc284fc7b2eeabbd2a9886aa2e8c8cb7e25fcf7ea395982ff48d7c590b0b0932",
+      "pointer": "/layer_refusals_by_reason",
+      "preview": "{does not cross the beam=64, too few frames with a reference=128}"
+     },
+     {
+      "digest": "4ffc5e5c6d30133b2e810dd6b8909010836ed0752436885dbbda6606d4bb6ce6",
+      "pointer": "/beam",
+      "preview": "{layers_tracked=303, layers_crossing_beam=239, share_crossing=0.7888, what_it_means=\"the ceilometer can be measuring only a layer that has matches in its beam's image neighbourhood; a layer outside it cannot be the one the reference foll..."
+     }
+    ]
+   },
+   "path": "experiments/v2/layer_tracking_real.json",
+   "producer": "experiments/v2/layer_tracking_real.py",
+   "producers": [
+    {
+     "declared_output": "experiments/v2/layer_tracking_real.json",
+     "outputs_header_line": 14,
+     "script": "experiments/v2/layer_tracking_real.py"
+    }
+   ],
+   "selection": {
+    "denominators": [],
+    "missing_reason": null,
+    "present": true,
+    "rules": [
+     {
+      "digest": "b7a56873cd771f2c446d369b649430b65a756ba278ff97ec81bb6f55b2e73569",
+      "pointer": "/declared/min_inliers",
+      "preview": "25"
+     },
+     {
+      "digest": "1a6562590ef19d1045d06c4055742d38288e9e6dcd71ccde5cee80f1d5a774eb",
+      "pointer": "/declared/frame_min_matches",
+      "preview": "50"
+     },
+     {
+      "digest": "d2cbad71ff333de67d07ec676e352ab7f38248eb69c942950157220607c55e84",
+      "pointer": "/declared/beam_min_fraction",
+      "preview": "0.5"
+     },
+     {
+      "digest": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4",
+      "pointer": "/declared/min_layer_frames",
+      "preview": "30"
+     },
+     {
+      "digest": "9598d1edef9a37c9d4a9ff783906af30933a1bdac58ec5110f1e3ddcf19bb691",
+      "pointer": "/declared/max_increment_dt_s",
+      "preview": "180.0"
+     },
+     {
+      "digest": "312b95ee5a344d2f7a16ad817ff70788980da6e30b9bb04b651d53847abd476f",
+      "pointer": "/declared/bound_tol",
+      "preview": "0.01"
+     },
+     {
+      "digest": "d3ccd028c34fa41d932305dac3d29b0853c6bdb9180cf56fe72346974f117795",
+      "pointer": "/declared/aggregation_rule",
+      "preview": "\"the inversion is called PERSISTING when, among the layers that cross the beam and carry a correlation, the median level Spearman against the reference is negative and a two-sided sign test over the layers' signs gives p < 0.01; the same..."
+     },
+     {
+      "digest": "9d26b7049ee0b9bdab7eb83465add4a5cfffbe239be2ed7e1b7ad04da04de00b",
+      "pointer": "/declared/rule",
+      "preview": "\"no filter hides a refusal: every refused frame and every refused layer is counted and its reason is named in the artifact\""
+     }
+    ]
+   },
+   "sha256": "6ad8f582149525d73cbf5865b7b10184ea5ed874460f845f43bf0e7a8777bb1b",
+   "size_bytes": 5628008,
+   "status": "полное",
+   "stored_fields": [
+    "schema",
+    "declared",
+    "provenance",
+    "layers_vs_modes",
+    "frames_summary",
+    "frames",
+    "layers",
+    "layer_refusals_by_reason",
+    "aggregate",
+    "verdict",
+    "beam"
    ],
    "stored_fields_note": null,
    "undeclared_mentions": null,
@@ -2452,6 +2954,304 @@
   {
    "declared_inputs": [
     {
+     "declared": "~/clouds_data/.../scilometer/Zve_Sci_*.txt",
+     "digest": null,
+     "exists": false,
+     "kind": "glob",
+     "matches": 0,
+     "note": "declared glob matched nothing",
+     "resolved": "~/clouds_data/.../scilometer/Zve_Sci_*.txt",
+     "sample": [],
+     "size_bytes": null
+    },
+    {
+     "declared": "experiments/v2/series_23days_v2.json",
+     "digest": {
+      "bytes": 2220581,
+      "kind": "sha256",
+      "value": "da5829a11cc737904353698e1dc0a18e35d8b80e5d09d34b044675d77e53e845"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/series_23days_v2.json",
+     "size_bytes": 2220581
+    },
+    {
+     "declared": "experiments/v2/layer_tracking_real.json",
+     "digest": {
+      "bytes": 5628008,
+      "kind": "sha256",
+      "value": "6ad8f582149525d73cbf5865b7b10184ea5ed874460f845f43bf0e7a8777bb1b"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/layer_tracking_real.json",
+     "size_bytes": 5628008
+    },
+    {
+     "declared": "archive/v1/configs/calib",
+     "digest": {
+      "bytes": 3966,
+      "entries": 3,
+      "kind": "dir-sha256",
+      "note": "каталог идентифицирован хешами содержимого всех файлов",
+      "value": "ced6b72b73569e5f4e058d9dec2455e1dfe22ab2dc2a69d91ccbf4be5d72bb28"
+     },
+     "exists": true,
+     "kind": "directory",
+     "note": null,
+     "resolved": "archive/v1/configs/calib",
+     "size_bytes": 3966
+    }
+   ],
+   "digest_kind": "sha256",
+   "execution_context_keys": [
+    "command",
+    "cwd",
+    "environment"
+   ],
+   "inputs_from": {
+    "header_field": "INPUTS",
+    "header_line": 12,
+    "rule": "входы объявлены шапкой INPUTS самого производящего скрипта",
+    "script": "experiments/v2/reference_construction_test.py"
+   },
+   "kind": "json",
+   "missing": [
+    "inputs: ~/clouds_data/.../scilometer/Zve_Sci_*.txt не найден"
+   ],
+   "params": {
+    "entries": [
+     {
+      "digest": "6e501a8e37ba7dbf63f8c7904a30b871e43c6dbbf35bfc49c33073a6bca76ad1",
+      "pointer": "/declared",
+      "preview": "{13 keys: question, constructions, statistic, same_inputs, clock, within_day_shift, verdict_rule, refusals...}"
+     }
+    ],
+    "missing_reason": null,
+    "present": true,
+    "unlisted_scalar_blocks": [
+     {
+      "digest": "bf334ce6997834e8e5dbb57b8854ad4eb2fb7f3b814b61d05ddb1c696d0a1847",
+      "pointer": "/anchor",
+      "preview": "{track_arm_vs_series_h_ref_spearman=1.0, pairs=7201, note=\"the 'track' arm must reproduce h_ref; anything below 1.0 means the reconstruction is not the pipeline's own\"}"
+     },
+     {
+      "digest": "b67b7ff4d722d9f8feb61bb06724d03beedf34c121523a9a3eee683e557dcb5d",
+      "pointer": "/refusals",
+      "preview": "{days_without_a_log=[], days_without_a_log_count=0, layer_points_dropped_no_series_record=0, layers_in_artifact=303, layers_used=111, layers_refused_no_beam_correlation=192}"
+     }
+    ]
+   },
+   "path": "experiments/v2/reference_construction_test.json",
+   "producer": "experiments/v2/reference_construction_test.py",
+   "producers": [
+    {
+     "declared_output": "experiments/v2/reference_construction_test.json",
+     "outputs_header_line": 14,
+     "script": "experiments/v2/reference_construction_test.py"
+    }
+   ],
+   "selection": {
+    "denominators": [],
+    "missing_reason": null,
+    "present": true,
+    "rules": [
+     {
+      "digest": "62ca92ebb5e91c2946fe626a90ccb052843f71cf071bfd4157042b0034a9ad12",
+      "pointer": "/declared/verdict_rule",
+      "preview": "\"the link is the TRACKER's when it is distinguishable from the shift for the current construction only; it is the INSTRUMENT's when it is distinguishable for the constructions that have no tracker (first, lowest, highest, strong_q) as well\""
+     },
+     {
+      "digest": "fbc429aadb7ccd5922e3c7bf32ad31f67a3a6db1682876aca3fa8a6eab8bc338",
+      "pointer": "/declared/q_threshold_by_day",
+      "preview": "{2025-05-15=99.0, 2025-05-16=99.0, 2025-05-17=99.0, 2025-05-18=99.0, 2025-05-19=99.0, 2025-05-20=99.0, 2025-05-21=99.0, 2025-05-22=99.0, 2025-05-23=99.0, 2025-05-24=99.0, 2025-05-29=99.0, 2025-05-30=99.0, 2025-05-31=99.0, 2025-06-01=99.0..."
+     }
+    ]
+   },
+   "sha256": "93f5591d8f2d1d6dd7ce40082ac12fb9efbb722e9edad0b1e98325b494b81f96",
+   "size_bytes": 52744,
+   "status": "частичное",
+   "stored_fields": [
+    "schema",
+    "declared",
+    "anchor",
+    "constructions",
+    "refusals",
+    "provenance",
+    "verdict"
+   ],
+   "stored_fields_note": null,
+   "undeclared_mentions": null,
+   "weak_digests": []
+  },
+  {
+   "declared_inputs": [
+    {
+     "declared": "experiments/v2/series_23days_v2.json",
+     "digest": {
+      "bytes": 2220581,
+      "kind": "sha256",
+      "value": "da5829a11cc737904353698e1dc0a18e35d8b80e5d09d34b044675d77e53e845"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/series_23days_v2.json",
+     "size_bytes": 2220581
+    },
+    {
+     "declared": "experiments/v2/layer_tracking_real.json",
+     "digest": {
+      "bytes": 5628008,
+      "kind": "sha256",
+      "value": "6ad8f582149525d73cbf5865b7b10184ea5ed874460f845f43bf0e7a8777bb1b"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/layer_tracking_real.json",
+     "size_bytes": 5628008
+    },
+    {
+     "declared": "archive/v1/configs/calib",
+     "digest": {
+      "bytes": 3966,
+      "entries": 3,
+      "kind": "dir-sha256",
+      "note": "каталог идентифицирован хешами содержимого всех файлов",
+      "value": "ced6b72b73569e5f4e058d9dec2455e1dfe22ab2dc2a69d91ccbf4be5d72bb28"
+     },
+     "exists": true,
+     "kind": "directory",
+     "note": null,
+     "resolved": "archive/v1/configs/calib",
+     "size_bytes": 3966
+    }
+   ],
+   "digest_kind": "sha256",
+   "execution_context_keys": [
+    "command",
+    "cwd",
+    "environment",
+    "seed"
+   ],
+   "inputs_from": {
+    "header_field": "INPUTS",
+    "header_line": 11,
+    "rule": "входы объявлены шапкой INPUTS самого производящего скрипта",
+    "script": "experiments/v2/reference_null_test.py"
+   },
+   "kind": "json",
+   "missing": [],
+   "params": {
+    "entries": [
+     {
+      "digest": "007028d283513a8f411c7246bdcdfb410bc1086c642dd20b1f0f4bd1a23a43ed",
+      "pointer": "/declared",
+      "preview": "{null=\"a foreign day for day D is another day of the same series (a derangement, no day paired with itself), and the reference value of a frame is that foreign day's series read at the SAME time of day by linear interpolation on the day'..."
+     }
+    ],
+    "missing_reason": null,
+    "present": true,
+    "unlisted_scalar_blocks": [
+     {
+      "digest": "7e4de92d924f2a2127d72f48268c6181a3a905cd28807123b7b5f2ff83bdd495",
+      "pointer": "/own",
+      "preview": "{pooled_levels=-0.6885, pooled_increments=-0.0631, day_median_levels=-0.5106, day_median_increments=-0.0508, layer_median_levels=-0.1576, layer_median_increments=0.0052}"
+     },
+     {
+      "digest": "721b5bdedfd082364304e232d66c7d3aaaca1524fcdafc2bd21cad0462d2e5a7",
+      "pointer": "/own_details",
+      "preview": "{days_used=21, days_negative=21, days_positive=0, layers_used=106, layers_negative=75, layers_positive=31, pooled_increment_pairs=7003}"
+     },
+     {
+      "digest": "ee9f74a05973bb8bdda162d09b6547dcb883ba718fe58c86c3b52cf4e1543fa0",
+      "pointer": "/null_refusals",
+      "preview": "{permutations=200, permutations_missing_a_statistic=0, statistics_dropped_total=0}"
+     }
+    ]
+   },
+   "path": "experiments/v2/reference_null_test.json",
+   "producer": "experiments/v2/reference_null_test.py",
+   "producers": [
+    {
+     "declared_output": "experiments/v2/reference_null_test.json",
+     "outputs_header_line": 14,
+     "script": "experiments/v2/reference_null_test.py"
+    }
+   ],
+   "selection": {
+    "denominators": [],
+    "missing_reason": null,
+    "present": true,
+    "rules": [
+     {
+      "digest": "dbc1e12ca384ba22096804835245202e57b2ee51c19b5da5868828d2cb4e3293",
+      "pointer": "/declared/null",
+      "preview": "\"a foreign day for day D is another day of the same series (a derangement, no day paired with itself), and the reference value of a frame is that foreign day's series read at the SAME time of day by linear interpolation on the day's own ..."
+     },
+     {
+      "digest": "77ac0b6f849142c9f0a47aff1195ce90c8409621c5914efd890b5d659e7746fe",
+      "pointer": "/declared/same_rule",
+      "preview": "\"the own pair and every foreign pair use the same frames, the same interpolation and the same statistic; nothing is recomputed per arm\""
+     },
+     {
+      "digest": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+      "pointer": "/declared/min_pairs",
+      "preview": "3"
+     },
+     {
+      "digest": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4",
+      "pointer": "/declared/min_day_frames",
+      "preview": "30"
+     },
+     {
+      "digest": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4",
+      "pointer": "/declared/min_layer_frames",
+      "preview": "30"
+     },
+     {
+      "digest": "9598d1edef9a37c9d4a9ff783906af30933a1bdac58ec5110f1e3ddcf19bb691",
+      "pointer": "/declared/max_increment_dt_s",
+      "preview": "180.0"
+     },
+     {
+      "digest": "076f8b0473c3036959f4eed30779b0103f6136ca4675ba69a9f9a0feccbb9896",
+      "pointer": "/foreign_day_null",
+      "preview": "{6 keys: pooled_levels, pooled_increments, day_median_levels, day_median_increments, layer_median_levels, layer_median_increments}"
+     },
+     {
+      "digest": "ee9f74a05973bb8bdda162d09b6547dcb883ba718fe58c86c3b52cf4e1543fa0",
+      "pointer": "/null_refusals",
+      "preview": "{permutations=200, permutations_missing_a_statistic=0, statistics_dropped_total=0}"
+     }
+    ]
+   },
+   "sha256": "7ddce6ea65ea1b4b2b059510b94a8c1a46b637ce56315a1a0d39c02489b4b54d",
+   "size_bytes": 19750,
+   "status": "полное",
+   "stored_fields": [
+    "schema",
+    "declared",
+    "own",
+    "own_details",
+    "foreign_day_null",
+    "layer_points_dropped_no_series_record",
+    "null_refusals",
+    "provenance",
+    "within_day_shift",
+    "verdict"
+   ],
+   "stored_fields_note": null,
+   "undeclared_mentions": null,
+   "weak_digests": []
+  },
+  {
+   "declared_inputs": [
+    {
      "declared": "~/clouds_data/",
      "digest": {
       "bytes": 112171030894,
@@ -2742,19 +3542,24 @@
      "text": "OUT_SERIES_V2 = REPO / \"experiments\" / \"v2\" / \"series_23days_v2.json\""
     },
     {
-     "line": 2,
-     "script": "experiments/v2/series_compare.py",
-     "text": "# PURPOSE: Compare the rebuilt series (series_23days_v2.json, current model) with the historical one"
+     "line": 13,
+     "script": "experiments/v2/inversion_decomposition.py",
+     "text": "#         (the frames that carry two planes and their layer heights), experiments/v2/series_23days_v2.json"
     },
     {
-     "line": 9,
-     "script": "experiments/v2/series_compare.py",
-     "text": "#         experiments/v2/series_23days_v2.json (rebuilt, provenance record inside)."
+     "line": 35,
+     "script": "experiments/v2/inversion_decomposition.py",
+     "text": "SERIES = REPO / \"experiments\" / \"v2\" / \"series_23days_v2.json\""
     },
     {
-     "line": 23,
-     "script": "experiments/v2/series_compare.py",
-     "text": "NEW = REPO / \"experiments\" / \"v2\" / \"series_23days_v2.json\""
+     "line": 11,
+     "script": "experiments/v2/layer_tracking_real.py",
+     "text": "# INPUTS: ~/.cache/cbh/v2/dumps/*_kornia_loftr.npz (read only), experiments/v2/series_23days_v2.json"
+    },
+    {
+     "line": 33,
+     "script": "experiments/v2/layer_tracking_real.py",
+     "text": "SERIES = REPO / \"experiments\" / \"v2\" / \"series_23days_v2.json\""
     }
    ],
    "weak_digests": []
@@ -3312,10 +4117,10 @@
   }
  ],
  "counts": {
-  "artifacts": 41,
-  "scripts_declaring_outputs": 67,
-  "scripts_scanned": 75,
-  "scripts_with_header": 68
+  "artifacts": 46,
+  "scripts_declaring_outputs": 71,
+  "scripts_scanned": 79,
+  "scripts_with_header": 72
  },
  "generator": {
   "deterministic": true,
@@ -3325,9 +4130,9 @@
  "method": {
   "artifact_set": "все обычные файлы под experiments/v2, кроме *.py (скрипты с объявлениями, учтены в разделе scripts) и __pycache__/*.pyc (побочный продукт интерпретатора)",
   "artifact_set_counts": {
-   "artifacts": 41,
+   "artifacts": 46,
    "bytecode": 0,
-   "scripts": 41
+   "scripts": 45
   },
   "determinism": "в реестре нет времени запуска, абсолютных путей рабочего дерева и порядка, зависящего от файловой системы; все списки отсортированы, JSON сериализован с sort_keys, поэтому повторный прогон даёт побайтово тот же файл",
   "digest_rules": {
@@ -3759,6 +4564,23 @@
   },
   {
    "declared_inputs": [
+    "~/.cache/cbh/v2/dumps/*_kornia_loftr.npz",
+    "experiments/v2/layer_tracking_real.json",
+    "experiments/v2/series_23days_v2.json",
+    "archive/v1/configs/calib"
+   ],
+   "declared_outputs": [
+    "experiments/v2/inversion_decomposition.json"
+   ],
+   "declares_outputs": true,
+   "has_header": true,
+   "header_inputs_line": 12,
+   "header_outputs_line": 15,
+   "path": "experiments/v2/inversion_decomposition.py",
+   "sha256": "64fffc99f332eb270380af5d587c3245d6207fa990d1e0b9003c08e142884a48"
+  },
+  {
+   "declared_inputs": [
     "experiments/v2/series_23days.json"
    ],
    "declared_outputs": [
@@ -3798,6 +4620,23 @@
    "header_outputs_line": 8,
    "path": "experiments/v2/lag_uncertainty.py",
    "sha256": "6a59adb75ebb3b6883775d351602a566d82d508d5a32cc1b66524df3e78ee494"
+  },
+  {
+   "declared_inputs": [
+    "~/.cache/cbh/v2/dumps/*_kornia_loftr.npz",
+    "experiments/v2/series_23days_v2.json",
+    "experiments/v2/disparity_modes.json",
+    "archive/v1/configs/calib"
+   ],
+   "declared_outputs": [
+    "experiments/v2/layer_tracking_real.json"
+   ],
+   "declares_outputs": true,
+   "has_header": true,
+   "header_inputs_line": 11,
+   "header_outputs_line": 14,
+   "path": "experiments/v2/layer_tracking_real.py",
+   "sha256": "f6f8f8b979e6828fae44894312eb61fa9f2bbd7e0737941eb0b578d1971f318e"
   },
   {
    "declared_inputs": [
@@ -3897,6 +4736,39 @@
    "header_outputs_line": 10,
    "path": "experiments/v2/radial_profile.py",
    "sha256": "9b64ff98d64b7ca81ee1f7868fb6082aafcb86007a5ac61fc868ace98d89776f"
+  },
+  {
+   "declared_inputs": [
+    "~/clouds_data/.../scilometer/Zve_Sci_*.txt",
+    "experiments/v2/series_23days_v2.json",
+    "experiments/v2/layer_tracking_real.json",
+    "archive/v1/configs/calib"
+   ],
+   "declared_outputs": [
+    "experiments/v2/reference_construction_test.json"
+   ],
+   "declares_outputs": true,
+   "has_header": true,
+   "header_inputs_line": 12,
+   "header_outputs_line": 14,
+   "path": "experiments/v2/reference_construction_test.py",
+   "sha256": "d27b06634528e10127011467bbe29b4372828bc665a2f3b6d61fe0a16b5289e2"
+  },
+  {
+   "declared_inputs": [
+    "experiments/v2/series_23days_v2.json",
+    "experiments/v2/layer_tracking_real.json",
+    "archive/v1/configs/calib"
+   ],
+   "declared_outputs": [
+    "experiments/v2/reference_null_test.json"
+   ],
+   "declares_outputs": true,
+   "has_header": true,
+   "header_inputs_line": 11,
+   "header_outputs_line": 14,
+   "path": "experiments/v2/reference_null_test.py",
+   "sha256": "3473fc3b6e9ad21a39a047c1f49267c5e9c042994e2c9ca0d8de5864d245b172"
   },
   {
    "declared_inputs": [
@@ -4279,39 +5151,55 @@
  "summary": {
   "artifacts_with_weak_digest": 6,
   "by_kind": {
-   "json": 41
+   "json": 46
   },
   "by_status": {
-   "отсутствует": 2,
-   "полное": 6,
-   "частичное": 33
+   "отсутствует": 3,
+   "полное": 9,
+   "частичное": 34
   },
-  "declared_input_entries": 33,
+  "declared_input_entries": 48,
   "execution_context": {
    "with_command": [
+    "experiments/v2/inversion_decomposition.json",
+    "experiments/v2/layer_tracking_real.json",
+    "experiments/v2/reference_construction_test.json",
+    "experiments/v2/reference_null_test.json",
     "experiments/v2/series_23days_v2.json"
    ],
    "with_cwd": [
+    "experiments/v2/inversion_decomposition.json",
+    "experiments/v2/layer_tracking_real.json",
+    "experiments/v2/reference_construction_test.json",
+    "experiments/v2/reference_null_test.json",
     "experiments/v2/series_23days_v2.json"
    ],
    "with_environment": [
+    "experiments/v2/inversion_decomposition.json",
+    "experiments/v2/layer_tracking_real.json",
+    "experiments/v2/reference_construction_test.json",
+    "experiments/v2/reference_null_test.json",
     "experiments/v2/series_23days_v2.json"
    ],
    "with_revision": [],
    "with_seed": [
     "experiments/v2/concept_gates.json",
+    "experiments/v2/disparity_modes.json",
     "experiments/v2/eval_23days.json",
+    "experiments/v2/layer_tracking_real.json",
+    "experiments/v2/reference_null_test.json",
     "experiments/v2/reference_tracking.json",
     "experiments/v2/series_23days_v2.json"
    ]
   },
   "gaps": [
    {
-    "artifacts": 2,
+    "artifacts": 3,
     "code": "producer_not_declared",
     "explanation": "ни один скрипт не объявляет этот путь в шапке OUTPUTS",
     "paths": [
      "experiments/v2/data_manifest.json",
+     "experiments/v2/disparity_modes.json",
      "experiments/v2/series_23days_v2.json"
     ]
    },
@@ -4333,14 +5221,15 @@
     ]
    },
    {
-    "artifacts": 4,
+    "artifacts": 5,
     "code": "input_absent",
     "explanation": "объявленный вход на этой машине отсутствует",
     "paths": [
      "experiments/v2/audit_reproducibility.json",
      "experiments/v2/baseline_projection.json",
      "experiments/v2/lag_uncertainty.json",
-     "experiments/v2/phase_lag.json"
+     "experiments/v2/phase_lag.json",
+     "experiments/v2/reference_construction_test.json"
     ]
    },
    {
@@ -4401,11 +5290,11 @@
     ]
    }
   ],
-  "inputs_absent": 4,
+  "inputs_absent": 5,
   "producers_ambiguous": 0,
-  "producers_declared": 39,
-  "with_declared_inputs": 29,
-  "with_params": 32,
-  "with_selection_rules": 17
+  "producers_declared": 43,
+  "with_declared_inputs": 33,
+  "with_params": 37,
+  "with_selection_rules": 22
  }
 }
