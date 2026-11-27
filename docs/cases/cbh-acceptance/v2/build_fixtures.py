@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -311,122 +312,355 @@ def overlap_fixtures():
             "overlap_common_window": common}
 
 
-def benchmark_fixtures():
-    keys = [
-        {"key": "2025-06-03T06:00:00Z", "utcDay": "2025-06-03", "disposition": "target"},
-        {"key": "2025-06-03T06:10:00Z", "utcDay": "2025-06-03", "disposition": "target"},
-        {"key": "2025-06-03T06:20:00Z", "utcDay": "2025-06-03", "disposition": "target"},
-        {"key": "2025-06-03T06:30:00Z", "utcDay": "2025-06-03", "disposition": "target"},
-        {"key": "2025-06-03T06:40:00Z", "utcDay": "2025-06-03", "disposition": "target"},
-        {"key": "2025-06-03T06:50:00Z", "utcDay": "2025-06-03", "disposition": "target"},
-        {"key": "2025-06-03T07:00:00Z", "utcDay": "2025-06-03", "disposition": "target"},
-        {"key": "2025-06-03T07:10:00Z", "utcDay": "2025-06-03", "disposition": "target"},
-        {"key": "2025-06-03T07:20:00Z", "utcDay": "2025-06-03", "disposition": "target"},
-    ]
-    slot = {k["key"]: "2025-06-03T09:%02d:00.000Z" % (i * 10) for i, k in enumerate(keys)}
-    ledger = {"split": {"order": ["2025-06-01", "2025-06-03"],
-                        "heldout": ["2025-06-03"]},
-              "keys": [dict(k, reportTimeUtc=slot[k["key"]]) for k in keys],
-              "exclusions": []}
+def _slot(t, state="valid"):
+    return {"reportTimeUtc": t, "utcDay": t[:10], "state": state}
 
-    def evidence(k, surface, lowest=False, excludes=False, ret="H1"):
+
+def benchmark_fixtures():
+    # Frozen literal slot catalog (hand-computed, independent of keys/donors).
+    # Schedules: direct = key+2 s; clock = key+10 s; foreign = previous UTC day,
+    # same clock time as the key (+2 s slot).  Cross-midnight clock is refused.
+    literal = [
+        # standard held-out direct slots
+        ("2025-06-03T06:00:02.000Z", "valid"), ("2025-06-03T06:10:02.000Z", "valid"),
+        ("2025-06-03T06:20:02.000Z", "valid"), ("2025-06-03T06:30:02.000Z", "valid"),
+        ("2025-06-03T06:39:58.000Z", "no_return"),
+        ("2025-06-03T06:40:02.000Z", "valid"), ("2025-06-03T06:45:02.000Z", "valid"),
+        ("2025-06-03T06:50:02.000Z", "valid"), ("2025-06-03T07:00:02.000Z", "valid"),
+        ("2025-06-03T07:10:02.000Z", "valid"), ("2025-06-03T07:20:02.000Z", "valid"),
+        ("2025-06-03T07:30:02.000Z", "valid"), ("2025-06-03T07:40:02.000Z", "malformed"),
+        ("2025-06-03T23:59:56.000Z", "valid"),
+        # clock query slots: key+10 s
+        ("2025-06-03T06:00:10.000Z", "valid"), ("2025-06-03T06:10:10.000Z", "valid"),
+        ("2025-06-03T06:20:10.000Z", "valid"), ("2025-06-03T06:30:10.000Z", "valid"),
+        ("2025-06-03T06:40:07.000Z", "valid"), ("2025-06-03T06:40:12.000Z", "valid"),
+        ("2025-06-03T06:45:10.000Z", "valid"), ("2025-06-03T06:50:10.000Z", "valid"),
+        ("2025-06-03T06:55:13.000Z", "valid"), ("2025-06-03T07:00:10.000Z", "valid"),
+        ("2025-06-03T07:10:10.000Z", "valid"), ("2025-06-03T07:20:10.000Z", "valid"),
+        ("2025-06-03T07:30:10.000Z", "valid"),
+        # tempting next-day slot for the midnight-key clock query
+        ("2025-06-04T00:00:05.000Z", "valid"),
+        # donor-day slots (previous UTC day, same key time +2 s); 06:10 missing,
+        # 06:20 is a real no_return donor
+        ("2025-06-02T06:00:02.000Z", "valid"), ("2025-06-02T06:20:02.000Z", "no_return"),
+        ("2025-06-02T06:30:02.000Z", "valid"), ("2025-06-02T06:40:02.000Z", "valid"),
+        ("2025-06-02T06:45:02.000Z", "valid"), ("2025-06-02T06:50:02.000Z", "valid"),
+        ("2025-06-02T06:55:02.000Z", "valid"), ("2025-06-02T07:00:02.000Z", "valid"),
+        ("2025-06-02T07:10:02.000Z", "valid"), ("2025-06-02T07:20:02.000Z", "valid"),
+        ("2025-06-02T07:30:02.000Z", "valid"), ("2025-06-02T07:40:02.000Z", "valid"),
+        # development decoy slots
+        ("2025-06-01T06:00:02.000Z", "valid"), ("2025-06-01T06:00:10.000Z", "valid"),
+    ]
+    slots = [{"reportTimeUtc": t, "utcDay": t[:10], "state": st}
+             for t, st in literal]
+    catalog = {"schemaVersion": 2, "datum": "fixture-local",
+               "slots": sorted(slots, key=lambda x: (x["reportTimeUtc"], x["state"])),
+               "note": "literal frozen slots; nearest regardless of state; tie earlier"}
+
+    def dt(key):
+        for fmt in ("%Y-%m-%dT%H:%M:%SZ", "%Y-%m-%dT%H:%M:%S.%fZ"):
+            try:
+                return datetime.strptime(key, fmt).replace(tzinfo=timezone.utc)
+            except ValueError:
+                pass
+        raise ValueError(key)
+
+    def iso(value):
+        return value.strftime("%Y-%m-%dT%H:%M:%S.000Z")
+
+    def schedule(key, kind, offset_s=0, donor_day=None):
+        base = dt(key)
+        if kind == "clock":
+            return iso(base + timedelta(seconds=offset_s))
+        if kind in ("direct", "footprint", "shifted_beam"):
+            return iso(base + timedelta(seconds=2))
+        if kind == "foreign":
+            day = datetime.strptime(donor_day, "%Y-%m-%d").date()
+            return iso(base.replace(year=day.year, month=day.month, day=day.day))
+        raise AssertionError(kind)
+
+    def nearest(key):
+        kd = dt(key)
+        best = None
+        for slot in catalog["slots"]:
+            sdt = datetime.strptime(slot["reportTimeUtc"],
+                                    "%Y-%m-%dT%H:%M:%S.%fZ").replace(tzinfo=timezone.utc)
+            delta = abs((sdt - kd).total_seconds())
+            if delta <= 7.5 and (best is None or delta < best[0]
+                                 or (delta == best[0] and sdt < best[1])):
+                best = (delta, sdt, slot["reportTimeUtc"])
+        return best[2] if best else None
+
+    names = ["t0", "t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8", "t9",
+             "F", "C", "M", "X"]
+    times = ["06:00:00", "06:10:00", "06:20:00", "06:30:00", "06:40:00",
+             "06:50:00", "07:00:00", "07:10:00", "07:20:00", "07:30:00",
+             "06:45:00", "06:55:00", "23:59:55", "07:40:00"]
+    target = {n: "2025-06-03T%sZ" % t for n, t in zip(names, times)}
+    dev_key = "2025-06-01T06:00:00Z"
+    ledger_keys = [{"key": target[n], "utcDay": "2025-06-03",
+                    "disposition": "target", "reportTimeUtc": nearest(target[n])}
+                   for n in names]
+    ledger_keys.append({"key": dev_key, "utcDay": "2025-06-01",
+                        "disposition": "target", "reportTimeUtc": nearest(dev_key)})
+    ledger_keys.sort(key=lambda x: (x["utcDay"], x["key"]))
+    ledger = {"split": {"order": ["2025-06-01", "2025-06-02", "2025-06-03"],
+                        "heldout": ["2025-06-03"]},
+              "keys": ledger_keys,
+              "exclusions": [
+                  {"key": "2025-06-03T06:05:00Z", "reason": "conflicting_slot"},
+                  {"key": "2025-06-03T07:05:00Z", "reason": "no_report_slot"},
+              ]}
+
+    def evidence(key, surface, lowest=False, excludes=False, ret="H1"):
         return {"source": "independent", "datum": "fixture-local",
-                "reportTimeUtc": slot[k], "returnIdentity": ret,
-                "surfaceId": surface, "rigRecord": "rig/1",
-                "beamRecord": "beam/1", "timingRecord": "timing/1",
-                "surfaceRecord": surface, "lowestSharedBase": lowest,
-                "excludesSharedBase": excludes}
+                "reportTimeUtc": nearest(key), "returnIdentity": ret,
+                "surfaceId": surface, "rigRecord": "rig/1", "beamRecord": "beam/1",
+                "timingRecord": "timing/1", "surfaceRecord": surface,
+                "lowestSharedBase": lowest, "excludesSharedBase": excludes}
 
     labels = [
-        {"key": keys[0]["key"], "label": "shared_base",
-         "evidence": evidence(keys[0]["key"], "surf-low", lowest=True)},
-        {"key": keys[1]["key"], "label": "shared_base",
-         "evidence": evidence(keys[1]["key"], "surf-low", lowest=True)},
-        {"key": keys[2]["key"], "label": "shared_base",
-         "evidence": evidence(keys[2]["key"], "surf-low", lowest=True)},
-        {"key": keys[3]["key"], "label": "not_shared",
-         "evidence": evidence(keys[3]["key"], "surf-other", excludes=True)},
-        {"key": keys[4]["key"], "label": "shared_base",
-         "evidence": evidence(keys[4]["key"], "surf-low", lowest=True)},
-        {"key": keys[7]["key"], "label": "not_shared",
-         "evidence": evidence(keys[7]["key"], "surf-other", excludes=True)},
-        {"key": keys[5]["key"], "label": "shared_base",
-         "evidence": evidence(keys[5]["key"], "surf-low", lowest=True, ret="H2")},
+        {"key": target["t0"], "label": "shared_base",
+         "evidence": evidence(target["t0"], "surf-low", lowest=True)},
+        {"key": target["t1"], "label": "shared_base",
+         "evidence": evidence(target["t1"], "surf-low", lowest=True)},
+        {"key": target["t2"], "label": "shared_base",
+         "evidence": evidence(target["t2"], "surf-low", lowest=True)},
+        {"key": target["t3"], "label": "not_shared",
+         "evidence": evidence(target["t3"], "surf-other", excludes=True)},
+        {"key": target["t5"], "label": "shared_base",
+         "evidence": evidence(target["t5"], "surf-low", lowest=True, ret="H2")},
+        {"key": target["t6"], "label": "shared_base",
+         "evidence": evidence(target["t6"], "surf-low", lowest=True, ret="H2")},
+        {"key": target["t7"], "label": "not_shared",
+         "evidence": evidence(target["t7"], "surf-other", excludes=True)},
+        {"key": target["t8"], "label": "not_shared",
+         "evidence": evidence(target["t8"], "surf-other", excludes=True)},
+        {"key": target["F"], "label": "shared_base",
+         "evidence": evidence(target["F"], "surf-low", lowest=True)},
+        {"key": dev_key, "label": "shared_base",
+         "evidence": evidence(dev_key, "surf-low", lowest=True)},
     ]
     predictions = [
-        {"key": keys[0]["key"], "proposal": "hit", "surfaceId": "surf-low",
+        {"key": target["t0"], "proposal": "hit", "surfaceId": "surf-low",
          "heightM": 1000.0, "intervalM": [980, 1020]},
-        {"key": keys[1]["key"], "proposal": "hit", "surfaceId": "surf-low",
+        {"key": target["t1"], "proposal": "hit", "surfaceId": "surf-low",
          "heightM": 1100.0, "intervalM": [1080, 1120]},
-        {"key": keys[2]["key"], "proposal": "hit", "surfaceId": "surf-low",
+        {"key": target["t2"], "proposal": "hit", "surfaceId": "surf-other",
          "heightM": 900.0, "intervalM": [885, 915]},
-        {"key": keys[3]["key"], "proposal": "hit", "surfaceId": "surf-other",
+        {"key": target["t3"], "proposal": "hit", "surfaceId": "surf-other",
          "heightM": 1050.0, "intervalM": [1030, 1070]},
-        {"key": keys[4]["key"], "proposal": "indeterminate", "surfaceId": None,
+        {"key": target["t4"], "proposal": "indeterminate", "surfaceId": None,
          "heightM": None, "intervalM": None},
-        {"key": keys[5]["key"], "proposal": "hit", "surfaceId": "surf-low",
-         "heightM": 1010.0, "intervalM": [990, 1030]},
-        {"key": keys[6]["key"], "proposal": "miss", "surfaceId": None,
+        {"key": target["t5"], "proposal": "hit", "surfaceId": "surf-low",
+         "heightM": 1000.0, "intervalM": [980, 1020]},
+        {"key": target["t6"], "proposal": "hit", "surfaceId": "surf-low",
+         "heightM": 1020.0, "intervalM": [1000, 1040]},
+        {"key": target["t8"], "proposal": "miss", "surfaceId": None,
          "heightM": None, "intervalM": None},
-        {"key": keys[8]["key"], "proposal": "indeterminate", "surfaceId": None,
+        {"key": target["t9"], "proposal": "hit", "surfaceId": "surf-low",
+         "heightM": 1300.0, "intervalM": [1280, 1320]},
+        {"key": target["F"], "proposal": "indeterminate", "surfaceId": None,
          "heightM": None, "intervalM": None},
+        {"key": target["C"], "proposal": "hit", "surfaceId": "surf-low",
+         "heightM": 1400.0, "intervalM": [1380, 1420]},
+        {"key": dev_key, "proposal": "hit", "surfaceId": "surf-low",
+         "heightM": 1200.0, "intervalM": [1180, 1220]},
     ]
-    controls = {}
-    arm_keys = {"direct_zero_lag": (0, 1), "footprint_zero_lag": (0, 1, 2),
-                "spatially_shifted_beam": (0, 1), "foreign_day_reference": (0,),
-                "same_day_clock_shift": (0, 1)}
-    definitions = {"direct_zero_lag": {"offsetS": 0},
-                   "footprint_zero_lag": {"offsetS": 0},
-                   "spatially_shifted_beam": {"shiftM": 50.0},
-                   "foreign_day_reference": {"donorUtcDay": "2025-06-01"},
-                   "same_day_clock_shift": {"offsetS": 2.0}}
-    for arm, definition in definitions.items():
-        controls[arm] = {"definition": definition,
-                         "rows": [{"key": keys[i]["key"], "reportTimeUtc": slot[keys[i]["key"]],
-                                   "proposal": "hit", "surfaceId": "surf-low",
-                                   "heightM": 1000.0, "intervalM": [980, 1020],
-                                   "reason": None} for i in arm_keys[arm]]}
+    pred_by_key = {p["key"]: p for p in predictions}
+
+    def row(key, report_time, proposal=None, surface="surf-low", height=1000.0,
+            reason=None):
+        interval = None
+        if proposal is None:
+            pred = pred_by_key.get(key)
+            if pred is None:
+                proposal, surface, height = "indeterminate", None, None
+                reason = reason or "missing_prediction"
+            else:
+                proposal = pred["proposal"]
+                if proposal == "hit":
+                    surface, height = pred["surfaceId"], pred["heightM"]
+                    interval = pred["intervalM"]
+                else:
+                    surface, height, interval = None, None, None
+        if proposal == "hit":
+            return {"key": key, "reportTimeUtc": report_time,
+                    "proposal": proposal, "surfaceId": surface,
+                    "heightM": height,
+                    "intervalM": interval if interval is not None
+                    else [height - 20, height + 20],
+                    "reason": reason}
+        return {"key": key, "reportTimeUtc": report_time, "proposal": proposal,
+                "surfaceId": None, "heightM": None, "intervalM": None,
+                "reason": reason}
+        return {"key": key, "reportTimeUtc": report_time, "proposal": proposal,
+                "surfaceId": surface if proposal == "hit" else None,
+                "heightM": height if proposal == "hit" else None,
+                "intervalM": [height - 20, height + 20] if proposal == "hit" else None,
+                "reason": reason}
+
+    slots_by_time = {s["reportTimeUtc"]: s["state"] for s in catalog["slots"]}
+    all_targets = names + ["dev"]
+    key_of = dict(target, dev=dev_key)
+    heldout_keys = [key_of[n] for n in names]
+
+    def zero_lag(n):
+        key = key_of[n]
+        selected = nearest(key)
+        if selected is None:
+            r = row(key, None)
+            r["reason"] = "missing_slot"
+            return r
+        state = slots_by_time[selected]
+        r = row(key, selected)
+        if state != "valid":
+            r.update({"proposal": "indeterminate", "surfaceId": None,
+                      "heightM": None, "intervalM": None, "reason": state})
+        return r
+
+    def clock(n):
+        key = key_of[n]
+        query = schedule(key, "clock", offset_s=10)
+        if query[:10] != key[:10]:
+            return row(key, None, "indeterminate", reason="invalid_cross_midnight")
+        donor = nearest(query)
+        return row(key, donor) if donor is not None else row(
+            key, None, "indeterminate", reason="missing_donor")
+
+    def foreign(n):
+        key = key_of[n]
+        query = schedule(key, "foreign", donor_day="2025-06-02")
+        if query[:10] != "2025-06-02":
+            return row(key, None, "indeterminate", reason="donor_crosses_midnight")
+        donor = nearest(query)
+        state = slots_by_time.get(donor)
+        if state is None:
+            return row(key, None, "indeterminate", reason="missing_donor")
+        r = row(key, donor)
+        if state != "valid":
+            r.update({"proposal": "indeterminate", "surfaceId": None,
+                      "heightM": None, "intervalM": None, "reason": state})
+        return r
+
+    direct_rows = [zero_lag(n) for n in all_targets]
+    footprint_rows = [zero_lag(n) for n in all_targets]
+    # footprint is usable on F even though the direct proposal is indeterminate
+    for r in footprint_rows:
+        if r["key"] == target["F"]:
+            r.update({"proposal": "hit", "surfaceId": "surf-low",
+                      "heightM": 1300.0, "intervalM": [1280, 1320], "reason": None})
+    shift_rows = [zero_lag(n) for n in all_targets]
+    clock_rows = [clock(n) for n in all_targets]
+    foreign_rows = [foreign(n) for n in all_targets]
+    controls = {
+        "direct_zero_lag": {"definition": {"kind": "direct", "offsetS": 0},
+                            "rows": direct_rows},
+        "footprint_zero_lag": {"definition": {"kind": "footprint", "offsetS": 0},
+                               "rows": footprint_rows},
+        "spatially_shifted_beam": {"definition": {"kind": "shifted_beam",
+                                                  "shiftWorldM": [50.0, 0.0, 0.0]},
+                                   "rows": shift_rows},
+        "foreign_day_reference": {"definition": {"kind": "foreign_day",
+                                                 "donorUtcDay": "2025-06-02"},
+                                  "rows": foreign_rows},
+        "fixed_same_day_clock_shift": {"definition": {"kind": "clock_shift",
+                                                      "offsetS": 10.0},
+                                       "rows": clock_rows},
+    }
     bench = {"schemaVersion": 2, "datum": "fixture-local", "source": "archive",
              "ledger": ledger, "ledgerChecksum": digest(ledger),
              "labels": labels, "predictions": predictions, "controls": controls}
     bench["lockChecksum"] = digest({k: v for k, v in bench.items() if k != "lockChecksum"})
     reference = {"datum": "fixture-local", "heightsM": {
-        slot[keys[0]["key"]]: {"H1": 990.0, "H2": None},
-        slot[keys[1]["key"]]: {"H1": 1110.0, "H2": None},
-        slot[keys[2]["key"]]: {"H1": 905.0, "H2": None},
-        slot[keys[5]["key"]]: {"H1": 1000.0, "H2": None},
+        nearest(target["t0"]): {"H1": 1000.0, "H2": None},
+        nearest(target["t1"]): {"H1": 1100.0, "H2": None},
+        nearest(target["t5"]): {"H1": 1000.0, "H2": None},
+        nearest(dev_key): {"H1": 1200.0, "H2": None},
     }}
-    bad_checksum = json.loads(json.dumps(bench))
-    bad_checksum["lockChecksum"] = "sha256:" + "0" * 64
-    archive_inline = json.loads(json.dumps(bench))
-    archive_inline["reference"] = reference
-    archive_inline.pop("lockChecksum")
-    archive_inline["lockChecksum"] = digest({k: v for k, v in archive_inline.items()
-                                             if k != "lockChecksum"})
-    duplicate = json.loads(json.dumps(bench))
-    duplicate["labels"].append(dict(duplicate["labels"][0]))
-    duplicate.pop("lockChecksum")
-    duplicate["lockChecksum"] = digest({k: v for k, v in duplicate.items() if k != "lockChecksum"})
+
+    def sync_zero_lag(bench):
+        by_key = {p["key"]: p for p in bench["predictions"]}
+        for arm_name in ("direct_zero_lag", "spatially_shifted_beam"):
+            for r in bench["controls"][arm_name]["rows"]:
+                pred = by_key.get(r["key"])
+                if pred is None:
+                    r.update({"proposal": "indeterminate", "surfaceId": None,
+                              "heightM": None, "intervalM": None,
+                              "reason": "missing_prediction"})
+                else:
+                    r.update({"proposal": pred["proposal"],
+                              "surfaceId": pred["surfaceId"],
+                              "heightM": pred["heightM"],
+                              "intervalM": pred["intervalM"]})
+        return bench
+
+    variants = {}
+    bad = json.loads(json.dumps(bench)); bad["lockChecksum"] = "sha256:" + "0" * 64
+    variants["benchmark_bad_checksum"] = bad
+    variants["benchmark_duplicate_label"] = relock(
+        {**json.loads(json.dumps(bench)),
+         "labels": bench["labels"] + [dict(bench["labels"][0])]})
+    inline = json.loads(json.dumps(bench)); inline["reference"] = reference
+    variants["benchmark_archive_inline_reference"] = relock(inline)
     misbound = json.loads(json.dumps(bench))
     for lab in misbound["labels"]:
-        if lab["key"] == keys[2]["key"]:
+        if lab["key"] == target["t2"]:
             lab["evidence"]["reportTimeUtc"] = "2025-06-03T23:00:00.000Z"
-    misbound = relock(misbound)
+    variants["benchmark_misbound_label"] = relock(misbound)
     nominal = json.loads(json.dumps(bench))
     for lab in nominal["labels"]:
         lab["evidence"]["source"] = "nominal"
-    nominal = relock(nominal)
-    synthetic = json.loads(json.dumps(bench))
-    synthetic["source"] = "synthetic"
-    synthetic.pop("lockChecksum")
-    synthetic["lockChecksum"] = digest({k: v for k, v in synthetic.items() if k != "lockChecksum"})
-    return {"benchmark": bench, "reference": reference,
-            "benchmark_bad_checksum": bad_checksum,
-            "benchmark_archive_inline_reference": archive_inline,
-            "benchmark_duplicate_label": duplicate,
-            "benchmark_misbound_label": misbound,
-            "benchmark_nominal_evidence": nominal,
-            "benchmark_synthetic": synthetic}
+    variants["benchmark_nominal_evidence"] = relock(nominal)
+    zero = json.loads(json.dumps(bench))
+    for lab in zero["labels"]:
+        lab["label"] = "unknown"
+        lab["evidence"] = {"source": "independent", "reason": "unresolved return identity"}
+    variants["benchmark_zero_evidence"] = relock(zero)
+    synthetic = json.loads(json.dumps(bench)); synthetic["source"] = "synthetic"
+    variants["benchmark_synthetic"] = relock(synthetic)
+    bias = json.loads(json.dumps(bench))
+    for pred in bias["predictions"]:
+        if pred.get("heightM") is not None:
+            pred["heightM"] += 100.0
+    variants["benchmark_bias"] = relock(sync_zero_lag(bias))
+    jitter = json.loads(json.dumps(bench))
+    for pred in jitter["predictions"]:
+        if pred["key"] == target["t0"]:
+            pred["heightM"] += 5.0
+        elif pred["key"] == target["t1"]:
+            pred["heightM"] -= 5.0
+    variants["benchmark_jitter"] = relock(sync_zero_lag(jitter))
+    att_base = json.loads(json.dumps(bench))
+    for pred in att_base["predictions"]:
+        if pred["key"] == target["t0"]:
+            pred["heightM"] = 1010.0
+        elif pred["key"] == target["t1"]:
+            pred["heightM"] = 1060.0
+    variants["benchmark_attrition_base"] = relock(sync_zero_lag(att_base))
+    attrition = json.loads(json.dumps(att_base))
+    attrition["predictions"] = [p for p in attrition["predictions"]
+                                if p["key"] != target["t1"]]
+    variants["benchmark_attrition"] = relock(sync_zero_lag(attrition))
+    neg = json.loads(json.dumps(bench))
+    for pred in neg["predictions"]:
+        if pred["key"] == target["t3"]:
+            pred.update({"proposal": "miss", "surfaceId": None,
+                         "heightM": None, "intervalM": None})
+    variants["benchmark_negative_miss"] = relock(sync_zero_lag(neg))
+    sparse = json.loads(json.dumps(bench))
+    sparse["controls"]["footprint_zero_lag"]["rows"] = (
+        sparse["controls"]["footprint_zero_lag"]["rows"][:2])
+    variants["benchmark_sparse_control"] = relock(sparse)
+    invalid = json.loads(json.dumps(bench))
+    for row in invalid["controls"]["fixed_same_day_clock_shift"]["rows"]:
+        if row["key"] == target["t0"]:
+            row.update({"reportTimeUtc": None, "proposal": "indeterminate",
+                        "surfaceId": None, "heightM": None, "intervalM": None,
+                        "reason": "missing_donor"})
+    variants["benchmark_invalid_control"] = relock(invalid)
+    return {"report_slots": catalog, "benchmark": bench, "reference": reference,
+            **variants}
 
 
 def grid(cx, cy, height, half, n):
@@ -492,9 +726,10 @@ def main():
         "overlap": {"hit": "hit", "partial_empty": "indeterminate",
                     "full_empty": "miss", "disjoint": "indeterminate",
                     "unknown_window": {"geometric": "hit", "verdict": "indeterminate"}},
-        "benchmark": {"tp": 4, "fp": 1, "fn": 1, "tn": 0, "unknown": 1,
+        "benchmark": {"tp": 4, "fp": 2, "fn": 2, "tn": 1, "unknown": 2,
                       "knownPositiveAbstention": 1, "negativeAbstentions": 1,
-                      "missingPrediction": 1, "referenceMissing": 1,
+                      "missingPrediction": 1, "referenceMissing": 2,
+                      "wrongSurfaceFpAndFn": 1, "heightsN": 2,
                       "perDay": ["2025-06-03"], "inferenceUnit": "day"},
     }
     (HERE / "expected" / "oracle.json").write_text(json.dumps(expected, indent=2) + "\n")

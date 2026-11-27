@@ -18,14 +18,16 @@
   },
   "benchmark": {
     "tp": 4,
-    "fp": 1,
-    "fn": 1,
-    "tn": 0,
-    "unknown": 1,
+    "fp": 2,
+    "fn": 2,
+    "tn": 1,
+    "unknown": 2,
     "knownPositiveAbstention": 1,
     "negativeAbstentions": 1,
     "missingPrediction": 1,
-    "referenceMissing": 1,
+    "referenceMissing": 2,
+    "wrongSurfaceFpAndFn": 1,
+    "heightsN": 2,
     "perDay": [
       "2025-06-03"
     ],

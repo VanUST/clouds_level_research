@@ -283,11 +283,12 @@ def run_ac7(checks):
     bench, ref = load("benchmark.json"), load("reference.json")
     out = product.run_evaluate(bench, ref)
     check(checks, out.get("inferenceUnit") == "day", "inference unit is day")
-    check(checks, out.get("perDay") and out["perDay"][0].get("utcDay") == "2025-06-03",
-          "per-day counts emitted")
+    check(checks, out.get("perDay")
+          and any(d.get("utcDay") == "2025-06-03" for d in out["perDay"]),
+          "per-day counts include the held-out day")
     props = out.get("association", {}).get("proposals") or {}
     check(checks, (props.get("hit"), props.get("miss"), props.get("indeterminate"),
-                   props.get("missing")) == (5, 1, 1, 2),
+                   props.get("missing")) == (8, 1, 2, 3),
           "proposal counts including missing predictions (got %r)" % (props,))
     check(checks, refuses(lambda: product.run_evaluate(load("benchmark_bad_checksum.json"), ref)),
           "bad lockChecksum refused")
@@ -297,11 +298,8 @@ def run_ac7(checks):
     check(checks, refuses(lambda: product.run_evaluate(
         load("benchmark_duplicate_label.json"), ref)),
         "duplicate label identity refused")
-    zero = load("benchmark.json")
-    for lab in zero["labels"]:
-        lab["label"] = "unknown"
-        lab["evidence"] = {"source": "independent", "reason": "unresolved return identity"}
-    ins = product.run_evaluate(relock(zero), ref)
+    zero = load("benchmark_zero_evidence.json")
+    ins = product.run_evaluate(zero, ref)
     check(checks, ins.get("result") == "insufficient_independent_evidence",
           "zero shared bases give an explicit insufficiency")
     check(checks, ins.get("heights") is None and ins.get("verifiedSharedCBH") is False,
@@ -330,7 +328,11 @@ def enumerate_association(bench):
     labels = {row["key"]: row for row in bench["labels"]}
     preds = {row["key"]: row for row in bench["predictions"]}
     tp = fp = fn = tn = unknown = pos_abs = neg_abs = missing = 0
-    for key in [row["key"] for row in bench["ledger"]["keys"]]:
+    held = set(bench["ledger"]["split"]["heldout"])
+    for row in bench["ledger"]["keys"]:
+        key = row["key"]
+        if row["utcDay"] not in held:
+            continue
         label = labels.get(key, {}).get("label", "unknown")
         pred = preds.get(key)
         if pred is None:
@@ -349,6 +351,11 @@ def enumerate_association(bench):
         elif label == "shared_base":
             if hit and pred.get("surfaceId") == labels[key]["evidence"].get("surfaceId"):
                 tp += 1
+            elif hit:
+                # wrong surface: one false proposal AND one missed positive,
+                # counted once in the key denominator
+                fp += 1
+                fn += 1
             else:
                 fn += 1
                 if pred.get("proposal") == "indeterminate":
@@ -385,34 +392,238 @@ def run_ac8(checks):
     check(checks, abs((a.get("recall") or 0) - recall) < 1e-9,
           "recall independently enumerated")
     heights = out.get("heights") or {}
-    check(checks, heights.get("n") == 3,
-          "only correct comparable hits enter heights (selected H2 missing is excluded)")
-    check(checks, abs((heights.get("medianSignedErrorM") or 0) - (-5.0)) < 1e-6,
-          "median signed error is stereo minus reference")
-    check(checks, heights.get("intervalCount") == 3
+    check(checks, heights.get("n") == 2,
+          "only correct comparable hits enter heights (selected H2 null when H1 is valid)")
+    check(checks, abs((heights.get("medianSignedErrorM") or 0)) < 1e-6,
+          "median signed error is stereo minus reference (zero-error base)")
+    check(checks, abs((heights.get("maeM") or 0)) < 1e-9
+          and abs((heights.get("rmseM") or 0)) < 1e-9,
+          "zero-error base has exact MAE and RMSE of zero")
+    check(checks, abs((heights.get("intervalCoverage") or 0) - 1.0) < 1e-9,
+          "every selected reference lies inside its conditional interval")
+    check(checks, heights.get("intervalCount") == 2
           and heights.get("intervalCoverageMeaning"),
           "interval count and meaning published")
-    # all-arm common keys computed independently from the control rows
+    # fixture-level donor checks: previous day, world XY shift, no midnight crossing
     arms = bench["controls"]
-    held = set(bench["ledger"]["split"]["heldout"])
-    pred_by_key = {row["key"]: row for row in bench["predictions"]}
-    report_by_key = {row["key"]: row for row in bench["ledger"]["keys"]}
-    usable = {key for key in pred_by_key
-              if pred_by_key[key].get("proposal") in ("hit", "miss")
-              and report_by_key.get(key, {}).get("reportTimeUtc") is not None
-              and key[:10] in held}
-    sets = [{row["key"] for row in arm["rows"] if row["key"] in usable}
-            for arm in arms.values()]
-    common = set.intersection(*sets) if sets else set()
+    foreign = arms["foreign_day_reference"]
+    donor_day = foreign["definition"].get("donorUtcDay")
+    check(checks, donor_day == "2025-06-02", "foreign donor is the actual previous UTC day")
+    check(checks, all(row.get("reportTimeUtc") is None
+                      or row["reportTimeUtc"].startswith(donor_day)
+                      or row.get("reason") == "donor_crosses_midnight"
+                      for row in foreign["rows"]),
+          "foreign rows use the donor day or are explicit missing/unusable")
+    check(checks, any(row.get("reason") == "no_return" for row in foreign["rows"]),
+          "explicit no-return donor recorded")
+    shift = arms["spatially_shifted_beam"]["definition"].get("shiftWorldM")
+    check(checks, isinstance(shift, list) and len(shift) == 3,
+          "shifted beam uses a fixed world-frame XY/Z vector, not a scalar")
+    clock = arms["fixed_same_day_clock_shift"]
+    check(checks, clock["definition"].get("offsetS") == 10.0,
+          "same-day clock arm has the fixed signed offsetS")
+    check(checks, any(row.get("reason") == "invalid_cross_midnight" for row in clock["rows"]),
+          "cross-midnight clock donor recorded as invalid")
+    # independently vary binding: a misbound evidence slot cannot be a known label
+    misbound = product.run_evaluate(load("benchmark_misbound_label.json"), ref)
+    mb = misbound.get("association") or {}
+    check(checks, mb.get("tp") == exp["tp"],
+          "misbound evidence does not change TP: the wrong-surface hit was never TP")
+    check(checks, mb.get("fp") == exp["fp"] - 1 and mb.get("fn") == exp["fn"] - 1
+          and mb.get("unknown") == exp["unknown"] + 1,
+          "misbound key/slot evidence becomes unknown and leaves FP/FN")
+    # frozen report slots and schedule-recomputed donors
+    catalog = load("report_slots.json")
+    slot_state = {s["reportTimeUtc"]: s["state"] for s in catalog["slots"]}
+    ledger_by_key = {row["key"]: row for row in bench["ledger"]["keys"]}
+    check(checks, [row["key"] for row in bench["ledger"]["keys"]]
+          == sorted(row["key"] for row in bench["ledger"]["keys"]),
+          "ledger keys are sorted")
+    for row in bench["ledger"]["keys"]:
+        if row["key"] == "2025-06-03T06:55:00Z":
+            check(checks, row["reportTimeUtc"] is None,
+                  "independent clock-only key has no nominal slot")
+        else:
+            check(checks, row["reportTimeUtc"] in slot_state,
+                  "ledger slot %s exists in the frozen report catalog"
+                  % row["reportTimeUtc"])
+    key4 = ledger_by_key["2025-06-03T06:40:00Z"]
+    check(checks, key4["reportTimeUtc"] == "2025-06-03T06:39:58.000Z"
+          and slot_state.get(key4["reportTimeUtc"]) == "no_return",
+          "the designated unusable nearest slot is retained, not bypassed")
+
+    def key_dt(key):
+        return datetime.strptime(key, "%Y-%m-%dT%H:%M:%SZ")
+
+    def expected_donor(key, kind, offset_s=0, donor_day=None):
+        base = key_dt(key)
+        if kind == "clock_shift":
+            return (base + timedelta(seconds=offset_s))
+        if kind in ("direct", "footprint", "shifted_beam"):
+            return (base + timedelta(seconds=2))
+        if kind == "foreign_day":
+            day = datetime.strptime(donor_day, "%Y-%m-%d").date()
+            return (base.replace(year=day.year, month=day.month, day=day.day)
+                    + timedelta(seconds=2))
+        raise AssertionError(kind)
+
+    def fmt(value):
+        return value.strftime("%Y-%m-%dT%H:%M:%S.000Z")
+
+    def parse_stamp(value):
+        for pattern in ("%Y-%m-%dT%H:%M:%SZ", "%Y-%m-%dT%H:%M:%S.000Z",
+                        "%Y-%m-%dT%H:%M:%S.%fZ"):
+            try:
+                return datetime.strptime(value, pattern)
+            except ValueError:
+                pass
+        raise ValueError(value)
+
+    def nearest_slot(query):
+        q = parse_stamp(query)
+        best = None
+        for slot in catalog["slots"]:
+            st = parse_stamp(slot["reportTimeUtc"])
+            delta = abs((st - q).total_seconds())
+            if delta <= 7.5 and (best is None or delta < best[0]
+                                 or (delta == best[0] and st < best[1])):
+                best = (delta, st, slot["reportTimeUtc"])
+        return best[2] if best else None
+
+    arms = bench["controls"]
+    direct_pred = {p["key"]: p for p in bench["predictions"]}
+    heldout_keys = [row["key"] for row in bench["ledger"]["keys"]
+                    if row["utcDay"] in bench["ledger"]["split"]["heldout"]]
+    for arm_name, arm in arms.items():
+        definition = arm.get("definition", {})
+        kind = definition.get("kind")
+        check(checks, len(arm["rows"]) == len(bench["ledger"]["keys"]),
+              "%s has one row per target including development" % arm_name)
+        for row in arm["rows"]:
+            key = row["key"]
+            if kind in ("direct", "footprint", "shifted_beam"):
+                selected = nearest_slot(key)
+                check(checks, ledger_by_key[key]["reportTimeUtc"] == selected,
+                      "%s ledger slot is the nearest catalog slot: %s"
+                      % (arm_name, key))
+                state = slot_state.get(selected)
+                check(checks, row["reportTimeUtc"] == selected,
+                      "%s zero-lag row retains the selected slot timestamp: %s"
+                      % (arm_name, key))
+                if selected is None:
+                    check(checks, row.get("reason") == "missing_slot"
+                          and row["reportTimeUtc"] is None,
+                          "%s zero-lag row keeps the missing-slot state: %s"
+                          % (arm_name, key))
+                elif state != "valid":
+                    check(checks, row.get("reason") == state
+                          and row.get("proposal") == "indeterminate",
+                          "%s zero-lag row keeps the unusable state: %s"
+                          % (arm_name, key))
+                continue
+            if kind == "clock_shift":
+                query = fmt(expected_donor(key, kind, definition.get("offsetS", 0)))
+                if query[:10] != key[:10]:
+                    check(checks, row["reportTimeUtc"] is None
+                          and row.get("reason") == "invalid_cross_midnight"
+                          and row.get("proposal") == "indeterminate",
+                          "midnight-crossing clock donor is null and not looked up: %s"
+                          % key)
+                else:
+                    check(checks, row["reportTimeUtc"] == nearest_slot(query),
+                          "clock donor recomputed from stereo key and query: %s" % key)
+                continue
+            donor_day = definition.get("donorUtcDay")
+            donor = fmt(expected_donor(key, kind, 0, donor_day))
+            if donor[:10] != donor_day:
+                check(checks, row["reportTimeUtc"] is None
+                      and row.get("reason") == "donor_crosses_midnight",
+                      "foreign donor outside the donor cohort is null: %s" % key)
+                continue
+            donor = nearest_slot(donor)
+            state = slot_state.get(donor)
+            if state is None:
+                check(checks, row["reportTimeUtc"] is None
+                      and row.get("reason") == "missing_donor",
+                      "foreign missing donor is null: %s" % key)
+            elif state != "valid":
+                check(checks, row["reportTimeUtc"] == donor
+                      and row.get("reason") == state,
+                      "foreign unusable donor retains timestamp and state: %s" % key)
+            else:
+                check(checks, row["reportTimeUtc"] == donor,
+                      "foreign donor recomputed from key and schedule: %s" % key)
+    for row in arms["direct_zero_lag"]["rows"]:
+        pred = direct_pred.get(row["key"])
+        if pred is not None:
+            check(checks, (row["proposal"], row["surfaceId"], row["heightM"],
+                           row["intervalM"])
+                  == (pred["proposal"], pred["surfaceId"], pred["heightM"],
+                      pred["intervalM"]),
+                  "direct arm row equals the locked prediction including interval")
+    # per-arm availability and usability are independent of the direct arm
+    slot_state = {s["reportTimeUtc"]: s["state"] for s in catalog["slots"]}
+    heldout_keys = [row["key"] for row in bench["ledger"]["keys"]
+                    if row["utcDay"] in bench["ledger"]["split"]["heldout"]]
+    available_sets, usable_sets = {}, {}
+    for arm_name, arm in arms.items():
+        rows = [row for row in arm["rows"] if row["key"] in heldout_keys]
+        available_sets[arm_name] = {row["key"] for row in rows
+                                    if row.get("reportTimeUtc") is not None}
+        usable_sets[arm_name] = {row["key"] for row in rows
+                                 if row.get("reportTimeUtc") is not None
+                                 and slot_state.get(row["reportTimeUtc"]) == "valid"
+                                 and row.get("proposal") in ("hit", "miss")}
+    expected_available = {"direct_zero_lag": 13, "footprint_zero_lag": 13,
+                           "spatially_shifted_beam": 13,
+                           "fixed_same_day_clock_shift": 12,
+                           "foreign_day_reference": 12}
+    expected_usable = {"direct_zero_lag": 8, "footprint_zero_lag": 9,
+                        "spatially_shifted_beam": 8,
+                        "fixed_same_day_clock_shift": 9,
+                        "foreign_day_reference": 7}
+    product_availability = (out.get("controls") or {}).get("availability") or {}
+    for arm_name in arms:
+        check(checks, len(available_sets[arm_name]) == expected_available[arm_name],
+              "%s available == %d (got %d)"
+              % (arm_name, expected_available[arm_name],
+                 len(available_sets[arm_name])))
+        check(checks, len(usable_sets[arm_name]) == expected_usable[arm_name],
+              "%s usable == %d (got %d)"
+              % (arm_name, expected_usable[arm_name],
+                 len(usable_sets[arm_name])))
+        published = product_availability.get(arm_name) or {}
+        check(checks, published.get("available") == expected_available[arm_name]
+              and published.get("usable") == expected_usable[arm_name],
+              "%s publishes availability %d/%d (got %r)"
+              % (arm_name, expected_available[arm_name],
+                 expected_usable[arm_name], published))
+        day = (published.get("perDay") or {}).get("2025-06-03") or {}
+        check(checks, day.get("available") == expected_available[arm_name]
+              and day.get("usable") == expected_usable[arm_name],
+              "%s per-day availability matches" % arm_name)
+    common = set.intersection(*usable_sets.values())
     got = out.get("controls", {}).get("commonKeys")
     got_set = set(got if isinstance(got, list) else
                   [row.get("key") for row in (got or []) if isinstance(row, dict)])
     check(checks, got_set == common,
-          "all-arm common keys independently intersected (%r)" % sorted(common))
+          "all-arm common keys independently intersected from frozen slots (%r)" % sorted(common))
+    dev = ledger_by_key.get("2025-06-01T06:00:00Z")
+    check(checks, dev is not None and dev["utcDay"] not in bench["ledger"]["split"]["heldout"],
+          "a genuine development decoy is in the ledger")
+    check(checks, out.get("association", {}).get("tp") == 4,
+          "the development decoy is not scored when the split is respected")
+    check(checks, heights.get("n") == 2
+          and (a.get("tp") or 0) - (heights.get("n") or 0) == 2,
+          "association TP and comparable heights differ by the no-reference hits")
     # independently vary binding: a misbound evidence slot cannot be a known label
     misbound = product.run_evaluate(load("benchmark_misbound_label.json"), ref)
-    check(checks, (misbound.get("association") or {}).get("tp") == exp["tp"] - 1,
-          "misbound key/slot evidence becomes unknown, not a true positive")
+    mb = misbound.get("association") or {}
+    check(checks, mb.get("tp") == exp["tp"],
+          "misbound evidence does not change TP: the wrong-surface hit was never TP")
+    check(checks, mb.get("fp") == exp["fp"] - 1 and mb.get("fn") == exp["fn"] - 1
+          and mb.get("unknown") == exp["unknown"] + 1,
+          "misbound key/slot evidence becomes unknown and leaves FP/FN")
     nominal = product.run_evaluate(load("benchmark_nominal_evidence.json"), ref)
     check(checks, nominal.get("verifiedSharedCBH") is False,
           "nominal evidence never verifies")
@@ -420,17 +631,55 @@ def run_ac8(checks):
     check(checks, synth.get("verifiedSharedCBH") is False,
           "synthetic evidence never verifies archive CBH")
     # +100 m bias: association unchanged, height error shifts by 100 m
-    biased = json.loads(json.dumps(bench))
-    for pred in biased["predictions"]:
-        if pred.get("heightM") is not None:
-            pred["heightM"] += 100.0
-    b = product.run_evaluate(relock(biased), ref)
+    b = product.run_evaluate(load("benchmark_bias.json"), ref)
     bh = b.get("heights") or {}
-    check(checks, abs((bh.get("medianSignedErrorM") or 0)
-                      - ((heights.get("medianSignedErrorM") or 0) + 100.0)) < 1e-6,
-          "bias shifts median signed error by 100 m")
+    check(checks, abs((bh.get("medianSignedErrorM") or 0) - 100.0) < 1e-6
+          and abs((bh.get("maeM") or 0) - 100.0) < 1e-6
+          and abs((bh.get("rmseM") or 0) - 100.0) < 1e-6,
+          "exact +100 m bias on the zero-error base")
     check(checks, (b.get("association") or {}).get("tp") == a.get("tp"),
           "bias leaves locked association unchanged")
+    # symmetric jitter: median unchanged, absolute/RMSE up, association unchanged
+    jitter = product.run_evaluate(load("benchmark_jitter.json"), ref)
+    jh = jitter.get("heights") or {}
+    check(checks, abs((jh.get("medianSignedErrorM") or 0)
+                      - (heights.get("medianSignedErrorM") or 0)) < 1e-6,
+          "balanced jitter leaves the median signed error unchanged")
+    check(checks, abs((jh.get("maeM") or 0) - 5.0) < 1e-6
+          and abs((jh.get("rmseM") or 0) - 5.0) < 1e-6,
+          "balanced jitter gives exact MAE 5 m and RMSE 5 m")
+    check(checks, (jitter.get("association") or {}).get("tp") == a.get("tp"),
+          "jitter leaves association unchanged")
+    # selective attrition: fewer scored keys can improve the height metric
+    att_base = (product.run_evaluate(load("benchmark_attrition_base.json"), ref)
+                .get("heights") or {})
+    att = product.run_evaluate(load("benchmark_attrition.json"), ref)
+    ah = att.get("heights") or {}
+    check(checks, abs((att_base.get("maeM") or 0) - 25.0) < 1e-6
+          and abs((att_base.get("medianSignedErrorM") or 0) - (-15.0)) < 1e-6,
+          "attrition base has exact MAE 25 m and median -15 m")
+    check(checks, ah.get("n") == 1 and abs((ah.get("maeM") or 0) - 10.0) < 1e-6,
+          "selective attrition scores one key with MAE 10 m")
+    sparse = load("benchmark_sparse_control.json")
+    check(checks, len(sparse["controls"]["footprint_zero_lag"]["rows"]) == 2,
+          "sparse control is a separate mutation, not the nominal arm")
+    sparse_out = product.run_evaluate(sparse, ref)
+    sparse_common = set(sparse_out.get("controls", {}).get("commonKeys") or [])
+    check(checks, sparse_common < got_set,
+          "sparse control shrinks the product's common set")
+    invalid = load("benchmark_invalid_control.json")
+    check(checks, any(r.get("reason") == "missing_donor"
+                      for r in invalid["controls"]["fixed_same_day_clock_shift"]["rows"]),
+          "invalid control is a separate mutation with an explicit missing donor")
+    invalid_out = product.run_evaluate(invalid, ref)
+    invalid_common = set(invalid_out.get("controls", {}).get("commonKeys") or [])
+    check(checks, invalid_common < got_set,
+          "invalid control shrinks the product's common set")
+    # a false hit on a known negative lowers precision; removing it raises precision
+    neg = product.run_evaluate(load("benchmark_negative_miss.json"), ref)
+    check(checks, (neg.get("association") or {}).get("precision")
+          > (a.get("precision") or 0),
+          "removing the false hit on a known negative raises precision")
 
 
 SPECS = [("AC-1", "census v2 keeps rows, conflicts and the ledger", run_ac1),

@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 2,
+  "datum": "fixture-local",
+  "slots": [
+    {
+      "reportTimeUtc": "2025-06-01T06:00:02.000Z",
+      "utcDay": "2025-06-01",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-01T06:00:10.000Z",
+      "utcDay": "2025-06-01",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-02T06:00:02.000Z",
+      "utcDay": "2025-06-02",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-02T06:20:02.000Z",
+      "utcDay": "2025-06-02",
+      "state": "no_return"
+    },
+    {
+      "reportTimeUtc": "2025-06-02T06:30:02.000Z",
+      "utcDay": "2025-06-02",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-02T06:40:02.000Z",
+      "utcDay": "2025-06-02",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-02T06:45:02.000Z",
+      "utcDay": "2025-06-02",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-02T06:50:02.000Z",
+      "utcDay": "2025-06-02",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-02T06:55:02.000Z",
+      "utcDay": "2025-06-02",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-02T07:00:02.000Z",
+      "utcDay": "2025-06-02",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-02T07:10:02.000Z",
+      "utcDay": "2025-06-02",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-02T07:20:02.000Z",
+      "utcDay": "2025-06-02",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-02T07:30:02.000Z",
+      "utcDay": "2025-06-02",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-02T07:40:02.000Z",
+      "utcDay": "2025-06-02",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-03T06:00:02.000Z",
+      "utcDay": "2025-06-03",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-03T06:00:10.000Z",
+      "utcDay": "2025-06-03",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-03T06:10:02.000Z",
+      "utcDay": "2025-06-03",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-03T06:10:10.000Z",
+      "utcDay": "2025-06-03",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-03T06:20:02.000Z",
+      "utcDay": "2025-06-03",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-03T06:20:10.000Z",
+      "utcDay": "2025-06-03",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-03T06:30:02.000Z",
+      "utcDay": "2025-06-03",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-03T06:30:10.000Z",
+      "utcDay": "2025-06-03",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-03T06:39:58.000Z",
+      "utcDay": "2025-06-03",
+      "state": "no_return"
+    },
+    {
+      "reportTimeUtc": "2025-06-03T06:40:02.000Z",
+      "utcDay": "2025-06-03",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-03T06:40:07.000Z",
+      "utcDay": "2025-06-03",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-03T06:40:12.000Z",
+      "utcDay": "2025-06-03",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-03T06:45:02.000Z",
+      "utcDay": "2025-06-03",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-03T06:45:10.000Z",
+      "utcDay": "2025-06-03",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-03T06:50:02.000Z",
+      "utcDay": "2025-06-03",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-03T06:50:10.000Z",
+      "utcDay": "2025-06-03",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-03T06:55:13.000Z",
+      "utcDay": "2025-06-03",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-03T07:00:02.000Z",
+      "utcDay": "2025-06-03",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-03T07:00:10.000Z",
+      "utcDay": "2025-06-03",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-03T07:10:02.000Z",
+      "utcDay": "2025-06-03",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-03T07:10:10.000Z",
+      "utcDay": "2025-06-03",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-03T07:20:02.000Z",
+      "utcDay": "2025-06-03",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-03T07:20:10.000Z",
+      "utcDay": "2025-06-03",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-03T07:30:02.000Z",
+      "utcDay": "2025-06-03",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-03T07:30:10.000Z",
+      "utcDay": "2025-06-03",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-03T07:40:02.000Z",
+      "utcDay": "2025-06-03",
+      "state": "malformed"
+    },
+    {
+      "reportTimeUtc": "2025-06-03T23:59:56.000Z",
+      "utcDay": "2025-06-03",
+      "state": "valid"
+    },
+    {
+      "reportTimeUtc": "2025-06-04T00:00:05.000Z",
+      "utcDay": "2025-06-04",
+      "state": "valid"
+    }
+  ],
+  "note": "literal frozen slots; nearest regardless of state; tie earlier"
+}
