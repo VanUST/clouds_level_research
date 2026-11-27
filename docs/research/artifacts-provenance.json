@@ -881,6 +881,107 @@
   {
    "declared_inputs": [
     {
+     "declared": "archive/v1/configs/calib",
+     "digest": {
+      "bytes": 3966,
+      "entries": 3,
+      "kind": "dir-sha256",
+      "note": "каталог идентифицирован хешами содержимого всех файлов",
+      "value": "ced6b72b73569e5f4e058d9dec2455e1dfe22ab2dc2a69d91ccbf4be5d72bb28"
+     },
+     "exists": true,
+     "kind": "directory",
+     "note": null,
+     "resolved": "archive/v1/configs/calib",
+     "size_bytes": 3966
+    }
+   ],
+   "digest_kind": "sha256",
+   "execution_context_keys": [],
+   "inputs_from": {
+    "header_field": "INPUTS",
+    "header_line": 10,
+    "rule": "входы объявлены шапкой INPUTS самого производящего скрипта",
+    "script": "experiments/v2/closed_formula.py"
+   },
+   "kind": "json",
+   "missing": [
+    "selection: в артефакте нет правила отбора и нет знаменателя"
+   ],
+   "params": {
+    "entries": [
+     {
+      "digest": "ad1fdadf0a5cbc1febe2c852cd8dafdfb279202fc4adce044b52e065606ce5a1",
+      "pointer": "/declared",
+      "preview": "{f_px=654.0, k1=-0.3, b_m=45.0, c1=[960.0,960.0], c2=[1014.1016575538259,965.0338454630249], H_ref_m=1500.0, H_m=3000.0, r_mask_px=300.0, r_corner_px=452.0, zenith_offset_px=1.36}"
+     }
+    ],
+    "missing_reason": null,
+    "present": true,
+    "unlisted_scalar_blocks": [
+     {
+      "digest": "a913ba84e9a679766328b19284232395c742010a13eab24965e2f2dd44c6b082",
+      "pointer": "/exact_vs_cv2",
+      "preview": "{points=2304, max_abs_px=3.979039320256561e-13, max_rel=6.891582800468961e-13}"
+     },
+     {
+      "digest": "861be91dd72420903c5b6bfc9b99266f30c2c76e009ca8cfeae74518a57c2cd9",
+      "pointer": "/heights",
+      "preview": "{median_exact_m=2753.4, median_closed_code_m=3876.3, median_closed_pure_m=3287.5, median_start_m=3287.5, ratio_exact_over_closed_code=0.719, ratio_exact_over_closed_code_p10_p90=[0.583,0.797], init_offset_median_m=-493.4, init_to_fit_off..."
+     },
+     {
+      "digest": "20f64027d2d40c152de38d56291fb3a1a3b9bd9f3797440778668ca5e6d33c86",
+      "pointer": "/rings",
+      "preview": "{median_r_px=[68.3,160.6,252.9], median_H_exact_m=[3208.4,2962.2,2275.7], median_H_closed_code_m=[3887.4,4076.8,3637.0], closed_excess_over_exact_m=[679.0,1114.6,1361.3], max_closed_code_m=147150.0, closed_bias_at_median_height_m=[50.0,2..."
+     },
+     {
+      "digest": "a822ddc7cdd8710339c61994f0093d6c5169f3345287579671533488ffbfac51",
+      "pointer": "/radial_spread",
+      "preview": "{exact_m=1105.3, closed_code_m=1498.4, closed_pure_m=1027.6, n_frames=48, frames_used=54, monotone_share_exact=0.917, monotone_share_closed_code=0.771, median_frame_height_m=2753.4}"
+     },
+     {
+      "digest": "ef7ccd2d89a710d038087465ab4d67af66533b5ecbbfe5edad44e55f65303279",
+      "pointer": "/attribution",
+      "preview": "{observed_spread_m=1105.3, approximation_not_in_the_path_m=0.0, approximation_share_of_observed=0.0, closed_formula_spread_if_used_m=1498.4, approximation_excess_m=393.1, approximation_excess_over_observed=0.356, left_unexplained_m=1105...."
+     }
+    ]
+   },
+   "path": "experiments/v2/closed_formula.json",
+   "producer": "experiments/v2/closed_formula.py",
+   "producers": [
+    {
+     "declared_output": "experiments/v2/closed_formula.json",
+     "outputs_header_line": 12,
+     "script": "experiments/v2/closed_formula.py"
+    }
+   ],
+   "selection": {
+    "denominators": [],
+    "missing_reason": "в артефакте нет правила отбора и нет знаменателя",
+    "present": false,
+    "rules": []
+   },
+   "sha256": "91e7b0f62f1897b373662b3bcc147e4839e28ce727b21823f61002d047ba20b4",
+   "size_bytes": 31496,
+   "status": "частичное",
+   "stored_fields": [
+    "declared",
+    "exact_vs_cv2",
+    "field",
+    "census",
+    "frames",
+    "heights",
+    "rings",
+    "radial_spread",
+    "attribution"
+   ],
+   "stored_fields_note": null,
+   "undeclared_mentions": null,
+   "weak_digests": []
+  },
+  {
+   "declared_inputs": [
+    {
      "declared": "experiments/v2/series_23days.json",
      "digest": {
       "bytes": 2207006,
@@ -1022,6 +1123,11 @@
       "digest": "716ed8302e393ed0ece064c3684bd86f029c6d6f64c664c71db4a96155a1ea12",
       "pointer": "/dumps",
       "preview": "{dir=\"/home/iustimov/.cache/cbh/multiday/dumps\", files=[\"2025-05-15_kornia_loftr.npz\",\"2025-05-15_roma.npz\",\"2025-05-18_kornia_loftr.npz\",\"2025-05-18_roma.npz\",\"2025-05-21_kornia_loftr.npz\",\"2025-05-21_roma.npz\",\"2025-05-24_kornia_loftr...."
+     },
+     {
+      "digest": "0d3df9ae4bf3d48e49a7425e923d4ef665bd46803b6d62377ecbc699e2747644",
+      "pointer": "/h_stereo",
+      "preview": "{rows=1894, fitted=1843, refused=51, median_fit_m=1924.3, median_closed_m=2435.1, median_abs_diff_m=546.2, p90_abs_diff_m=1524.7, median_ratio_fit_over_closed=0.772, crop_origin_px=640, why=\"h_stereo is fit_height on the frame's own matc..."
      }
     ]
    },
@@ -1040,9 +1146,61 @@
     "present": false,
     "rules": []
    },
+   "sha256": "462f9b163184f12fc1ab4482375953a720cb5aed3df1a588fafcb106fa9ad44b",
+   "size_bytes": 13533,
+   "status": "частичное",
+   "stored_fields": [
+    "seed",
+    "dumps",
+    "slots",
+    "tests",
+    "h_stereo"
+   ],
+   "stored_fields_note": null,
+   "undeclared_mentions": null,
+   "weak_digests": []
+  },
+  {
+   "declared_inputs": [],
+   "digest_kind": "sha256",
+   "execution_context_keys": [
+    "seed"
+   ],
+   "inputs_from": null,
+   "kind": "json",
+   "missing": [
+    "producer: ни один скрипт не объявляет этот путь в шапке OUTPUTS"
+   ],
+   "params": {
+    "entries": [
+     {
+      "digest": "cdce5a267a694d8cb6f2ec686097dd1405ce01d778b218541972245dd7e4d01c",
+      "pointer": "/seed",
+      "preview": "20261124"
+     }
+    ],
+    "missing_reason": null,
+    "present": true,
+    "unlisted_scalar_blocks": [
+     {
+      "digest": "716ed8302e393ed0ece064c3684bd86f029c6d6f64c664c71db4a96155a1ea12",
+      "pointer": "/dumps",
+      "preview": "{dir=\"/home/iustimov/.cache/cbh/multiday/dumps\", files=[\"2025-05-15_kornia_loftr.npz\",\"2025-05-15_roma.npz\",\"2025-05-18_kornia_loftr.npz\",\"2025-05-18_roma.npz\",\"2025-05-21_kornia_loftr.npz\",\"2025-05-21_roma.npz\",\"2025-05-24_kornia_loftr...."
+     }
+    ]
+   },
+   "path": "experiments/v2/concept_gates_pre_fit.json",
+   "producer": null,
+   "producers": [],
+   "selection": {
+    "denominators": [],
+    "missing_reason": "в артефакте нет правила отбора и нет знаменателя",
+    "present": false,
+    "rules": []
+   },
    "sha256": "17ae1aa2de8733621e4ad72eb02a19d123d06f38c3255c9e17b5c397be7306be",
    "size_bytes": 13137,
-   "status": "частичное",
+   "status": "отсутствует",
    "stored_fields": [
     "seed",
     "dumps",
@@ -1133,10 +1291,10 @@
      "declared": "src/cbh",
      "digest": {
       "bytes": 5906,
-      "entries": 8,
+      "entries": 9,
       "kind": "listing",
-      "note": "каталог идентифицирован списком (имя, размер): 8 элементов, 0.0 ГиБ — хеш содержимого превысил бы бюджет",
-      "value": "df586f9bce9ffe6591f4acada6c06c4ae9c6cc82020f56d6debdf29f63349eac"
+      "note": "каталог идентифицирован списком (имя, размер): 9 элементов, 0.0 ГиБ — хеш содержимого превысил бы бюджет",
+      "value": "51d538a928fd03819c44ebb9c83ca5e4b98670cde6e7893853c94529c099b48d"
      },
      "exists": true,
      "kind": "directory",
@@ -1366,16 +1524,245 @@
    "weak_digests": []
   },
   {
-   "declared_inputs": [],
+   "declared_inputs": [
+    {
+     "declared": "~/.cache/cbh/v2/dumps",
+     "digest": {
+      "bytes": 239244052,
+      "entries": 39,
+      "kind": "dir-sha256",
+      "note": "каталог идентифицирован хешами содержимого всех файлов",
+      "value": "71e8107d2fc3595fa9a01c7cc603d6f14e442163a57070bead34347eb4e1d444"
+     },
+     "exists": true,
+     "kind": "directory",
+     "note": null,
+     "resolved": "~/.cache/cbh/v2/dumps",
+     "size_bytes": 239244052
+    },
+    {
+     "declared": "experiments/v2/series_23days.json",
+     "digest": {
+      "bytes": 2207006,
+      "kind": "sha256",
+      "value": "16ce876997963a38513820a9c50cd52b49d0a328fb615d02e4b0070bf6154a3a"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/series_23days.json",
+     "size_bytes": 2207006
+    },
+    {
+     "declared": "experiments/v2/differential_focal.json",
+     "digest": {
+      "bytes": 880,
+      "kind": "sha256",
+      "value": "361646e2c3ee3172dd46e4aabf201fa7b691fdb78460b8eec13fb82c22b67cfd"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/differential_focal.json",
+     "size_bytes": 880
+    }
+   ],
+   "digest_kind": "sha256",
+   "execution_context_keys": [],
+   "inputs_from": {
+    "header_field": "INPUTS",
+    "header_line": 6,
+    "rule": "входы объявлены шапкой INPUTS самого производящего скрипта",
+    "script": "experiments/v2/disparity_comb.py"
+   },
+   "kind": "json",
+   "missing": [],
+   "params": {
+    "entries": [
+     {
+      "digest": "667b3a676c929a12fede92175cc0e61ab8dea08a90946fc94b3717bcfc9ad248",
+      "pointer": "/declared",
+      "preview": "{13 keys: comb_step_px, on_node_tolerance, du_histogram, height_histogram, jump_threshold_m, max_pair_dt_s, quantization_sigma_px, quantization_rule...}"
+     }
+    ],
+    "missing_reason": null,
+    "present": true,
+    "unlisted_scalar_blocks": [
+     {
+      "digest": "850e3890b3da1683626bfb888be06a84877d9022d1205731d3b304826812ed4c",
+      "pointer": "/plateau_and_jumps",
+      "preview": "{jump_threshold_m=186.0, pairs=6952, jump_share_observed=0.5345, jump_share_above_3sigma=0.5265, jump_share_if_comb=0.1549, jumps_median_observed_m=221.4, jumps_median_if_comb_m=0.0, matches_median_per_frame=1148.0, sigma_h_frame_median_..."
+     },
+     {
+      "digest": "eda1d7f2b5aca5fe1c2aa2c91baba4ccf0dd0f45037e702601b2e408b833a224",
+      "pointer": "/verdict",
+      "preview": "{disparity_quantized_at_8px=false, camera1_coordinates_on_8px_lattice=true, camera2_coordinates_subpixel=true, effective_measurement_step=\"one camera-1 lattice cell = 8 px, i.e. 2.31 px of rms quantization error\", declared_rule=\"the dump..."
+     }
+    ]
+   },
+   "path": "experiments/v2/disparity_comb.json",
+   "producer": "experiments/v2/disparity_comb.py",
+   "producers": [
+    {
+     "declared_output": "experiments/v2/disparity_comb.json",
+     "outputs_header_line": 10,
+     "script": "experiments/v2/disparity_comb.py"
+    }
+   ],
+   "selection": {
+    "denominators": [],
+    "missing_reason": null,
+    "present": true,
+    "rules": [
+     {
+      "digest": "1187132475a4431d8ce6b306fecd75b877993db3279c7769716dacb5ed57e6b7",
+      "pointer": "/declared/on_node_tolerance",
+      "preview": "1e-06"
+     },
+     {
+      "digest": "1fd7e128249839148d23aa81e5a54d7f1f403336bb34748f7243cf523e81200c",
+      "pointer": "/declared/jump_threshold_m",
+      "preview": "186.0"
+     },
+     {
+      "digest": "184999fc4112ff83be6e918533470be97f00217c85101d9543ef8d3c81e1f181",
+      "pointer": "/declared/max_pair_dt_s",
+      "preview": "120.0"
+     },
+     {
+      "digest": "a9d169e603c8acd7de32a3302be018cdeaeccd4ce940da903757b8eabbaf1af1",
+      "pointer": "/declared/quantization_rule",
+      "preview": "\"8/sqrt(12), declared before the comparison\""
+     }
+    ]
+   },
+   "sha256": "253786278b4899e1416a63b7cb414ff592d934dad16dc9b02a733968638edff8",
+   "size_bytes": 52315,
+   "status": "полное",
+   "stored_fields": [
+    "declared",
+    "days",
+    "lattice",
+    "mod8",
+    "disparity",
+    "heights",
+    "residual",
+    "resolution",
+    "plateau_and_jumps",
+    "verdict"
+   ],
+   "stored_fields_note": null,
+   "undeclared_mentions": null,
+   "weak_digests": []
+  },
+  {
+   "declared_inputs": [
+    {
+     "declared": "~/.cache/cbh/v2/dumps",
+     "digest": {
+      "bytes": 239244052,
+      "entries": 39,
+      "kind": "dir-sha256",
+      "note": "каталог идентифицирован хешами содержимого всех файлов",
+      "value": "71e8107d2fc3595fa9a01c7cc603d6f14e442163a57070bead34347eb4e1d444"
+     },
+     "exists": true,
+     "kind": "directory",
+     "note": null,
+     "resolved": "~/.cache/cbh/v2/dumps",
+     "size_bytes": 239244052
+    },
+    {
+     "declared": "experiments/v2/series_23days.json",
+     "digest": {
+      "bytes": 2207006,
+      "kind": "sha256",
+      "value": "16ce876997963a38513820a9c50cd52b49d0a328fb615d02e4b0070bf6154a3a"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/series_23days.json",
+     "size_bytes": 2207006
+    },
+    {
+     "declared": "experiments/v2/cloudy_series.json",
+     "digest": {
+      "bytes": 3490,
+      "kind": "sha256",
+      "value": "e5aa4838b4c2cf57d33b0c53aaec76192aae845dec236b0308615b1504dd75e2"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/cloudy_series.json",
+     "size_bytes": 3490
+    },
+    {
+     "declared": "experiments/v2/radial_profile.py",
+     "digest": {
+      "bytes": 11790,
+      "kind": "sha256",
+      "value": "9b64ff98d64b7ca81ee1f7868fb6082aafcb86007a5ac61fc868ace98d89776f"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/radial_profile.py",
+     "size_bytes": 11790
+    },
+    {
+     "declared": "src/cbh/geometry/model.py",
+     "digest": {
+      "bytes": 5236,
+      "kind": "sha256",
+      "value": "bdb478b65be24aeee8540a59184fd89c9b0c21f819fd32000b6243dd74d2f7c4"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "src/cbh/geometry/model.py",
+     "size_bytes": 5236
+    },
+    {
+     "declared": "fit.py",
+     "digest": {
+      "bytes": 5034,
+      "kind": "sha256",
+      "value": "04fefeb49998c172b79b72b07ca7c63505a02c7806379bf8126561f24011cafe"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "src/cbh/geometry/fit.py",
+     "size_bytes": 5034
+    },
+    {
+     "declared": "params.py",
+     "digest": {
+      "bytes": 2660,
+      "kind": "sha256",
+      "value": "1b90f159816a0ba9599d1f3256fba4180796ed992406a5607d86d837a44e8391"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "src/cbh/geometry/params.py",
+     "size_bytes": 2660
+    }
+   ],
    "digest_kind": "sha256",
    "execution_context_keys": [
     "seed"
    ],
-   "inputs_from": null,
+   "inputs_from": {
+    "header_field": "INPUTS",
+    "header_line": 9,
+    "rule": "входы объявлены шапкой INPUTS самого производящего скрипта",
+    "script": "experiments/v2/disparity_modes.py"
+   },
    "kind": "json",
-   "missing": [
-    "producer: ни один скрипт не объявляет этот путь в шапке OUTPUTS"
-   ],
+   "missing": [],
    "params": {
     "entries": [
      {
@@ -1395,8 +1782,14 @@
     ]
    },
    "path": "experiments/v2/disparity_modes.json",
-   "producer": null,
-   "producers": [],
+   "producer": "experiments/v2/disparity_modes.py",
+   "producers": [
+    {
+     "declared_output": "experiments/v2/disparity_modes.json",
+     "outputs_header_line": 14,
+     "script": "experiments/v2/disparity_modes.py"
+    }
+   ],
    "selection": {
     "denominators": [
      {
@@ -1492,7 +1885,7 @@
    },
    "sha256": "05154f3d3cfb13c15a8673ec975ec50e86813f3d8b27471d53275a7e53198cfb",
    "size_bytes": 3105587,
-   "status": "отсутствует",
+   "status": "полное",
    "stored_fields": [
     "declared",
     "population",
@@ -1506,28 +1899,7 @@
     "frames"
    ],
    "stored_fields_note": null,
-   "undeclared_mentions": [
-    {
-     "line": 36,
-     "script": "experiments/v2/inversion_decomposition.py",
-     "text": "MODES = REPO / \"experiments\" / \"v2\" / \"disparity_modes.json\""
-    },
-    {
-     "line": 12,
-     "script": "experiments/v2/layer_tracking_real.py",
-     "text": "#         (the reference series and the frame keys), experiments/v2/disparity_modes.json (the prior"
-    },
-    {
-     "line": 34,
-     "script": "experiments/v2/layer_tracking_real.py",
-     "text": "MODES = REPO / \"experiments\" / \"v2\" / \"disparity_modes.json\""
-    },
-    {
-     "line": 275,
-     "script": "experiments/v2/layer_tracking_real.py",
-     "text": "\"one_dimensional\": {\"source\": \"experiments/v2/disparity_modes.json frames[].n_modes\","
-    }
-   ],
+   "undeclared_mentions": null,
    "weak_digests": []
   },
   {
@@ -1670,6 +2042,114 @@
      "note": null,
      "resolved": "~/.cache/cbh/v2/dumps",
      "size_bytes": 239244052
+    },
+    {
+     "declared": "experiments/v2/sign_convention.json",
+     "digest": {
+      "bytes": 28551,
+      "kind": "sha256",
+      "value": "196d0f49dc3d920783f4e9247c2fe051959347dc039c8981742ea2685a04c953"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/sign_convention.json",
+     "size_bytes": 28551
+    }
+   ],
+   "digest_kind": "sha256",
+   "execution_context_keys": [],
+   "inputs_from": {
+    "header_field": "INPUTS",
+    "header_line": 9,
+    "rule": "входы объявлены шапкой INPUTS самого производящего скрипта",
+    "script": "experiments/v2/fit_refusal.py"
+   },
+   "kind": "json",
+   "missing": [],
+   "params": {
+    "entries": [
+     {
+      "digest": "eb881ab6cdbf37274f2253df3f00d0e38968f148e9dca5feea50e8aaa0c6428d",
+      "pointer": "/declared",
+      "preview": "{8 keys: rule_before, rule_after, bound_tol, bound_tol_m, h_bounds_m, min_matches, matcher, data}"
+     }
+    ],
+    "missing_reason": null,
+    "present": true,
+    "unlisted_scalar_blocks": []
+   },
+   "path": "experiments/v2/fit_refusal.json",
+   "producer": "experiments/v2/fit_refusal.py",
+   "producers": [
+    {
+     "declared_output": "experiments/v2/fit_refusal.json",
+     "outputs_header_line": 12,
+     "script": "experiments/v2/fit_refusal.py"
+    }
+   ],
+   "selection": {
+    "denominators": [],
+    "missing_reason": null,
+    "present": true,
+    "rules": [
+     {
+      "digest": "17c9a1cb947f0c0ac94b009f532a3441b50f8a55e6d91f4c3d244787fc21a447",
+      "pointer": "/declared/rule_before",
+      "preview": "\"ok iff inliers >= min(50, min_matches) AND sigma finite AND sigma < 0.5 H\""
+     },
+     {
+      "digest": "b48310f079d06ee0e41b62a84e7f8a9020d19ca4599930ebc22f9b735d7e1e26",
+      "pointer": "/declared/rule_after",
+      "preview": "\"the same, AND H not within BOUND_TOL of either range bound: H > 300 + tol and H < 20000 - tol\""
+     },
+     {
+      "digest": "312b95ee5a344d2f7a16ad817ff70788980da6e30b9bb04b651d53847abd476f",
+      "pointer": "/declared/bound_tol",
+      "preview": "0.01"
+     },
+     {
+      "digest": "94e24ab2734807e565a7b2ba91d47339441e85f72182351f3bd256ea8222a668",
+      "pointer": "/declared/bound_tol_m",
+      "preview": "{upper=200.0, lower=3.0}"
+     },
+     {
+      "digest": "1a6562590ef19d1045d06c4055742d38288e9e6dcd71ccde5cee80f1d5a774eb",
+      "pointer": "/declared/min_matches",
+      "preview": "50"
+     }
+    ]
+   },
+   "sha256": "160d7bde3a0ae06f020af97f3a4a3dcc9549def5e27787802a82f01a25d124bc",
+   "size_bytes": 27126,
+   "status": "полное",
+   "stored_fields": [
+    "declared",
+    "days",
+    "totals",
+    "reversed_sign_sample",
+    "bound_probe"
+   ],
+   "stored_fields_note": null,
+   "undeclared_mentions": null,
+   "weak_digests": []
+  },
+  {
+   "declared_inputs": [
+    {
+     "declared": "~/.cache/cbh/v2/dumps",
+     "digest": {
+      "bytes": 239244052,
+      "entries": 39,
+      "kind": "dir-sha256",
+      "note": "каталог идентифицирован хешами содержимого всех файлов",
+      "value": "71e8107d2fc3595fa9a01c7cc603d6f14e442163a57070bead34347eb4e1d444"
+     },
+     "exists": true,
+     "kind": "directory",
+     "note": null,
+     "resolved": "~/.cache/cbh/v2/dumps",
+     "size_bytes": 239244052
     }
    ],
    "digest_kind": "sha256",
@@ -1717,8 +2197,8 @@
     "present": false,
     "rules": []
    },
-   "sha256": "80eebc4cfff4687e00cbcfe7a81dddcd386d8f43a44e7635490dcebec473f4e0",
-   "size_bytes": 3676,
+   "sha256": "0de2202ff66b0f86a29af5306bc711c59836bbcb56ee444d108763e433c28b0e",
+   "size_bytes": 3682,
    "status": "частичное",
    "stored_fields": [
     "params",
@@ -1729,6 +2209,158 @@
     "real",
     "flatness",
     "clear_days"
+   ],
+   "stored_fields_note": null,
+   "undeclared_mentions": null,
+   "weak_digests": []
+  },
+  {
+   "declared_inputs": [
+    {
+     "declared": "experiments/v2/series_23days.json",
+     "digest": {
+      "bytes": 2207006,
+      "kind": "sha256",
+      "value": "16ce876997963a38513820a9c50cd52b49d0a328fb615d02e4b0070bf6154a3a"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/series_23days.json",
+     "size_bytes": 2207006
+    },
+    {
+     "declared": "experiments/v2/cloudy_series.json",
+     "digest": {
+      "bytes": 3490,
+      "kind": "sha256",
+      "value": "e5aa4838b4c2cf57d33b0c53aaec76192aae845dec236b0308615b1504dd75e2"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/cloudy_series.json",
+     "size_bytes": 3490
+    },
+    {
+     "declared": "experiments/v2/phase_lag.json",
+     "digest": {
+      "bytes": 1328,
+      "kind": "sha256",
+      "value": "f79ff8f5d6f3d160f30b73a9df7b3587b4894a26a80cf10ef055671cd19bc82f"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/phase_lag.json",
+     "size_bytes": 1328
+    },
+    {
+     "declared": "docs/data/ceilometer-gt-audit.md",
+     "digest": {
+      "bytes": 28985,
+      "kind": "sha256",
+      "value": "cb393c5dad558bf3de07b1cb55a62a042c86e1def5acea60703d2ec3a6636e42"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "docs/data/ceilometer-gt-audit.md",
+     "size_bytes": 28985
+    },
+    {
+     "declared": "docs/research/v2-final-report.md",
+     "digest": {
+      "bytes": 95950,
+      "kind": "sha256",
+      "value": "e9190cacd116c117b45398c9c10a5aafeb4a0a2bdeff0aa332bd7ec52ff05880"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "docs/research/v2-final-report.md",
+     "size_bytes": 95950
+    }
+   ],
+   "digest_kind": "sha256",
+   "execution_context_keys": [
+    "seed"
+   ],
+   "inputs_from": {
+    "header_field": "INPUTS",
+    "header_line": 7,
+    "rule": "входы объявлены шапкой INPUTS самого производящего скрипта",
+    "script": "experiments/v2/increment_lag.py"
+   },
+   "kind": "json",
+   "missing": [],
+   "params": {
+    "entries": [
+     {
+      "digest": "e79d66c801c1ed40062e8c0ba9a14aa46caaa2baf56d3cc3353e79562d71741d",
+      "pointer": "/declared",
+      "preview": "{window_s=3600, step_s=1800, lag_window_s=300, lag_step_s=10, lags_s=[-300,-290,-280,-270,-260,-250,-240,-230,-220,-210,-200,-190,-180,-170,-160,-150,-140,-130,-120,-110,-100,-90,-80,-70,-60,-50,-40,-30,-20,-10,0,10,20,30,40,50,60,70,80,..."
+     }
+    ],
+    "missing_reason": null,
+    "present": true,
+    "unlisted_scalar_blocks": [
+     {
+      "digest": "66249d940d649e3760a750cfbc474d751474e8fa173feac9053508f5b80c69d1",
+      "pointer": "/null",
+      "preview": "{ordered_day_pairs=310, null_windows=1786, max_r_p95=0.6141, observed_above_p95=14, observed_windows=188, fraction_above_p95=0.0745, adjacent_r_p95=0.3874, adjacent_p=0.692, sign_change_p95=0.444, sign_change_p=0.3655}"
+     },
+     {
+      "digest": "31fd95a5d8ac79ebd36955140c92dde81d7385b5fc77963d82d7c2353086c2a0",
+      "pointer": "/verdict",
+      "preview": "{increment_relation=\"none: pooled r=-0.0161 (n=4589); conditional unchanged; sign agreement 0.4638 of 3864\", lag_physical=\"not supported: adjacent lag r=0.1909 vs null p95=0.387 (p=0.692); only 14/188 windows above the day-null p95\", dir..."
+     }
+    ]
+   },
+   "path": "experiments/v2/increment_lag.json",
+   "producer": "experiments/v2/increment_lag.py",
+   "producers": [
+    {
+     "declared_output": "experiments/v2/increment_lag.json",
+     "outputs_header_line": 12,
+     "script": "experiments/v2/increment_lag.py"
+    }
+   ],
+   "selection": {
+    "denominators": [
+     {
+      "digest": "3b0cc6d61ee61c48fa6df4b35ffa7bc89197d08e9979e15d49d980e08f2ceaba",
+      "pointer": "/counts",
+      "preview": "{frames=11060, clean_stereo=5031, cloudy_series_total=5031, days_with_windows=21, windows=188, ordered_day_pairs=310, max_stored_href_minus_interp_m=0.05}"
+     }
+    ],
+    "missing_reason": null,
+    "present": true,
+    "rules": [
+     {
+      "digest": "f5ca38f748a1d6eaf726b8a42fb575c3c71f1864a8143301782de13da2d9202b",
+      "pointer": "/declared/min_pairs",
+      "preview": "20"
+     },
+     {
+      "digest": "66249d940d649e3760a750cfbc474d751474e8fa173feac9053508f5b80c69d1",
+      "pointer": "/null",
+      "preview": "{ordered_day_pairs=310, null_windows=1786, max_r_p95=0.6141, observed_above_p95=14, observed_windows=188, fraction_above_p95=0.0745, adjacent_r_p95=0.3874, adjacent_p=0.692, sign_change_p95=0.444, sign_change_p=0.3655}"
+     }
+    ]
+   },
+   "sha256": "47f5de0982b125ea9d4b9d78b24983af7d63b7176c9704a3165e6017dd478dea",
+   "size_bytes": 14693,
+   "status": "полное",
+   "stored_fields": [
+    "declared",
+    "counts",
+    "zero_lag",
+    "windows",
+    "null",
+    "geometry",
+    "prior_phase_lag",
+    "verdict"
    ],
    "stored_fields_note": null,
    "undeclared_mentions": null,
@@ -2250,6 +2882,142 @@
   {
    "declared_inputs": [
     {
+     "declared": "archive/v1/configs/calib",
+     "digest": {
+      "bytes": 3966,
+      "entries": 3,
+      "kind": "dir-sha256",
+      "note": "каталог идентифицирован хешами содержимого всех файлов",
+      "value": "ced6b72b73569e5f4e058d9dec2455e1dfe22ab2dc2a69d91ccbf4be5d72bb28"
+     },
+     "exists": true,
+     "kind": "directory",
+     "note": null,
+     "resolved": "archive/v1/configs/calib",
+     "size_bytes": 3966
+    }
+   ],
+   "digest_kind": "sha256",
+   "execution_context_keys": [
+    "seed"
+   ],
+   "inputs_from": {
+    "header_field": "INPUTS",
+    "header_line": 11,
+    "rule": "входы объявлены шапкой INPUTS самого производящего скрипта",
+    "script": "experiments/v2/layer_tracking_blind.py"
+   },
+   "kind": "json",
+   "missing": [],
+   "params": {
+    "entries": [
+     {
+      "digest": "d0df5137ed41890c8fc18dff49debaae4a0939bb2d25713ed0969a3a858ecb1c",
+      "pointer": "/declared",
+      "preview": "{height_tolerance_pct=3.0, height_tolerance_m=60.0, min_inlier_share=0.5, max_outlier_share=0.5, max_layer_swaps=0, lag_tolerance_slots=1, control_1_min_error_factor=3.0, rule=\"a control passes only when the geometric stage FAILS it: an ..."
+     }
+    ],
+    "missing_reason": null,
+    "present": true,
+    "unlisted_scalar_blocks": [
+     {
+      "digest": "698a79f0212a3b409222a2a589bb205f080bfd2a9a0f6cfc94450e257063324e",
+      "pointer": "/checks",
+      "preview": "{heights_within_tolerance=true, inliers_ok=true, outliers_ok=true, layer_numbers_stable=true, lag_recovered=true, control_1_broken=true, control_2_refused=true}"
+     },
+     {
+      "digest": "3bba341d462a648be7401db299add233d86c0dc9ac4731422d2e0d5c9885321c",
+      "pointer": "/verdict",
+      "preview": "{fit_for_purpose=true, what_it_will_show=\"on real frames the instrument names the planes a frame carries and the plane the reference follows; if the reference follows another layer than the one whose disparity enters the formula, that is..."
+     }
+    ]
+   },
+   "path": "experiments/v2/layer_tracking_blind.json",
+   "producer": "experiments/v2/layer_tracking_blind.py",
+   "producers": [
+    {
+     "declared_output": "experiments/v2/layer_tracking_blind.json",
+     "outputs_header_line": 12,
+     "script": "experiments/v2/layer_tracking_blind.py"
+    }
+   ],
+   "selection": {
+    "denominators": [],
+    "missing_reason": null,
+    "present": true,
+    "rules": [
+     {
+      "digest": "a416ea84421fa7e1351582da48235bac88380a337ec5cb5a9239dc7d57908b4b",
+      "pointer": "/declared/height_tolerance_pct",
+      "preview": "3.0"
+     },
+     {
+      "digest": "db58b6c40698d7371bbcff35d085e1bac5fa439d0de31eb8e0da7c47d27cb2a7",
+      "pointer": "/declared/height_tolerance_m",
+      "preview": "60.0"
+     },
+     {
+      "digest": "d2cbad71ff333de67d07ec676e352ab7f38248eb69c942950157220607c55e84",
+      "pointer": "/declared/min_inlier_share",
+      "preview": "0.5"
+     },
+     {
+      "digest": "d2cbad71ff333de67d07ec676e352ab7f38248eb69c942950157220607c55e84",
+      "pointer": "/declared/max_outlier_share",
+      "preview": "0.5"
+     },
+     {
+      "digest": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "pointer": "/declared/max_layer_swaps",
+      "preview": "0"
+     },
+     {
+      "digest": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "pointer": "/declared/lag_tolerance_slots",
+      "preview": "1"
+     },
+     {
+      "digest": "a416ea84421fa7e1351582da48235bac88380a337ec5cb5a9239dc7d57908b4b",
+      "pointer": "/declared/control_1_min_error_factor",
+      "preview": "3.0"
+     },
+     {
+      "digest": "42a8100ba8210c41a714cf7c1377e1baebd2de32aa57bea48ccf755d9b38149b",
+      "pointer": "/declared/rule",
+      "preview": "\"a control passes only when the geometric stage FAILS it: an error of at least 3x the height tolerance; a refusal of the lag is the required outcome of control 2\""
+     },
+     {
+      "digest": "d2cbad71ff333de67d07ec676e352ab7f38248eb69c942950157220607c55e84",
+      "pointer": "/declared/beam_min_fraction",
+      "preview": "0.5"
+     },
+     {
+      "digest": "d19156955d148176d762dc79276e136a1edc535b18761f46471dde16bb9d1879",
+      "pointer": "/declared/near_share",
+      "preview": "[8 items: [0.3,0.55,0.75]...]"
+     }
+    ]
+   },
+   "sha256": "a94b582e9a80adb443aacc319b4bbcfb0566fa7c8abc4dbe3f1c8ac679964308",
+   "size_bytes": 10280,
+   "status": "полное",
+   "stored_fields": [
+    "declared",
+    "frames",
+    "lag",
+    "truth_comparison",
+    "control_wrong_convention",
+    "control_refusals",
+    "checks",
+    "verdict"
+   ],
+   "stored_fields_note": null,
+   "undeclared_mentions": null,
+   "weak_digests": []
+  },
+  {
+   "declared_inputs": [
+    {
      "declared": "~/.cache/cbh/v2/dumps/*_kornia_loftr.npz",
      "digest": {
       "bytes": 176987575,
@@ -2498,6 +3266,197 @@
   {
    "declared_inputs": [
     {
+     "declared": "experiments/v2/disparity_modes.json",
+     "digest": {
+      "bytes": 3105587,
+      "kind": "sha256",
+      "value": "05154f3d3cfb13c15a8673ec975ec50e86813f3d8b27471d53275a7e53198cfb"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/disparity_modes.json",
+     "size_bytes": 3105587
+    },
+    {
+     "declared": "experiments/v2/series_23days.json",
+     "digest": {
+      "bytes": 2207006,
+      "kind": "sha256",
+      "value": "16ce876997963a38513820a9c50cd52b49d0a328fb615d02e4b0070bf6154a3a"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/series_23days.json",
+     "size_bytes": 2207006
+    },
+    {
+     "declared": "experiments/v2/cadence_and_offset.json",
+     "digest": {
+      "bytes": 3467,
+      "kind": "sha256",
+      "value": "7dd3c8a9628125056d71b6df9a30dc3ff166a2a84085e4d0216e698ab8248b12"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/cadence_and_offset.json",
+     "size_bytes": 3467
+    },
+    {
+     "declared": "experiments/v2/observability_cells.json",
+     "digest": {
+      "bytes": 8280,
+      "kind": "sha256",
+      "value": "5093d0d04c426ce4f56c75241bb765a80fdf1ee3892c4af8d887e46f20df04ff"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/observability_cells.json",
+     "size_bytes": 8280
+    },
+    {
+     "declared": "docs/research/disparity-modes.md",
+     "digest": {
+      "bytes": 16889,
+      "kind": "sha256",
+      "value": "17b02075eddf2673632d404db69a317e75479566ff626dfb218c369177215bde"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "docs/research/disparity-modes.md",
+     "size_bytes": 16889
+    },
+    {
+     "declared": "docs/data/ceilometer-gt-audit.md",
+     "digest": {
+      "bytes": 28985,
+      "kind": "sha256",
+      "value": "cb393c5dad558bf3de07b1cb55a62a042c86e1def5acea60703d2ec3a6636e42"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "docs/data/ceilometer-gt-audit.md",
+     "size_bytes": 28985
+    }
+   ],
+   "digest_kind": "sha256",
+   "execution_context_keys": [],
+   "inputs_from": {
+    "header_field": "INPUTS",
+    "header_line": 12,
+    "rule": "входы объявлены шапкой INPUTS самого производящего скрипта",
+    "script": "experiments/v2/lower_mode_metrics.py"
+   },
+   "kind": "json",
+   "missing": [],
+   "params": {
+    "entries": [
+     {
+      "digest": "8315bcbbf573ec5e2d2b09f338644e7b7a8ddcf9614a7178143d98f0b1220d15",
+      "pointer": "/declared",
+      "preview": "{17 keys: population, mode_rule, modes_source, estimator, rings_px, sectors, jump_m, max_dt_s...}"
+     },
+     {
+      "digest": "a2ea026b5dfbd77c9aca13f743929bba895a3cbbd15d87562bb7c034b75a2817",
+      "pointer": "/sectors",
+      "preview": "{2 keys: old, new}"
+     }
+    ],
+    "missing_reason": null,
+    "present": true,
+    "unlisted_scalar_blocks": [
+     {
+      "digest": "96a3ad16df29b560e2c708c04edc3a76829d6eae2f07f5fca2dbc6e338b388ab",
+      "pointer": "/control",
+      "preview": "{single_mode_frames=1222, share_of_series=0.1697, max_abs_difference_m=0.0, identical=true, single_mode_median_m=4713.3}"
+     },
+     {
+      "digest": "1296449e0a412c305586ea685b5067d718137d712436c78b8c24cee47065f928",
+      "pointer": "/verdict_parts",
+      "preview": "{jump_share_old=0.5345, jump_share_new=0.4203, levels_old=-0.4668, levels_new=-0.3266, increments_old=-0.0482, increments_new=-0.0267, ring_old=1029.1629, ring_new=647.2485, sector_old=2467.9248, sector_new=2274.5856, control_identical=t..."
+     }
+    ]
+   },
+   "path": "experiments/v2/lower_mode_metrics.json",
+   "producer": "experiments/v2/lower_mode_metrics.py",
+   "producers": [
+    {
+     "declared_output": "experiments/v2/lower_mode_metrics.json",
+     "outputs_header_line": 18,
+     "script": "experiments/v2/lower_mode_metrics.py"
+    }
+   ],
+   "selection": {
+    "denominators": [
+     {
+      "digest": "328b70e91101c4063576e0301c9bc4c9f1f6be061bd4e0a14b49c50af5d709f9",
+      "pointer": "/population",
+      "preview": "{6 keys: frames_series, stamps_with_dump_and_height, new_series_points, dropped, modes_per_frame, frame_modes}"
+     }
+    ],
+    "missing_reason": null,
+    "present": true,
+    "rules": [
+     {
+      "digest": "9b4071c74226b205258ac6ac5e244aca9bb1098761643c9d2f102b0d3dabea74",
+      "pointer": "/declared/mode_rule",
+      "preview": "\"the lower mode is the significant mode with the largest disparity (disparity_modes.lower_mode); its matches are those within +-2 px of its centre. The restriction is applied ONLY when the frame carries >= 2 modes: with one mode there is..."
+     },
+     {
+      "digest": "184999fc4112ff83be6e918533470be97f00217c85101d9543ef8d3c81e1f181",
+      "pointer": "/declared/max_dt_s",
+      "preview": "120.0"
+     },
+     {
+      "digest": "27badc983df1780b60c2b3fa9d3a19a00e46aac798451f0febdca52920faaddf",
+      "pointer": "/declared/min_frame_matches",
+      "preview": "200"
+     },
+     {
+      "digest": "1a6562590ef19d1045d06c4055742d38288e9e6dcd71ccde5cee80f1d5a774eb",
+      "pointer": "/declared/min_region_matches",
+      "preview": "50"
+     },
+     {
+      "digest": "d84bdb34d4eeef4034d77e5403f850e35bc4a51b1143e3a83510e1aaad839748",
+      "pointer": "/declared/mode_select_px",
+      "preview": "2.0"
+     },
+     {
+      "digest": "328b70e91101c4063576e0301c9bc4c9f1f6be061bd4e0a14b49c50af5d709f9",
+      "pointer": "/population",
+      "preview": "{6 keys: frames_series, stamps_with_dump_and_height, new_series_points, dropped, modes_per_frame, frame_modes}"
+     }
+    ]
+   },
+   "sha256": "725cc7d439d188b78e36ccb0eff1405150ab63812ddbe6614bcfa35d0c310d08",
+   "size_bytes": 647100,
+   "status": "полное",
+   "stored_fields": [
+    "declared",
+    "population",
+    "series",
+    "rings",
+    "sectors",
+    "jumps",
+    "relation",
+    "observability",
+    "control",
+    "verdict_parts",
+    "verdict"
+   ],
+   "stored_fields_note": null,
+   "undeclared_mentions": null,
+   "weak_digests": []
+  },
+  {
+   "declared_inputs": [
+    {
      "declared": "~/.cache/cbh/v2/dumps",
      "digest": {
       "bytes": 239244052,
@@ -2660,6 +3619,481 @@
    "stored_fields_note": null,
    "undeclared_mentions": null,
    "weak_digests": []
+  },
+  {
+   "declared_inputs": [
+    {
+     "declared": "~/clouds_data/snapshots-<day>-*.7z",
+     "digest": {
+      "bytes": 110583248112,
+      "kind": "glob-mixed(head-1MiB+size)",
+      "matches": 23,
+      "value": "539a6dca4def79e2da4e92329982068a8f387f65e5a44afc387cf3b51cfcd0e8"
+     },
+     "exists": true,
+     "kind": "glob",
+     "matches": 23,
+     "note": null,
+     "resolved": "~/clouds_data/snapshots-<day>-*.7z",
+     "sample": [
+      "~/clouds_data/snapshots-2025-05-15-012.7z",
+      "~/clouds_data/snapshots-2025-05-16-023.7z",
+      "~/clouds_data/snapshots-2025-05-17-007.7z",
+      "~/clouds_data/snapshots-2025-05-18-001.7z",
+      "~/clouds_data/snapshots-2025-05-19-009.7z"
+     ],
+     "size_bytes": null
+    }
+   ],
+   "digest_kind": "sha256",
+   "execution_context_keys": [
+    "seed"
+   ],
+   "inputs_from": {
+    "header_field": "INPUTS",
+    "header_line": 9,
+    "rule": "входы объявлены шапкой INPUTS самого производящего скрипта",
+    "script": "experiments/v2/observability_cells.py"
+   },
+   "kind": "json",
+   "missing": [
+    "inputs: ~/clouds_data/snapshots-<day>-*.7z подтверждён только «glob-mixed(head-1MiB+size)», а не хешем содержимого"
+   ],
+   "params": {
+    "entries": [
+     {
+      "digest": "e7c1f257c11b0537815901d1f199e57f2ae38181bb8a6d7554cdc44ddde2fa42",
+      "pointer": "/declared",
+      "preview": "{10 keys: texture_split, change_split, cells, reference_state, agreement_mapping, test, spread_sample_per_cell, seed...}"
+     },
+     {
+      "digest": "3246cba1fc343e6c8751b89977d0f70f51788661db9f24b5570ca1812e05c54f",
+      "pointer": "/thresholds",
+      "preview": "{texture_median=1.9491, change_median=7.7645, frames_total=11060, frames_with_texture=11060, frames_with_change=11060}"
+     }
+    ],
+    "missing_reason": null,
+    "present": true,
+    "unlisted_scalar_blocks": [
+     {
+      "digest": "117648de6b8843826040d7304932263116c974034306d8f58a18dea82fd9c90c",
+      "pointer": "/feature_correlation",
+      "preview": "{spearman_texture_change=0.793, n=11060, note=\"the two axes are not independent; the median cut therefore yields two thin cells\"}"
+     },
+     {
+      "digest": "db35507bc9c46f3b1edb39ee38b7f8c6aaad43974e271cce63fd7246c0823088",
+      "pointer": "/no_change",
+      "preview": "{frames=0, reason=\"no image in the archive, or no frame within +-12 s of t-60 s\"}"
+     },
+     {
+      "digest": "cb24ea5d13c0cf266cb92665e4f049c87921970d10db474a17c6d01d01f4f11c",
+      "pointer": "/agreement",
+      "preview": "{n=11057, observed=0.701, kappa=0.384, image_clear_share=0.425, reference_clear_share=0.406, both_clear=2939, image_clear_reference_not=1761, reference_clear_image_not=1546}"
+     },
+     {
+      "digest": "2f50558cd1715c116bb13b395ea64ef0c98fecb876e5cf34dc67f1c87be51333",
+      "pointer": "/verdict",
+      "preview": "{applicable_cells=[], share_of_frames_applicable=0, rule=\"refusal share <= 0.2, median relative error <= 0.25, Spearman rho >= 0.5\"}"
+     }
+    ]
+   },
+   "path": "experiments/v2/observability_cells.json",
+   "producer": "experiments/v2/observability_cells.py",
+   "producers": [
+    {
+     "declared_output": "experiments/v2/observability_cells.json",
+     "outputs_header_line": 13,
+     "script": "experiments/v2/observability_cells.py"
+    }
+   ],
+   "selection": {
+    "denominators": [],
+    "missing_reason": null,
+    "present": true,
+    "rules": [
+     {
+      "digest": "76b4bbb5ceb5eba4043dfb20f449ed55311164df7872b4bf08f71c096527dfd3",
+      "pointer": "/declared/verdict_rule",
+      "preview": "{applicable=\"refusal share <= 0.2, median relative error <= 0.25, Spearman rho >= 0.5\"}"
+     }
+    ]
+   },
+   "sha256": "5093d0d04c426ce4f56c75241bb765a80fdf1ee3892c4af8d887e46f20df04ff",
+   "size_bytes": 8280,
+   "status": "частичное",
+   "stored_fields": [
+    "declared",
+    "thresholds",
+    "cells",
+    "feature_correlation",
+    "map",
+    "no_change",
+    "crosstab",
+    "clear_subset",
+    "agreement",
+    "tests",
+    "verdict"
+   ],
+   "stored_fields_note": null,
+   "undeclared_mentions": null,
+   "weak_digests": [
+    {
+     "declared": "~/clouds_data/snapshots-<day>-*.7z",
+     "digest_kind": "glob-mixed(head-1MiB+size)"
+    }
+   ]
+  },
+  {
+   "declared_inputs": [
+    {
+     "declared": "~/clouds_data/snapshots-<day>-*.7z",
+     "digest": {
+      "bytes": 110583248112,
+      "kind": "glob-mixed(head-1MiB+size)",
+      "matches": 23,
+      "value": "539a6dca4def79e2da4e92329982068a8f387f65e5a44afc387cf3b51cfcd0e8"
+     },
+     "exists": true,
+     "kind": "glob",
+     "matches": 23,
+     "note": null,
+     "resolved": "~/clouds_data/snapshots-<day>-*.7z",
+     "sample": [
+      "~/clouds_data/snapshots-2025-05-15-012.7z",
+      "~/clouds_data/snapshots-2025-05-16-023.7z",
+      "~/clouds_data/snapshots-2025-05-17-007.7z",
+      "~/clouds_data/snapshots-2025-05-18-001.7z",
+      "~/clouds_data/snapshots-2025-05-19-009.7z"
+     ],
+     "size_bytes": null
+    }
+   ],
+   "digest_kind": "sha256",
+   "execution_context_keys": [],
+   "inputs_from": {
+    "header_field": "INPUTS",
+    "header_line": 9,
+    "rule": "входы объявлены шапкой INPUTS самого производящего скрипта",
+    "script": "experiments/v2/observability_cells.py"
+   },
+   "kind": "json",
+   "missing": [
+    "inputs: ~/clouds_data/snapshots-<day>-*.7z подтверждён только «glob-mixed(head-1MiB+size)», а не хешем содержимого"
+   ],
+   "params": {
+    "entries": [
+     {
+      "digest": "2922814c18091ef9fedd7babeedd6a7d94e00d43c56c78b6b9a1f2626ec143d4",
+      "pointer": "/declared",
+      "preview": "{12 keys: feature_texture, sigma_px, blur_ksize_px, crop_px, r_mask_px, feature_change, step_s, pair_tolerance_s...}"
+     }
+    ],
+    "missing_reason": null,
+    "present": true,
+    "unlisted_scalar_blocks": []
+   },
+   "path": "experiments/v2/observability_features.json",
+   "producer": "experiments/v2/observability_cells.py",
+   "producers": [
+    {
+     "declared_output": "experiments/v2/observability_features.json",
+     "outputs_header_line": 13,
+     "script": "experiments/v2/observability_cells.py"
+    }
+   ],
+   "selection": {
+    "denominators": [],
+    "missing_reason": null,
+    "present": true,
+    "rules": [
+     {
+      "digest": "77c52f3feed5acdd119b1f8449d5ccc2d39be94bd0314d5b7302f36e20b6cea9",
+      "pointer": "/declared/pair_tolerance_s",
+      "preview": "12.0"
+     },
+     {
+      "digest": "04b02ffedcaf03bc9aeaa5ee63aaca7b0c0da414ae80c2ca87ceec3c5c2a1fe2",
+      "pointer": "/declared/split_rule",
+      "preview": "\"each feature is split at its median over the whole sample; the medians are measured once and not tuned\""
+     }
+    ]
+   },
+   "sha256": "462e40573ce61de35d437c01fded04c3b3f439914ff4ea1678088187f5eea2da",
+   "size_bytes": 8329773,
+   "status": "частичное",
+   "stored_fields": [
+    "declared",
+    "frames"
+   ],
+   "stored_fields_note": null,
+   "undeclared_mentions": null,
+   "weak_digests": [
+    {
+     "declared": "~/clouds_data/snapshots-<day>-*.7z",
+     "digest_kind": "glob-mixed(head-1MiB+size)"
+    }
+   ]
+  },
+  {
+   "declared_inputs": [
+    {
+     "declared": "~/clouds_data/images",
+     "digest": {
+      "bytes": 10221569182,
+      "entries": 34529,
+      "kind": "listing",
+      "note": "каталог идентифицирован списком (имя, размер): 34529 элементов, 9.5 ГиБ — хеш содержимого превысил бы бюджет",
+      "value": "289a60616e996b4d9dd2904e0b9f6146def6fa4fae2ed69370d8faebdf1a5b37"
+     },
+     "exists": true,
+     "kind": "directory",
+     "note": null,
+     "resolved": "~/clouds_data/images",
+     "size_bytes": 10221569182
+    },
+    {
+     "declared": "~/.cache/cbh/v2/dumps/2025-05-23_kornia_loftr.npz",
+     "digest": {
+      "bytes": 15483466,
+      "kind": "sha256",
+      "value": "0622d25a37a9133f1102ec5e6d30f13cc179f218d2d08056b8386cc8690974e4"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "~/.cache/cbh/v2/dumps/2025-05-23_kornia_loftr.npz",
+     "size_bytes": 15483466
+    },
+    {
+     "declared": "archive/v1/configs/calib/2025-05-22_affine_old.json",
+     "digest": {
+      "bytes": 1622,
+      "kind": "sha256",
+      "value": "2e1fcfaafdb0fc9edbd38ea7b4e3a644e51f2ebc337be3db856ca10aecd3fcc9"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "archive/v1/configs/calib/2025-05-22_affine_old.json",
+     "size_bytes": 1622
+    },
+    {
+     "declared": "archive/v1/experiments/temporal_alignment/static_median.png",
+     "digest": {
+      "bytes": 1054514,
+      "kind": "sha256",
+      "value": "55a423f2a156ba4e7e68992e4c44db5e476e41ecc679bccc9b5f80dd7ee81eec"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "archive/v1/experiments/temporal_alignment/static_median.png",
+     "size_bytes": 1054514
+    },
+    {
+     "declared": "archive/v1/experiments/temporal_alignment/static_std.png",
+     "digest": {
+      "bytes": 1184480,
+      "kind": "sha256",
+      "value": "99e9867db24bc9e017bf2ccdddc13f2b6e4cb039ac9640920d31af0622aa350c"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "archive/v1/experiments/temporal_alignment/static_std.png",
+     "size_bytes": 1184480
+    }
+   ],
+   "digest_kind": "sha256",
+   "execution_context_keys": [],
+   "inputs_from": {
+    "header_field": "INPUTS",
+    "header_line": 11,
+    "rule": "входы объявлены шапкой INPUTS самого производящего скрипта",
+    "script": "experiments/v2/optic_pattern.py"
+   },
+   "kind": "json",
+   "missing": [
+    "inputs: ~/clouds_data/images подтверждён только «listing», а не хешем содержимого",
+    "selection: в артефакте нет правила отбора и нет знаменателя"
+   ],
+   "params": {
+    "entries": [
+     {
+      "digest": "2e6087959364ba4c3aa54c76e431d0ea994f434bcfce0af00b652d7cf932efc8",
+      "pointer": "/mask",
+      "preview": "{c1_px=[960.0,960.0], c2_px=[1014.1016575538259,965.0338454630249], r_px=300.0}"
+     },
+     {
+      "digest": "840d7853067da2bf32abd3fd9d8ed94066d8fb6543b9d8709fdfff2cb3e87630",
+      "pointer": "/window",
+      "preview": "[2 items: [\"08:00\",\"16:00\"]]"
+     }
+    ],
+    "missing_reason": null,
+    "present": true,
+    "unlisted_scalar_blocks": [
+     {
+      "digest": "18ddc39c6dcbb61f1076ac13a9f5ad5fe05b4c6d0b41987d5630805bb29cdcd1",
+      "pointer": "/archive",
+      "preview": "{source=\"archive/v1/experiments/temporal_alignment (PNG only, no script, no frame count, no date in the PNG)\", static_median_pearson_r_in_image_circle=0.8788878375416828, static_median_pearson_r_in_mask=0.8181094132569718, static_std_pea..."
+     }
+    ]
+   },
+   "path": "experiments/v2/optic_pattern.json",
+   "producer": "experiments/v2/optic_pattern.py",
+   "producers": [
+    {
+     "declared_output": "experiments/v2/optic_pattern.json",
+     "outputs_header_line": 15,
+     "script": "experiments/v2/optic_pattern.py"
+    }
+   ],
+   "selection": {
+    "denominators": [],
+    "missing_reason": "в артефакте нет правила отбора и нет знаменателя",
+    "present": false,
+    "rules": []
+   },
+   "sha256": "e271961a4ab0424e01bc5a81f1c76d17e92aafc05e74747df48f85e49c68b33e",
+   "size_bytes": 18870,
+   "status": "частичное",
+   "stored_fields": [
+    "archive",
+    "day",
+    "day_clear",
+    "heights",
+    "maps",
+    "mask",
+    "matches",
+    "static",
+    "window"
+   ],
+   "stored_fields_note": null,
+   "undeclared_mentions": null,
+   "weak_digests": [
+    {
+     "declared": "~/clouds_data/images",
+     "digest_kind": "listing"
+    }
+   ]
+  },
+  {
+   "declared_inputs": [
+    {
+     "declared": "~/clouds_data/images",
+     "digest": {
+      "bytes": 10221569182,
+      "entries": 34529,
+      "kind": "listing",
+      "note": "каталог идентифицирован списком (имя, размер): 34529 элементов, 9.5 ГиБ — хеш содержимого превысил бы бюджет",
+      "value": "289a60616e996b4d9dd2904e0b9f6146def6fa4fae2ed69370d8faebdf1a5b37"
+     },
+     "exists": true,
+     "kind": "directory",
+     "note": null,
+     "resolved": "~/clouds_data/images",
+     "size_bytes": 10221569182
+    },
+    {
+     "declared": "~/.cache/cbh/v2/dumps/2025-05-23_kornia_loftr.npz",
+     "digest": {
+      "bytes": 15483466,
+      "kind": "sha256",
+      "value": "0622d25a37a9133f1102ec5e6d30f13cc179f218d2d08056b8386cc8690974e4"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "~/.cache/cbh/v2/dumps/2025-05-23_kornia_loftr.npz",
+     "size_bytes": 15483466
+    },
+    {
+     "declared": "archive/v1/configs/calib/2025-05-22_affine_old.json",
+     "digest": {
+      "bytes": 1622,
+      "kind": "sha256",
+      "value": "2e1fcfaafdb0fc9edbd38ea7b4e3a644e51f2ebc337be3db856ca10aecd3fcc9"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "archive/v1/configs/calib/2025-05-22_affine_old.json",
+     "size_bytes": 1622
+    },
+    {
+     "declared": "archive/v1/experiments/temporal_alignment/static_median.png",
+     "digest": {
+      "bytes": 1054514,
+      "kind": "sha256",
+      "value": "55a423f2a156ba4e7e68992e4c44db5e476e41ecc679bccc9b5f80dd7ee81eec"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "archive/v1/experiments/temporal_alignment/static_median.png",
+     "size_bytes": 1054514
+    },
+    {
+     "declared": "archive/v1/experiments/temporal_alignment/static_std.png",
+     "digest": {
+      "bytes": 1184480,
+      "kind": "sha256",
+      "value": "99e9867db24bc9e017bf2ccdddc13f2b6e4cb039ac9640920d31af0622aa350c"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "archive/v1/experiments/temporal_alignment/static_std.png",
+     "size_bytes": 1184480
+    }
+   ],
+   "digest_kind": "sha256",
+   "execution_context_keys": [],
+   "inputs_from": {
+    "header_field": "INPUTS",
+    "header_line": 11,
+    "rule": "входы объявлены шапкой INPUTS самого производящего скрипта",
+    "script": "experiments/v2/optic_pattern.py"
+   },
+   "kind": "png",
+   "missing": [
+    "inputs: ~/clouds_data/images подтверждён только «listing», а не хешем содержимого",
+    "params: рисунок не хранит параметров",
+    "selection: рисунок не хранит правила отбора"
+   ],
+   "params": {
+    "entries": [],
+    "missing_reason": "рисунок не хранит параметров",
+    "present": false
+   },
+   "path": "experiments/v2/optic_pattern.png",
+   "producer": "experiments/v2/optic_pattern.py",
+   "producers": [
+    {
+     "declared_output": "experiments/v2/optic_pattern.png",
+     "outputs_header_line": 15,
+     "script": "experiments/v2/optic_pattern.py"
+    }
+   ],
+   "selection": {
+    "denominators": [],
+    "missing_reason": "рисунок не хранит правила отбора",
+    "present": false,
+    "rules": []
+   },
+   "sha256": "cdb4eb366cfe40b8668ce77c2601f0dccff712602324b6e95bc16da9195d0030",
+   "size_bytes": 2458424,
+   "status": "частичное",
+   "stored_fields": [],
+   "stored_fields_note": "рисунок: полей нет; происхождение берётся из объявленных входов и параметров скрипта",
+   "undeclared_mentions": null,
+   "weak_digests": [
+    {
+     "declared": "~/clouds_data/images",
+     "digest_kind": "listing"
+    }
+   ]
   },
   {
    "declared_inputs": [
@@ -3379,6 +4813,393 @@
    ]
   },
   {
+   "declared_inputs": [
+    {
+     "declared": "~/.cache/cbh/v2/dumps",
+     "digest": {
+      "bytes": 239244052,
+      "entries": 39,
+      "kind": "dir-sha256",
+      "note": "каталог идентифицирован хешами содержимого всех файлов",
+      "value": "71e8107d2fc3595fa9a01c7cc603d6f14e442163a57070bead34347eb4e1d444"
+     },
+     "exists": true,
+     "kind": "directory",
+     "note": null,
+     "resolved": "~/.cache/cbh/v2/dumps",
+     "size_bytes": 239244052
+    },
+    {
+     "declared": "experiments/v2/optic_pattern.json",
+     "digest": {
+      "bytes": 18870,
+      "kind": "sha256",
+      "value": "e271961a4ab0424e01bc5a81f1c76d17e92aafc05e74747df48f85e49c68b33e"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/optic_pattern.json",
+     "size_bytes": 18870
+    },
+    {
+     "declared": "experiments/v2/disparity_comb.json",
+     "digest": {
+      "bytes": 52315,
+      "kind": "sha256",
+      "value": "253786278b4899e1416a63b7cb414ff592d934dad16dc9b02a733968638edff8"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/disparity_comb.json",
+     "size_bytes": 52315
+    },
+    {
+     "declared": "archive/v1/configs/calib/2025-05-22_affine_old",
+     "digest": null,
+     "exists": false,
+     "kind": "absent",
+     "near_matches": [
+      "archive/v1/configs/calib/2025-05-22_affine_old.json"
+     ],
+     "note": "declared path is absent from this machine; рядом лежат файлы с тем же началом имени",
+     "resolved": "archive/v1/configs/calib/2025-05-22_affine_old",
+     "size_bytes": null
+    },
+    {
+     "declared": "src/cbh/geometry/params.py",
+     "digest": {
+      "bytes": 2660,
+      "kind": "sha256",
+      "value": "1b90f159816a0ba9599d1f3256fba4180796ed992406a5607d86d837a44e8391"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "src/cbh/geometry/params.py",
+     "size_bytes": 2660
+    },
+    {
+     "declared": "src/cbh/geometry/fit.py",
+     "digest": {
+      "bytes": 5034,
+      "kind": "sha256",
+      "value": "04fefeb49998c172b79b72b07ca7c63505a02c7806379bf8126561f24011cafe"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "src/cbh/geometry/fit.py",
+     "size_bytes": 5034
+    },
+    {
+     "declared": "src/cbh/geometry/model.py",
+     "digest": {
+      "bytes": 5236,
+      "kind": "sha256",
+      "value": "bdb478b65be24aeee8540a59184fd89c9b0c21f819fd32000b6243dd74d2f7c4"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "src/cbh/geometry/model.py",
+     "size_bytes": 5236
+    }
+   ],
+   "digest_kind": "sha256",
+   "execution_context_keys": [
+    "seed"
+   ],
+   "inputs_from": {
+    "header_field": "INPUTS",
+    "header_line": 9,
+    "rule": "входы объявлены шапкой INPUTS самого производящего скрипта",
+    "script": "experiments/v2/repeated_matches.py"
+   },
+   "kind": "json",
+   "missing": [
+    "inputs: archive/v1/configs/calib/2025-05-22_affine_old не найден"
+   ],
+   "params": {
+    "entries": [
+     {
+      "digest": "bbb85c5e422d11aa58c65c0dc743557a702d8ba526e139771836f62414cfb86c",
+      "pointer": "/declared",
+      "preview": "{N_rule=\"a coordinate tuple is repeated when it appears in at least N of the day's frames\", beyond_chance_rule=\"count >= mu + 3.0 sd of the uniform-lattice null (same lattice universe, same per-frame match counts, drawn WITHOUT replaceme..."
+     }
+    ],
+    "missing_reason": null,
+    "present": true,
+    "unlisted_scalar_blocks": []
+   },
+   "path": "experiments/v2/repeated_matches.json",
+   "producer": "experiments/v2/repeated_matches.py",
+   "producers": [
+    {
+     "declared_output": "experiments/v2/repeated_matches.json",
+     "outputs_header_line": 14,
+     "script": "experiments/v2/repeated_matches.py"
+    }
+   ],
+   "selection": {
+    "denominators": [],
+    "missing_reason": null,
+    "present": true,
+    "rules": [
+     {
+      "digest": "5c249f6e89cb62e5d0e1e5b7fa5fa8dceb788c120606f4be061181fb93769ad6",
+      "pointer": "/declared/N_rule",
+      "preview": "\"a coordinate tuple is repeated when it appears in at least N of the day's frames\""
+     },
+     {
+      "digest": "76276ce7c5ae5a320678caf0a331a8fc83f281135dc4178906a7ea363823f391",
+      "pointer": "/declared/beyond_chance_rule",
+      "preview": "\"count >= mu + 3.0 sd of the uniform-lattice null (same lattice universe, same per-frame match counts, drawn WITHOUT replacement inside a frame as the dump itself does)\""
+     },
+     {
+      "digest": "1a6562590ef19d1045d06c4055742d38288e9e6dcd71ccde5cee80f1d5a774eb",
+      "pointer": "/declared/fit_min_matches",
+      "preview": "50"
+     },
+     {
+      "digest": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d",
+      "pointer": "/declared/null_draws",
+      "preview": "5"
+     },
+     {
+      "digest": "4a0bd54c4f15933438a2bdc87b6cf297d1b25bea652c24cdb87e9dc698d0be03",
+      "pointer": "/declared/rounding_rule",
+      "preview": "\"key = (round(u1), round(v1)) in the dump's stored (warped) frame, nearest whole pixel; the stored coordinates are integers on a step-8 lattice, so the key is the lattice node\""
+     },
+     {
+      "digest": "24222ce677027539e5f1e67420400c729eef15fb3694c0e3cd64a1344f003047",
+      "pointer": "/declared/shuffle_rule",
+      "preview": "\"the coordinate tuples are permuted across all matches of a day; the multiset is kept, the tuple-to-frame assignment is broken. The permutation cannot keep the no-duplicate-per-frame property, so its median within-frame duplicate count i..."
+     }
+    ]
+   },
+   "sha256": "6fb16e06170f12857cdee252a3f6581ed9e86160a66ff7334e46541d05919d3f",
+   "size_bytes": 100446,
+   "status": "частичное",
+   "stored_fields": [
+    "cross_day",
+    "days",
+    "declared",
+    "static_overlap"
+   ],
+   "stored_fields_note": null,
+   "undeclared_mentions": null,
+   "weak_digests": []
+  },
+  {
+   "declared_inputs": [
+    {
+     "declared": "~/clouds_data/snapshots-<day>-*.7z",
+     "digest": {
+      "bytes": 110583248112,
+      "kind": "glob-mixed(head-1MiB+size)",
+      "matches": 23,
+      "value": "539a6dca4def79e2da4e92329982068a8f387f65e5a44afc387cf3b51cfcd0e8"
+     },
+     "exists": true,
+     "kind": "glob",
+     "matches": 23,
+     "note": null,
+     "resolved": "~/clouds_data/snapshots-<day>-*.7z",
+     "sample": [
+      "~/clouds_data/snapshots-2025-05-15-012.7z",
+      "~/clouds_data/snapshots-2025-05-16-023.7z",
+      "~/clouds_data/snapshots-2025-05-17-007.7z",
+      "~/clouds_data/snapshots-2025-05-18-001.7z",
+      "~/clouds_data/snapshots-2025-05-19-009.7z"
+     ],
+     "size_bytes": null
+    },
+    {
+     "declared": "experiments/v2/series_23days.json",
+     "digest": {
+      "bytes": 2207006,
+      "kind": "sha256",
+      "value": "16ce876997963a38513820a9c50cd52b49d0a328fb615d02e4b0070bf6154a3a"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/series_23days.json",
+     "size_bytes": 2207006
+    },
+    {
+     "declared": "experiments/v2/increment_lag.json",
+     "digest": {
+      "bytes": 14693,
+      "kind": "sha256",
+      "value": "47f5de0982b125ea9d4b9d78b24983af7d63b7176c9704a3165e6017dd478dea"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/increment_lag.json",
+     "size_bytes": 14693
+    },
+    {
+     "declared": "archive/v1/experiments/w1/sun_reference.py",
+     "digest": {
+      "bytes": 10619,
+      "kind": "sha256",
+      "value": "367e6e9f1f8a82c1f9156e4444230d3535ac56b98b6f665515e3db491f82012a"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "archive/v1/experiments/w1/sun_reference.py",
+     "size_bytes": 10619
+    }
+   ],
+   "digest_kind": "sha256",
+   "execution_context_keys": [],
+   "inputs_from": {
+    "header_field": "INPUTS",
+    "header_line": 14,
+    "rule": "входы объявлены шапкой INPUTS самого производящего скрипта",
+    "script": "experiments/v2/rig_vector.py"
+   },
+   "kind": "json",
+   "missing": [
+    "inputs: ~/clouds_data/snapshots-<day>-*.7z подтверждён только «glob-mixed(head-1MiB+size)», а не хешем содержимого",
+    "selection: в артефакте нет правила отбора и нет знаменателя"
+   ],
+   "params": {
+    "entries": [
+     {
+      "digest": "29c745ae71d9aaa1f730ef9fd0df2a18f78e0cd49db7487e68aef26b331e969b",
+      "pointer": "/declared",
+      "preview": "{azimuth_convention=\"image azimuth = true azimuth - AZIMUTH_OFFSET; motion azimuth = frame angle + AZIMUTH_OFFSET (checked against the Sun's image position)\", azimuth_offset_deg=-45.7, blocks_min=[5,20,35,50], cadence=\"consecutive frames..."
+     }
+    ],
+    "missing_reason": null,
+    "present": true,
+    "unlisted_scalar_blocks": []
+   },
+   "path": "experiments/v2/rig_vector.json",
+   "producer": "experiments/v2/rig_vector.py",
+   "producers": [
+    {
+     "declared_output": "experiments/v2/rig_vector.json",
+     "outputs_header_line": 18,
+     "script": "experiments/v2/rig_vector.py"
+    }
+   ],
+   "selection": {
+    "denominators": [],
+    "missing_reason": "в артефакте нет правила отбора и нет знаменателя",
+    "present": false,
+    "rules": []
+   },
+   "sha256": "e9fc18c0f595def476ab4fda44ea89b62f2d3d6b03ccc43b2480f71586aa99bb",
+   "size_bytes": 17101,
+   "status": "частичное",
+   "stored_fields": [
+    "days",
+    "declared",
+    "prediction"
+   ],
+   "stored_fields_note": null,
+   "undeclared_mentions": null,
+   "weak_digests": [
+    {
+     "declared": "~/clouds_data/snapshots-<day>-*.7z",
+     "digest_kind": "glob-mixed(head-1MiB+size)"
+    }
+   ]
+  },
+  {
+   "declared_inputs": [
+    {
+     "declared": "experiments/v2/concept_gates.json",
+     "digest": {
+      "bytes": 13533,
+      "kind": "sha256",
+      "value": "462f9b163184f12fc1ab4482375953a720cb5aed3df1a588fafcb106fa9ad44b"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/concept_gates.json",
+     "size_bytes": 13533
+    }
+   ],
+   "digest_kind": "sha256",
+   "execution_context_keys": [],
+   "inputs_from": {
+    "header_field": "INPUTS",
+    "header_line": 9,
+    "rule": "входы объявлены шапкой INPUTS самого производящего скрипта",
+    "script": "experiments/v2/roll_fix.py"
+   },
+   "kind": "json",
+   "missing": [
+    "selection: в артефакте нет правила отбора и нет знаменателя"
+   ],
+   "params": {
+    "entries": [
+     {
+      "digest": "660d30db53b8da946b75ce5ed9223e41dc66871d00d7cff052714b259f8190c9",
+      "pointer": "/declared",
+      "preview": "{angle_before_deg=90.0, angle_after_deg=89.918595, delta_deg=-0.081405, delta_px_at_mask_edge=0.426, delta_px_at_crop_corner=0.642, roll_source=\"atan2(affine[1,0], affine[0,0]) of archive/v1/configs/calib/2025-05-22_affine_old.json (matr..."
+     },
+     {
+      "digest": "40b74f2cc99545e7b984c1bfb50ef989a3818427d238262aa87c87233710315d",
+      "pointer": "/gates",
+      "preview": "{2 keys: A_M11, B_M12}"
+     }
+    ],
+    "missing_reason": null,
+    "present": true,
+    "unlisted_scalar_blocks": [
+     {
+      "digest": "3f4cdab9204bd322c5d425d103bb9ff0dab43a15a5c6e8aec11627bd8c84419e",
+      "pointer": "/spreads",
+      "preview": "{ring_m_old=1114.6, ring_m_new=1121.0, ring_frames=49, sector_m_old=2717.1, sector_m_new=2972.2, sector_frames=53, ring_delta_m=6.4, sector_delta_m=255.1}"
+     },
+     {
+      "digest": "0d3df9ae4bf3d48e49a7425e923d4ef665bd46803b6d62377ecbc699e2747644",
+      "pointer": "/h_stereo",
+      "preview": "{rows=1894, fitted=1843, refused=51, median_fit_m=1924.3, median_closed_m=2435.1, median_abs_diff_m=546.2, p90_abs_diff_m=1524.7, median_ratio_fit_over_closed=0.772, crop_origin_px=640, why=\"h_stereo is fit_height on the frame's own matc..."
+     }
+    ]
+   },
+   "path": "experiments/v2/roll_fix.json",
+   "producer": "experiments/v2/roll_fix.py",
+   "producers": [
+    {
+     "declared_output": "experiments/v2/roll_fix.json",
+     "outputs_header_line": 11,
+     "script": "experiments/v2/roll_fix.py"
+    }
+   ],
+   "selection": {
+    "denominators": [],
+    "missing_reason": "в артефакте нет правила отбора и нет знаменателя",
+    "present": false,
+    "rules": []
+   },
+   "sha256": "fcb103f3808792e91b7e734dc72cb515d3cc2386d679ad419a16f8047708261b",
+   "size_bytes": 17089,
+   "status": "частичное",
+   "stored_fields": [
+    "declared",
+    "field",
+    "frames",
+    "spreads",
+    "h_stereo",
+    "gates"
+   ],
+   "stored_fields_note": null,
+   "undeclared_mentions": null,
+   "weak_digests": []
+  },
+  {
    "declared_inputs": [],
    "digest_kind": "sha256",
    "execution_context_keys": [],
@@ -3672,6 +5493,984 @@
    "stored_fields_note": null,
    "undeclared_mentions": null,
    "weak_digests": []
+  },
+  {
+   "declared_inputs": [
+    {
+     "declared": "experiments/v2/series_23days.json",
+     "digest": {
+      "bytes": 2207006,
+      "kind": "sha256",
+      "value": "16ce876997963a38513820a9c50cd52b49d0a328fb615d02e4b0070bf6154a3a"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/series_23days.json",
+     "size_bytes": 2207006
+    }
+   ],
+   "digest_kind": "sha256",
+   "execution_context_keys": [
+    "seed"
+   ],
+   "inputs_from": {
+    "header_field": "INPUTS",
+    "header_line": 8,
+    "rule": "входы объявлены шапкой INPUTS самого производящего скрипта",
+    "script": "experiments/v2/series_change_agreement.py"
+   },
+   "kind": "json",
+   "missing": [],
+   "params": {
+    "entries": [
+     {
+      "digest": "9aa2095986b7cd7d7d34e17ae962f758d7e0271d945cdb84be0fb2310317f31a",
+      "pointer": "/declared",
+      "preview": "{12 keys: question, unit, step_scan, stereo_change, reference_change, kappa, direction, discreteness...}"
+     }
+    ],
+    "missing_reason": null,
+    "present": true,
+    "unlisted_scalar_blocks": [
+     {
+      "digest": "809dcf1a036d7f3beb00e3637923d794725e508962b8292ee7a190bf5c9c1b31",
+      "pointer": "/direction",
+      "preview": "{n=137, same_share=0.4161, same_share_ci95=[0.337,0.5], same_share_chance=0.5, both_up=0.2774, both_down=0.1387, up_up=38, down_down=19, same=57}"
+     },
+     {
+      "digest": "6d85b36c3035e4778a6d3854c10142e19522bd7297f5d7ead118a6441dd923d2",
+      "pointer": "/control",
+      "preview": "{seed=20261126, kappa_same_row=1.0, kappa_10pct_flipped=0.7704, kappa_shuffled_same_marginals=-0.0156, observed_same_row=1.0, observed_10pct_flipped=0.8948, observed_shuffled=0.5463, why=\"the estimator returns 1 for the same labels, abou..."
+     }
+    ]
+   },
+   "path": "experiments/v2/series_change_agreement.json",
+   "producer": "experiments/v2/series_change_agreement.py",
+   "producers": [
+    {
+     "declared_output": "experiments/v2/series_change_agreement.json",
+     "outputs_header_line": 13,
+     "script": "experiments/v2/series_change_agreement.py"
+    }
+   ],
+   "selection": {
+    "denominators": [
+     {
+      "digest": "ec975bc963d1c2267c07254048a4fee4cd1168bb331a4921ac76402bad85001e",
+      "pointer": "/counts",
+      "preview": "{days=22, days_in_steps=17, steps=2301, fitted_frames_without_sigma=0, frames_total=11060, cloudy_frames_in_days=4510, paired_frames=2718}"
+     }
+    ],
+    "missing_reason": null,
+    "present": true,
+    "rules": [
+     {
+      "digest": "d0c8fb00d665fd3828104f3985132a794c1616df177be8200b98c1e38d91a24c",
+      "pointer": "/declared/null",
+      "preview": "\"ordered day pairs i != j: stereo of day i against the reference of day j at the same clock time, same +-7.5 s slot rule, same 60 s step rule, same kappa\""
+     },
+     {
+      "digest": "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4",
+      "pointer": "/declared/null_min_steps",
+      "preview": "30"
+     },
+     {
+      "digest": "a78d702cd21d7951f74b8c7b0700ffa2f2415d490ad7ab255422cf063615d659",
+      "pointer": "/day_null",
+      "preview": "{18 keys: step_s, pairs, pairs_with_kappa, pooled_null_kappa, pooled_null_steps, pooled_null_observed_agreement, kappa_quantiles, null_p95...}"
+     },
+     {
+      "digest": "f87768d37057072d7e0327eba8d783190bc159af88ad2b9510a75a4d206f9216",
+      "pointer": "/day_null_by_step",
+      "preview": "{3 keys: 60, 300, 900}"
+     },
+     {
+      "digest": "405882ce7cdaa7b6acf53ad960d44b269a2f9b076381c1ab568aad732beb7cf0",
+      "pointer": "/fixed_limit_rule",
+      "preview": "{3 keys: threshold_m, why, by_step}"
+     }
+    ]
+   },
+   "sha256": "ec89e0635c1b206c2b861d75465c8f8bf7ce4898bfc22292508ff3dd8ec261a0",
+   "size_bytes": 24877,
+   "status": "полное",
+   "stored_fields": [
+    "declared",
+    "counts",
+    "per_day",
+    "crosstab",
+    "direction",
+    "discreteness",
+    "control",
+    "step_scan",
+    "day_null",
+    "day_null_by_step",
+    "sensitivity",
+    "fixed_limit_rule",
+    "verdict"
+   ],
+   "stored_fields_note": null,
+   "undeclared_mentions": null,
+   "weak_digests": []
+  },
+  {
+   "declared_inputs": [
+    {
+     "declared": "experiments/v2/series_23days.json",
+     "digest": {
+      "bytes": 2207006,
+      "kind": "sha256",
+      "value": "16ce876997963a38513820a9c50cd52b49d0a328fb615d02e4b0070bf6154a3a"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/series_23days.json",
+     "size_bytes": 2207006
+    },
+    {
+     "declared": "experiments/v2/cloudy_series.json",
+     "digest": {
+      "bytes": 3490,
+      "kind": "sha256",
+      "value": "e5aa4838b4c2cf57d33b0c53aaec76192aae845dec236b0308615b1504dd75e2"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/cloudy_series.json",
+     "size_bytes": 3490
+    }
+   ],
+   "digest_kind": "sha256",
+   "execution_context_keys": [],
+   "inputs_from": {
+    "header_field": "INPUTS",
+    "header_line": 8,
+    "rule": "входы объявлены шапкой INPUTS самого производящего скрипта",
+    "script": "experiments/v2/series_correlation.py"
+   },
+   "kind": "json",
+   "missing": [],
+   "params": {
+    "entries": [
+     {
+      "digest": "678a5b00d0298efbbd4607365dde32ca519f005d519e96818983297d408af437",
+      "pointer": "/declared",
+      "preview": "{13 keys: stereo, reference, grid, intervals, lag_grid_s, lag_interval_declared, statistic, null...}"
+     }
+    ],
+    "missing_reason": null,
+    "present": true,
+    "unlisted_scalar_blocks": [
+     {
+      "digest": "5b2c769f9e5ac2b3619468181c5711d3a04151dc775b94c90f87a1bbe86d73f9",
+      "pointer": "/out_of_sample",
+      "preview": "{intervals=17, observed_gain_median=0.0055, observed_share_positive=0.5294, null_gain_median=-0.0004, null_gain_p95=0.2256, null_share_positive=0.4742, null_n=291, p_observed_median=0.5464}"
+     },
+     {
+      "digest": "551ae9ce0b30c943f6c730321e6363f933ab0a72f6f30b2df16513131fa0a86b",
+      "pointer": "/daily_medians",
+      "preview": "{days=22, pearson=-0.8923, spearman=-0.878, previous_all_frames_spearman=-0.923, note=\"the previous -0.923 is Spearman over all frames with h_ref; this row is the same statistic on the cloudy flag only\"}"
+     },
+     {
+      "digest": "fea1a6d72a81b202d2ceabf4006688842cb09bc968bea1c322d9ca33ed68b19b",
+      "pointer": "/summary",
+      "preview": "{intervals=17, paired_points_all_days=2755, paired_points_in_intervals=2718, median_r_zero=-0.4824, median_r_best=-0.5384, median_gain_best_over_zero=0.0674, negative_at_zero=16, negative_at_best=16, sign_stable=14, best_lag_median_s=60.0}"
+     }
+    ]
+   },
+   "path": "experiments/v2/series_correlation.json",
+   "producer": "experiments/v2/series_correlation.py",
+   "producers": [
+    {
+     "declared_output": "experiments/v2/series_correlation.json",
+     "outputs_header_line": 11,
+     "script": "experiments/v2/series_correlation.py"
+    }
+   ],
+   "selection": {
+    "denominators": [
+     {
+      "digest": "69735f4e44642f6058f79eaadaefe1fc975cdb80e5062d461bfb1da0a0906c50",
+      "pointer": "/counts",
+      "preview": "{24 keys: 2025-05-15, 2025-05-16, 2025-05-17, 2025-05-18, 2025-05-19, 2025-05-20, 2025-05-21, 2025-05-22...}"
+     }
+    ],
+    "missing_reason": null,
+    "present": true,
+    "rules": [
+     {
+      "digest": "781f02465a5fa8b1f4e2f7874f9e5006bed114cb801a878eb68984f9511b896b",
+      "pointer": "/declared/null",
+      "preview": "\"ordered day pairs i != j: stereo of day i against the reference of day j at the same clock time, same lag grid, same max-|r| statistic\""
+     },
+     {
+      "digest": "82c6892c979cbb454e2cc3e481b87ac8140d5fc43f31f7da46ed28682381273d",
+      "pointer": "/declared/paired_null",
+      "preview": "\"the same frames of day i against the true day's reference vs another day's reference, same lag search; delta = |r_true| - |r_other|\""
+     },
+     {
+      "digest": "a1dcd0f17c24ae46a6fad09fdc303ad2569a1397e54af54fc5c3ff07a6474be9",
+      "pointer": "/null",
+      "preview": "{9 keys: statistic, pairs, quantiles, by_size, observed_above_p95, share_observed_above_p95, observed_n, size_matched...}"
+     }
+    ]
+   },
+   "sha256": "46fd335a3b2fad29bd7382fb00e1405f579e6dc887f074571ddef2f875cbb911",
+   "size_bytes": 19354,
+   "status": "полное",
+   "stored_fields": [
+    "declared",
+    "counts",
+    "intervals",
+    "null",
+    "out_of_sample",
+    "effective_shifts",
+    "affine",
+    "daily_medians",
+    "summary",
+    "verdict"
+   ],
+   "stored_fields_note": null,
+   "undeclared_mentions": null,
+   "weak_digests": []
+  },
+  {
+   "declared_inputs": [
+    {
+     "declared": "experiments/v2/series_23days.json",
+     "digest": {
+      "bytes": 2207006,
+      "kind": "sha256",
+      "value": "16ce876997963a38513820a9c50cd52b49d0a328fb615d02e4b0070bf6154a3a"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/series_23days.json",
+     "size_bytes": 2207006
+    },
+    {
+     "declared": "experiments/v2/cloudy_series.json",
+     "digest": {
+      "bytes": 3490,
+      "kind": "sha256",
+      "value": "e5aa4838b4c2cf57d33b0c53aaec76192aae845dec236b0308615b1504dd75e2"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/cloudy_series.json",
+     "size_bytes": 3490
+    },
+    {
+     "declared": "experiments/v2/series_correlation.json",
+     "digest": {
+      "bytes": 19354,
+      "kind": "sha256",
+      "value": "46fd335a3b2fad29bd7382fb00e1405f579e6dc887f074571ddef2f875cbb911"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/series_correlation.json",
+     "size_bytes": 19354
+    },
+    {
+     "declared": "experiments/v2/cadence_and_offset.json",
+     "digest": {
+      "bytes": 3467,
+      "kind": "sha256",
+      "value": "7dd3c8a9628125056d71b6df9a30dc3ff166a2a84085e4d0216e698ab8248b12"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/cadence_and_offset.json",
+     "size_bytes": 3467
+    },
+    {
+     "declared": "docs/research/v2-final-report.md",
+     "digest": {
+      "bytes": 95950,
+      "kind": "sha256",
+      "value": "e9190cacd116c117b45398c9c10a5aafeb4a0a2bdeff0aa332bd7ec52ff05880"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "docs/research/v2-final-report.md",
+     "size_bytes": 95950
+    },
+    {
+     "declared": "docs/research/argument-map.md",
+     "digest": {
+      "bytes": 32649,
+      "kind": "sha256",
+      "value": "c8bc1bee1df1229433120e590b42ae73f787730a9433956b563b0d8644596c21"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "docs/research/argument-map.md",
+     "size_bytes": 32649
+    },
+    {
+     "declared": "docs/data/ceilometer-gt-audit.md",
+     "digest": {
+      "bytes": 28985,
+      "kind": "sha256",
+      "value": "cb393c5dad558bf3de07b1cb55a62a042c86e1def5acea60703d2ec3a6636e42"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "docs/data/ceilometer-gt-audit.md",
+     "size_bytes": 28985
+    }
+   ],
+   "digest_kind": "sha256",
+   "execution_context_keys": [],
+   "inputs_from": {
+    "header_field": "INPUTS",
+    "header_line": 13,
+    "rule": "входы объявлены шапкой INPUTS самого производящего скрипта",
+    "script": "experiments/v2/series_lag_curve.py"
+   },
+   "kind": "json",
+   "missing": [],
+   "params": {
+    "entries": [
+     {
+      "digest": "4d8bcbc2eeb1ed8809e43b941435eb664eb373e76b4cd34c64d33985347a2fd1",
+      "pointer": "/declared",
+      "preview": "{9 keys: stereo, reference, grid, lag_window, peak, null, null_inflation, effective_shifts...}"
+     }
+    ],
+    "missing_reason": null,
+    "present": true,
+    "unlisted_scalar_blocks": [
+     {
+      "digest": "52e7aaaea2a6635c58a2aa2ef49cd5bbfdc4d114a6612f608810c59c67908b98",
+      "pointer": "/verdict_parts",
+      "preview": "{lag_beyond_peak_width=\"no\", days_above_own_null_p95=\"6 of 17\", median_lag_s=67.4915, sigma_lag_s=116.6033, resolution_floor_s=290.3341, inside_advection_expectation=true}"
+     }
+    ]
+   },
+   "path": "experiments/v2/series_lag_curve.json",
+   "producer": "experiments/v2/series_lag_curve.py",
+   "producers": [
+    {
+     "declared_output": "experiments/v2/series_lag_curve.json",
+     "outputs_header_line": 20,
+     "script": "experiments/v2/series_lag_curve.py"
+    }
+   ],
+   "selection": {
+    "denominators": [
+     {
+      "digest": "df8ed6bd1f93ef3bdb80c5351ed137ff4077072d3c6fa02b1fba118816b95b3c",
+      "pointer": "/counts",
+      "preview": "{6 keys: funnel, days_total, grid_step_s, pairs_at_zero_all_days, days_entered, pairs_at_zero_entered}"
+     }
+    ],
+    "missing_reason": null,
+    "present": true,
+    "rules": [
+     {
+      "digest": "ac23f0c2ff24d480fd487cdc0add07b1ab7ecf152618facf9bb91b8f187f5c41",
+      "pointer": "/declared/null",
+      "preview": "{3 keys: pairs, same, size_matching}"
+     },
+     {
+      "digest": "d4e04891ba43a42517fa457d148a5d297052af9d670ebfe3a578c6b00675a372",
+      "pointer": "/declared/null_inflation",
+      "preview": "{narrow=[-300,300,15], wide=[-900,900,3], why=\"the same day pairs at both windows: the price of the wider search\"}"
+     },
+     {
+      "digest": "c01c2f80953e8a33220ccce6f49825318ea2a1cbb1dc24ef24988b681871f84d",
+      "pointer": "/null",
+      "preview": "{13 keys: pairs_matched, pairs_pooled, reference_days, max_abs_r_matched, max_abs_r_pooled, share_above_p95, above_p95_days, observed_days...}"
+     }
+    ]
+   },
+   "sha256": "a3a7421644ed5c5bc9009f213eead30cc4b07a766167c7e05befc918dd012cc3",
+   "size_bytes": 171214,
+   "status": "полное",
+   "stored_fields": [
+    "declared",
+    "counts",
+    "days",
+    "null",
+    "summary",
+    "lag_distribution",
+    "advection",
+    "verdict_parts",
+    "verdict"
+   ],
+   "stored_fields_note": null,
+   "undeclared_mentions": null,
+   "weak_digests": []
+  },
+  {
+   "declared_inputs": [
+    {
+     "declared": "experiments/v2/series_23days.json",
+     "digest": {
+      "bytes": 2207006,
+      "kind": "sha256",
+      "value": "16ce876997963a38513820a9c50cd52b49d0a328fb615d02e4b0070bf6154a3a"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/series_23days.json",
+     "size_bytes": 2207006
+    },
+    {
+     "declared": "experiments/v2/cloudy_series.json",
+     "digest": {
+      "bytes": 3490,
+      "kind": "sha256",
+      "value": "e5aa4838b4c2cf57d33b0c53aaec76192aae845dec236b0308615b1504dd75e2"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/cloudy_series.json",
+     "size_bytes": 3490
+    },
+    {
+     "declared": "experiments/v2/series_correlation.py",
+     "digest": {
+      "bytes": 24652,
+      "kind": "sha256",
+      "value": "39604fe11b57e8c3c9a859a334524adb9d1c38764f8916b493d4e890278a52c1"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/series_correlation.py",
+     "size_bytes": 24652
+    },
+    {
+     "declared": "experiments/v2/disparity_comb.json",
+     "digest": {
+      "bytes": 52315,
+      "kind": "sha256",
+      "value": "253786278b4899e1416a63b7cb414ff592d934dad16dc9b02a733968638edff8"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/disparity_comb.json",
+     "size_bytes": 52315
+    },
+    {
+     "declared": "docs/data/ceilometer-gt-audit.md",
+     "digest": {
+      "bytes": 28985,
+      "kind": "sha256",
+      "value": "cb393c5dad558bf3de07b1cb55a62a042c86e1def5acea60703d2ec3a6636e42"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "docs/data/ceilometer-gt-audit.md",
+     "size_bytes": 28985
+    }
+   ],
+   "digest_kind": "sha256",
+   "execution_context_keys": [],
+   "inputs_from": {
+    "header_field": "INPUTS",
+    "header_line": 12,
+    "rule": "входы объявлены шапкой INPUTS самого производящего скрипта",
+    "script": "experiments/v2/series_shift_shape.py"
+   },
+   "kind": "json",
+   "missing": [],
+   "params": {
+    "entries": [
+     {
+      "digest": "9a9a427720ae9fc2f6299b72de4eab8119fe630fb325d64898385da73f7d1857",
+      "pointer": "/declared",
+      "preview": "{15 keys: window_s, step_s, window_anchor, lag_grid_s, lag_convention, measures, insensitivity, best_shift_rule...}"
+     }
+    ],
+    "missing_reason": null,
+    "present": true,
+    "unlisted_scalar_blocks": []
+   },
+   "path": "experiments/v2/series_shift_shape.json",
+   "producer": "experiments/v2/series_shift_shape.py",
+   "producers": [
+    {
+     "declared_output": "experiments/v2/series_shift_shape.json",
+     "outputs_header_line": 17,
+     "script": "experiments/v2/series_shift_shape.py"
+    }
+   ],
+   "selection": {
+    "denominators": [
+     {
+      "digest": "0e9d87dfe326465f5f77f21663e5fcf1087d164ba4586e17de2380614f3d0f3e",
+      "pointer": "/counts",
+      "preview": "{days_with_windows=17, windows=114, distinct_pairings_median=60.5, distinct_pairings_min=41, distinct_pairings_max=61, paired_frames_at_zero=4046, paired_frames_at_best=3674, days_dropped_no_window=[\"2025-05-22\",\"2025-05-28\",\"2025-05-29\"..."
+     }
+    ],
+    "missing_reason": null,
+    "present": true,
+    "rules": [
+     {
+      "digest": "0b85cbd4ebfc8290c15ded5bed4a0def7e31d99e49824a761be89499e2e3e561",
+      "pointer": "/declared/best_shift_rule",
+      "preview": "\"argmax over the lag grid of |Spearman|; ties: smaller |lag|, then the negative lag\""
+     },
+     {
+      "digest": "f5ca38f748a1d6eaf726b8a42fb575c3c71f1864a8143301782de13da2d9202b",
+      "pointer": "/declared/min_pairs",
+      "preview": "20"
+     },
+     {
+      "digest": "9400f1b21cb527d7fa3d3eabba93557a18ebe7a2ca4e471cfe5e4c5b4ca7f767",
+      "pointer": "/declared/min_steps",
+      "preview": "19"
+     },
+     {
+      "digest": "39fa9ec190eee7b6f4dff1100d6343e10918d044c75eac8f9e9a2596173f80c9",
+      "pointer": "/declared/adjacent_tolerance_s",
+      "preview": "60"
+     },
+     {
+      "digest": "58adb2bf76b35c5fc4c679d7befcd7f6bbb901801ae872da10e99986ba36aaca",
+      "pointer": "/declared/null",
+      "preview": "\"ordered day pairs i != j: stereo of day i at the window's clock time against the reference of day j, same lag grid, same max-over-lag statistic, same improvement\""
+     },
+     {
+      "digest": "a30a043314fa89294fa2c1c989a01fbb5329e5c085a5c5a8d27317656de24ae0",
+      "pointer": "/declared/null_size_band",
+      "preview": "0.25"
+     },
+     {
+      "digest": "7df9c6e2b09f3856bbe5d7e5bdd89b63b7e90c395cb40b0f0d36762c99357c0b",
+      "pointer": "/null",
+      "preview": "{3 keys: by_day, overall, adjacent}"
+     }
+    ]
+   },
+   "sha256": "8db84339245e950dea49937ff2b3772d4e7771dfece396cd861e2accad4e6c94",
+   "size_bytes": 161400,
+   "status": "полное",
+   "stored_fields": [
+    "declared",
+    "counts",
+    "windows",
+    "per_day",
+    "summary",
+    "shifts",
+    "null",
+    "level",
+    "quiet",
+    "verdict"
+   ],
+   "stored_fields_note": null,
+   "undeclared_mentions": null,
+   "weak_digests": []
+  },
+  {
+   "declared_inputs": [
+    {
+     "declared": "experiments/v2/series_23days.json",
+     "digest": {
+      "bytes": 2207006,
+      "kind": "sha256",
+      "value": "16ce876997963a38513820a9c50cd52b49d0a328fb615d02e4b0070bf6154a3a"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/series_23days.json",
+     "size_bytes": 2207006
+    },
+    {
+     "declared": "experiments/v2/cloudy_series.json",
+     "digest": {
+      "bytes": 3490,
+      "kind": "sha256",
+      "value": "e5aa4838b4c2cf57d33b0c53aaec76192aae845dec236b0308615b1504dd75e2"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/cloudy_series.json",
+     "size_bytes": 3490
+    },
+    {
+     "declared": "experiments/v2/series_correlation.py",
+     "digest": {
+      "bytes": 24652,
+      "kind": "sha256",
+      "value": "39604fe11b57e8c3c9a859a334524adb9d1c38764f8916b493d4e890278a52c1"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/series_correlation.py",
+     "size_bytes": 24652
+    },
+    {
+     "declared": "experiments/v2/series_shift_shape.py",
+     "digest": {
+      "bytes": 41420,
+      "kind": "sha256",
+      "value": "eceac30a1a24f2e5dd4eec7a76155e0f3c998154a0b7dc7c5fa878a899f79787"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/series_shift_shape.py",
+     "size_bytes": 41420
+    },
+    {
+     "declared": "experiments/v2/series_shift_shape.json",
+     "digest": {
+      "bytes": 161400,
+      "kind": "sha256",
+      "value": "8db84339245e950dea49937ff2b3772d4e7771dfece396cd861e2accad4e6c94"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/series_shift_shape.json",
+     "size_bytes": 161400
+    },
+    {
+     "declared": "docs/data/ceilometer-gt-audit.md",
+     "digest": {
+      "bytes": 28985,
+      "kind": "sha256",
+      "value": "cb393c5dad558bf3de07b1cb55a62a042c86e1def5acea60703d2ec3a6636e42"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "docs/data/ceilometer-gt-audit.md",
+     "size_bytes": 28985
+    }
+   ],
+   "digest_kind": "sha256",
+   "execution_context_keys": [],
+   "inputs_from": {
+    "header_field": "INPUTS",
+    "header_line": 12,
+    "rule": "входы объявлены шапкой INPUTS самого производящего скрипта",
+    "script": "experiments/v2/series_shift_sign.py"
+   },
+   "kind": "json",
+   "missing": [],
+   "params": {
+    "entries": [
+     {
+      "digest": "d8cb8bcd92f4dd1d3084b76b2762e3f1ca3e8387ea7677f2a9f359352557f7d6",
+      "pointer": "/declared",
+      "preview": "{16 keys: question, window_s, step_s, window_anchor, lag_grid_s, lag_convention, criterion, criterion_sign_boundary...}"
+     }
+    ],
+    "missing_reason": null,
+    "present": true,
+    "unlisted_scalar_blocks": [
+     {
+      "digest": "3614d502d62bd70ed6eab26a4141c00347b7722afe621dd1c4379df68b71f465",
+      "pointer": "/verdict",
+      "preview": "{question=\"is the achievable maximum of the signed Spearman positive or negative?\", answer=\"positive maxima are reachable (58 of 114 windows; median 0.0058, mean 0.0131) but they sit at the noise floor: the wrong-day search reaches 0.283..."
+     }
+    ]
+   },
+   "path": "experiments/v2/series_shift_sign.json",
+   "producer": "experiments/v2/series_shift_sign.py",
+   "producers": [
+    {
+     "declared_output": "experiments/v2/series_shift_sign.json",
+     "outputs_header_line": 18,
+     "script": "experiments/v2/series_shift_sign.py"
+    }
+   ],
+   "selection": {
+    "denominators": [
+     {
+      "digest": "913841375ae6e33b519d042414e63a6103abfed7e2a8bbd8d9d910cbd6ce3220",
+      "pointer": "/counts",
+      "preview": "{days_with_windows=17, windows=114, days_dropped_no_window=[\"2025-05-22\",\"2025-05-28\",\"2025-05-29\",\"2025-06-02\",\"2025-06-05\",\"2025-06-06\"], paired_frames_at_zero=4046, windows_on_grid_edge=25}"
+     }
+    ],
+    "missing_reason": null,
+    "present": true,
+    "rules": [
+     {
+      "digest": "c8b7d818f7262b50782e59ea895c9cb9947148fbf30a9ef340141e85bc6c772d",
+      "pointer": "/declared/declared_thresholds",
+      "preview": "{positive_excess_min=0.1, above_null_p95_min=0.1, reading=\"a positive agreement is claimed for a window when its signed maximum is above 0; the count is called separated from the wrong-day null only when the share of positive maxima exce..."
+     },
+     {
+      "digest": "f5ca38f748a1d6eaf726b8a42fb575c3c71f1864a8143301782de13da2d9202b",
+      "pointer": "/declared/min_pairs",
+      "preview": "20"
+     },
+     {
+      "digest": "9400f1b21cb527d7fa3d3eabba93557a18ebe7a2ca4e471cfe5e4c5b4ca7f767",
+      "pointer": "/declared/min_steps",
+      "preview": "19"
+     },
+     {
+      "digest": "39fa9ec190eee7b6f4dff1100d6343e10918d044c75eac8f9e9a2596173f80c9",
+      "pointer": "/declared/adjacent_tolerance_s",
+      "preview": "60"
+     },
+     {
+      "digest": "9a1d55aebd290391055b1a51de63223903977b4004639ae25af356473989bd54",
+      "pointer": "/declared/null",
+      "preview": "\"ordered day pairs i != j: the stereo frames of day i at the window's clock time against the reference of day j, the same lag grid, the same signed max-over-lag search, and the same size band -- a search maximum is measured on the wrong ..."
+     },
+     {
+      "digest": "a30a043314fa89294fa2c1c989a01fbb5329e5c085a5c5a8d27317656de24ae0",
+      "pointer": "/declared/null_size_band",
+      "preview": "0.25"
+     },
+     {
+      "digest": "c93ffeb10a2f805cb79b0ef7ba093198e8a4f83ff87e62c16bb604d623522908",
+      "pointer": "/null",
+      "preview": "{22 keys: rule, windows, day_pairs, max_median, max_q05, max_q95, max_min, max_max...}"
+     }
+    ]
+   },
+   "sha256": "c24f5dd7a9c5fc5d0d5e938c268200cf75e59ce0d04546ecb3eb61c1ba40e980",
+   "size_bytes": 83773,
+   "status": "полное",
+   "stored_fields": [
+    "declared",
+    "counts",
+    "windows",
+    "summary",
+    "null",
+    "shifts",
+    "curves",
+    "verdict",
+    "cross_check"
+   ],
+   "stored_fields_note": null,
+   "undeclared_mentions": null,
+   "weak_digests": []
+  },
+  {
+   "declared_inputs": [
+    {
+     "declared": "archive/v1/configs/calib",
+     "digest": {
+      "bytes": 3966,
+      "entries": 3,
+      "kind": "dir-sha256",
+      "note": "каталог идентифицирован хешами содержимого всех файлов",
+      "value": "ced6b72b73569e5f4e058d9dec2455e1dfe22ab2dc2a69d91ccbf4be5d72bb28"
+     },
+     "exists": true,
+     "kind": "directory",
+     "note": null,
+     "resolved": "archive/v1/configs/calib",
+     "size_bytes": 3966
+    },
+    {
+     "declared": "~/.cache/cbh/v2/dumps",
+     "digest": {
+      "bytes": 239244052,
+      "entries": 39,
+      "kind": "dir-sha256",
+      "note": "каталог идентифицирован хешами содержимого всех файлов",
+      "value": "71e8107d2fc3595fa9a01c7cc603d6f14e442163a57070bead34347eb4e1d444"
+     },
+     "exists": true,
+     "kind": "directory",
+     "note": null,
+     "resolved": "~/.cache/cbh/v2/dumps",
+     "size_bytes": 239244052
+    },
+    {
+     "declared": "experiments/v2/series_23days.json",
+     "digest": {
+      "bytes": 2207006,
+      "kind": "sha256",
+      "value": "16ce876997963a38513820a9c50cd52b49d0a328fb615d02e4b0070bf6154a3a"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/series_23days.json",
+     "size_bytes": 2207006
+    },
+    {
+     "declared": "experiments/v2/disparity_modes.json",
+     "digest": {
+      "bytes": 3105587,
+      "kind": "sha256",
+      "value": "05154f3d3cfb13c15a8673ec975ec50e86813f3d8b27471d53275a7e53198cfb"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/disparity_modes.json",
+     "size_bytes": 3105587
+    },
+    {
+     "declared": "~/clouds_data/snapshots-*.7z",
+     "digest": {
+      "bytes": 110583248112,
+      "kind": "glob-mixed(head-1MiB+size)",
+      "matches": 23,
+      "value": "539a6dca4def79e2da4e92329982068a8f387f65e5a44afc387cf3b51cfcd0e8"
+     },
+     "exists": true,
+     "kind": "glob",
+     "matches": 23,
+     "note": null,
+     "resolved": "~/clouds_data/snapshots-*.7z",
+     "sample": [
+      "~/clouds_data/snapshots-2025-05-15-012.7z",
+      "~/clouds_data/snapshots-2025-05-16-023.7z",
+      "~/clouds_data/snapshots-2025-05-17-007.7z",
+      "~/clouds_data/snapshots-2025-05-18-001.7z",
+      "~/clouds_data/snapshots-2025-05-19-009.7z"
+     ],
+     "size_bytes": null
+    },
+    {
+     "declared": "src/cbh/geometry/model.py",
+     "digest": {
+      "bytes": 5236,
+      "kind": "sha256",
+      "value": "bdb478b65be24aeee8540a59184fd89c9b0c21f819fd32000b6243dd74d2f7c4"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "src/cbh/geometry/model.py",
+     "size_bytes": 5236
+    },
+    {
+     "declared": "fit.py",
+     "digest": {
+      "bytes": 5034,
+      "kind": "sha256",
+      "value": "04fefeb49998c172b79b72b07ca7c63505a02c7806379bf8126561f24011cafe"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "src/cbh/geometry/fit.py",
+     "size_bytes": 5034
+    },
+    {
+     "declared": "params.py",
+     "digest": {
+      "bytes": 2660,
+      "kind": "sha256",
+      "value": "1b90f159816a0ba9599d1f3256fba4180796ed992406a5607d86d837a44e8391"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "src/cbh/geometry/params.py",
+     "size_bytes": 2660
+    },
+    {
+     "declared": "experiments/v2/rig_vector.py",
+     "digest": {
+      "bytes": 25704,
+      "kind": "sha256",
+      "value": "5e83ff0a19dc9da554244171725419d043946fdef430a9e0b3b046ebf9d40f2b"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "experiments/v2/rig_vector.py",
+     "size_bytes": 25704
+    }
+   ],
+   "digest_kind": "sha256",
+   "execution_context_keys": [],
+   "inputs_from": {
+    "header_field": "INPUTS",
+    "header_line": 19,
+    "rule": "входы объявлены шапкой INPUTS самого производящего скрипта",
+    "script": "experiments/v2/sign_convention.py"
+   },
+   "kind": "json",
+   "missing": [
+    "inputs: ~/clouds_data/snapshots-*.7z подтверждён только «glob-mixed(head-1MiB+size)», а не хешем содержимого",
+    "selection: в артефакте нет правила отбора и нет знаменателя"
+   ],
+   "params": {
+    "entries": [
+     {
+      "digest": "ec05311208b37efd2a211b2d5f5cb4245917c1b11ba046f93b556d1eba14f7d1",
+      "pointer": "/declared",
+      "preview": "{image_days=[\"2025-05-24\",\"2025-05-30\",\"2025-06-03\"], image_blocks=[[11,5],[12,20],[13,35]], patch_px=96, search_px=60, step_px=50.0, cap_px=260.0, score_min=0.5, dump_days=[\"2025-05-15\",\"2025-05-18\",\"2025-05-21\",\"2025-05-24\",\"2025-05-30..."
+     }
+    ],
+    "missing_reason": null,
+    "present": true,
+    "unlisted_scalar_blocks": [
+     {
+      "digest": "1bb6f44a89950eafd1b5d12fd4dbff958f174c7e09abf966c9e15313062bf314",
+      "pointer": "/instrument_control",
+      "preview": "{known_shift_px=[5.5,-3.25], measured_shift_px=[5.5134,-3.1567], n=89, du_of_the_control_px=-5.5134, reading=\"the instrument returns the known shift with its own sign, so a positive du_img below means camera 1's warped content lies to th..."
+     },
+     {
+      "digest": "81f85d15ae0680432e86ee4a37159de99baedf4c042a4c302fcf3b9f5c615140",
+      "pointer": "/image_summary",
+      "preview": "{frames=54, frames_with_positive_du=54, du_median_px=14.2754, du_range_px=[6.0825,22.7726], paired_frames_with_dump=8, paired_diff_vs_dump_median_px=-0.0088, paired_diff_vs_dump_max_abs_px=4.3307, drift_pairs=43, drift_median_px_per_10s=..."
+     }
+    ]
+   },
+   "path": "experiments/v2/sign_convention.json",
+   "producer": "experiments/v2/sign_convention.py",
+   "producers": [
+    {
+     "declared_output": "experiments/v2/sign_convention.json",
+     "outputs_header_line": 24,
+     "script": "experiments/v2/sign_convention.py"
+    }
+   ],
+   "selection": {
+    "denominators": [],
+    "missing_reason": "в артефакте нет правила отбора и нет знаменателя",
+    "present": false,
+    "rules": []
+   },
+   "sha256": "196d0f49dc3d920783f4e9247c2fe051959347dc039c8981742ea2685a04c953",
+   "size_bytes": 28551,
+   "status": "частичное",
+   "stored_fields": [
+    "declared",
+    "convention",
+    "instrument_control",
+    "image_check",
+    "image_summary",
+    "match_sign",
+    "series_reversed",
+    "lower_mode_reversed",
+    "fit_reversed",
+    "motion"
+   ],
+   "stored_fields_note": null,
+   "undeclared_mentions": null,
+   "weak_digests": [
+    {
+     "declared": "~/clouds_data/snapshots-*.7z",
+     "digest_kind": "glob-mixed(head-1MiB+size)"
+    }
+   ]
   },
   {
    "declared_inputs": [],
@@ -4114,13 +6913,416 @@
    "stored_fields_note": null,
    "undeclared_mentions": null,
    "weak_digests": []
+  },
+  {
+   "declared_inputs": [],
+   "digest_kind": "sha256",
+   "execution_context_keys": [],
+   "inputs_from": null,
+   "kind": "",
+   "missing": [
+    "producer: ни один скрипт не объявляет этот путь в шапке OUTPUTS"
+   ],
+   "params": {
+    "entries": [],
+    "missing_reason": "неизвестный тип артефакта",
+    "present": false
+   },
+   "path": "experiments/v2/maps/.gitattributes",
+   "producer": null,
+   "producers": [],
+   "selection": {
+    "denominators": [],
+    "missing_reason": "неизвестный тип артефакта",
+    "present": false,
+    "rules": []
+   },
+   "sha256": "8056412c5702d2998019c540d9bbf5f153ec3e0a844322a2ce26fb44aa36c5c0",
+   "size_bytes": 218,
+   "status": "отсутствует",
+   "stored_fields": [],
+   "stored_fields_note": "неизвестный тип артефакта: поля не читаются",
+   "undeclared_mentions": null,
+   "weak_digests": []
+  },
+  {
+   "declared_inputs": [
+    {
+     "declared": "~/clouds_data/images",
+     "digest": {
+      "bytes": 10221569182,
+      "entries": 34529,
+      "kind": "listing",
+      "note": "каталог идентифицирован списком (имя, размер): 34529 элементов, 9.5 ГиБ — хеш содержимого превысил бы бюджет",
+      "value": "289a60616e996b4d9dd2904e0b9f6146def6fa4fae2ed69370d8faebdf1a5b37"
+     },
+     "exists": true,
+     "kind": "directory",
+     "note": null,
+     "resolved": "~/clouds_data/images",
+     "size_bytes": 10221569182
+    },
+    {
+     "declared": "~/.cache/cbh/v2/dumps/2025-05-23_kornia_loftr.npz",
+     "digest": {
+      "bytes": 15483466,
+      "kind": "sha256",
+      "value": "0622d25a37a9133f1102ec5e6d30f13cc179f218d2d08056b8386cc8690974e4"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "~/.cache/cbh/v2/dumps/2025-05-23_kornia_loftr.npz",
+     "size_bytes": 15483466
+    },
+    {
+     "declared": "archive/v1/configs/calib/2025-05-22_affine_old.json",
+     "digest": {
+      "bytes": 1622,
+      "kind": "sha256",
+      "value": "2e1fcfaafdb0fc9edbd38ea7b4e3a644e51f2ebc337be3db856ca10aecd3fcc9"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "archive/v1/configs/calib/2025-05-22_affine_old.json",
+     "size_bytes": 1622
+    },
+    {
+     "declared": "archive/v1/experiments/temporal_alignment/static_median.png",
+     "digest": {
+      "bytes": 1054514,
+      "kind": "sha256",
+      "value": "55a423f2a156ba4e7e68992e4c44db5e476e41ecc679bccc9b5f80dd7ee81eec"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "archive/v1/experiments/temporal_alignment/static_median.png",
+     "size_bytes": 1054514
+    },
+    {
+     "declared": "archive/v1/experiments/temporal_alignment/static_std.png",
+     "digest": {
+      "bytes": 1184480,
+      "kind": "sha256",
+      "value": "99e9867db24bc9e017bf2ccdddc13f2b6e4cb039ac9640920d31af0622aa350c"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "archive/v1/experiments/temporal_alignment/static_std.png",
+     "size_bytes": 1184480
+    }
+   ],
+   "digest_kind": "sha256",
+   "execution_context_keys": [],
+   "inputs_from": {
+    "header_field": "INPUTS",
+    "header_line": 11,
+    "rule": "входы объявлены шапкой INPUTS самого производящего скрипта",
+    "script": "experiments/v2/optic_pattern.py"
+   },
+   "kind": "npz",
+   "missing": [
+    "inputs: ~/clouds_data/images подтверждён только «listing», а не хешем содержимого",
+    "params: NPZ не хранит объявленных параметров",
+    "selection: NPZ не хранит правила отбора"
+   ],
+   "params": {
+    "entries": [],
+    "missing_reason": "NPZ не хранит объявленных параметров",
+    "present": false
+   },
+   "path": "experiments/v2/maps/optic_2025-05-22_devID1.npz",
+   "producer": "experiments/v2/optic_pattern.py",
+   "producers": [
+    {
+     "declared_output": "experiments/v2/maps/optic_<day>_<cam>.npz",
+     "outputs_header_line": 15,
+     "script": "experiments/v2/optic_pattern.py"
+    }
+   ],
+   "selection": {
+    "denominators": [],
+    "missing_reason": "NPZ не хранит правила отбора",
+    "present": false,
+    "rules": []
+   },
+   "sha256": "426945a88a493040acc702d654682416cf117ad43a31d999d244a9e9d47b455e",
+   "size_bytes": 73729476,
+   "status": "частичное",
+   "stored_fields": [
+    "hp_mean",
+    "hp_std",
+    "mean",
+    "median",
+    "n",
+    "std"
+   ],
+   "stored_fields_note": "NPZ: перечислены имена массивов; объявленных параметров и правил отбора внутри нет",
+   "undeclared_mentions": null,
+   "weak_digests": [
+    {
+     "declared": "~/clouds_data/images",
+     "digest_kind": "listing"
+    }
+   ]
+  },
+  {
+   "declared_inputs": [
+    {
+     "declared": "~/clouds_data/images",
+     "digest": {
+      "bytes": 10221569182,
+      "entries": 34529,
+      "kind": "listing",
+      "note": "каталог идентифицирован списком (имя, размер): 34529 элементов, 9.5 ГиБ — хеш содержимого превысил бы бюджет",
+      "value": "289a60616e996b4d9dd2904e0b9f6146def6fa4fae2ed69370d8faebdf1a5b37"
+     },
+     "exists": true,
+     "kind": "directory",
+     "note": null,
+     "resolved": "~/clouds_data/images",
+     "size_bytes": 10221569182
+    },
+    {
+     "declared": "~/.cache/cbh/v2/dumps/2025-05-23_kornia_loftr.npz",
+     "digest": {
+      "bytes": 15483466,
+      "kind": "sha256",
+      "value": "0622d25a37a9133f1102ec5e6d30f13cc179f218d2d08056b8386cc8690974e4"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "~/.cache/cbh/v2/dumps/2025-05-23_kornia_loftr.npz",
+     "size_bytes": 15483466
+    },
+    {
+     "declared": "archive/v1/configs/calib/2025-05-22_affine_old.json",
+     "digest": {
+      "bytes": 1622,
+      "kind": "sha256",
+      "value": "2e1fcfaafdb0fc9edbd38ea7b4e3a644e51f2ebc337be3db856ca10aecd3fcc9"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "archive/v1/configs/calib/2025-05-22_affine_old.json",
+     "size_bytes": 1622
+    },
+    {
+     "declared": "archive/v1/experiments/temporal_alignment/static_median.png",
+     "digest": {
+      "bytes": 1054514,
+      "kind": "sha256",
+      "value": "55a423f2a156ba4e7e68992e4c44db5e476e41ecc679bccc9b5f80dd7ee81eec"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "archive/v1/experiments/temporal_alignment/static_median.png",
+     "size_bytes": 1054514
+    },
+    {
+     "declared": "archive/v1/experiments/temporal_alignment/static_std.png",
+     "digest": {
+      "bytes": 1184480,
+      "kind": "sha256",
+      "value": "99e9867db24bc9e017bf2ccdddc13f2b6e4cb039ac9640920d31af0622aa350c"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "archive/v1/experiments/temporal_alignment/static_std.png",
+     "size_bytes": 1184480
+    }
+   ],
+   "digest_kind": "sha256",
+   "execution_context_keys": [],
+   "inputs_from": {
+    "header_field": "INPUTS",
+    "header_line": 11,
+    "rule": "входы объявлены шапкой INPUTS самого производящего скрипта",
+    "script": "experiments/v2/optic_pattern.py"
+   },
+   "kind": "npz",
+   "missing": [
+    "inputs: ~/clouds_data/images подтверждён только «listing», а не хешем содержимого",
+    "params: NPZ не хранит объявленных параметров",
+    "selection: NPZ не хранит правила отбора"
+   ],
+   "params": {
+    "entries": [],
+    "missing_reason": "NPZ не хранит объявленных параметров",
+    "present": false
+   },
+   "path": "experiments/v2/maps/optic_2025-05-23_devID1.npz",
+   "producer": "experiments/v2/optic_pattern.py",
+   "producers": [
+    {
+     "declared_output": "experiments/v2/maps/optic_<day>_<cam>.npz",
+     "outputs_header_line": 15,
+     "script": "experiments/v2/optic_pattern.py"
+    }
+   ],
+   "selection": {
+    "denominators": [],
+    "missing_reason": "NPZ не хранит правила отбора",
+    "present": false,
+    "rules": []
+   },
+   "sha256": "9e6ac071e665cb72d717fe71c4732a8e7cfaa00f161a38d648e3e101aa7e0791",
+   "size_bytes": 73729476,
+   "status": "частичное",
+   "stored_fields": [
+    "hp_mean",
+    "hp_std",
+    "mean",
+    "median",
+    "n",
+    "std"
+   ],
+   "stored_fields_note": "NPZ: перечислены имена массивов; объявленных параметров и правил отбора внутри нет",
+   "undeclared_mentions": null,
+   "weak_digests": [
+    {
+     "declared": "~/clouds_data/images",
+     "digest_kind": "listing"
+    }
+   ]
+  },
+  {
+   "declared_inputs": [
+    {
+     "declared": "~/clouds_data/images",
+     "digest": {
+      "bytes": 10221569182,
+      "entries": 34529,
+      "kind": "listing",
+      "note": "каталог идентифицирован списком (имя, размер): 34529 элементов, 9.5 ГиБ — хеш содержимого превысил бы бюджет",
+      "value": "289a60616e996b4d9dd2904e0b9f6146def6fa4fae2ed69370d8faebdf1a5b37"
+     },
+     "exists": true,
+     "kind": "directory",
+     "note": null,
+     "resolved": "~/clouds_data/images",
+     "size_bytes": 10221569182
+    },
+    {
+     "declared": "~/.cache/cbh/v2/dumps/2025-05-23_kornia_loftr.npz",
+     "digest": {
+      "bytes": 15483466,
+      "kind": "sha256",
+      "value": "0622d25a37a9133f1102ec5e6d30f13cc179f218d2d08056b8386cc8690974e4"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "~/.cache/cbh/v2/dumps/2025-05-23_kornia_loftr.npz",
+     "size_bytes": 15483466
+    },
+    {
+     "declared": "archive/v1/configs/calib/2025-05-22_affine_old.json",
+     "digest": {
+      "bytes": 1622,
+      "kind": "sha256",
+      "value": "2e1fcfaafdb0fc9edbd38ea7b4e3a644e51f2ebc337be3db856ca10aecd3fcc9"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "archive/v1/configs/calib/2025-05-22_affine_old.json",
+     "size_bytes": 1622
+    },
+    {
+     "declared": "archive/v1/experiments/temporal_alignment/static_median.png",
+     "digest": {
+      "bytes": 1054514,
+      "kind": "sha256",
+      "value": "55a423f2a156ba4e7e68992e4c44db5e476e41ecc679bccc9b5f80dd7ee81eec"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "archive/v1/experiments/temporal_alignment/static_median.png",
+     "size_bytes": 1054514
+    },
+    {
+     "declared": "archive/v1/experiments/temporal_alignment/static_std.png",
+     "digest": {
+      "bytes": 1184480,
+      "kind": "sha256",
+      "value": "99e9867db24bc9e017bf2ccdddc13f2b6e4cb039ac9640920d31af0622aa350c"
+     },
+     "exists": true,
+     "kind": "file",
+     "note": null,
+     "resolved": "archive/v1/experiments/temporal_alignment/static_std.png",
+     "size_bytes": 1184480
+    }
+   ],
+   "digest_kind": "sha256",
+   "execution_context_keys": [],
+   "inputs_from": {
+    "header_field": "INPUTS",
+    "header_line": 11,
+    "rule": "входы объявлены шапкой INPUTS самого производящего скрипта",
+    "script": "experiments/v2/optic_pattern.py"
+   },
+   "kind": "npz",
+   "missing": [
+    "inputs: ~/clouds_data/images подтверждён только «listing», а не хешем содержимого",
+    "params: NPZ не хранит объявленных параметров",
+    "selection: NPZ не хранит правила отбора"
+   ],
+   "params": {
+    "entries": [],
+    "missing_reason": "NPZ не хранит объявленных параметров",
+    "present": false
+   },
+   "path": "experiments/v2/maps/optic_2025-05-23_devID2.npz",
+   "producer": "experiments/v2/optic_pattern.py",
+   "producers": [
+    {
+     "declared_output": "experiments/v2/maps/optic_<day>_<cam>.npz",
+     "outputs_header_line": 15,
+     "script": "experiments/v2/optic_pattern.py"
+    }
+   ],
+   "selection": {
+    "denominators": [],
+    "missing_reason": "NPZ не хранит правила отбора",
+    "present": false,
+    "rules": []
+   },
+   "sha256": "98b6682af0cbe44f0d32ef38a238c7b64232111b9f54d8b4ba4c96fbcc904fa1",
+   "size_bytes": 73729476,
+   "status": "частичное",
+   "stored_fields": [
+    "hp_mean",
+    "hp_std",
+    "mean",
+    "median",
+    "n",
+    "std"
+   ],
+   "stored_fields_note": "NPZ: перечислены имена массивов; объявленных параметров и правил отбора внутри нет",
+   "undeclared_mentions": null,
+   "weak_digests": [
+    {
+     "declared": "~/clouds_data/images",
+     "digest_kind": "listing"
+    }
+   ]
   }
  ],
  "counts": {
-  "artifacts": 46,
-  "scripts_declaring_outputs": 72,
-  "scripts_scanned": 80,
-  "scripts_with_header": 73
+  "artifacts": 70,
+  "scripts_declaring_outputs": 99,
+  "scripts_scanned": 114,
+  "scripts_with_header": 100
  },
  "generator": {
   "deterministic": true,
@@ -4130,9 +7332,9 @@
  "method": {
   "artifact_set": "все обычные файлы под experiments/v2, кроме *.py (скрипты с объявлениями, учтены в разделе scripts) и __pycache__/*.pyc (побочный продукт интерпретатора)",
   "artifact_set_counts": {
-   "artifacts": 46,
+   "artifacts": 70,
    "bytecode": 0,
-   "scripts": 45
+   "scripts": 64
   },
   "determinism": "в реестре нет времени запуска, абсолютных путей рабочего дерева и порядка, зависящего от файловой системы; все списки отсортированы, JSON сериализован с sort_keys, поэтому повторный прогон даёт побайтово тот же файл",
   "digest_rules": {
@@ -4155,6 +7357,69 @@
  },
  "schema": "clouds.artifact-provenance/1",
  "scripts": [
+  {
+   "declared_inputs": [],
+   "declared_outputs": [],
+   "declares_outputs": false,
+   "has_header": false,
+   "path": "docs/cases/cbh-acceptance/test_cbh_acceptance.py"
+  },
+  {
+   "declared_inputs": [],
+   "declared_outputs": [],
+   "declares_outputs": false,
+   "has_header": false,
+   "path": "docs/cases/cbh-acceptance/tools/build_fixtures.py"
+  },
+  {
+   "declared_inputs": [],
+   "declared_outputs": [],
+   "declares_outputs": false,
+   "has_header": false,
+   "path": "docs/cases/cbh-acceptance/v2/build_fixtures.py"
+  },
+  {
+   "declared_inputs": [],
+   "declared_outputs": [],
+   "declares_outputs": false,
+   "has_header": false,
+   "path": "docs/cases/cbh-acceptance/v2/test_cbh_acceptance_v2.py"
+  },
+  {
+   "declared_inputs": [],
+   "declared_outputs": [],
+   "declares_outputs": false,
+   "has_header": false,
+   "path": "docs/cases/cbh-acceptance/wrong_product/src/cbh/__init__.py"
+  },
+  {
+   "declared_inputs": [],
+   "declared_outputs": [],
+   "declares_outputs": false,
+   "has_header": false,
+   "path": "docs/cases/cbh-acceptance/wrong_product/src/cbh/archive_benchmark/__init__.py"
+  },
+  {
+   "declared_inputs": [],
+   "declared_outputs": [],
+   "declares_outputs": false,
+   "has_header": false,
+   "path": "docs/research/cbh-native-census/native_census.py"
+  },
+  {
+   "declared_inputs": [
+    "experiments/cbh_archive_benchmark/config.json"
+   ],
+   "declared_outputs": [
+    "inputs/inventory.json"
+   ],
+   "declares_outputs": true,
+   "has_header": true,
+   "header_inputs_line": 33,
+   "header_outputs_line": 34,
+   "path": "experiments/cbh_archive_benchmark/run_campaign.py",
+   "sha256": "789c71d271b228c05228ffa30209f1f345396d28644c1542a9356bd093f90f0e"
+  },
   {
    "declared_inputs": [
     "experiments/w32/w32_decomposition.json"
@@ -4431,6 +7696,20 @@
   },
   {
    "declared_inputs": [
+    "archive/v1/configs/calib"
+   ],
+   "declared_outputs": [
+    "experiments/v2/closed_formula.json"
+   ],
+   "declares_outputs": true,
+   "has_header": true,
+   "header_inputs_line": 10,
+   "header_outputs_line": 12,
+   "path": "experiments/v2/closed_formula.py",
+   "sha256": "d907be62417f6384dde6b207efe651070ec6086b15c13b477ba0f331697e5eef"
+  },
+  {
+   "declared_inputs": [
     "experiments/v2/series_23days.json"
    ],
    "declared_outputs": [
@@ -4455,7 +7734,7 @@
    "header_inputs_line": 10,
    "header_outputs_line": 13,
    "path": "experiments/v2/concept_gates.py",
-   "sha256": "37464996dd12ff1ebc79d55dc34c379f29e33958d50abb58c8e55cf8bcef8044"
+   "sha256": "81dc07c526d36af0a58061f59184db6232e0fa757bee645d53b0fab80053cd26"
   },
   {
    "declared_inputs": [],
@@ -4499,6 +7778,45 @@
   },
   {
    "declared_inputs": [
+    "~/.cache/cbh/v2/dumps",
+    "experiments/v2/series_23days.json",
+    "experiments/v2/differential_focal.json"
+   ],
+   "declared_outputs": [
+    "experiments/v2/disparity_comb.json",
+    "docs/research/figures/disparity_comb.png",
+    "docs/research/figures/height_comb.png"
+   ],
+   "declares_outputs": true,
+   "has_header": true,
+   "header_inputs_line": 6,
+   "header_outputs_line": 10,
+   "path": "experiments/v2/disparity_comb.py",
+   "sha256": "0519feb5d2bf7442f09e82c02e1dcdef31f8dab4dd53f7b3983eb3f64d1ab14c"
+  },
+  {
+   "declared_inputs": [
+    "~/.cache/cbh/v2/dumps",
+    "experiments/v2/series_23days.json",
+    "experiments/v2/cloudy_series.json",
+    "experiments/v2/radial_profile.py",
+    "src/cbh/geometry/model.py",
+    "fit.py",
+    "params.py"
+   ],
+   "declared_outputs": [
+    "experiments/v2/disparity_modes.json",
+    "docs/research/figures/disparity_modes.png"
+   ],
+   "declares_outputs": true,
+   "has_header": true,
+   "header_inputs_line": 9,
+   "header_outputs_line": 14,
+   "path": "experiments/v2/disparity_modes.py",
+   "sha256": "89beacb0c48cd9023c7092c5249b8299f2d80ae3951e5c57f249a72eb01d3daf"
+  },
+  {
+   "declared_inputs": [
     "~/.cache/cbh/v2/dumps"
    ],
    "declared_outputs": [
@@ -4514,6 +7832,21 @@
   },
   {
    "declared_inputs": [
+    "~/.cache/cbh/v2/dumps",
+    "experiments/v2/sign_convention.json"
+   ],
+   "declared_outputs": [
+    "experiments/v2/fit_refusal.json"
+   ],
+   "declares_outputs": true,
+   "has_header": true,
+   "header_inputs_line": 9,
+   "header_outputs_line": 12,
+   "path": "experiments/v2/fit_refusal.py",
+   "sha256": "adc051eacd307fe58fd3a01a8f35a42d09b342e7c8544e8a674059cc6efa6f83"
+  },
+  {
+   "declared_inputs": [
     "~/.cache/cbh/v2/dumps"
    ],
    "declared_outputs": [
@@ -4524,7 +7857,25 @@
    "header_inputs_line": 5,
    "header_outputs_line": 6,
    "path": "experiments/v2/geometry_check.py",
-   "sha256": "3162ba11b21b636cb9fbdb357316a98a270052ad57ed43f9b12723aba37e892c"
+   "sha256": "b19c5ec8a18c3f7dac5b94f661f556ee4e16daadc7c32310fc1723d97ab35378"
+  },
+  {
+   "declared_inputs": [
+    "experiments/v2/series_23days.json",
+    "experiments/v2/cloudy_series.json",
+    "experiments/v2/phase_lag.json",
+    "docs/data/ceilometer-gt-audit.md",
+    "docs/research/v2-final-report.md"
+   ],
+   "declared_outputs": [
+    "experiments/v2/increment_lag.json"
+   ],
+   "declares_outputs": true,
+   "has_header": true,
+   "header_inputs_line": 7,
+   "header_outputs_line": 12,
+   "path": "experiments/v2/increment_lag.py",
+   "sha256": "088bcae6dd02872f0d16a597f50cce85673970ea5f8e568530bc0f81cb14ea2a"
   },
   {
    "declared_inputs": [],
@@ -4623,6 +7974,20 @@
   },
   {
    "declared_inputs": [
+    "archive/v1/configs/calib"
+   ],
+   "declared_outputs": [
+    "experiments/v2/layer_tracking_blind.json"
+   ],
+   "declares_outputs": true,
+   "has_header": true,
+   "header_inputs_line": 11,
+   "header_outputs_line": 12,
+   "path": "experiments/v2/layer_tracking_blind.py",
+   "sha256": "4c63635d88035507b6d5f2060c05306c8034f0a1466fa1026749142e36b2f366"
+  },
+  {
+   "declared_inputs": [
     "~/.cache/cbh/v2/dumps/*_kornia_loftr.npz",
     "experiments/v2/series_23days_v2.json",
     "experiments/v2/disparity_modes.json",
@@ -4654,6 +8019,25 @@
   },
   {
    "declared_inputs": [
+    "experiments/v2/disparity_modes.json",
+    "experiments/v2/series_23days.json",
+    "experiments/v2/cadence_and_offset.json",
+    "experiments/v2/observability_cells.json",
+    "docs/research/disparity-modes.md",
+    "docs/data/ceilometer-gt-audit.md"
+   ],
+   "declared_outputs": [
+    "experiments/v2/lower_mode_metrics.json"
+   ],
+   "declares_outputs": true,
+   "has_header": true,
+   "header_inputs_line": 12,
+   "header_outputs_line": 18,
+   "path": "experiments/v2/lower_mode_metrics.py",
+   "sha256": "df82d6f27852f138342e62f18a197ccec5bf904fda93d40147c410c3ea12ee41"
+  },
+  {
+   "declared_inputs": [
     "~/.cache/cbh/v2/dumps"
    ],
    "declared_outputs": [
@@ -4680,6 +8064,42 @@
    "header_outputs_line": 6,
    "path": "experiments/v2/matcher_consistency.py",
    "sha256": "e15c1dc9955c548d5831ee9190c8e9be4ea9429184c1bf04d905f46082f99d13"
+  },
+  {
+   "declared_inputs": [
+    "~/clouds_data/snapshots-<day>-*.7z"
+   ],
+   "declared_outputs": [
+    "experiments/v2/observability_features.json",
+    "experiments/v2/observability_cells.json",
+    "docs/research/figures/observability_feature_map.png"
+   ],
+   "declares_outputs": true,
+   "has_header": true,
+   "header_inputs_line": 9,
+   "header_outputs_line": 13,
+   "path": "experiments/v2/observability_cells.py",
+   "sha256": "d7fd186afc6504defe6cf834f84c7a636384b0af7c2ef1b3509bfb2c40b18edc"
+  },
+  {
+   "declared_inputs": [
+    "~/clouds_data/images",
+    "~/.cache/cbh/v2/dumps/2025-05-23_kornia_loftr.npz",
+    "archive/v1/configs/calib/2025-05-22_affine_old.json",
+    "archive/v1/experiments/temporal_alignment/static_median.png",
+    "archive/v1/experiments/temporal_alignment/static_std.png"
+   ],
+   "declared_outputs": [
+    "experiments/v2/optic_pattern.json",
+    "experiments/v2/optic_pattern.png",
+    "experiments/v2/maps/optic_<day>_<cam>.npz"
+   ],
+   "declares_outputs": true,
+   "has_header": true,
+   "header_inputs_line": 11,
+   "header_outputs_line": 15,
+   "path": "experiments/v2/optic_pattern.py",
+   "sha256": "688830ea275dc38660b028ca4d4e26db25806687fa8a8ace750a2438938625da"
   },
   {
    "declared_inputs": [
@@ -4786,6 +8206,57 @@
    "sha256": "e0d70e521ecee51d35a7c0e015051989d358b0ee9976bda0a198f97120600ccd"
   },
   {
+   "declared_inputs": [
+    "~/.cache/cbh/v2/dumps",
+    "experiments/v2/optic_pattern.json",
+    "experiments/v2/disparity_comb.json",
+    "archive/v1/configs/calib/2025-05-22_affine_old",
+    "src/cbh/geometry/params.py",
+    "src/cbh/geometry/fit.py",
+    "src/cbh/geometry/model.py"
+   ],
+   "declared_outputs": [
+    "experiments/v2/repeated_matches.json"
+   ],
+   "declares_outputs": true,
+   "has_header": true,
+   "header_inputs_line": 9,
+   "header_outputs_line": 14,
+   "path": "experiments/v2/repeated_matches.py",
+   "sha256": "7230422f68fdf67ba26f4f59fa290a79e5292025d37ba07c9da386919c6f009c"
+  },
+  {
+   "declared_inputs": [
+    "~/clouds_data/snapshots-<day>-*.7z",
+    "experiments/v2/series_23days.json",
+    "experiments/v2/increment_lag.json",
+    "archive/v1/experiments/w1/sun_reference.py"
+   ],
+   "declared_outputs": [
+    "experiments/v2/rig_vector.json"
+   ],
+   "declares_outputs": true,
+   "has_header": true,
+   "header_inputs_line": 14,
+   "header_outputs_line": 18,
+   "path": "experiments/v2/rig_vector.py",
+   "sha256": "5e83ff0a19dc9da554244171725419d043946fdef430a9e0b3b046ebf9d40f2b"
+  },
+  {
+   "declared_inputs": [
+    "experiments/v2/concept_gates.json"
+   ],
+   "declared_outputs": [
+    "experiments/v2/roll_fix.json"
+   ],
+   "declares_outputs": true,
+   "has_header": true,
+   "header_inputs_line": 9,
+   "header_outputs_line": 11,
+   "path": "experiments/v2/roll_fix.py",
+   "sha256": "48d61ec771a87aed695ab138202c31f94fd1a80d4e6d61051b159a787d18e2cc"
+  },
+  {
    "declared_inputs": [],
    "declared_outputs": [
     "docs/research/figures/roma_*.png",
@@ -4797,6 +8268,20 @@
    "header_outputs_line": 6,
    "path": "experiments/v2/roma_vs_loftr.py",
    "sha256": "8f30794dfc7e53412efbcfa11398d89d57832fe1573a4569d6e5482e7282959d"
+  },
+  {
+   "declared_inputs": [
+    "experiments/v2/series_23days.json"
+   ],
+   "declared_outputs": [
+    "experiments/v2/series_change_agreement.json"
+   ],
+   "declares_outputs": true,
+   "has_header": true,
+   "header_inputs_line": 8,
+   "header_outputs_line": 13,
+   "path": "experiments/v2/series_change_agreement.py",
+   "sha256": "932b9c6a84e484840a1c688da8bde4715bd3d6aa048245c7eb8ab716a7f749db"
   },
   {
    "declared_inputs": [
@@ -4812,6 +8297,116 @@
    "header_outputs_line": 10,
    "path": "experiments/v2/series_compare.py",
    "sha256": "ab321d5c4b89b87e2b64e0dffcd340793f63573c13d8a00a157b1e131bb03390"
+  },
+  {
+   "declared_inputs": [
+    "experiments/v2/series_23days.json",
+    "experiments/v2/cloudy_series.json"
+   ],
+   "declared_outputs": [
+    "experiments/v2/series_correlation.json"
+   ],
+   "declares_outputs": true,
+   "has_header": true,
+   "header_inputs_line": 8,
+   "header_outputs_line": 11,
+   "path": "experiments/v2/series_correlation.py",
+   "sha256": "39604fe11b57e8c3c9a859a334524adb9d1c38764f8916b493d4e890278a52c1"
+  },
+  {
+   "declared_inputs": [
+    "experiments/v2/series_23days.json",
+    "experiments/v2/cloudy_series.json",
+    "experiments/v2/series_correlation.json",
+    "experiments/v2/cadence_and_offset.json",
+    "docs/research/v2-final-report.md",
+    "docs/research/argument-map.md",
+    "docs/data/ceilometer-gt-audit.md"
+   ],
+   "declared_outputs": [
+    "experiments/v2/series_lag_curve.json"
+   ],
+   "declares_outputs": true,
+   "has_header": true,
+   "header_inputs_line": 13,
+   "header_outputs_line": 20,
+   "path": "experiments/v2/series_lag_curve.py",
+   "sha256": "b6582805273a4896b72e3ae1aa8229e2626db1c7be47ee0aea29d12a9fcc5b07"
+  },
+  {
+   "declared_inputs": [
+    "experiments/v2/series_23days.json"
+   ],
+   "declared_outputs": [
+    "docs/research/figures/stereo_ceilometer_overview.png",
+    "docs/research/figures/stereo_ceilometer_<day>.png"
+   ],
+   "declares_outputs": true,
+   "has_header": true,
+   "header_inputs_line": 5,
+   "header_outputs_line": 7,
+   "path": "experiments/v2/series_plots.py",
+   "sha256": "6e645e611891da575ed731956210baa6aeb6715376496635fcb575d12b721645"
+  },
+  {
+   "declared_inputs": [
+    "experiments/v2/series_23days.json",
+    "experiments/v2/cloudy_series.json",
+    "experiments/v2/series_correlation.py",
+    "experiments/v2/disparity_comb.json",
+    "docs/data/ceilometer-gt-audit.md"
+   ],
+   "declared_outputs": [
+    "experiments/v2/series_shift_shape.json"
+   ],
+   "declares_outputs": true,
+   "has_header": true,
+   "header_inputs_line": 12,
+   "header_outputs_line": 17,
+   "path": "experiments/v2/series_shift_shape.py",
+   "sha256": "eceac30a1a24f2e5dd4eec7a76155e0f3c998154a0b7dc7c5fa878a899f79787"
+  },
+  {
+   "declared_inputs": [
+    "experiments/v2/series_23days.json",
+    "experiments/v2/cloudy_series.json",
+    "experiments/v2/series_correlation.py",
+    "experiments/v2/series_shift_shape.py",
+    "experiments/v2/series_shift_shape.json",
+    "docs/data/ceilometer-gt-audit.md"
+   ],
+   "declared_outputs": [
+    "experiments/v2/series_shift_sign.json",
+    "docs/research/figures/series_shift_sign.png"
+   ],
+   "declares_outputs": true,
+   "has_header": true,
+   "header_inputs_line": 12,
+   "header_outputs_line": 18,
+   "path": "experiments/v2/series_shift_sign.py",
+   "sha256": "d3c65a1ff496f9587078e1d2557029967bd4e1b8cc7ced25c2b4b4e7ced9ddb2"
+  },
+  {
+   "declared_inputs": [
+    "archive/v1/configs/calib",
+    "~/.cache/cbh/v2/dumps",
+    "experiments/v2/series_23days.json",
+    "experiments/v2/disparity_modes.json",
+    "~/clouds_data/snapshots-*.7z",
+    "src/cbh/geometry/model.py",
+    "fit.py",
+    "params.py",
+    "experiments/v2/rig_vector.py"
+   ],
+   "declared_outputs": [
+    "experiments/v2/sign_convention.json"
+   ],
+   "declares_outputs": true,
+   "has_header": true,
+   "header_inputs_line": 19,
+   "header_outputs_line": 24,
+   "path": "experiments/v2/sign_convention.py",
+   "sha256": "7728e6027afc6ff2fc7acf0a801b743550dc451891b67f13aaaaa8995b539a7d"
   },
   {
    "declared_inputs": [],
@@ -4887,6 +8482,76 @@
    "declares_outputs": false,
    "has_header": false,
    "path": "src/cbh/__init__.py"
+  },
+  {
+   "declared_inputs": [],
+   "declared_outputs": [],
+   "declares_outputs": true,
+   "has_header": true,
+   "header_inputs_line": 6,
+   "header_outputs_line": 7,
+   "path": "src/cbh/archive_benchmark/__init__.py",
+   "sha256": "a4d83de6ffce74713907627a2dbbdcdb3e1c1af46ed36617494e799aff1a9127"
+  },
+  {
+   "declared_inputs": [],
+   "declared_outputs": [],
+   "declares_outputs": true,
+   "has_header": true,
+   "header_inputs_line": 9,
+   "header_outputs_line": 10,
+   "path": "src/cbh/archive_benchmark/__main__.py",
+   "sha256": "4b30a656b8c3cad3eb8226b7e3338fafdc7f9186108c9cd197196fe1bd887f0c"
+  },
+  {
+   "declared_inputs": [],
+   "declared_outputs": [],
+   "declares_outputs": true,
+   "has_header": true,
+   "header_inputs_line": 17,
+   "header_outputs_line": 18,
+   "path": "src/cbh/archive_benchmark/_common.py",
+   "sha256": "3032d5927cac5e29492e8d2a87b12866c6bf2072bbfe2c7e55ff1280ac593417"
+  },
+  {
+   "declared_inputs": [],
+   "declared_outputs": [],
+   "declares_outputs": true,
+   "has_header": true,
+   "header_inputs_line": 29,
+   "header_outputs_line": 31,
+   "path": "src/cbh/archive_benchmark/census.py",
+   "sha256": "dd4e99431327679dc01dc4adc11a318b224b13c482f2fce18c63049f293ffdbe"
+  },
+  {
+   "declared_inputs": [],
+   "declared_outputs": [],
+   "declares_outputs": true,
+   "has_header": true,
+   "header_inputs_line": 23,
+   "header_outputs_line": 25,
+   "path": "src/cbh/archive_benchmark/evaluate.py",
+   "sha256": "71936f8effff0d6fe6a3da9cd292b1e4b97e7722800c7012508578d3da8a3deb"
+  },
+  {
+   "declared_inputs": [],
+   "declared_outputs": [],
+   "declares_outputs": true,
+   "has_header": true,
+   "header_inputs_line": 25,
+   "header_outputs_line": 27,
+   "path": "src/cbh/archive_benchmark/local.py",
+   "sha256": "b10c3390a40d967a6ef6bd8d3a118aa6a8140ff55475342bbfd1f7bf865977cf"
+  },
+  {
+   "declared_inputs": [],
+   "declared_outputs": [],
+   "declares_outputs": true,
+   "has_header": true,
+   "header_inputs_line": 19,
+   "header_outputs_line": 20,
+   "path": "src/cbh/archive_benchmark/overlap.py",
+   "sha256": "b43f1413177c95ef0bcad2c8c40a0ed1f5a17abc26b60c0891a44b223a3e482a"
   },
   {
    "declared_inputs": [],
@@ -5161,16 +8826,19 @@
   }
  ],
  "summary": {
-  "artifacts_with_weak_digest": 6,
+  "artifacts_with_weak_digest": 15,
   "by_kind": {
-   "json": 46
+   "": 1,
+   "json": 65,
+   "npz": 3,
+   "png": 1
   },
   "by_status": {
-   "отсутствует": 3,
-   "полное": 9,
-   "частичное": 34
+   "отсутствует": 4,
+   "полное": 20,
+   "частичное": 46
   },
-  "declared_input_entries": 48,
+  "declared_input_entries": 142,
   "execution_context": {
    "with_command": [
     "experiments/v2/inversion_decomposition.json",
@@ -5196,23 +8864,30 @@
    "with_revision": [],
    "with_seed": [
     "experiments/v2/concept_gates.json",
+    "experiments/v2/concept_gates_pre_fit.json",
     "experiments/v2/disparity_modes.json",
     "experiments/v2/eval_23days.json",
+    "experiments/v2/increment_lag.json",
+    "experiments/v2/layer_tracking_blind.json",
     "experiments/v2/layer_tracking_real.json",
+    "experiments/v2/observability_cells.json",
     "experiments/v2/reference_null_test.json",
     "experiments/v2/reference_tracking.json",
-    "experiments/v2/series_23days_v2.json"
+    "experiments/v2/repeated_matches.json",
+    "experiments/v2/series_23days_v2.json",
+    "experiments/v2/series_change_agreement.json"
    ]
   },
   "gaps": [
    {
-    "artifacts": 3,
+    "artifacts": 4,
     "code": "producer_not_declared",
     "explanation": "ни один скрипт не объявляет этот путь в шапке OUTPUTS",
     "paths": [
+     "experiments/v2/concept_gates_pre_fit.json",
      "experiments/v2/data_manifest.json",
-     "experiments/v2/disparity_modes.json",
-     "experiments/v2/series_23days_v2.json"
+     "experiments/v2/series_23days_v2.json",
+     "experiments/v2/maps/.gitattributes"
     ]
    },
    {
@@ -5233,7 +8908,7 @@
     ]
    },
    {
-    "artifacts": 5,
+    "artifacts": 6,
     "code": "input_absent",
     "explanation": "объявленный вход на этой машине отсутствует",
     "paths": [
@@ -5241,20 +8916,30 @@
      "experiments/v2/baseline_projection.json",
      "experiments/v2/lag_uncertainty.json",
      "experiments/v2/phase_lag.json",
-     "experiments/v2/reference_construction_test.json"
+     "experiments/v2/reference_construction_test.json",
+     "experiments/v2/repeated_matches.json"
     ]
    },
    {
-    "artifacts": 6,
+    "artifacts": 15,
     "code": "input_digest_not_content",
     "explanation": "вход подтверждён листингом каталога, а не хешем содержимого",
     "paths": [
      "experiments/v2/cadence_and_offset.json",
      "experiments/v2/circle_calibration.json",
      "experiments/v2/coordinate_end_to_end.json",
+     "experiments/v2/observability_cells.json",
+     "experiments/v2/observability_features.json",
+     "experiments/v2/optic_pattern.json",
+     "experiments/v2/optic_pattern.png",
      "experiments/v2/parity_vendored.json",
      "experiments/v2/reference_tracking.json",
-     "experiments/v2/temporal_baseline.json"
+     "experiments/v2/rig_vector.json",
+     "experiments/v2/sign_convention.json",
+     "experiments/v2/temporal_baseline.json",
+     "experiments/v2/maps/optic_2025-05-22_devID1.npz",
+     "experiments/v2/maps/optic_2025-05-23_devID1.npz",
+     "experiments/v2/maps/optic_2025-05-23_devID2.npz"
     ]
    },
    {
@@ -5273,7 +8958,7 @@
     ]
    },
    {
-    "artifacts": 22,
+    "artifacts": 27,
     "code": "selection_not_stored",
     "explanation": "JSON-артефакт не хранит ни правила отбора, ни знаменателя",
     "paths": [
@@ -5284,6 +8969,7 @@
      "experiments/v2/cadence_and_offset.json",
      "experiments/v2/circle_applied.json",
      "experiments/v2/circle_calibration.json",
+     "experiments/v2/closed_formula.json",
      "experiments/v2/concept_gates.json",
      "experiments/v2/differential_focal.json",
      "experiments/v2/geometry_check.json",
@@ -5294,19 +8980,42 @@
      "experiments/v2/low_layer_band.json",
      "experiments/v2/match_inspection.json",
      "experiments/v2/matcher_consistency.json",
+     "experiments/v2/optic_pattern.json",
      "experiments/v2/parallax_points.json",
      "experiments/v2/parity_vendored.json",
      "experiments/v2/radial_profile.json",
+     "experiments/v2/rig_vector.json",
+     "experiments/v2/roll_fix.json",
      "experiments/v2/roma_vs_loftr.json",
-     "experiments/v2/series_23days.json"
+     "experiments/v2/series_23days.json",
+     "experiments/v2/sign_convention.json"
+    ]
+   },
+   {
+    "artifacts": 4,
+    "code": "binary_format_has_no_declarations",
+    "explanation": "NPZ и рисунки по формату не хранят ни параметров, ни правила отбора",
+    "paths": [
+     "experiments/v2/optic_pattern.png",
+     "experiments/v2/maps/optic_2025-05-22_devID1.npz",
+     "experiments/v2/maps/optic_2025-05-23_devID1.npz",
+     "experiments/v2/maps/optic_2025-05-23_devID2.npz"
+    ]
+   },
+   {
+    "artifacts": 1,
+    "code": "no_fields",
+    "explanation": "у артефакта нет читаемых полей (рисунок)",
+    "paths": [
+     "experiments/v2/optic_pattern.png"
     ]
    }
   ],
-  "inputs_absent": 5,
+  "inputs_absent": 6,
   "producers_ambiguous": 0,
-  "producers_declared": 43,
-  "with_declared_inputs": 33,
-  "with_params": 37,
-  "with_selection_rules": 22
+  "producers_declared": 66,
+  "with_declared_inputs": 56,
+  "with_params": 56,
+  "with_selection_rules": 35
  }
 }
