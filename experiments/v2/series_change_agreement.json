@@ -1,0 +1,1029 @@
+{
+ "declared": {
+  "question": "do the stereo height row and the DOL-2 reference row agree on WHETHER a change happened over a 60 s step, beyond the agreement expected by chance?",
+  "unit": "a step: two consecutive cloudy frames of the same day 60 +- 20% apart (60 +- 12 s, the partner window already declared for the change feature of observability_cells.json); the steps of one day overlap, so neighbouring steps share a frame",
+  "step_scan": {
+   "steps_s": [
+    60,
+    300,
+    900
+   ],
+   "why": "the eye reads the daily plot at tens of minutes; if the change fact agrees there and not at one cadence, the horizon is part of the answer. All horizons are reported, the primary one is the declared 60 s"
+  },
+  "stereo_change": {
+   "rule": "|dH| > 2 * sqrt(s1^2 + s2^2)",
+   "s": "sigma_m, the fit's own 1-sigma of that frame, reported with every fitted height",
+   "why": "two independent fits differ with the sum of their variances; 2 sigma of the difference is the band beyond which a move is not the fit's own scatter. The band is per step, so a badly determined fit cannot be called a change by the rule itself"
+  },
+  "reference_change": {
+   "rule": "|dh_ref| > d1 + d2",
+   "d": "the DOL-2 manual's stated absolute error of one reading: +-10 m for 10-100 m, +-(5.0 + 0.05 H) for 100-3000 m (docs/data/ceilometer-gt-audit.md, section 1)",
+   "why": "the two readings can each be off by up to their stated limit, so their difference can be off by the sum: a change is called only when it exceeds the worst case the instrument can produce. It is the same intent as the stereo band (beyond the reading's own error) with the error the manual states: a tolerance there, a 1-sigma here. Neither band is shared between the rows and neither was chosen from the grid below"
+  },
+  "kappa": "Cohen's kappa of the two change labels: (observed - chance) / (1 - chance), chance = p_a*p_b + (1-p_a)*(1-p_b) on the 2x2 table",
+  "direction": "sign(dH) == sign(dh_ref) on the steps where BOTH rows changed; 0.5 is chance",
+  "discreteness": "a row can manufacture agreement only if its 'unchanged' label comes from sitting on a discrete level; the level width of the stereo row is declared as one sigma of its own fit, the finest width at which two readings are still the same level",
+  "null": "ordered day pairs i != j: stereo of day i against the reference of day j at the same clock time, same +-7.5 s slot rule, same 60 s step rule, same kappa",
+  "null_min_steps": 30,
+  "sensitivity": {
+   "stereo_mult": [
+    1.0,
+    2.0,
+    3.0
+   ],
+   "ref_mult": [
+    0.5,
+    1.0,
+    2.0
+   ],
+   "ref_note": "multiplies the sum d1 + d2",
+   "why": "the primary band is 2 sigma and 1 x the sum; the grid shows whether the verdict is a property of the data or of the threshold"
+  },
+  "selection": "identical to series_correlation.py: n >= 300 matches and 300-10000 m for stereo, the ceilometer reader with the 9999/Q sentinel and 10-3000 m for the reference, nearest slot within +-7.5 s, day with >= 30 pairs"
+ },
+ "counts": {
+  "days": 22,
+  "days_in_steps": 17,
+  "steps": 2301,
+  "fitted_frames_without_sigma": 0,
+  "frames_total": 11060,
+  "cloudy_frames_in_days": 4510,
+  "paired_frames": 2718
+ },
+ "per_day": {
+  "2025-05-15": {
+   "steps": 150,
+   "filtered_pairs": 291,
+   "stereo_changed_share": 0.6133,
+   "ref_changed_share": 0.0267,
+   "observed_agreement": 0.3733,
+   "chance_agreement": 0.3927,
+   "kappa": -0.0319,
+   "direction": {
+    "n": 1,
+    "same_share": 0.0,
+    "same_share_ci95": [
+     0.0,
+     0.793
+    ],
+    "same_share_chance": 0.5,
+    "both_up": 0.0,
+    "both_down": 0.0,
+    "up_up": 0,
+    "down_down": 0,
+    "same": 0
+   }
+  },
+  "2025-05-16": {
+   "steps": 236,
+   "filtered_pairs": 375,
+   "stereo_changed_share": 0.6822,
+   "ref_changed_share": 0.072,
+   "observed_agreement": 0.3305,
+   "chance_agreement": 0.344,
+   "kappa": -0.0206,
+   "direction": {
+    "n": 10,
+    "same_share": 0.5,
+    "same_share_ci95": [
+     0.237,
+     0.763
+    ],
+    "same_share_chance": 0.5,
+    "both_up": 0.4,
+    "both_down": 0.1,
+    "up_up": 4,
+    "down_down": 1,
+    "same": 5
+   }
+  },
+  "2025-05-17": {
+   "steps": 143,
+   "filtered_pairs": 226,
+   "stereo_changed_share": 0.7762,
+   "ref_changed_share": 0.1329,
+   "observed_agreement": 0.3427,
+   "chance_agreement": 0.2972,
+   "kappa": 0.0647,
+   "direction": {
+    "n": 18,
+    "same_share": 0.5,
+    "same_share_ci95": [
+     0.29,
+     0.71
+    ],
+    "same_share_chance": 0.5,
+    "both_up": 0.3333,
+    "both_down": 0.1667,
+    "up_up": 6,
+    "down_down": 3,
+    "same": 9
+   }
+  },
+  "2025-05-18": {
+   "steps": 229,
+   "filtered_pairs": 258,
+   "stereo_changed_share": 0.6987,
+   "ref_changed_share": 0.0524,
+   "observed_agreement": 0.345,
+   "chance_agreement": 0.3221,
+   "kappa": 0.0337,
+   "direction": {
+    "n": 11,
+    "same_share": 0.4545,
+    "same_share_ci95": [
+     0.213,
+     0.72
+    ],
+    "same_share_chance": 0.5,
+    "both_up": 0.3636,
+    "both_down": 0.0909,
+    "up_up": 4,
+    "down_down": 1,
+    "same": 5
+   }
+  },
+  "2025-05-19": {
+   "steps": 57,
+   "filtered_pairs": 95,
+   "stereo_changed_share": 0.5263,
+   "ref_changed_share": 0.0,
+   "observed_agreement": 0.4737,
+   "chance_agreement": 0.4737,
+   "kappa": -0.0,
+   "direction": {
+    "n": 0
+   }
+  },
+  "2025-05-20": {
+   "steps": 250,
+   "filtered_pairs": 364,
+   "stereo_changed_share": 0.592,
+   "ref_changed_share": 0.048,
+   "observed_agreement": 0.424,
+   "chance_agreement": 0.4168,
+   "kappa": 0.0123,
+   "direction": {
+    "n": 8,
+    "same_share": 0.125,
+    "same_share_ci95": [
+     0.022,
+     0.471
+    ],
+    "same_share_chance": 0.5,
+    "both_up": 0.125,
+    "both_down": 0.0,
+    "up_up": 1,
+    "down_down": 0,
+    "same": 1
+   }
+  },
+  "2025-05-21": {
+   "steps": 235,
+   "filtered_pairs": 363,
+   "stereo_changed_share": 0.5702,
+   "ref_changed_share": 0.1277,
+   "observed_agreement": 0.4638,
+   "chance_agreement": 0.4477,
+   "kappa": 0.0292,
+   "direction": {
+    "n": 19,
+    "same_share": 0.3684,
+    "same_share_ci95": [
+     0.191,
+     0.59
+    ],
+    "same_share_chance": 0.5,
+    "both_up": 0.1579,
+    "both_down": 0.2105,
+    "up_up": 3,
+    "down_down": 4,
+    "same": 7
+   }
+  },
+  "2025-05-23": {
+   "steps": 141,
+   "filtered_pairs": 423,
+   "stereo_changed_share": 0.7163,
+   "ref_changed_share": 0.0638,
+   "observed_agreement": 0.3191,
+   "chance_agreement": 0.3113,
+   "kappa": 0.0114,
+   "direction": {
+    "n": 7,
+    "same_share": 0.4286,
+    "same_share_ci95": [
+     0.158,
+     0.75
+    ],
+    "same_share_chance": 0.5,
+    "both_up": 0.4286,
+    "both_down": 0.0,
+    "up_up": 3,
+    "down_down": 0,
+    "same": 3
+   }
+  },
+  "2025-05-24": {
+   "steps": 88,
+   "filtered_pairs": 360,
+   "stereo_changed_share": 0.7045,
+   "ref_changed_share": 0.0114,
+   "observed_agreement": 0.3068,
+   "chance_agreement": 0.3001,
+   "kappa": 0.0096,
+   "direction": {
+    "n": 1,
+    "same_share": 1.0,
+    "same_share_ci95": [
+     0.207,
+     1.0
+    ],
+    "same_share_chance": 0.5,
+    "both_up": 1.0,
+    "both_down": 0.0,
+    "up_up": 1,
+    "down_down": 0,
+    "same": 1
+   }
+  },
+  "2025-05-30": {
+   "steps": 136,
+   "filtered_pairs": 265,
+   "stereo_changed_share": 0.5588,
+   "ref_changed_share": 0.0074,
+   "observed_agreement": 0.4338,
+   "chance_agreement": 0.442,
+   "kappa": -0.0147,
+   "direction": {
+    "n": 0
+   }
+  },
+  "2025-05-31": {
+   "steps": 99,
+   "filtered_pairs": 322,
+   "stereo_changed_share": 0.6869,
+   "ref_changed_share": 0.1212,
+   "observed_agreement": 0.3535,
+   "chance_agreement": 0.3584,
+   "kappa": -0.0076,
+   "direction": {
+    "n": 8,
+    "same_share": 0.25,
+    "same_share_ci95": [
+     0.071,
+     0.591
+    ],
+    "same_share_chance": 0.5,
+    "both_up": 0.125,
+    "both_down": 0.125,
+    "up_up": 1,
+    "down_down": 1,
+    "same": 2
+   }
+  },
+  "2025-06-01": {
+   "steps": 166,
+   "filtered_pairs": 256,
+   "stereo_changed_share": 0.6506,
+   "ref_changed_share": 0.1506,
+   "observed_agreement": 0.3916,
+   "chance_agreement": 0.3948,
+   "kappa": -0.0053,
+   "direction": {
+    "n": 16,
+    "same_share": 0.4375,
+    "same_share_ci95": [
+     0.231,
+     0.668
+    ],
+    "same_share_chance": 0.5,
+    "both_up": 0.1875,
+    "both_down": 0.25,
+    "up_up": 3,
+    "down_down": 4,
+    "same": 7
+   }
+  },
+  "2025-06-03": {
+   "steps": 48,
+   "filtered_pairs": 118,
+   "stereo_changed_share": 0.7917,
+   "ref_changed_share": 0.1458,
+   "observed_agreement": 0.2708,
+   "chance_agreement": 0.2934,
+   "kappa": -0.0319,
+   "direction": {
+    "n": 5,
+    "same_share": 0.4,
+    "same_share_ci95": [
+     0.118,
+     0.769
+    ],
+    "same_share_chance": 0.5,
+    "both_up": 0.4,
+    "both_down": 0.0,
+    "up_up": 2,
+    "down_down": 0,
+    "same": 2
+   }
+  },
+  "2025-06-04": {
+   "steps": 171,
+   "filtered_pairs": 292,
+   "stereo_changed_share": 0.7076,
+   "ref_changed_share": 0.1345,
+   "observed_agreement": 0.3684,
+   "chance_agreement": 0.3482,
+   "kappa": 0.031,
+   "direction": {
+    "n": 18,
+    "same_share": 0.5,
+    "same_share_ci95": [
+     0.29,
+     0.71
+    ],
+    "same_share_chance": 0.5,
+    "both_up": 0.3889,
+    "both_down": 0.1111,
+    "up_up": 7,
+    "down_down": 2,
+    "same": 9
+   }
+  },
+  "2025-06-07": {
+   "steps": 51,
+   "filtered_pairs": 145,
+   "stereo_changed_share": 0.8627,
+   "ref_changed_share": 0.1765,
+   "observed_agreement": 0.2353,
+   "chance_agreement": 0.2653,
+   "kappa": -0.0408,
+   "direction": {
+    "n": 7,
+    "same_share": 0.4286,
+    "same_share_ci95": [
+     0.158,
+     0.75
+    ],
+    "same_share_chance": 0.5,
+    "both_up": 0.2857,
+    "both_down": 0.1429,
+    "up_up": 2,
+    "down_down": 1,
+    "same": 3
+   }
+  },
+  "2025-06-08": {
+   "steps": 56,
+   "filtered_pairs": 259,
+   "stereo_changed_share": 0.7143,
+   "ref_changed_share": 0.1071,
+   "observed_agreement": 0.3571,
+   "chance_agreement": 0.3316,
+   "kappa": 0.0382,
+   "direction": {
+    "n": 5,
+    "same_share": 0.2,
+    "same_share_ci95": [
+     0.036,
+     0.624
+    ],
+    "same_share_chance": 0.5,
+    "both_up": 0.2,
+    "both_down": 0.0,
+    "up_up": 1,
+    "down_down": 0,
+    "same": 1
+   }
+  },
+  "2025-06-09": {
+   "steps": 45,
+   "filtered_pairs": 98,
+   "stereo_changed_share": 0.7111,
+   "ref_changed_share": 0.0667,
+   "observed_agreement": 0.3556,
+   "chance_agreement": 0.317,
+   "kappa": 0.0564,
+   "direction": {
+    "n": 3,
+    "same_share": 0.6667,
+    "same_share_ci95": [
+     0.208,
+     0.939
+    ],
+    "same_share_chance": 0.5,
+    "both_up": 0.0,
+    "both_down": 0.6667,
+    "up_up": 0,
+    "down_down": 2,
+    "same": 2
+   }
+  }
+ },
+ "crosstab": {
+  "n": 2301,
+  "cells": {
+   "both_changed": 137,
+   "only_a": 1389,
+   "only_b": 53,
+   "neither": 722
+  },
+  "share": {
+   "both_changed": 0.0595,
+   "only_a": 0.6037,
+   "only_b": 0.023,
+   "neither": 0.3138
+  },
+  "a_changed_share": 0.6632,
+  "b_changed_share": 0.0826,
+  "observed_agreement": 0.3733,
+  "chance_agreement": 0.3638,
+  "kappa": 0.015,
+  "conditional": {
+   "ref_changed_when_stereo_changed": 0.0898,
+   "ref_changed_when_stereo_still": 0.0684,
+   "stereo_changed_when_ref_changed": 0.7211,
+   "stereo_changed_when_ref_still": 0.658,
+   "ref_band_median_m": 222.5,
+   "stereo_band_median_m": 204.2195
+  },
+  "magnitude_correlation": {
+   "spearman_abs_steps": -0.0125,
+   "note": "threshold-free: do the two rows move by comparable amounts on the same step? ranks only"
+  }
+ },
+ "direction": {
+  "n": 137,
+  "same_share": 0.4161,
+  "same_share_ci95": [
+   0.337,
+   0.5
+  ],
+  "same_share_chance": 0.5,
+  "both_up": 0.2774,
+  "both_down": 0.1387,
+  "up_up": 38,
+  "down_down": 19,
+  "same": 57
+ },
+ "discreteness": {
+  "stereo_row": {
+   "sigma_median_m": 66.9,
+   "level_width_m": 66.9,
+   "distinct_heights": 2216,
+   "steps": 2301,
+   "exact_repeats": 0,
+   "share_exact_repeats": 0.0,
+   "fitted_frames": 7201,
+   "distinct_heights_all_fitted": 5686,
+   "median_abs_step_m": 322.2
+  },
+  "same_level_steps": {
+   "rule": "floor(H/level_width) equal at both ends of the step",
+   "n": 159,
+   "share": 0.0691,
+   "stereo_changed": 3,
+   "stereo_changed_share": 0.0189,
+   "ref_changed": 15,
+   "ref_changed_share": 0.0943,
+   "crosstab": {
+    "n": 159,
+    "cells": {
+     "both_changed": 0,
+     "only_a": 3,
+     "only_b": 15,
+     "neither": 141
+    },
+    "share": {
+     "both_changed": 0.0,
+     "only_a": 0.0189,
+     "only_b": 0.0943,
+     "neither": 0.8868
+    },
+    "a_changed_share": 0.0189,
+    "b_changed_share": 0.0943,
+    "observed_agreement": 0.8868,
+    "chance_agreement": 0.8904,
+    "kappa": -0.0325
+   },
+   "not_informative_because": "the subset is nearly single-category: one median level (66.9 m) is narrower than the step's own 2-sigma band on almost every step, so the stereo label rests on a handful of changes and chance agreement swallows the rest"
+  },
+  "level_jump_steps": {
+   "n": 2142,
+   "share": 0.9309,
+   "stereo_changed_share": 0.711,
+   "ref_changed_share": 0.0817,
+   "crosstab": {
+    "n": 2142,
+    "cells": {
+     "both_changed": 137,
+     "only_a": 1386,
+     "only_b": 38,
+     "neither": 581
+    },
+    "share": {
+     "both_changed": 0.064,
+     "only_a": 0.6471,
+     "only_b": 0.0177,
+     "neither": 0.2712
+    },
+    "a_changed_share": 0.711,
+    "b_changed_share": 0.0817,
+    "observed_agreement": 0.3352,
+    "chance_agreement": 0.3235,
+    "kappa": 0.0174
+   },
+   "direction": {
+    "n": 137,
+    "same_share": 0.4161,
+    "same_share_ci95": [
+     0.337,
+     0.5
+    ],
+    "same_share_chance": 0.5,
+    "both_up": 0.2774,
+    "both_down": 0.1387,
+    "up_up": 38,
+    "down_down": 19,
+    "same": 57
+   }
+  },
+  "reference_row": {
+   "resolution_m": 7.5,
+   "source": "DOL-2 manual: Разрешающая способность 7.5 м",
+   "below_resolution_steps": 746,
+   "share_below_resolution": 0.3242,
+   "stereo_changed_share_there": 0.6542,
+   "stereo_changed_share_overall": 0.6632,
+   "kappa": null,
+   "kappa_undefined_because": "the reference label has a single category on this subset by construction"
+  }
+ },
+ "control": {
+  "seed": 20261126,
+  "kappa_same_row": 1.0,
+  "kappa_10pct_flipped": 0.7704,
+  "kappa_shuffled_same_marginals": -0.0156,
+  "observed_same_row": 1.0,
+  "observed_10pct_flipped": 0.8948,
+  "observed_shuffled": 0.5463,
+  "why": "the estimator returns 1 for the same labels, about 0.8 with one label in ten broken and about 0 for the same labels shuffled; observed 0.015 therefore means what it says"
+ },
+ "step_scan": {
+  "60": {
+   "steps": 2301,
+   "cells": {
+    "both_changed": 137,
+    "only_a": 1389,
+    "only_b": 53,
+    "neither": 722
+   },
+   "share": {
+    "both_changed": 0.0595,
+    "only_a": 0.6037,
+    "only_b": 0.023,
+    "neither": 0.3138
+   },
+   "stereo_changed_share": 0.6632,
+   "ref_changed_share": 0.0826,
+   "observed_agreement": 0.3733,
+   "chance_agreement": 0.3638,
+   "kappa": 0.015,
+   "direction": {
+    "n": 137,
+    "same_share": 0.4161,
+    "same_share_ci95": [
+     0.337,
+     0.5
+    ],
+    "same_share_chance": 0.5,
+    "both_up": 0.2774,
+    "both_down": 0.1387,
+    "up_up": 38,
+    "down_down": 19,
+    "same": 57
+   }
+  },
+  "300": {
+   "steps": 74,
+   "cells": {
+    "both_changed": 28,
+    "only_a": 28,
+    "only_b": 5,
+    "neither": 13
+   },
+   "share": {
+    "both_changed": 0.3784,
+    "only_a": 0.3784,
+    "only_b": 0.0676,
+    "neither": 0.1757
+   },
+   "stereo_changed_share": 0.7568,
+   "ref_changed_share": 0.4459,
+   "observed_agreement": 0.5541,
+   "chance_agreement": 0.4722,
+   "kappa": 0.155,
+   "direction": {
+    "n": 28,
+    "same_share": 0.1786,
+    "same_share_ci95": [
+     0.079,
+     0.356
+    ],
+    "same_share_chance": 0.5,
+    "both_up": 0.1429,
+    "both_down": 0.0357,
+    "up_up": 4,
+    "down_down": 1,
+    "same": 5
+   }
+  },
+  "900": {
+   "steps": 41,
+   "cells": {
+    "both_changed": 19,
+    "only_a": 14,
+    "only_b": 2,
+    "neither": 6
+   },
+   "share": {
+    "both_changed": 0.4634,
+    "only_a": 0.3415,
+    "only_b": 0.0488,
+    "neither": 0.1463
+   },
+   "stereo_changed_share": 0.8049,
+   "ref_changed_share": 0.5122,
+   "observed_agreement": 0.6098,
+   "chance_agreement": 0.5074,
+   "kappa": 0.2077,
+   "direction": {
+    "n": 19,
+    "same_share": 0.3158,
+    "same_share_ci95": [
+     0.154,
+     0.54
+    ],
+    "same_share_chance": 0.5,
+    "both_up": 0.2632,
+    "both_down": 0.0526,
+    "up_up": 5,
+    "down_down": 1,
+    "same": 6
+   }
+  }
+ },
+ "day_null": {
+  "step_s": 60,
+  "pairs": 290,
+  "pairs_with_kappa": 290,
+  "pooled_null_kappa": -0.0015,
+  "pooled_null_steps": 34713,
+  "pooled_null_observed_agreement": 0.3979,
+  "kappa_quantiles": {
+   "q05": -0.0727,
+   "q25": -0.0182,
+   "q50": 0.0006,
+   "q75": 0.0251,
+   "q95": 0.0744
+  },
+  "null_p95": 0.0744,
+  "kappa_min": -0.2186,
+  "kappa_max": 0.187,
+  "observed_pooled_kappa": 0.015,
+  "observed_pooled_percentile_in_null": 0.6621,
+  "above_null_p95_pooled": false,
+  "per_day_kappa_median": 0.0096,
+  "per_day_above_null_p95": 0,
+  "per_day_n": 17,
+  "min_steps": 8,
+  "note": "a null kappa mixes the stereo of one day with the reference of another, so it keeps the day's own autocorrelation and both rows' own change shares; the pairs are not independent (they share days), so this is a count of days, not a p-value"
+ },
+ "day_null_by_step": {
+  "60": {
+   "step_s": 60,
+   "pairs": 290,
+   "pairs_with_kappa": 290,
+   "pooled_null_kappa": -0.0015,
+   "pooled_null_steps": 34713,
+   "pooled_null_observed_agreement": 0.3979,
+   "kappa_quantiles": {
+    "q05": -0.0727,
+    "q25": -0.0182,
+    "q50": 0.0006,
+    "q75": 0.0251,
+    "q95": 0.0744
+   },
+   "null_p95": 0.0744,
+   "kappa_min": -0.2186,
+   "kappa_max": 0.187,
+   "observed_pooled_kappa": 0.015,
+   "observed_pooled_percentile_in_null": 0.6621,
+   "above_null_p95_pooled": false,
+   "per_day_kappa_median": 0.0096,
+   "per_day_above_null_p95": 0,
+   "per_day_n": 17
+  },
+  "300": {
+   "step_s": 300,
+   "pairs": 28,
+   "pairs_with_kappa": 28,
+   "pooled_null_kappa": -0.0475,
+   "pooled_null_steps": 239,
+   "pooled_null_observed_agreement": 0.4351,
+   "kappa_quantiles": {
+    "q05": -0.3705,
+    "q25": -0.2346,
+    "q50": -0.0556,
+    "q75": 0.1847,
+    "q95": 0.4883
+   },
+   "null_p95": 0.4883,
+   "kappa_min": -0.4286,
+   "kappa_max": 0.5294,
+   "observed_pooled_kappa": 0.155,
+   "observed_pooled_percentile_in_null": 0.6786,
+   "above_null_p95_pooled": false,
+   "per_day_kappa_median": null,
+   "per_day_above_null_p95": 0,
+   "per_day_n": 0
+  },
+  "900": {
+   "step_s": 900,
+   "pairs": 1,
+   "pairs_with_kappa": 1,
+   "pooled_null_kappa": 0.0,
+   "pooled_null_steps": 8,
+   "pooled_null_observed_agreement": 0.75,
+   "kappa_quantiles": {
+    "q05": 0.0,
+    "q25": 0.0,
+    "q50": 0.0,
+    "q75": 0.0,
+    "q95": 0.0
+   },
+   "null_p95": 0.0,
+   "kappa_min": 0.0,
+   "kappa_max": 0.0,
+   "observed_pooled_kappa": 0.2077,
+   "observed_pooled_percentile_in_null": 1.0,
+   "above_null_p95_pooled": true,
+   "per_day_kappa_median": null,
+   "per_day_above_null_p95": 0,
+   "per_day_n": 0
+  }
+ },
+ "sensitivity": {
+  "stereo_1sigma_ref_0.5x": {
+   "kappa": 0.0119,
+   "observed_agreement": 0.2847,
+   "chance_agreement": 0.2761,
+   "stereo_changed_share": 0.8314,
+   "ref_changed_share": 0.1621,
+   "n": 2301
+  },
+  "stereo_1sigma_ref_1x": {
+   "kappa": 0.0045,
+   "observed_agreement": 0.2269,
+   "chance_agreement": 0.2233,
+   "stereo_changed_share": 0.8314,
+   "ref_changed_share": 0.0826,
+   "n": 2301
+  },
+  "stereo_1sigma_ref_2x": {
+   "kappa": 0.0043,
+   "observed_agreement": 0.196,
+   "chance_agreement": 0.1925,
+   "stereo_changed_share": 0.8314,
+   "ref_changed_share": 0.0361,
+   "n": 2301
+  },
+  "stereo_2sigma_ref_0.5x": {
+   "kappa": 0.028,
+   "observed_agreement": 0.4068,
+   "chance_agreement": 0.3897,
+   "stereo_changed_share": 0.6632,
+   "ref_changed_share": 0.1621,
+   "n": 2301
+  },
+  "stereo_2sigma_ref_1x": {
+   "kappa": 0.015,
+   "observed_agreement": 0.3733,
+   "chance_agreement": 0.3638,
+   "stereo_changed_share": 0.6632,
+   "ref_changed_share": 0.0826,
+   "n": 2301
+  },
+  "stereo_2sigma_ref_2x": {
+   "kappa": 0.0133,
+   "observed_agreement": 0.3572,
+   "chance_agreement": 0.3486,
+   "stereo_changed_share": 0.6632,
+   "ref_changed_share": 0.0361,
+   "n": 2301
+  },
+  "stereo_3sigma_ref_0.5x": {
+   "kappa": 0.0313,
+   "observed_agreement": 0.5033,
+   "chance_agreement": 0.4872,
+   "stereo_changed_share": 0.5189,
+   "ref_changed_share": 0.1621,
+   "n": 2301
+  },
+  "stereo_3sigma_ref_1x": {
+   "kappa": 0.0159,
+   "observed_agreement": 0.4924,
+   "chance_agreement": 0.4842,
+   "stereo_changed_share": 0.5189,
+   "ref_changed_share": 0.0826,
+   "n": 2301
+  },
+  "stereo_3sigma_ref_2x": {
+   "kappa": 0.015,
+   "observed_agreement": 0.4902,
+   "chance_agreement": 0.4825,
+   "stereo_changed_share": 0.5189,
+   "ref_changed_share": 0.0361,
+   "n": 2301
+  }
+ },
+ "fixed_limit_rule": {
+  "threshold_m": 186.0,
+  "why": "the 60 s limit derived for M4 in this document from vertical velocity and wind advection over the measured base slope (docs/research/eval-23days.md, M4): a cloud base cannot move further than that in one step. It was published before this analysis, applies to both rows unchanged and is not fitted to any table here",
+  "by_step": {
+   "60": {
+    "rule": "|delta| > 186 m on both rows",
+    "steps": 2301,
+    "cells": {
+     "both_changed": 157,
+     "only_a": 1364,
+     "only_b": 66,
+     "neither": 714
+    },
+    "share": {
+     "both_changed": 0.0682,
+     "only_a": 0.5928,
+     "only_b": 0.0287,
+     "neither": 0.3103
+    },
+    "stereo_changed_share": 0.661,
+    "ref_changed_share": 0.0969,
+    "observed_agreement": 0.3785,
+    "chance_agreement": 0.3702,
+    "kappa": 0.0132,
+    "direction": {
+     "n": 157,
+     "same_share": 0.3758,
+     "same_share_ci95": [
+      0.304,
+      0.454
+     ],
+     "same_share_chance": 0.5,
+     "both_up": 0.2166,
+     "both_down": 0.1592,
+     "up_up": 34,
+     "down_down": 25,
+     "same": 59
+    },
+    "magnitude_correlation": {
+     "spearman_abs_steps": -0.0125
+    }
+   },
+   "300": {
+    "rule": "|delta| > 186 m on both rows",
+    "steps": 74,
+    "cells": {
+     "both_changed": 32,
+     "only_a": 31,
+     "only_b": 5,
+     "neither": 6
+    },
+    "share": {
+     "both_changed": 0.4324,
+     "only_a": 0.4189,
+     "only_b": 0.0676,
+     "neither": 0.0811
+    },
+    "stereo_changed_share": 0.8514,
+    "ref_changed_share": 0.5,
+    "observed_agreement": 0.5135,
+    "chance_agreement": 0.5,
+    "kappa": 0.027,
+    "direction": {
+     "n": 32,
+     "same_share": 0.2188,
+     "same_share_ci95": [
+      0.11,
+      0.388
+     ],
+     "same_share_chance": 0.5,
+     "both_up": 0.1562,
+     "both_down": 0.0625,
+     "up_up": 5,
+     "down_down": 2,
+     "same": 7
+    },
+    "magnitude_correlation": {
+     "spearman_abs_steps": 0.0923
+    }
+   },
+   "900": {
+    "rule": "|delta| > 186 m on both rows",
+    "steps": 41,
+    "cells": {
+     "both_changed": 19,
+     "only_a": 15,
+     "only_b": 3,
+     "neither": 4
+    },
+    "share": {
+     "both_changed": 0.4634,
+     "only_a": 0.3659,
+     "only_b": 0.0732,
+     "neither": 0.0976
+    },
+    "stereo_changed_share": 0.8293,
+    "ref_changed_share": 0.5366,
+    "observed_agreement": 0.561,
+    "chance_agreement": 0.5241,
+    "kappa": 0.0775,
+    "direction": {
+     "n": 19,
+     "same_share": 0.2632,
+     "same_share_ci95": [
+      0.118,
+      0.488
+     ],
+     "same_share_chance": 0.5,
+     "both_up": 0.1579,
+     "both_down": 0.1053,
+     "up_up": 3,
+     "down_down": 2,
+     "same": 5
+    },
+    "magnitude_correlation": {
+     "spearman_abs_steps": 0.186
+    }
+   }
+  }
+ },
+ "verdict": {
+  "agreement_beyond_chance": false,
+  "kappa": 0.015,
+  "observed_agreement": 0.3733,
+  "chance_agreement": 0.3638,
+  "cells": {
+   "both_changed": 137,
+   "only_a": 1389,
+   "only_b": 53,
+   "neither": 722
+  },
+  "shares": {
+   "both_changed": 0.0595,
+   "only_a": 0.6037,
+   "only_b": 0.023,
+   "neither": 0.3138
+  },
+  "stereo_changed_share": 0.6632,
+  "ref_changed_share": 0.0826,
+  "direction_same_share": 0.4161,
+  "direction_n": 137,
+  "days_above_null_p95": 0,
+  "days": 17,
+  "null_p95": 0.0744,
+  "pooled_percentile": 0.6621,
+  "discreteness_kappa_level_jump": 0.0174,
+  "sensitivity_kappa_range": [
+   0.0043,
+   0.0313
+  ],
+  "by_step": {
+   "60": {
+    "steps": 2301,
+    "kappa": 0.015,
+    "null_p95": 0.0744,
+    "percentile": 0.6621,
+    "direction_same_share": 0.4161,
+    "direction_n": 137
+   },
+   "300": {
+    "steps": 74,
+    "kappa": 0.155,
+    "null_p95": 0.4883,
+    "percentile": 0.6786,
+    "direction_same_share": 0.1786,
+    "direction_n": 28
+   },
+   "900": {
+    "steps": 41,
+    "kappa": 0.2077,
+    "null_p95": 0.0,
+    "percentile": 1.0,
+    "direction_same_share": 0.3158,
+    "direction_n": 19
+   }
+  },
+  "reading": "kappa above the chance agreement, and above the cross-day null spread, means the two rows agree on WHEN something changed, whatever they do with the magnitude; the sign of the level relation (Pearson, negative) is a separate question"
+ }
+}

@@ -298,3 +298,34 @@ budget; quote the range, not one side.
 - [../plan/w1-calibration.md](../plan/w1-calibration.md) §W1.17 — accuracy budget; §W1.11 —
   the direct focal constant and its nominal ratio.
 - [../results/README.md](../results/README.md) — R-4, R-16 and R-75 register rows.
+
+## 12. Provenance of the affine matrix (owner statement, 2026-11-26)
+
+**The owner states: the affine calibration matrix in
+[`2025-05-22_affine_old.json`](../../archive/v1/configs/calib/2025-05-22_affine_old.json) was
+not produced by this project. It was produced by another group, on the same stand, at a time
+different from the 22 days of observation used here.**
+
+This is a provenance fact, not a measurement, and it settles several questions that the file
+itself only hints at:
+
+1. **No calibration exists for the observation period.** The matrix is borrowed from another
+   group's session; nothing ties it to 2025-05-15 … 2025-06-09.
+2. **The matrix is applied outside its documented scope.** The file records
+   `applies_to_sessions: ["2025-05-22", "2025-05-23"]` with `applies_to_sessions_verified: false`;
+   the pipeline applied it to all 23 days, i.e. 21 days it was never calibrated on.
+3. **The drift is documented and large relative to the signal.** The file's own note puts
+   inter-session drift at up to **30 px**, which the article converts to roughly **900 m** of
+   height error. At 1.5 km the full stereo disparity is about **26 px**, so that drift is larger
+   than the whole signal.
+4. **The matrix cannot represent the rig.** It is a rotation of 90° plus a translation of
+   1972.74 px, with **scale exactly 1.0** — so it assumes equal focal lengths, while the measured
+   relative mismatch is **0.82 ± 0.12 %** (RoMa) / **1.07 ± 0.13 %** (LoFTR). It also cannot
+   express a relative distortion or a tilt, so its error grows with radius and depends on azimuth.
+5. **Therefore no claim of calibration correctness can rest on this matrix.** Self-consistency of
+   the projection model is a separate, weaker statement (§1); the absolute scale depends on `f`
+   and `B`, neither surveyed.
+
+The measurement that would settle it is named in the file's own `method` field — **the Sun's
+position** — and it is measurable per day from the archived frames. Until that is done, every
+height in this project carries an unquantified day-dependent offset.

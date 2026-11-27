@@ -1,0 +1,1522 @@
+{
+ "declared": {
+  "image_days": [
+   "2025-05-24",
+   "2025-05-30",
+   "2025-06-03"
+  ],
+  "image_blocks": [
+   [
+    11,
+    5
+   ],
+   [
+    12,
+    20
+   ],
+   [
+    13,
+    35
+   ]
+  ],
+  "patch_px": 96,
+  "search_px": 60,
+  "step_px": 50.0,
+  "cap_px": 260.0,
+  "score_min": 0.5,
+  "dump_days": [
+   "2025-05-15",
+   "2025-05-18",
+   "2025-05-21",
+   "2025-05-24",
+   "2025-05-30",
+   "2025-06-03"
+  ],
+  "fit_days": [
+   "2025-05-18",
+   "2025-05-24"
+  ],
+  "fit_stride": 15
+ },
+ "convention": {
+  "statement": "du = u1 - u2 in CAMERA 2's image frame: u1 is camera 1's own pixel mapped through the calibration affine into camera 2's frame, u2 is camera 2's own pixel. Positive du means camera 1's image of the point lies to the RIGHT of camera 2's image of the same point.",
+  "code": {
+   "src/cbh/data/matches.py:59-73": "u2 = b + origin (camera 2's own frame); u1 = Minv @ (a + origin); both stored in camera 2's frame; du = u1_out - u2",
+   "src/cbh/geometry/model.py:84-89": "du_model = u - p2: the same warped u minus camera 2's projection, both in camera 2's frame",
+   "src/cbh/geometry/model.py:51-59": "world_point: camera 1 at the world origin looking up, the dump's (u,v) mapped back to camera 1 by Minv, the plane at z = H",
+   "src/cbh/geometry/model.py:69": "camera 2 displaced by -b_m along world y (oy = -params.b_m)",
+   "src/cbh/geometry/model.py:72": "camera 2's sensor rotated by atan2(M[1,0], M[0,0]) + roll",
+   "src/cbh/geometry/params.py:31": "affine declared camera 1 -> camera 2 image frame",
+   "src/cbh/geometry/fit.py:35": "the height is the H whose du_model matches the observed du",
+   "experiments/v2/disparity_modes.py:228": "paraxial closed form H = f*B/median(du)"
+  },
+  "numbers": {
+   "f_px": 654.0,
+   "a_dist": -0.3,
+   "b_m": 45.0,
+   "c1": [
+    960.0,
+    960.0
+   ],
+   "c2": [
+    1014.1,
+    965.03
+   ],
+   "affine": [
+    [
+     0.001421,
+     -0.999999,
+     1972.736732
+    ],
+    [
+     0.999999,
+     0.001421,
+     3.670858
+    ]
+   ],
+   "affine_angle_deg": 89.9186,
+   "affine_det": 1.0,
+   "epipole_camera1_in_camera2_px": [
+    729.95,
+    965.44
+   ],
+   "epipole_radius_px": 284.15,
+   "epipole_side": "left of c2 (u < c2 u)"
+  },
+  "du_model_at_fixed_height": {
+   "1000": {
+    "u_px": [
+     764.1,
+     1014.1,
+     1264.1
+    ],
+    "du_px": [
+     20.618,
+     29.392,
+     21.993
+    ],
+    "du_centre_over_edge": 1.426
+   },
+   "2000": {
+    "u_px": [
+     764.1,
+     1014.1,
+     1264.1
+    ],
+    "du_px": [
+     10.482,
+     14.71,
+     10.827
+    ],
+    "du_centre_over_edge": 1.403
+   },
+   "4000": {
+    "u_px": [
+     764.1,
+     1014.1,
+     1264.1
+    ],
+    "du_px": [
+     5.284,
+     7.357,
+     5.37
+    ],
+    "du_centre_over_edge": 1.392
+   }
+  },
+  "reading": "camera 1's centre projects into camera 2's image at the epipole, 90 deg off the optical axis; the parallax of any point above the rig points AWAY from it, so du > 0 everywhere the line of sight is on camera 1's side of it -- i.e. over the whole zenith cap the mask uses"
+ },
+ "instrument_control": {
+  "known_shift_px": [
+   5.5,
+   -3.25
+  ],
+  "measured_shift_px": [
+   5.5134,
+   -3.1567
+  ],
+  "n": 89,
+  "du_of_the_control_px": -5.5134,
+  "reading": "the instrument returns the known shift with its own sign, so a positive du_img below means camera 1's warped content lies to the right of camera 2's content"
+ },
+ "image_check": [
+  {
+   "day": "2025-05-24",
+   "block": "11:05",
+   "frames": [
+    {
+     "stamp": "img-2025-05-24T11-05-02",
+     "n": 58,
+     "du_img_px": 15.4387,
+     "du_iqr_px": 9.8162,
+     "dv_img_px": 6.7983,
+     "du_dump_px": 18.1325
+    },
+    {
+     "stamp": "img-2025-05-24T11-05-12",
+     "n": 60,
+     "du_img_px": 15.8508,
+     "du_iqr_px": 9.2787,
+     "dv_img_px": 5.2301,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-05-24T11-05-22",
+     "n": 67,
+     "du_img_px": 14.7688,
+     "du_iqr_px": 8.0664,
+     "dv_img_px": 4.6917,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-05-24T11-05-32",
+     "n": 64,
+     "du_img_px": 15.0644,
+     "du_iqr_px": 6.9873,
+     "dv_img_px": 5.2323,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-05-24T11-05-42",
+     "n": 67,
+     "du_img_px": 15.9108,
+     "du_iqr_px": 6.7408,
+     "dv_img_px": 5.8274,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-05-24T11-05-52",
+     "n": 67,
+     "du_img_px": 14.8968,
+     "du_iqr_px": 7.2086,
+     "dv_img_px": 5.7064,
+     "du_dump_px": null
+    }
+   ],
+   "pairs": [
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      10.2811,
+      -1.4309
+     ],
+     "drift_cam2_px": [
+      0.4122,
+      -0.1157
+     ],
+     "drift_diff_px": 9.9561,
+     "n": 89
+    },
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      10.5575,
+      -1.5779
+     ],
+     "drift_cam2_px": [
+      0.4417,
+      -0.0921
+     ],
+     "drift_diff_px": 10.2243,
+     "n": 89
+    },
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      10.8062,
+      -1.6507
+     ],
+     "drift_cam2_px": [
+      0.527,
+      -0.157
+     ],
+     "drift_diff_px": 10.3871,
+     "n": 89
+    },
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      10.7174,
+      -1.6783
+     ],
+     "drift_cam2_px": [
+      0.469,
+      -0.1266
+     ],
+     "drift_diff_px": 10.3652,
+     "n": 89
+    },
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      10.7518,
+      -1.6433
+     ],
+     "drift_cam2_px": [
+      0.6308,
+      -0.2328
+     ],
+     "drift_diff_px": 10.2189,
+     "n": 89
+    }
+   ]
+  },
+  {
+   "day": "2025-05-24",
+   "block": "12:20",
+   "frames": [
+    {
+     "stamp": "img-2025-05-24T12-20-06",
+     "n": 89,
+     "du_img_px": 13.6686,
+     "du_iqr_px": 6.9129,
+     "dv_img_px": 3.2339,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-05-24T12-20-16",
+     "n": 89,
+     "du_img_px": 13.8927,
+     "du_iqr_px": 6.2719,
+     "dv_img_px": 3.6918,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-05-24T12-20-26",
+     "n": 89,
+     "du_img_px": 13.8197,
+     "du_iqr_px": 6.0243,
+     "dv_img_px": 3.2242,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-05-24T12-20-36",
+     "n": 89,
+     "du_img_px": 13.7985,
+     "du_iqr_px": 5.9163,
+     "dv_img_px": 3.5803,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-05-24T12-20-46",
+     "n": 89,
+     "du_img_px": 13.4837,
+     "du_iqr_px": 5.9417,
+     "dv_img_px": 3.8557,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-05-24T12-20-56",
+     "n": 89,
+     "du_img_px": 13.8517,
+     "du_iqr_px": 5.1354,
+     "dv_img_px": 3.6048,
+     "du_dump_px": 14.4049
+    }
+   ],
+   "pairs": [
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      11.7081,
+      -4.9374
+     ],
+     "drift_cam2_px": [
+      11.4705,
+      -5.1567
+     ],
+     "drift_diff_px": 0.3234,
+     "n": 89
+    },
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      11.5471,
+      -4.9981
+     ],
+     "drift_cam2_px": [
+      11.4271,
+      -5.3774
+     ],
+     "drift_diff_px": 0.3978,
+     "n": 89
+    },
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      11.7418,
+      -4.9689
+     ],
+     "drift_cam2_px": [
+      11.3548,
+      -5.2982
+     ],
+     "drift_diff_px": 0.5081,
+     "n": 89
+    },
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      11.6129,
+      -4.9131
+     ],
+     "drift_cam2_px": [
+      11.2644,
+      -5.0185
+     ],
+     "drift_diff_px": 0.3641,
+     "n": 89
+    },
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      11.2999,
+      -4.924
+     ],
+     "drift_cam2_px": [
+      11.0321,
+      -5.0387
+     ],
+     "drift_diff_px": 0.2913,
+     "n": 89
+    }
+   ]
+  },
+  {
+   "day": "2025-05-24",
+   "block": "13:35",
+   "frames": [
+    {
+     "stamp": "img-2025-05-24T13-35-09",
+     "n": 81,
+     "du_img_px": 14.5596,
+     "du_iqr_px": 4.951,
+     "dv_img_px": 3.2612,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-05-24T13-35-19",
+     "n": 81,
+     "du_img_px": 14.3333,
+     "du_iqr_px": 5.0516,
+     "dv_img_px": 3.6961,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-05-24T13-35-29",
+     "n": 83,
+     "du_img_px": 14.7362,
+     "du_iqr_px": 5.0871,
+     "dv_img_px": 3.7571,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-05-24T13-35-39",
+     "n": 82,
+     "du_img_px": 14.2509,
+     "du_iqr_px": 5.0159,
+     "dv_img_px": 3.4195,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-05-24T13-35-49",
+     "n": 82,
+     "du_img_px": 14.2539,
+     "du_iqr_px": 5.1624,
+     "dv_img_px": 3.8173,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-05-24T13-35-59",
+     "n": 82,
+     "du_img_px": 14.2926,
+     "du_iqr_px": 5.0298,
+     "dv_img_px": 3.8353,
+     "du_dump_px": 14.0959
+    }
+   ],
+   "pairs": [
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      9.6987,
+      -5.009
+     ],
+     "drift_cam2_px": [
+      9.1111,
+      -4.3452
+     ],
+     "drift_diff_px": 0.8865,
+     "n": 85
+    },
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      9.7214,
+      -4.9393
+     ],
+     "drift_cam2_px": [
+      8.9346,
+      -4.2064
+     ],
+     "drift_diff_px": 1.0753,
+     "n": 85
+    },
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      9.6815,
+      -4.7468
+     ],
+     "drift_cam2_px": [
+      9.0004,
+      -4.2787
+     ],
+     "drift_diff_px": 0.8265,
+     "n": 85
+    },
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      9.7752,
+      -4.8148
+     ],
+     "drift_cam2_px": [
+      8.859,
+      -4.4006
+     ],
+     "drift_diff_px": 1.0055,
+     "n": 85
+    },
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      9.7134,
+      -4.7267
+     ],
+     "drift_cam2_px": [
+      8.9194,
+      -4.3346
+     ],
+     "drift_diff_px": 0.8855,
+     "n": 86
+    }
+   ]
+  },
+  {
+   "day": "2025-05-30",
+   "block": "11:05",
+   "frames": [
+    {
+     "stamp": "img-2025-05-30T11-05-04",
+     "n": 89,
+     "du_img_px": 14.3952,
+     "du_iqr_px": 5.5962,
+     "dv_img_px": 3.486,
+     "du_dump_px": 14.533
+    },
+    {
+     "stamp": "img-2025-05-30T11-05-14",
+     "n": 89,
+     "du_img_px": 14.2582,
+     "du_iqr_px": 5.8599,
+     "dv_img_px": 3.6002,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-05-30T11-05-24",
+     "n": 89,
+     "du_img_px": 14.311,
+     "du_iqr_px": 5.2899,
+     "dv_img_px": 3.3678,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-05-30T11-05-34",
+     "n": 89,
+     "du_img_px": 14.5033,
+     "du_iqr_px": 5.3633,
+     "dv_img_px": 3.4802,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-05-30T11-05-44",
+     "n": 89,
+     "du_img_px": 14.6634,
+     "du_iqr_px": 6.0427,
+     "dv_img_px": 3.586,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-05-30T11-05-54",
+     "n": 89,
+     "du_img_px": 14.6979,
+     "du_iqr_px": 6.0837,
+     "dv_img_px": 3.3289,
+     "du_dump_px": null
+    }
+   ],
+   "pairs": [
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      14.7375,
+      -19.3849
+     ],
+     "drift_cam2_px": [
+      13.949,
+      -19.6504
+     ],
+     "drift_diff_px": 0.832,
+     "n": 89
+    },
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      14.7599,
+      -19.4472
+     ],
+     "drift_cam2_px": [
+      13.9379,
+      -19.7425
+     ],
+     "drift_diff_px": 0.8734,
+     "n": 89
+    },
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      14.7534,
+      -19.5179
+     ],
+     "drift_cam2_px": [
+      13.9698,
+      -19.8893
+     ],
+     "drift_diff_px": 0.8672,
+     "n": 89
+    },
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      14.4871,
+      -19.5323
+     ],
+     "drift_cam2_px": [
+      14.0934,
+      -19.779
+     ],
+     "drift_diff_px": 0.4646,
+     "n": 89
+    },
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      14.3656,
+      -19.5585
+     ],
+     "drift_cam2_px": [
+      13.5467,
+      -19.9168
+     ],
+     "drift_diff_px": 0.8938,
+     "n": 89
+    }
+   ]
+  },
+  {
+   "day": "2025-05-30",
+   "block": "12:20",
+   "frames": [
+    {
+     "stamp": "img-2025-05-30T12-20-08",
+     "n": 87,
+     "du_img_px": 12.7274,
+     "du_iqr_px": 6.3994,
+     "dv_img_px": 3.095,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-05-30T12-20-18",
+     "n": 88,
+     "du_img_px": 12.2245,
+     "du_iqr_px": 6.6072,
+     "dv_img_px": 3.2413,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-05-30T12-20-28",
+     "n": 87,
+     "du_img_px": 12.3624,
+     "du_iqr_px": 6.9591,
+     "dv_img_px": 3.1876,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-05-30T12-20-38",
+     "n": 89,
+     "du_img_px": 12.3326,
+     "du_iqr_px": 7.4005,
+     "dv_img_px": 2.6711,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-05-30T12-20-48",
+     "n": 89,
+     "du_img_px": 11.7835,
+     "du_iqr_px": 6.3174,
+     "dv_img_px": 2.784,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-05-30T12-20-58",
+     "n": 89,
+     "du_img_px": 11.2124,
+     "du_iqr_px": 6.2769,
+     "dv_img_px": 3.015,
+     "du_dump_px": 9.9897
+    }
+   ],
+   "pairs": [
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      19.7459,
+      -12.4077
+     ],
+     "drift_cam2_px": [
+      19.5198,
+      -12.7266
+     ],
+     "drift_diff_px": 0.391,
+     "n": 87
+    },
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      20.0754,
+      -12.3964
+     ],
+     "drift_cam2_px": [
+      19.4259,
+      -12.6411
+     ],
+     "drift_diff_px": 0.6941,
+     "n": 88
+    },
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      20.4063,
+      -12.1915
+     ],
+     "drift_cam2_px": [
+      19.5833,
+      -12.6608
+     ],
+     "drift_diff_px": 0.9474,
+     "n": 89
+    },
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      20.0854,
+      -12.5007
+     ],
+     "drift_cam2_px": [
+      19.6941,
+      -12.6534
+     ],
+     "drift_diff_px": 0.42,
+     "n": 89
+    },
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      20.1095,
+      -12.422
+     ],
+     "drift_cam2_px": [
+      19.7394,
+      -13.1705
+     ],
+     "drift_diff_px": 0.835,
+     "n": 89
+    }
+   ]
+  },
+  {
+   "day": "2025-05-30",
+   "block": "13:35",
+   "frames": [
+    {
+     "stamp": "img-2025-05-30T13-35-02",
+     "n": 89,
+     "du_img_px": 12.8305,
+     "du_iqr_px": 6.6616,
+     "dv_img_px": 2.1981,
+     "du_dump_px": 8.7782
+    },
+    {
+     "stamp": "img-2025-05-30T13-35-12",
+     "n": 87,
+     "du_img_px": 13.1832,
+     "du_iqr_px": 8.1063,
+     "dv_img_px": 4.0193,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-05-30T13-35-22",
+     "n": 87,
+     "du_img_px": 13.2697,
+     "du_iqr_px": 8.3793,
+     "dv_img_px": 3.6416,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-05-30T13-35-32",
+     "n": 87,
+     "du_img_px": 13.7483,
+     "du_iqr_px": 6.7994,
+     "dv_img_px": 3.8076,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-05-30T13-35-42",
+     "n": 88,
+     "du_img_px": 13.2807,
+     "du_iqr_px": 7.5347,
+     "dv_img_px": 4.8155,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-05-30T13-35-52",
+     "n": 88,
+     "du_img_px": 12.9998,
+     "du_iqr_px": 6.6349,
+     "dv_img_px": 4.3887,
+     "du_dump_px": null
+    }
+   ],
+   "pairs": [
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      14.247,
+      -28.6531
+     ],
+     "drift_cam2_px": [
+      12.9335,
+      -29.7703
+     ],
+     "drift_diff_px": 1.7243,
+     "n": 88
+    },
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      14.2516,
+      -29.3991
+     ],
+     "drift_cam2_px": [
+      12.9008,
+      -28.8842
+     ],
+     "drift_diff_px": 1.4456,
+     "n": 87
+    },
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      14.0483,
+      -29.1979
+     ],
+     "drift_cam2_px": [
+      13.1509,
+      -29.7869
+     ],
+     "drift_diff_px": 1.0733,
+     "n": 88
+    },
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      14.065,
+      -29.4564
+     ],
+     "drift_cam2_px": [
+      13.5005,
+      -29.4511
+     ],
+     "drift_diff_px": 0.5645,
+     "n": 87
+    },
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      14.2941,
+      -29.3366
+     ],
+     "drift_cam2_px": [
+      13.4035,
+      -29.1822
+     ],
+     "drift_diff_px": 0.9038,
+     "n": 88
+    }
+   ]
+  },
+  {
+   "day": "2025-06-03",
+   "block": "11:05",
+   "frames": [
+    {
+     "stamp": "img-2025-06-03T11-05-08",
+     "n": 86,
+     "du_img_px": 6.5845,
+     "du_iqr_px": 6.6457,
+     "dv_img_px": 2.5535,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-06-03T11-05-18",
+     "n": 86,
+     "du_img_px": 6.0825,
+     "du_iqr_px": 6.3806,
+     "dv_img_px": 1.5114,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-06-03T11-05-28",
+     "n": 85,
+     "du_img_px": 6.6063,
+     "du_iqr_px": 6.9604,
+     "dv_img_px": 1.108,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-06-03T11-05-38",
+     "n": 87,
+     "du_img_px": 6.4829,
+     "du_iqr_px": 6.9185,
+     "dv_img_px": 1.0918,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-06-03T11-05-48",
+     "n": 87,
+     "du_img_px": 7.0539,
+     "du_iqr_px": 6.8347,
+     "dv_img_px": 0.7997,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-06-03T11-05-58",
+     "n": 89,
+     "du_img_px": 6.804,
+     "du_iqr_px": 6.3389,
+     "dv_img_px": 0.756,
+     "du_dump_px": 6.6486
+    }
+   ],
+   "pairs": [
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      -28.2334,
+      -23.2039
+     ],
+     "drift_cam2_px": [
+      -28.6066,
+      -21.7991
+     ],
+     "drift_diff_px": 1.4535,
+     "n": 89
+    },
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      -29.0572,
+      -22.6439
+     ],
+     "drift_cam2_px": [
+      -29.1355,
+      -21.528
+     ],
+     "drift_diff_px": 1.1186,
+     "n": 87
+    },
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      -29.6406,
+      -22.4844
+     ],
+     "drift_cam2_px": [
+      -29.6531,
+      -21.5145
+     ],
+     "drift_diff_px": 0.9699,
+     "n": 85
+    },
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      -28.6538,
+      -22.1641
+     ],
+     "drift_cam2_px": [
+      -29.0458,
+      -21.089
+     ],
+     "drift_diff_px": 1.1443,
+     "n": 87
+    },
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      -28.7397,
+      -22.55
+     ],
+     "drift_cam2_px": [
+      -29.3418,
+      -21.0691
+     ],
+     "drift_diff_px": 1.5987,
+     "n": 88
+    }
+   ]
+  },
+  {
+   "day": "2025-06-03",
+   "block": "12:20",
+   "frames": [
+    {
+     "stamp": "img-2025-06-03T12-20-02",
+     "n": 71,
+     "du_img_px": 18.9024,
+     "du_iqr_px": 10.3657,
+     "dv_img_px": 5.1604,
+     "du_dump_px": 23.2331
+    },
+    {
+     "stamp": "img-2025-06-03T12-20-12",
+     "n": 71,
+     "du_img_px": 20.7317,
+     "du_iqr_px": 8.7324,
+     "dv_img_px": 5.2985,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-06-03T12-20-22",
+     "n": 68,
+     "du_img_px": 19.6793,
+     "du_iqr_px": 9.5314,
+     "dv_img_px": 5.2396,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-06-03T12-20-32",
+     "n": 66,
+     "du_img_px": 22.7726,
+     "du_iqr_px": 9.0993,
+     "dv_img_px": 6.1016,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-06-03T12-20-42",
+     "n": 65,
+     "du_img_px": 20.7696,
+     "du_iqr_px": 9.9681,
+     "dv_img_px": 6.9822,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-06-03T12-20-52",
+     "n": 65,
+     "du_img_px": 22.5361,
+     "du_iqr_px": 11.8382,
+     "dv_img_px": 3.9746,
+     "du_dump_px": null
+    }
+   ],
+   "pairs": [
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      -16.0314,
+      -20.23
+     ],
+     "drift_cam2_px": [
+      -18.5343,
+      -20.0329
+     ],
+     "drift_diff_px": 2.5106,
+     "n": 81
+    },
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      -16.7661,
+      -20.4487
+     ],
+     "drift_cam2_px": [
+      -18.8796,
+      -21.1574
+     ],
+     "drift_diff_px": 2.2292,
+     "n": 79
+    },
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      -17.4158,
+      -18.8199
+     ],
+     "drift_cam2_px": [
+      -18.5113,
+      -20.8858
+     ],
+     "drift_diff_px": 2.3384,
+     "n": 76
+    },
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      -16.2052,
+      -21.0682
+     ],
+     "drift_cam2_px": [
+      -17.6913,
+      -22.031
+     ],
+     "drift_diff_px": 1.7707,
+     "n": 72
+    },
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      -17.0944,
+      -19.7414
+     ],
+     "drift_cam2_px": [
+      -17.8052,
+      -21.5392
+     ],
+     "drift_diff_px": 1.9333,
+     "n": 73
+    }
+   ]
+  },
+  {
+   "day": "2025-06-03",
+   "block": "13:35",
+   "frames": [
+    {
+     "stamp": "img-2025-06-03T13-35-06",
+     "n": 17,
+     "du_img_px": 20.0597,
+     "du_iqr_px": 6.3695,
+     "dv_img_px": 2.4568,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-06-03T13-35-16",
+     "n": 23,
+     "du_img_px": 21.0499,
+     "du_iqr_px": 8.065,
+     "dv_img_px": 0.1465,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-06-03T13-35-26",
+     "n": 27,
+     "du_img_px": 17.3473,
+     "du_iqr_px": 10.4136,
+     "dv_img_px": 6.9563,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-06-03T13-35-36",
+     "n": 26,
+     "du_img_px": 17.0765,
+     "du_iqr_px": 8.0848,
+     "dv_img_px": 5.1002,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-06-03T13-35-46",
+     "n": 26,
+     "du_img_px": 19.1913,
+     "du_iqr_px": 10.8063,
+     "dv_img_px": 7.8433,
+     "du_dump_px": null
+    },
+    {
+     "stamp": "img-2025-06-03T13-35-56",
+     "n": 20,
+     "du_img_px": 17.4242,
+     "du_iqr_px": 21.2044,
+     "dv_img_px": 8.3714,
+     "du_dump_px": null
+    }
+   ],
+   "pairs": [
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      -3.3562,
+      -2.1574
+     ],
+     "drift_cam2_px": [
+      -14.9853,
+      -19.9745
+     ],
+     "drift_diff_px": 21.2764,
+     "n": 21
+    },
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      -9.6512,
+      -8.0926
+     ],
+     "drift_cam2_px": [
+      -10.5618,
+      -19.0606
+     ],
+     "drift_diff_px": 11.0057,
+     "n": 27
+    },
+    {
+     "dt_s": 10.0,
+     "drift_warped_px": [
+      -5.5768,
+      -7.8257
+     ],
+     "drift_cam2_px": [
+      -15.5204,
+      -18.8646
+     ],
+     "drift_diff_px": 14.8571,
+     "n": 24
+    }
+   ]
+  }
+ ],
+ "image_summary": {
+  "frames": 54,
+  "frames_with_positive_du": 54,
+  "du_median_px": 14.2754,
+  "du_range_px": [
+   6.0825,
+   22.7726
+  ],
+  "paired_frames_with_dump": 8,
+  "paired_diff_vs_dump_median_px": -0.0088,
+  "paired_diff_vs_dump_max_abs_px": 4.3307,
+  "drift_pairs": 43,
+  "drift_median_px_per_10s": 24.0872,
+  "drift_warped_vs_cam2_median_diff_px": 1.0055
+ },
+ "match_sign": {
+  "days": [
+   "2025-05-15",
+   "2025-05-18",
+   "2025-05-21",
+   "2025-05-24",
+   "2025-05-30",
+   "2025-06-03"
+  ],
+  "matcher_level": {
+   "matches": 2952369,
+   "negative_share": 0.0289
+  },
+  "inside_260px": {
+   "matches": 2338178,
+   "negative_share": 0.0266
+  },
+  "model_centre_over_edge_median": 1.397,
+  "note": "the model puts du(centre) above du(r=250 px); the data's own radial profile is in docs/research/geometry-v2.md, the ratio here is the sign test's control"
+ },
+ "series_reversed": {
+  "estimator": "frame median du (f*B/du paraxially, H_m fitted)",
+  "frames": 11060,
+  "frames_with_reference": 7201,
+  "present": {
+   "rho_du_vs_ref": 0.663,
+   "rho_H_par_vs_ref": -0.598,
+   "rho_H_fit_vs_ref": -0.686,
+   "frames_with_positive_du": 6609,
+   "H_par_median_m": 2309.5,
+   "H_fit_median_m": 2757.8,
+   "share_H_par_in_300_10000": 0.5587
+  },
+  "R1_subtraction_flipped_only": {
+   "H_par_median_m": -2309.5,
+   "rho_H_par_vs_ref": 0.598,
+   "share_H_par_in_300_10000": 0.0,
+   "note": "du -> -du with the forward model unchanged: the height is -H, so the correlation flips AND the heights are below the rig"
+  },
+  "R2_rig_mirrored": {
+   "rho_H_par_vs_ref": -0.598,
+   "H_par_median_m": 2309.5,
+   "note": "du -> -du AND the forward model -> -forward model: the same problem, nothing moves"
+  }
+ },
+ "lower_mode_reversed": {
+  "estimator": "lower mode du_low, f*B/du_low (the disparity_modes.py estimator)",
+  "frames": 4228,
+  "present": {
+   "rho_H_low_vs_ref": -0.447,
+   "H_low_median_m": 1892.5,
+   "du_low_median_px": 15.551,
+   "share_H_low_in_300_10000": 1.0
+  },
+  "R1_subtraction_flipped_only": {
+   "rho_H_low_vs_ref": 0.447,
+   "H_low_median_m": -1892.5,
+   "share_H_low_in_300_10000": 0.0
+  },
+  "R2_rig_mirrored": {
+   "rho_H_low_vs_ref": -0.447,
+   "H_low_median_m": 1892.5
+  }
+ },
+ "fit_reversed": {
+  "sample": [
+   {
+    "day": "2025-05-18",
+    "stamp": "img-2025-05-18T08-00-09",
+    "n": 2987,
+    "present": {
+     "H": 1597.4,
+     "status": "ok",
+     "rms_px": 5.01
+    },
+    "R1": {
+     "H": 20000.0,
+     "status": "ok",
+     "rms_px": 10.42
+    },
+    "R2": {
+     "H": 1602.0,
+     "status": "ok",
+     "rms_px": 5.15
+    }
+   },
+   {
+    "day": "2025-05-18",
+    "stamp": "img-2025-05-18T08-15-00",
+    "n": 2581,
+    "present": {
+     "H": 1868.9,
+     "status": "ok",
+     "rms_px": 3.65
+    },
+    "R1": {
+     "H": 20000.0,
+     "status": "ok",
+     "rms_px": 9.7
+    },
+    "R2": {
+     "H": 1875.4,
+     "status": "ok",
+     "rms_px": 3.73
+    }
+   },
+   {
+    "day": "2025-05-18",
+    "stamp": "img-2025-05-18T08-30-00",
+    "n": 1724,
+    "present": {
+     "H": 3104.5,
+     "status": "ok",
+     "rms_px": 5.89
+    },
+    "R1": {
+     "H": 20000.0,
+     "status": "ok",
+     "rms_px": 11.15
+    },
+    "R2": {
+     "H": 3106.4,
+     "status": "ok",
+     "rms_px": 5.91
+    }
+   },
+   {
+    "day": "2025-05-18",
+    "stamp": "img-2025-05-18T08-45-01",
+    "n": 973,
+    "present": {
+     "H": 2195.7,
+     "status": "ok",
+     "rms_px": 4.5
+    },
+    "R1": {
+     "H": 20000.0,
+     "status": "ok",
+     "rms_px": 9.42
+    },
+    "R2": {
+     "H": 2206.0,
+     "status": "ok",
+     "rms_px": 4.47
+    }
+   },
+   {
+    "day": "2025-05-18",
+    "stamp": "img-2025-05-18T09-00-02",
+    "n": 1176,
+    "present": {
+     "H": 2281.7,
+     "status": "ok",
+     "rms_px": 3.26
+    },
+    "R1": {
+     "H": 20000.0,
+     "status": "refused",
+     "rms_px": null
+    },
+    "R2": {
+     "H": 2291.1,
+     "status": "ok",
+     "rms_px": 3.13
+    }
+   },
+   {
+    "day": "2025-05-18",
+    "stamp": "img-2025-05-18T09-15-02",
+    "n": 1464,
+    "present": {
+     "H": 1405.5,
+     "status": "ok",
+     "rms_px": 5.81
+    },
+    "R1": {
+     "H": 20000.0,
+     "status": "ok",
+     "rms_px": 10.57
+    },
+    "R2": {
+     "H": 1393.8,
+     "status": "ok",
+     "rms_px": 5.98
+    }
+   },
+   {
+    "day": "2025-05-18",
+    "stamp": "img-2025-05-18T09-30-03",
+    "n": 2042,
+    "present": {
+     "H": 2901.7,
+     "status": "ok",
+     "rms_px": 3.74
+    },
+    "R1": {
+     "H": 20000.0,
+     "status": "ok",
+     "rms_px": 3.86
+    },
+    "R2": {
+     "H": 2905.9,
+     "status": "ok",
+     "rms_px": 3.76
+    }
+   },
+   {
+    "day": "2025-05-18",
+    "stamp": "img-2025-05-18T09-45-04",
+    "n": 2467,
+    "present": {
+     "H": 3177.9,
+     "status": "ok",
+     "rms_px": 4.44
+    },
+    "R1": {
+     "H": 20000.0,
+     "status": "ok",
+     "rms_px": 6.52
+    },
+    "R2": {
+     "H": 3178.9,
+     "status": "ok",
+     "rms_px": 4.49
+    }
+   }
+  ],
+  "summary": {
+   "present": {
+    "frames": 43,
+    "ok": 43,
+    "H_median_m": 2118.5,
+    "H_min_m": 1373.2,
+    "H_max_m": 8479.2,
+    "share_at_upper_bound": 0.0
+   },
+   "R1": {
+    "frames": 43,
+    "ok": 38,
+    "H_median_m": 20000.0,
+    "H_min_m": 20000.0,
+    "H_max_m": 20000.0,
+    "share_at_upper_bound": 1.0
+   },
+   "R2": {
+    "frames": 43,
+    "ok": 43,
+    "H_median_m": 2122.2,
+    "H_min_m": 1343.6,
+    "H_max_m": 8495.9,
+    "share_at_upper_bound": 0.0
+   },
+   "R2_rel_H_change_median": 0.004,
+   "R2_rel_H_change_max": 0.0216
+  }
+ },
+ "motion": {
+  "along_baseline_scan": {
+   "H_m": 2000.0,
+   "points": [
+    {
+     "Y_m": -600.0,
+     "u_warped_px": 1199.857,
+     "u_cam2_px": 1187.241,
+     "du_px": 12.616
+    },
+    {
+     "Y_m": -300.0,
+     "u_warped_px": 1110.828,
+     "u_cam2_px": 1096.639,
+     "du_px": 14.1891
+    },
+    {
+     "Y_m": 0.0,
+     "u_warped_px": 1014.102,
+     "u_cam2_px": 999.391,
+     "du_px": 14.7103
+    },
+    {
+     "Y_m": 300.0,
+     "u_warped_px": 917.375,
+     "u_cam2_px": 903.364,
+     "du_px": 14.0112
+    },
+    {
+     "Y_m": 600.0,
+     "u_warped_px": 828.347,
+     "u_cam2_px": 816.031,
+     "du_px": 12.3155
+    }
+   ],
+   "du_change_px": -0.3005
+  },
+  "drift_measured_px_per_10s": {
+   "median": 24.09,
+   "max": 36.64,
+   "pairs": 43
+  },
+  "prediction": "a cloud drifting along the baseline changes du only through the even curvature term, so the drift direction cannot say which camera is subtracted; a cloud RISING lowers du (du ~ f*B/H), and that is the only motion that signs the relation between du and height"
+ }
+}

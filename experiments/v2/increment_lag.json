@@ -1,0 +1,908 @@
+{
+ "declared": {
+  "window_s": 3600,
+  "step_s": 1800,
+  "lag_window_s": 300,
+  "lag_step_s": 10,
+  "lags_s": [
+   -300,
+   -290,
+   -280,
+   -270,
+   -260,
+   -250,
+   -240,
+   -230,
+   -220,
+   -210,
+   -200,
+   -190,
+   -180,
+   -170,
+   -160,
+   -150,
+   -140,
+   -130,
+   -120,
+   -110,
+   -100,
+   -90,
+   -80,
+   -70,
+   -60,
+   -50,
+   -40,
+   -30,
+   -20,
+   -10,
+   0,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   70,
+   80,
+   90,
+   100,
+   110,
+   120,
+   130,
+   140,
+   150,
+   160,
+   170,
+   180,
+   190,
+   200,
+   210,
+   220,
+   230,
+   240,
+   250,
+   260,
+   270,
+   280,
+   290,
+   300
+  ],
+  "stereo_cadence_s": 60,
+  "reference_cadence_s": 15,
+  "min_pairs": 20,
+  "boot": 2000,
+  "seed": 20261126,
+  "cloud_flag": "dump only: n >= 300 and fitted H inside 300-10000 m",
+  "note": "the reference is shifted on the 10 s grid by interpolation of its 15 s slots; the stereo increments stay 60 s wide, no stereo resampling"
+ },
+ "counts": {
+  "frames": 11060,
+  "clean_stereo": 5031,
+  "cloudy_series_total": 5031,
+  "days_with_windows": 21,
+  "windows": 188,
+  "ordered_day_pairs": 310,
+  "max_stored_href_minus_interp_m": 0.05
+ },
+ "zero_lag": {
+  "per_day": {
+   "2025-05-15": {
+    "r": 0.0117,
+    "n": 275,
+    "kind": "cloudy"
+   },
+   "2025-05-16": {
+    "r": 0.0568,
+    "n": 361,
+    "kind": "cloudy"
+   },
+   "2025-05-17": {
+    "r": 0.0344,
+    "n": 209,
+    "kind": "cloudy"
+   },
+   "2025-05-18": {
+    "r": -0.0491,
+    "n": 234,
+    "kind": "cloudy"
+   },
+   "2025-05-19": {
+    "r": -0.0121,
+    "n": 68,
+    "kind": "cloudy"
+   },
+   "2025-05-20": {
+    "r": -0.0089,
+    "n": 333,
+    "kind": "cloudy"
+   },
+   "2025-05-21": {
+    "r": -0.0503,
+    "n": 341,
+    "kind": "cloudy"
+   },
+   "2025-05-22": {
+    "r": 0.5434,
+    "n": 8,
+    "kind": "clear"
+   },
+   "2025-05-23": {
+    "r": -0.0457,
+    "n": 412,
+    "kind": "cloudy"
+   },
+   "2025-05-24": {
+    "r": -0.0058,
+    "n": 351,
+    "kind": "cloudy"
+   },
+   "2025-05-28": {
+    "r": null,
+    "n": 0,
+    "kind": "clear"
+   },
+   "2025-05-29": {
+    "r": -0.05,
+    "n": 261,
+    "kind": "cloudy"
+   },
+   "2025-05-30": {
+    "r": -0.0283,
+    "n": 245,
+    "kind": "cloudy"
+   },
+   "2025-05-31": {
+    "r": 0.0666,
+    "n": 307,
+    "kind": "cloudy"
+   },
+   "2025-06-01": {
+    "r": -0.0095,
+    "n": 229,
+    "kind": "cloudy"
+   },
+   "2025-06-02": {
+    "r": -0.0284,
+    "n": 77,
+    "kind": "cloudy"
+   },
+   "2025-06-03": {
+    "r": -0.0248,
+    "n": 81,
+    "kind": "cloudy"
+   },
+   "2025-06-04": {
+    "r": -0.0426,
+    "n": 268,
+    "kind": "cloudy"
+   },
+   "2025-06-05": {
+    "r": -0.2754,
+    "n": 50,
+    "kind": "cloudy"
+   },
+   "2025-06-06": {
+    "r": 0.0207,
+    "n": 69,
+    "kind": "cloudy"
+   },
+   "2025-06-07": {
+    "r": -0.1038,
+    "n": 115,
+    "kind": "cloudy"
+   },
+   "2025-06-08": {
+    "r": -0.0324,
+    "n": 224,
+    "kind": "cloudy"
+   },
+   "2025-06-09": {
+    "r": -0.0419,
+    "n": 71,
+    "kind": "cloudy"
+   }
+  },
+  "pooled": {
+   "r": -0.0161,
+   "n": 4589
+  },
+  "conditional_any_changed": {
+   "r": -0.0161,
+   "n": 4589,
+   "both_zero_intervals": 0
+  },
+  "conditional_both_changed": {
+   "r": -0.017,
+   "n": 3864
+  },
+  "conditional_100m": {
+   "r": -0.0161,
+   "n": 3573
+  },
+  "direction": {
+   "same_sign_fraction": 0.4638,
+   "n": 3864,
+   "per_day": {
+    "2025-05-15": {
+     "fraction": 0.441,
+     "n": 229
+    },
+    "2025-05-16": {
+     "fraction": 0.4514,
+     "n": 288
+    },
+    "2025-05-17": {
+     "fraction": 0.5,
+     "n": 178
+    },
+    "2025-05-18": {
+     "fraction": 0.5135,
+     "n": 185
+    },
+    "2025-05-19": {
+     "fraction": 0.4286,
+     "n": 49
+    },
+    "2025-05-20": {
+     "fraction": 0.4302,
+     "n": 258
+    },
+    "2025-05-21": {
+     "fraction": 0.471,
+     "n": 293
+    },
+    "2025-05-22": {
+     "fraction": 0.75,
+     "n": 8
+    },
+    "2025-05-23": {
+     "fraction": 0.3965,
+     "n": 343
+    },
+    "2025-05-24": {
+     "fraction": 0.4716,
+     "n": 299
+    },
+    "2025-05-28": {
+     "fraction": null,
+     "n": 0
+    },
+    "2025-05-29": {
+     "fraction": 0.4851,
+     "n": 235
+    },
+    "2025-05-30": {
+     "fraction": 0.5282,
+     "n": 195
+    },
+    "2025-05-31": {
+     "fraction": 0.4532,
+     "n": 267
+    },
+    "2025-06-01": {
+     "fraction": 0.492,
+     "n": 187
+    },
+    "2025-06-02": {
+     "fraction": 0.4868,
+     "n": 76
+    },
+    "2025-06-03": {
+     "fraction": 0.5373,
+     "n": 67
+    },
+    "2025-06-04": {
+     "fraction": 0.4565,
+     "n": 230
+    },
+    "2025-06-05": {
+     "fraction": 0.52,
+     "n": 50
+    },
+    "2025-06-06": {
+     "fraction": 0.3929,
+     "n": 56
+    },
+    "2025-06-07": {
+     "fraction": 0.4037,
+     "n": 109
+    },
+    "2025-06-08": {
+     "fraction": 0.4822,
+     "n": 197
+    },
+    "2025-06-09": {
+     "fraction": 0.4462,
+     "n": 65
+    }
+   },
+   "day_null_p95": 0.5905,
+   "p": 0.7463
+  }
+ },
+ "windows": {
+  "per_day": {
+   "2025-05-15": {
+    "kind": "cloudy",
+    "windows": 11,
+    "median_s": -180.0,
+    "range_s": 560,
+    "std_s": 202.2,
+    "edge": 0,
+    "sign_changes": 4,
+    "both_signs": true,
+    "lags_s": [
+     10,
+     -180,
+     -200,
+     -200,
+     -260,
+     20,
+     -280,
+     -180,
+     280,
+     280,
+     40
+    ]
+   },
+   "2025-05-16": {
+    "kind": "cloudy",
+    "windows": 14,
+    "median_s": -5.0,
+    "range_s": 580,
+    "std_s": 197.2,
+    "edge": 1,
+    "sign_changes": 5,
+    "both_signs": true,
+    "lags_s": [
+     220,
+     70,
+     -60,
+     -60,
+     300,
+     220,
+     -10,
+     -10,
+     0,
+     -280,
+     -280,
+     280,
+     280,
+     -120
+    ]
+   },
+   "2025-05-17": {
+    "kind": "cloudy",
+    "windows": 9,
+    "median_s": -100.0,
+    "range_s": 520,
+    "std_s": 229.5,
+    "edge": 1,
+    "sign_changes": 3,
+    "both_signs": true,
+    "lags_s": [
+     200,
+     210,
+     -170,
+     -170,
+     290,
+     300,
+     -220,
+     -220,
+     -100
+    ]
+   },
+   "2025-05-18": {
+    "kind": "cloudy",
+    "windows": 10,
+    "median_s": 125.0,
+    "range_s": 540,
+    "std_s": 214.6,
+    "edge": 0,
+    "sign_changes": 2,
+    "both_signs": true,
+    "lags_s": [
+     130,
+     -200,
+     -200,
+     -30,
+     -290,
+     250,
+     120,
+     240,
+     250,
+     250
+    ]
+   },
+   "2025-05-19": {
+    "kind": "cloudy",
+    "windows": 2,
+    "median_s": 15.0,
+    "range_s": 490,
+    "std_s": 346.5,
+    "edge": 0,
+    "sign_changes": 1,
+    "both_signs": true,
+    "lags_s": [
+     -230,
+     260
+    ]
+   },
+   "2025-05-20": {
+    "kind": "cloudy",
+    "windows": 14,
+    "median_s": 40.0,
+    "range_s": 390,
+    "std_s": 147.1,
+    "edge": 0,
+    "sign_changes": 3,
+    "both_signs": true,
+    "lags_s": [
+     140,
+     -110,
+     -110,
+     120,
+     110,
+     100,
+     100,
+     40,
+     40,
+     40,
+     50,
+     -250,
+     -250,
+     -250
+    ]
+   },
+   "2025-05-21": {
+    "kind": "cloudy",
+    "windows": 13,
+    "median_s": -120.0,
+    "range_s": 600,
+    "std_s": 211.3,
+    "edge": 3,
+    "sign_changes": 5,
+    "both_signs": true,
+    "lags_s": [
+     90,
+     300,
+     -160,
+     -300,
+     -30,
+     120,
+     -220,
+     -120,
+     -50,
+     300,
+     -250,
+     -270,
+     -270
+    ]
+   },
+   "2025-05-23": {
+    "kind": "cloudy",
+    "windows": 15,
+    "median_s": -90.0,
+    "range_s": 600,
+    "std_s": 237.8,
+    "edge": 4,
+    "sign_changes": 4,
+    "both_signs": true,
+    "lags_s": [
+     -190,
+     290,
+     300,
+     300,
+     270,
+     -220,
+     -220,
+     220,
+     110,
+     -300,
+     -300,
+     0,
+     -200,
+     -190,
+     -90
+    ]
+   },
+   "2025-05-24": {
+    "kind": "cloudy",
+    "windows": 12,
+    "median_s": -130.0,
+    "range_s": 400,
+    "std_s": 153.1,
+    "edge": 0,
+    "sign_changes": 3,
+    "both_signs": true,
+    "lags_s": [
+     -220,
+     -230,
+     -90,
+     -180,
+     -210,
+     -170,
+     -80,
+     -250,
+     140,
+     140,
+     -30,
+     150
+    ]
+   },
+   "2025-05-29": {
+    "kind": "cloudy",
+    "windows": 13,
+    "median_s": 70.0,
+    "range_s": 580,
+    "std_s": 170.0,
+    "edge": 0,
+    "sign_changes": 4,
+    "both_signs": true,
+    "lags_s": [
+     10,
+     -150,
+     -150,
+     70,
+     100,
+     70,
+     30,
+     190,
+     170,
+     280,
+     290,
+     -290,
+     10
+    ]
+   },
+   "2025-05-30": {
+    "kind": "cloudy",
+    "windows": 9,
+    "median_s": -90.0,
+    "range_s": 560,
+    "std_s": 235.8,
+    "edge": 1,
+    "sign_changes": 5,
+    "both_signs": true,
+    "lags_s": [
+     -90,
+     230,
+     -300,
+     -290,
+     -290,
+     260,
+     -30,
+     -160,
+     230
+    ]
+   },
+   "2025-05-31": {
+    "kind": "cloudy",
+    "windows": 14,
+    "median_s": -40.0,
+    "range_s": 580,
+    "std_s": 222.5,
+    "edge": 3,
+    "sign_changes": 6,
+    "both_signs": true,
+    "lags_s": [
+     -30,
+     -90,
+     300,
+     -280,
+     -280,
+     -280,
+     -170,
+     300,
+     300,
+     -120,
+     200,
+     60,
+     200,
+     -50
+    ]
+   },
+   "2025-06-01": {
+    "kind": "cloudy",
+    "windows": 9,
+    "median_s": -100.0,
+    "range_s": 560,
+    "std_s": 203.6,
+    "edge": 1,
+    "sign_changes": 4,
+    "both_signs": true,
+    "lags_s": [
+     -30,
+     -190,
+     -150,
+     -100,
+     50,
+     -260,
+     280,
+     300,
+     -180
+    ]
+   },
+   "2025-06-02": {
+    "kind": "cloudy",
+    "windows": 3,
+    "median_s": 90.0,
+    "range_s": 140,
+    "std_s": 78.1,
+    "edge": 0,
+    "sign_changes": 0,
+    "both_signs": false,
+    "lags_s": [
+     220,
+     80,
+     90
+    ]
+   },
+   "2025-06-03": {
+    "kind": "cloudy",
+    "windows": 3,
+    "median_s": -200.0,
+    "range_s": 70,
+    "std_s": 37.9,
+    "edge": 0,
+    "sign_changes": 0,
+    "both_signs": false,
+    "lags_s": [
+     -140,
+     -200,
+     -210
+    ]
+   },
+   "2025-06-04": {
+    "kind": "cloudy",
+    "windows": 12,
+    "median_s": -105.0,
+    "range_s": 570,
+    "std_s": 201.5,
+    "edge": 1,
+    "sign_changes": 7,
+    "both_signs": true,
+    "lags_s": [
+     -120,
+     -90,
+     230,
+     -260,
+     -230,
+     -150,
+     -130,
+     270,
+     -300,
+     250,
+     -30,
+     70
+    ]
+   },
+   "2025-06-05": {
+    "kind": "cloudy",
+    "windows": 3,
+    "median_s": 60.0,
+    "range_s": 110,
+    "std_s": 60.8,
+    "edge": 0,
+    "sign_changes": 0,
+    "both_signs": false,
+    "lags_s": [
+     160,
+     60,
+     50
+    ]
+   },
+   "2025-06-06": {
+    "kind": "cloudy",
+    "windows": 4,
+    "median_s": 165.0,
+    "range_s": 200,
+    "std_s": 112.7,
+    "edge": 0,
+    "sign_changes": 0,
+    "both_signs": false,
+    "lags_s": [
+     260,
+     260,
+     70,
+     60
+    ]
+   },
+   "2025-06-07": {
+    "kind": "cloudy",
+    "windows": 4,
+    "median_s": 70.0,
+    "range_s": 530,
+    "std_s": 263.5,
+    "edge": 0,
+    "sign_changes": 1,
+    "both_signs": true,
+    "lags_s": [
+     -250,
+     -110,
+     250,
+     280
+    ]
+   },
+   "2025-06-08": {
+    "kind": "cloudy",
+    "windows": 11,
+    "median_s": -240.0,
+    "range_s": 590,
+    "std_s": 226.1,
+    "edge": 1,
+    "sign_changes": 5,
+    "both_signs": true,
+    "lags_s": [
+     120,
+     -290,
+     -290,
+     300,
+     -270,
+     -240,
+     -20,
+     -170,
+     250,
+     -270,
+     -240
+    ]
+   },
+   "2025-06-09": {
+    "kind": "cloudy",
+    "windows": 3,
+    "median_s": 250.0,
+    "range_s": 340,
+    "std_s": 193.5,
+    "edge": 0,
+    "sign_changes": 1,
+    "both_signs": true,
+    "lags_s": [
+     -80,
+     250,
+     260
+    ]
+   }
+  },
+  "pooled": {
+   "windows": 188,
+   "max_r_median": 0.2972,
+   "max_r_p95": 0.6702,
+   "lags_histogram_s": {
+    "-300": 5,
+    "-290": 6,
+    "-280": 6,
+    "-270": 4,
+    "-260": 3,
+    "-250": 6,
+    "-240": 2,
+    "-230": 3,
+    "-220": 6,
+    "-210": 2,
+    "-200": 6,
+    "-190": 3,
+    "-180": 4,
+    "-170": 5,
+    "-160": 2,
+    "-150": 4,
+    "-140": 1,
+    "-130": 1,
+    "-120": 4,
+    "-110": 3,
+    "-100": 2,
+    "-90": 5,
+    "-80": 2,
+    "-70": 0,
+    "-60": 2,
+    "-50": 2,
+    "-40": 0,
+    "-30": 7,
+    "-20": 1,
+    "-10": 2,
+    "0": 2,
+    "10": 3,
+    "20": 1,
+    "30": 1,
+    "40": 4,
+    "50": 3,
+    "60": 3,
+    "70": 5,
+    "80": 1,
+    "90": 2,
+    "100": 3,
+    "110": 2,
+    "120": 4,
+    "130": 1,
+    "140": 3,
+    "150": 1,
+    "160": 1,
+    "170": 1,
+    "180": 0,
+    "190": 1,
+    "200": 3,
+    "210": 1,
+    "220": 4,
+    "230": 3,
+    "240": 1,
+    "250": 7,
+    "260": 5,
+    "270": 2,
+    "280": 7,
+    "290": 3,
+    "300": 11
+   },
+   "negative": 99,
+   "zero": 2,
+   "positive": 87,
+   "edge_windows": 16,
+   "adjacent": {
+    "n": 167,
+    "r": 0.1909,
+    "mean_abs_change_s": 182.9,
+    "same_lag_fraction": 0.168,
+    "sign_changes": 63,
+    "sign_change_fraction": 0.387
+   },
+   "days_with_both_signs": 17,
+   "days_with_sign_change": 17
+  }
+ },
+ "null": {
+  "ordered_day_pairs": 310,
+  "null_windows": 1786,
+  "max_r_p95": 0.6141,
+  "observed_above_p95": 14,
+  "observed_windows": 188,
+  "fraction_above_p95": 0.0745,
+  "adjacent_r_p95": 0.3874,
+  "adjacent_p": 0.692,
+  "sign_change_p95": 0.444,
+  "sign_change_p": 0.3655
+ },
+ "geometry": {
+  "separation_m": {
+   "nominal": 25.0,
+   "range": [
+    10.0,
+    50.0
+   ],
+   "source": "docs/data/ceilometer-gt-audit.md section 5: rig midpoint and ceilometer on one building, exact offset unknown"
+  },
+  "wind_data_available": false,
+  "wind_source": "docs/briefing.md section 3.1: meteo1/meteo2 cover 2023-2024 only, no wind for the image sessions",
+  "speed_m_s": {
+   "range": [
+    11.1,
+    12.0
+   ],
+   "source": "docs/research/v2-final-report.md section 18: measured transfer speed 11.1-12.0 m/s"
+  },
+  "predicted_lag_s": {
+   "min": 0.83,
+   "max": 4.5,
+   "nominal": 2.16
+  },
+  "lag_step_s": 10,
+  "testable": false,
+  "why": "predicted 0.8-4.5 s is inside one 10 s lag step; sign is unknown without wind direction"
+ },
+ "prior_phase_lag": {
+  "2025-05-15": {
+   "lag_s": 19.148390283669205,
+   "lag_err_s": 3.682684753800842,
+   "bins": 130,
+   "coherence_median": 0.999999999999966
+  },
+  "2025-05-31": {
+   "lag_s": -114.31562438792324,
+   "lag_err_s": 5.309870248339843,
+   "bins": 130,
+   "coherence_median": 0.9999999999999816
+  }
+ },
+ "verdict": {
+  "increment_relation": "none: pooled r=-0.0161 (n=4589); conditional unchanged; sign agreement 0.4638 of 3864",
+  "lag_physical": "not supported: adjacent lag r=0.1909 vs null p95=0.387 (p=0.692); only 14/188 windows above the day-null p95",
+  "direction": "no agreement: signs match in 46.4% of both-nonzero intervals",
+  "article": "First differences of stereo height and ceilometer H1 are uncorrelated (r=-0.016, n=4589); the signs match in 46.4%. Window lags are broad and not smoother than the day null (adjacent r=0.1909, null p95=0.387, p=0.692), so the lag is consistent with a search maximum, not with a slowly varying physical shift. A physical shift is 0.8-4.5 s from a 10-50 m separation and 11-12 m/s transfer, inside one 10 s lag step."
+ }
+}

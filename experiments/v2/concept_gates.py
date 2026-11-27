@@ -26,10 +26,26 @@ REPO = Path(__file__).resolve().parents[2]
 OUT = REPO / "experiments" / "v2" / "concept_gates.json"
 DUMPS = Path.home() / ".cache" / "cbh" / "multiday" / "dumps"
 SCILO = Path("/home/iustimov/clouds_data/Звенигород/scilometer")
+CALIB = REPO / "archive" / "v1" / "configs" / "calib"
 DAYS = ["2025-05-15", "2025-05-18", "2025-05-21", "2025-05-24",
         "2025-05-28", "2025-05-31", "2025-06-03", "2025-06-06"]
 MATCHERS = ("roma", "kornia_loftr")
-F_PX, B_M, ZENITH_OFFSET, R_MASK, CROP_CENTRE = 654.0, 45.0, 1.36, 300.0, 320.0
+F_PX, B_M, ZENITH_OFFSET = 654.0, 45.0, 1.36
+
+sys.path.insert(0, str(REPO / "src"))
+from cbh.conventions import (  # noqa: E402  (the convention itself, not a copy of its numbers)
+    CROP_PX,
+    R_MASK_PX as R_MASK,
+    crop_origin,
+    sensor_centre,
+)
+
+ORIG_PX = 1920                                   # the archive's frozen sensor size, px
+CROP_CENTRE = CROP_PX / 2.0                      # the crop's own centre, in crop pixels
+# The archive cropped around CAMERA 1 (the sensor centre); the current dumps crop around camera 2
+# (694, 645). The difference is c2 - c1 and does not enter du, which is why it went unnoticed.
+_CORNER = crop_origin(sensor_centre(ORIG_PX), CROP_PX)
+CROP_ORIGIN = int(_CORNER[0])                    # 640 px on both axes of the square crop
 MSK_OFFSET_S = 3 * 3600.0
 SEED = 20261124
 N_PERM, N_SHIFT = 2000, 2000
@@ -37,7 +53,10 @@ JUMP_M, JUMP_SLOTS, JUMP_DT_S = 500.0, 3, 60.0
 
 
 def dump_frames(path):
-    """Per frame: stamp, match count and median crop disparity inside the radial mask."""
+    """Per frame: stamp, match count, median crop disparity and the matches themselves, carried
+    into the full 1920 frame the model works in.  kp1/kp2 are stored in the 640 centre crop
+    (multiday_invariance.py: center_crop of the 1920 image), so the frame offset is
+    crop_origin(sensor_centre(), CROP_PX) = 640 px on both axes; du is unchanged by the shift."""
     with np.load(path, allow_pickle=True) as d:
         keys = set(d.files)
         stamps = [str(s) for s in d["stamps"]]
@@ -49,13 +68,14 @@ def dump_frames(path):
         b = np.asarray(b, float).reshape(-1, 2)
         if len(a) == 0 or len(a) != len(b):
             continue
-        u1, v1 = a[:, 0], a[:, 1]
-        r = np.hypot(u1 - CROP_CENTRE, v1 - CROP_CENTRE)
+        du = a[:, 0] - b[:, 0]                       # crop coordinates: the shift cancels
+        r = np.hypot(a[:, 0] - CROP_CENTRE, a[:, 1] - CROP_CENTRE)
         keep = r <= R_MASK
         if keep.sum() < 20:
             continue
-        out.append({"stamp": stamp, "n": int(keep.sum()),
-                    "du": float(np.median((u1 - b[:, 0])[keep]))})
+        out.append({"stamp": stamp, "n": int(keep.sum()), "du": float(np.median(du[keep])),
+                    "u1": a[:, 0][keep] + CROP_ORIGIN, "v1": a[:, 1][keep] + CROP_ORIGIN,
+                    "du_all": du[keep]})
     return out
 
 
@@ -94,11 +114,17 @@ def rho(x, y):
 
 
 def height(du):
+    """The closed formula H = B / tan((|du| - 1.36) / f). Kept only as the record of what
+    h_stereo used to be; the rows below take h_stereo from the pipeline's own fit."""
     return B_M / math.tan(max(abs(du) - ZENITH_OFFSET, 0.2) / F_PX)
 
 
-def build_rows(series):
-    rows = []
+def build_rows(series, params):
+    """One row per matched frame.  h_stereo is the robust fit on that frame's own matches
+    (fit_height, the full fisheye projection); h_closed keeps the closed formula for the
+    before/after record in experiments/v2/roll_fix.json."""
+    from cbh.geometry.fit import fit_height
+    rows, refused = [], 0
     for date in DAYS:
         if date not in series:
             continue
@@ -116,9 +142,15 @@ def build_rows(series):
                 href = float(np.interp(t, times, base))
                 if not np.isfinite(href):
                     continue
+                fit = fit_height(f["u1"], f["v1"], f["du_all"], np.ones(len(f["du_all"])),
+                                 params, min_matches=50)
+                ok = fit.get("status") == "ok"
+                refused += 0 if ok else 1
                 rows.append({"day": date, "matcher": matcher, "n": f["n"], "du": f["du"],
-                             "h_stereo": height(f["du"]), "h_ref": href, "t": t})
-    return rows
+                             "h_stereo": float(fit["H_m"]) if ok else None,
+                             "h_closed": height(f["du"]),
+                             "rms_px": float(fit["rms_px"]) if ok else None, "h_ref": href, "t": t})
+    return rows, refused
 
 
 def ols(y, X):
@@ -130,7 +162,8 @@ def ols(y, X):
 
 
 def test_a(rows, matcher):
-    sub = [r for r in rows if r["matcher"] == matcher]
+    # the residual needs a stereo height, so only the frames the fit accepted enter here
+    sub = [r for r in rows if r["matcher"] == matcher and r["h_stereo"] is not None]
     if len(sub) < 50:
         return {"verdict": "inconclusive", "why": f"only {len(sub)} slots for {matcher}"}
     days = sorted({r["day"] for r in sub})
@@ -289,20 +322,40 @@ def test_c():
 
 def main() -> int:
     sys.path.insert(0, str(REPO / "src"))
+    from cbh.geometry.params import load
+    params = load(CALIB)
     series = {}
     for date in DAYS:
         p = SCILO / ("Zve_Sci_" + date.replace("-", "")[2:] + ".txt")
         if p.is_file():
             series[date] = hysteresis_day(date)
-    rows = build_rows(series)
+    rows, refused = build_rows(series, params)
     dumps = sorted(p.name for p in DUMPS.glob("*.npz")) if DUMPS.is_dir() else []
     report = {"seed": SEED, "dumps": {"dir": str(DUMPS), "files": dumps, "count": len(dumps)},
               "slots": len(rows), "tests": {}}
+    if rows:
+        fitted = [r for r in rows if r["h_stereo"] is not None]
+        hs = np.array([r["h_stereo"] for r in fitted])
+        hc = np.array([r["h_closed"] for r in fitted])
+        report["h_stereo"] = {
+            "rows": len(rows), "fitted": len(fitted), "refused": refused,
+            "median_fit_m": round(float(np.median(hs)), 1),
+            "median_closed_m": round(float(np.median(hc)), 1),
+            "median_abs_diff_m": round(float(np.median(np.abs(hs - hc))), 1),
+            "p90_abs_diff_m": round(float(np.percentile(np.abs(hs - hc), 90)), 1),
+            "median_ratio_fit_over_closed": round(float(np.median(hs / hc)), 3),
+            "crop_origin_px": CROP_ORIGIN,
+            "why": "h_stereo is fit_height on the frame's own matches through the full fisheye "
+                   "model; h_closed keeps the closed formula B/tan((|du|-1.36)/f) for the record"}
+    report["tests"]["A_M11"] = {m: test_a(rows, m) for m in MATCHERS}
     report["tests"]["A_M11"] = {m: test_a(rows, m) for m in MATCHERS}
     report["tests"]["B_M12"] = {m: test_b(rows, m) for m in MATCHERS}
     report["tests"]["C_reference_physics"] = test_c()
     OUT.write_text(json.dumps(report, indent=1, default=str) + "\n")
-    print(f"dumps {len(dumps)} slots {len(rows)}")
+    print(f"dumps {len(dumps)} slots {len(rows)} fitted {report.get('h_stereo', {}).get('fitted')} "
+          f"refused {refused}")
+    if "h_stereo" in report:
+        print("h_stereo (m):", report["h_stereo"])
     for m in MATCHERS:
         a, b = report["tests"]["A_M11"][m], report["tests"]["B_M12"][m]
         print(f"A[{m}] {a.get('slope_m_per_log_match')} +- {a.get('slope_se')} "

@@ -1,0 +1,357 @@
+{
+ "declared": {
+  "texture_split": "median of the texture feature over every frame of the sample",
+  "change_split": "median of the change feature over every frame that has a 60 s partner",
+  "cells": {
+   "textured_changing": null,
+   "textured_still": null,
+   "flat_changing": null,
+   "flat_still": null
+  },
+  "reference_state": "layer count from the DOL-2 log itself at the frame time (+-7.5 s); the reference is not consulted for the image split",
+  "agreement_mapping": "image says clear = flat_still; reference says clear = no layer",
+  "test": "two-sided Mann-Whitney U on the fitted heights, alpha 0.05; refusal compared as a two-proportion z",
+  "spread_sample_per_cell": 150,
+  "seed": 20261126,
+  "verdict_rule": {
+   "applicable": "refusal share <= 0.2, median relative error <= 0.25, Spearman rho >= 0.5"
+  },
+  "features_file": "experiments/v2/observability_features.json"
+ },
+ "thresholds": {
+  "texture_median": 1.9491,
+  "change_median": 7.7645,
+  "frames_total": 11060,
+  "frames_with_texture": 11060,
+  "frames_with_change": 11060
+ },
+ "cells": {
+  "textured_changing": {
+   "frames": 4700,
+   "share_of_frames": 0.425,
+   "matches": 7997000,
+   "share_of_matches": 0.8615,
+   "median_matches": 1703.0,
+   "fitted": 4679,
+   "no_fit_share": 0.0045,
+   "accepted": 75,
+   "accepted_share": 0.016,
+   "H_median_accepted_m": 3638.0,
+   "H_median_m": 2820.0,
+   "H_iqr_m": 2284.0,
+   "H_p05_p95_m": [
+    1836.0,
+    20000.0
+   ],
+   "ref_frames": 4679,
+   "bias_median_m": 384.0,
+   "abs_error_median_m": 1591.0,
+   "rel_error_median": 0.488,
+   "rho_vs_ref": -0.741,
+   "rho_n": 4679,
+   "textured_area_share_median": 0.607,
+   "matches_on_texture_share_median": 0.635,
+   "texture_median": 4.268,
+   "change_median": 17.782,
+   "ring_spread_median_m": 561.0,
+   "sector_spread_median_m": 1992.0,
+   "ring_spread_n": 142,
+   "sector_spread_n": 142,
+   "applicable": false
+  },
+  "textured_still": {
+   "frames": 830,
+   "share_of_frames": 0.075,
+   "matches": 369191,
+   "share_of_matches": 0.0398,
+   "median_matches": 67.0,
+   "fitted": 425,
+   "no_fit_share": 0.488,
+   "accepted": 27,
+   "accepted_share": 0.0325,
+   "H_median_accepted_m": 3067.0,
+   "H_median_m": 2140.0,
+   "H_iqr_m": 1640.0,
+   "H_p05_p95_m": [
+    1468.0,
+    20000.0
+   ],
+   "ref_frames": 425,
+   "bias_median_m": -854.0,
+   "abs_error_median_m": 1598.0,
+   "rel_error_median": 0.461,
+   "rho_vs_ref": -0.341,
+   "rho_n": 425,
+   "textured_area_share_median": 0.416,
+   "matches_on_texture_share_median": 0.5,
+   "texture_median": 2.255,
+   "change_median": 3.108,
+   "ring_spread_median_m": 240.0,
+   "sector_spread_median_m": 1465.0,
+   "ring_spread_n": 61,
+   "sector_spread_n": 67,
+   "applicable": false
+  },
+  "flat_changing": {
+   "frames": 830,
+   "share_of_frames": 0.075,
+   "matches": 332087,
+   "share_of_matches": 0.0358,
+   "median_matches": 276.0,
+   "fitted": 680,
+   "no_fit_share": 0.1807,
+   "accepted": 48,
+   "accepted_share": 0.0578,
+   "H_median_accepted_m": 3548.0,
+   "H_median_m": 4228.0,
+   "H_iqr_m": 17390.0,
+   "H_p05_p95_m": [
+    1696.0,
+    20000.0
+   ],
+   "ref_frames": 680,
+   "bias_median_m": 2420.0,
+   "abs_error_median_m": 2810.0,
+   "rel_error_median": 1.401,
+   "rho_vs_ref": -0.805,
+   "rho_n": 680,
+   "textured_area_share_median": 0.316,
+   "matches_on_texture_share_median": 0.327,
+   "texture_median": 1.507,
+   "change_median": 10.8,
+   "ring_spread_median_m": 660.0,
+   "sector_spread_median_m": 2009.0,
+   "ring_spread_n": 66,
+   "sector_spread_n": 66,
+   "applicable": false
+  },
+  "flat_still": {
+   "frames": 4700,
+   "share_of_frames": 0.425,
+   "matches": 584767,
+   "share_of_matches": 0.063,
+   "median_matches": 7.5,
+   "fitted": 1417,
+   "no_fit_share": 0.6985,
+   "accepted": 167,
+   "accepted_share": 0.0355,
+   "H_median_accepted_m": 3097.0,
+   "H_median_m": 2124.0,
+   "H_iqr_m": 1665.0,
+   "H_p05_p95_m": [
+    1307.0,
+    20000.0
+   ],
+   "ref_frames": 1417,
+   "bias_median_m": -732.0,
+   "abs_error_median_m": 1762.0,
+   "rel_error_median": 0.514,
+   "rho_vs_ref": -0.446,
+   "rho_n": 1417,
+   "textured_area_share_median": 0.195,
+   "matches_on_texture_share_median": 0.214,
+   "texture_median": 0.941,
+   "change_median": 1.699,
+   "ring_spread_median_m": 469.0,
+   "sector_spread_median_m": 750.0,
+   "ring_spread_n": 17,
+   "sector_spread_n": 22,
+   "applicable": false
+  }
+ },
+ "feature_correlation": {
+  "spearman_texture_change": 0.793,
+  "n": 11060,
+  "note": "the two axes are not independent; the median cut therefore yields two thin cells"
+ },
+ "map": {
+  "grid": "12x12 in log space between the 1st and 99th percentile",
+  "grid_cells_filled": 108,
+  "grid_cells_total": 144,
+  "grid_median_per_cell": 75,
+  "texture_range_p1_p99": [
+   0.433,
+   8.866
+  ],
+  "change_range_p1_p99": [
+   0.31,
+   38.371
+  ],
+  "frames_near_both_medians": 41,
+  "share_near_both_medians": 0.004,
+  "corner_frames": {
+   "textured_changing": 4700,
+   "textured_still": 830,
+   "flat_changing": 830,
+   "flat_still": 4700
+  },
+  "note": "a corner with no frames is a region the sample never visits; the crosshair band is the population the split cuts through"
+ },
+ "no_change": {
+  "frames": 0,
+  "reason": "no image in the archive, or no frame within +-12 s of t-60 s"
+ },
+ "crosstab": {
+  "textured_changing": {
+   "clear": 760,
+   "one": 2665,
+   "several": 1273,
+   "unknown": 2
+  },
+  "textured_still": {
+   "clear": 626,
+   "one": 153,
+   "several": 50,
+   "unknown": 1
+  },
+  "flat_changing": {
+   "clear": 160,
+   "one": 445,
+   "several": 225,
+   "unknown": 0
+  },
+  "flat_still": {
+   "clear": 2939,
+   "one": 1262,
+   "several": 499,
+   "unknown": 0
+  }
+ },
+ "clear_subset": {
+  "textured_changing": {
+   "frames": 760,
+   "produced_height": 742,
+   "produced_share": 0.976,
+   "H_median_m": 2809.0,
+   "accepted": 26
+  },
+  "textured_still": {
+   "frames": 626,
+   "produced_height": 256,
+   "produced_share": 0.409,
+   "H_median_m": 2216.0,
+   "accepted": 19
+  },
+  "flat_changing": {
+   "frames": 160,
+   "produced_height": 98,
+   "produced_share": 0.613,
+   "H_median_m": 1994.0,
+   "accepted": 16
+  },
+  "flat_still": {
+   "frames": 2939,
+   "produced_height": 766,
+   "produced_share": 0.261,
+   "H_median_m": 1881.0,
+   "accepted": 94
+  }
+ },
+ "agreement": {
+  "n": 11057,
+  "observed": 0.701,
+  "kappa": 0.384,
+  "image_clear_share": 0.425,
+  "reference_clear_share": 0.406,
+  "both_clear": 2939,
+  "image_clear_reference_not": 1761,
+  "reference_clear_image_not": 1546
+ },
+ "tests": {
+  "textured_changing|textured_still": {
+   "H_median_diff_m": 679.0,
+   "p_height": 1.06e-21,
+   "n": [
+    4679,
+    425
+   ],
+   "abs_error_median_m": [
+    1591.0,
+    1598.0
+   ],
+   "p_abs_error": 0.713,
+   "no_fit_share_diff": -0.483,
+   "p_no_fit": 0.0
+  },
+  "textured_changing|flat_changing": {
+   "H_median_diff_m": -1408.0,
+   "p_height": 1.81e-33,
+   "n": [
+    4679,
+    680
+   ],
+   "abs_error_median_m": [
+    1591.0,
+    2810.0
+   ],
+   "p_abs_error": 1.34e-41,
+   "no_fit_share_diff": -0.176,
+   "p_no_fit": 7.645357428463394e-161
+  },
+  "textured_changing|flat_still": {
+   "H_median_diff_m": 696.0,
+   "p_height": 4.72e-74,
+   "n": [
+    4679,
+    1417
+   ],
+   "abs_error_median_m": [
+    1591.0,
+    1762.0
+   ],
+   "p_abs_error": 0.141,
+   "no_fit_share_diff": -0.694,
+   "p_no_fit": 0.0
+  },
+  "textured_still|flat_changing": {
+   "H_median_diff_m": -2087.0,
+   "p_height": 6.61e-38,
+   "n": [
+    425,
+    680
+   ],
+   "abs_error_median_m": [
+    1598.0,
+    2810.0
+   ],
+   "p_abs_error": 4.96e-20,
+   "no_fit_share_diff": 0.307,
+   "p_no_fit": 3.467022367212512e-40
+  },
+  "textured_still|flat_still": {
+   "H_median_diff_m": 17.0,
+   "p_height": 0.0347,
+   "n": [
+    425,
+    1417
+   ],
+   "abs_error_median_m": [
+    1598.0,
+    1762.0
+   ],
+   "p_abs_error": 0.79,
+   "no_fit_share_diff": -0.211,
+   "p_no_fit": 1.8623230137101693e-32
+  },
+  "flat_changing|flat_still": {
+   "H_median_diff_m": 2104.0,
+   "p_height": 4.1e-79,
+   "n": [
+    680,
+    1417
+   ],
+   "abs_error_median_m": [
+    2810.0,
+    1762.0
+   ],
+   "p_abs_error": 2.69e-32,
+   "no_fit_share_diff": -0.518,
+   "p_no_fit": 9.695872536271136e-177
+  }
+ },
+ "verdict": {
+  "applicable_cells": [],
+  "share_of_frames_applicable": 0,
+  "rule": "refusal share <= 0.2, median relative error <= 0.25, Spearman rho >= 0.5"
+ }
+}

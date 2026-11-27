@@ -1,0 +1,476 @@
+{
+ "declared": {
+  "height_tolerance_pct": 3.0,
+  "height_tolerance_m": 60.0,
+  "min_inlier_share": 0.5,
+  "max_outlier_share": 0.5,
+  "max_layer_swaps": 0,
+  "lag_tolerance_slots": 1,
+  "control_1_min_error_factor": 3.0,
+  "rule": "a control passes only when the geometric stage FAILS it: an error of at least 3x the height tolerance; a refusal of the lag is the required outcome of control 2",
+  "gate_px": 3.0,
+  "beam_min_fraction": 0.5,
+  "dt_s": 60.0,
+  "n_frames": 8,
+  "slot0": 2,
+  "near_heights_m": [
+   1150.0,
+   1380.0,
+   1550.0,
+   1300.0,
+   1050.0,
+   1250.0,
+   1450.0,
+   1200.0
+  ],
+  "far_height_m": 3000.0,
+  "near_share": [
+   0.3,
+   0.55,
+   0.75,
+   0.55,
+   0.25,
+   0.4,
+   0.7,
+   0.35
+  ],
+  "near_drift_m_s": [
+   6.0,
+   1.0
+  ],
+  "far_drift_m_s": [
+   -4.0,
+   5.0
+  ],
+  "far_annulus_px": 200.0,
+  "true_lag_slots": 2,
+  "reference_noise_m": 40.0,
+  "scene": "two textured planes, patchy coverage, raw 1920 frames rendered through the frozen calibration; the near layer varies in height and drifts against the far one; the far layer is hidden inside the beam's neighbourhood"
+ },
+ "frames": [
+  {
+   "slot": 2,
+   "matches": 529,
+   "status": "ok",
+   "gate_px": 3.0,
+   "outlier_share": 0.1342,
+   "layers": [
+    {
+     "height_m": 2991.8,
+     "matches": 261,
+     "share": 0.4934,
+     "rms_px": 0.3373,
+     "median_radius_px": 243.8,
+     "n_in_beam": 0
+    },
+    {
+     "height_m": 1150.7,
+     "matches": 197,
+     "share": 0.3724,
+     "rms_px": 0.6156,
+     "median_radius_px": 244.7,
+     "n_in_beam": 0
+    }
+   ]
+  },
+  {
+   "slot": 3,
+   "matches": 637,
+   "status": "ok",
+   "gate_px": 3.0,
+   "outlier_share": 0.1005,
+   "layers": [
+    {
+     "height_m": 1381.3,
+     "matches": 406,
+     "share": 0.6374,
+     "rms_px": 0.3425,
+     "median_radius_px": 237.9,
+     "n_in_beam": 10
+    },
+    {
+     "height_m": 2984.4,
+     "matches": 167,
+     "share": 0.2622,
+     "rms_px": 0.253,
+     "median_radius_px": 240.6,
+     "n_in_beam": 0
+    }
+   ]
+  },
+  {
+   "slot": 4,
+   "matches": 813,
+   "status": "ok",
+   "gate_px": 3.0,
+   "outlier_share": 0.0406,
+   "layers": [
+    {
+     "height_m": 1550.6,
+     "matches": 709,
+     "share": 0.8721,
+     "rms_px": 0.3137,
+     "median_radius_px": 214.7,
+     "n_in_beam": 86
+    },
+    {
+     "height_m": 3017.2,
+     "matches": 71,
+     "share": 0.0873,
+     "rms_px": 0.1197,
+     "median_radius_px": 242.0,
+     "n_in_beam": 0
+    }
+   ]
+  },
+  {
+   "slot": 5,
+   "matches": 806,
+   "status": "ok",
+   "gate_px": 3.0,
+   "outlier_share": 0.0323,
+   "layers": [
+    {
+     "height_m": 1300.7,
+     "matches": 652,
+     "share": 0.8089,
+     "rms_px": 0.1714,
+     "median_radius_px": 192.3,
+     "n_in_beam": 155
+    },
+    {
+     "height_m": 3007.0,
+     "matches": 128,
+     "share": 0.1588,
+     "rms_px": 0.2485,
+     "median_radius_px": 242.9,
+     "n_in_beam": 0
+    }
+   ]
+  },
+  {
+   "slot": 6,
+   "matches": 607,
+   "status": "ok",
+   "gate_px": 3.0,
+   "outlier_share": 0.0461,
+   "layers": [
+    {
+     "height_m": 1051.2,
+     "matches": 344,
+     "share": 0.5667,
+     "rms_px": 0.5873,
+     "median_radius_px": 192.8,
+     "n_in_beam": 86
+    },
+    {
+     "height_m": 2996.3,
+     "matches": 235,
+     "share": 0.3871,
+     "rms_px": 0.3139,
+     "median_radius_px": 249.0,
+     "n_in_beam": 0
+    }
+   ]
+  },
+  {
+   "slot": 7,
+   "matches": 835,
+   "status": "ok",
+   "gate_px": 3.0,
+   "outlier_share": 0.0731,
+   "layers": [
+    {
+     "height_m": 1250.7,
+     "matches": 564,
+     "share": 0.6754,
+     "rms_px": 0.4251,
+     "median_radius_px": 182.3,
+     "n_in_beam": 125
+    },
+    {
+     "height_m": 3001.1,
+     "matches": 210,
+     "share": 0.2515,
+     "rms_px": 0.5582,
+     "median_radius_px": 258.1,
+     "n_in_beam": 1
+    }
+   ]
+  },
+  {
+   "slot": 8,
+   "matches": 949,
+   "status": "ok",
+   "gate_px": 3.0,
+   "outlier_share": 0.0421,
+   "layers": [
+    {
+     "height_m": 1451.1,
+     "matches": 794,
+     "share": 0.8367,
+     "rms_px": 0.3173,
+     "median_radius_px": 192.6,
+     "n_in_beam": 177
+    },
+    {
+     "height_m": 3016.8,
+     "matches": 115,
+     "share": 0.1212,
+     "rms_px": 0.3812,
+     "median_radius_px": 255.9,
+     "n_in_beam": 0
+    }
+   ]
+  },
+  {
+   "slot": 9,
+   "matches": 604,
+   "status": "ok",
+   "gate_px": 3.0,
+   "outlier_share": 0.0911,
+   "layers": [
+    {
+     "height_m": 1200.7,
+     "matches": 365,
+     "share": 0.6043,
+     "rms_px": 0.3909,
+     "median_radius_px": 187.2,
+     "n_in_beam": 85
+    },
+    {
+     "height_m": 3003.8,
+     "matches": 184,
+     "share": 0.3046,
+     "rms_px": 0.3867,
+     "median_radius_px": 244.0,
+     "n_in_beam": 0
+    }
+   ]
+  }
+ ],
+ "lag": {
+  "2": {
+   "own": {
+    "status": "ok",
+    "max_lag_slots": 8,
+    "null_pct": 95.0,
+    "n_perm": 400,
+    "seed": 20261126,
+    "lag_slots": 2,
+    "r": 0.9814,
+    "overlap_slots": 6,
+    "null_p95": 0.9775,
+    "null_n": 400,
+    "lag_s": 120.0,
+    "beam_share": 0.875
+   },
+   "foreign": {
+    "status": "refused",
+    "max_lag_slots": 8,
+    "null_pct": 95.0,
+    "n_perm": 400,
+    "seed": 20261126,
+    "lag_slots": 1,
+    "r": 0.7724,
+    "overlap_slots": 7,
+    "null_p95": 0.9309,
+    "null_n": 400,
+    "lag_s": 60.0,
+    "reason": "the best correlation 0.772 over the lag range does not exceed the permutation null's p95 (0.931): this pair carries no lag",
+    "beam_share": 0.875
+   }
+  },
+  "1": {
+   "own": {
+    "status": "refused",
+    "beam_share": 0.125,
+    "r_beam_px": 120.0,
+    "reason": "the layer does not cross the ceilometer beam: no own matches inside r = 120 px of the beam in 12 % of its frames (needs 50 %), so the reference is not measuring this layer and no lag is reported"
+   },
+   "foreign": {
+    "status": "refused",
+    "beam_share": 0.125,
+    "r_beam_px": 120.0,
+    "reason": "the layer does not cross the ceilometer beam: no own matches inside r = 120 px of the beam in 12 % of its frames (needs 50 %), so the reference is not measuring this layer and no lag is reported"
+   }
+  }
+ },
+ "truth_comparison": {
+  "per_frame": [
+   {
+    "slot": 2,
+    "dominant_layer": 1,
+    "near_layer": 2,
+    "near_height_m": 1150.6792865981272,
+    "near_truth_m": 1150.0,
+    "far_height_m": 2991.7664471159005,
+    "far_truth_m": 3000.0
+   },
+   {
+    "slot": 3,
+    "dominant_layer": 2,
+    "near_layer": 2,
+    "near_height_m": 1381.2823069079373,
+    "near_truth_m": 1380.0,
+    "far_height_m": 2984.44085219579,
+    "far_truth_m": 3000.0
+   },
+   {
+    "slot": 4,
+    "dominant_layer": 2,
+    "near_layer": 2,
+    "near_height_m": 1550.621169666219,
+    "near_truth_m": 1550.0,
+    "far_height_m": 3017.1747874067473,
+    "far_truth_m": 3000.0
+   },
+   {
+    "slot": 5,
+    "dominant_layer": 2,
+    "near_layer": 2,
+    "near_height_m": 1300.6630628562382,
+    "near_truth_m": 1300.0,
+    "far_height_m": 3006.9887570005835,
+    "far_truth_m": 3000.0
+   },
+   {
+    "slot": 6,
+    "dominant_layer": 2,
+    "near_layer": 2,
+    "near_height_m": 1051.212857309024,
+    "near_truth_m": 1050.0,
+    "far_height_m": 2996.300130489991,
+    "far_truth_m": 3000.0
+   },
+   {
+    "slot": 7,
+    "dominant_layer": 2,
+    "near_layer": 2,
+    "near_height_m": 1250.7384759961312,
+    "near_truth_m": 1250.0,
+    "far_height_m": 3001.123570147822,
+    "far_truth_m": 3000.0
+   },
+   {
+    "slot": 8,
+    "dominant_layer": 2,
+    "near_layer": 2,
+    "near_height_m": 1451.1316687724507,
+    "near_truth_m": 1450.0,
+    "far_height_m": 3016.8184284205117,
+    "far_truth_m": 3000.0
+   },
+   {
+    "slot": 9,
+    "dominant_layer": 2,
+    "near_layer": 2,
+    "near_height_m": 1200.6549523881347,
+    "near_truth_m": 1200.0,
+    "far_height_m": 3003.825973333462,
+    "far_truth_m": 3000.0
+   }
+  ],
+  "near_layer_number": 2,
+  "far_layer_number": 1,
+  "near_recovered_median_m": 1275.7007694261847,
+  "far_recovered_median_m": 3002.474771740642,
+  "near_error_m": {
+   "median": 0.7,
+   "max": 1.3
+  },
+  "far_error_m": {
+   "median": 7.6,
+   "max": 17.2
+  },
+  "heights_within_tolerance": true,
+  "layer_numbers": {
+   "near_number_every_frame": 2,
+   "dominant_by_frame": [
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+   ],
+   "near_band_height_by_frame": [
+    1150.6792865981272,
+    1381.2823069079373,
+    1550.621169666219,
+    1300.6630628562382,
+    1051.212857309024,
+    1250.7384759961312,
+    1451.1316687724507,
+    1200.6549523881347
+   ],
+   "swaps": 0,
+   "stable": true
+  },
+  "inliers": {
+   "min_share": 0.8658,
+   "median_share": 0.9404
+  },
+  "outliers": {
+   "max_share": 0.1342
+  },
+  "inliers_ok": true,
+  "outliers_ok": true
+ },
+ "control_wrong_convention": {
+  "reversed_sign": {
+   "recovered_median_m": null,
+   "error_m": null,
+   "refused_frames": 8,
+   "frames": 8,
+   "misses_by": null,
+   "control_passes": true
+  },
+  "inverse_matrix": {
+   "recovered_median_m": null,
+   "error_m": null,
+   "refused_frames": 8,
+   "frames": 8,
+   "misses_by": null,
+   "control_passes": true
+  }
+ },
+ "control_refusals": {
+  "layer_without_beam": {
+   "status": "refused",
+   "beam_share": 0.125,
+   "r_beam_px": 120.0,
+   "reason": "the layer does not cross the ceilometer beam: no own matches inside r = 120 px of the beam in 12 % of its frames (needs 50 %), so the reference is not measuring this layer and no lag is reported"
+  },
+  "foreign_series": {
+   "status": "refused",
+   "max_lag_slots": 8,
+   "null_pct": 95.0,
+   "n_perm": 400,
+   "seed": 20261126,
+   "lag_slots": 1,
+   "r": 0.7724,
+   "overlap_slots": 7,
+   "null_p95": 0.9309,
+   "null_n": 400,
+   "lag_s": 60.0,
+   "reason": "the best correlation 0.772 over the lag range does not exceed the permutation null's p95 (0.931): this pair carries no lag",
+   "beam_share": 0.875
+  }
+ },
+ "checks": {
+  "heights_within_tolerance": true,
+  "inliers_ok": true,
+  "outliers_ok": true,
+  "layer_numbers_stable": true,
+  "lag_recovered": true,
+  "control_1_broken": true,
+  "control_2_refused": true
+ },
+ "verdict": {
+  "fit_for_purpose": true,
+  "what_it_will_show": "on real frames the instrument names the planes a frame carries and the plane the reference follows; if the reference follows another layer than the one whose disparity enters the formula, that is visible as a mismatch between the reference's height and every tracked layer - the matcher is then not the suspect it is treated as"
+ }
+}

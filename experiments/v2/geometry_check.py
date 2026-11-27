@@ -24,14 +24,15 @@ CALIB = REPO / "archive" / "v1" / "configs" / "calib"
 
 def direct_projection(q, H, params):
     """The SAME (H, p) through cv2.fisheye with an explicit extrinsic rotation, i.e. a
-    different route than the model's analytic R_z: Rodrigues(pi/2 + roll) and the camera-2
-    origin as tvec. Used as the independent implementation."""
+    different route than the model's analytic R_z: Rodrigues(angle of the calibration affine +
+    roll) and the camera-2 origin as tvec. Used as the independent implementation."""
     pts = q.reshape(-1, 1, 2).astype(np.float64)
     K1 = np.array([[params.f_px, 0, params.c1[0]], [0, params.f_px, params.c1[1]], [0, 0, 1]], float)
     D = np.array(params.k, float).reshape(4, 1)
     norm = cv2.fisheye.undistortPoints(pts, K1, D)[:, 0, :]
     P = np.stack([H * norm[:, 0], H * norm[:, 1], np.full(len(norm), H)], 1)
-    ang = math.pi / 2.0 + math.radians(params.roll_deg)
+    M = params.matrix()
+    ang = math.atan2(M[1, 0], M[0, 0]) + math.radians(params.roll_deg)
     rvec = np.array([0.0, 0.0, ang])
     R = cv2.Rodrigues(rvec)[0]
     # cv2 applies X_cam = R X_world + t; the model removes the camera-2 origin first, so the
