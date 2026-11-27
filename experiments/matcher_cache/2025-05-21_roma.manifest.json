@@ -1,0 +1,10 @@
+{
+ "day": "2025-05-21",
+ "matcher": "roma",
+ "window": "cached frames",
+ "cadence_s": 300.0,
+ "pairs": 71,
+ "matches_total": 368310,
+ "seconds": 46.5,
+ "npz": "/home/iustimov/.cache/cbh/v2/dumps/2025-05-21_roma.npz"
+}

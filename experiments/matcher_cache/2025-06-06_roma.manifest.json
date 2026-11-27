@@ -1,0 +1,13 @@
+{
+ "day": "2025-06-06",
+ "matcher": "roma",
+ "window": [
+  "09:00:00",
+  "15:00:00"
+ ],
+ "cadence_s": 60.0,
+ "pairs": 259,
+ "matches_total": 568318,
+ "seconds": 209.8,
+ "npz": "/home/iustimov/.cache/cbh/v2/dumps/2025-06-06_roma.npz"
+}

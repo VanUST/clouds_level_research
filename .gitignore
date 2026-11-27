@@ -15,6 +15,12 @@ logs/
 *.prof
 *.pyc
 
+# The per-day feature-matcher dumps ARE evidence: they are the frozen input of every
+# artifact that starts from matches, they cost ~34 matcher-minutes to reproduce, and they
+# are kept under git-lfs (see experiments/matcher_cache/README.md). Everything else
+# matching *.npz stays out of the history.
+!experiments/matcher_cache/*.npz
+
 # Tool state (taskboard, spill files) - session artefacts, not part of the project.
 .dsh/
 state/
