@@ -1,0 +1,545 @@
+{
+ "schema": "clouds.reference-null/1",
+ "declared": {
+  "null": "a foreign day for day D is another day of the same series (a derangement, no day paired with itself), and the reference value of a frame is that foreign day's series read at the SAME time of day by linear interpolation on the day's own frame times; a time outside the foreign day's coverage is dropped, not extrapolated (numpy.interp clamps outside the range, so the bounds are checked before the call)",
+  "same_rule": "the own pair and every foreign pair use the same frames, the same interpolation and the same statistic; nothing is recomputed per arm",
+  "clock": "a layer's own t is on the raw camera clock, while the series stores t + 3 h (MSK); the reference is therefore read at the SERIES frame's time of the same stamp, so own, foreign and shifted arms share one clock",
+  "n_perm": 200,
+  "seed": 20261127,
+  "decision": "the own pair is DISTINGUISHABLE from the null when its Spearman lies below p5 or above p95 of the 200 foreign-day values of the same statistic; the position is reported as the share of null values at or below the own one",
+  "statistics": [
+   "pooled series, levels",
+   "pooled series, increments",
+   "median over days, levels",
+   "median over days, increments",
+   "median over single tracked planes, levels",
+   "median over single tracked planes, increments"
+  ],
+  "min_pairs": 3,
+  "min_day_frames": 30,
+  "min_layer_frames": 30,
+  "max_increment_dt_s": 180.0,
+  "layer_set": "the layers of experiments/v2/layer_tracking_real.json whose correlation status is ok (they cross the beam and carry >= 30 frames with a reference)",
+  "within_day_shift": "the reference is read at t + delta for delta = +-1..+-10 frame steps (60 s each, so +-1..+-10 min) inside the SAME day; pairs outside the day are dropped; the own pair is at delta = 0 and must lie outside [p5, p95] of the shifted values to be called distinguishable from a shared diurnal shape",
+  "refusals": "every dropped pair, every day and every layer left out is counted and reported",
+  "days": 22,
+  "frames": 7201,
+  "layers": 111
+ },
+ "own": {
+  "pooled_levels": -0.6885,
+  "pooled_increments": -0.0631,
+  "day_median_levels": -0.5106,
+  "day_median_increments": -0.0508,
+  "layer_median_levels": -0.1576,
+  "layer_median_increments": 0.0052
+ },
+ "own_details": {
+  "days_used": 21,
+  "days_negative": 21,
+  "days_positive": 0,
+  "layers_used": 106,
+  "layers_negative": 75,
+  "layers_positive": 31,
+  "pooled_increment_pairs": 7003
+ },
+ "foreign_day_null": {
+  "pooled_levels": {
+   "own": -0.6885,
+   "null_n": 200,
+   "null_median": -0.0273,
+   "null_p5": -0.1713,
+   "null_p95": 0.1149,
+   "own_position": 0.0,
+   "distinguishable": true,
+   "null_at_or_below_own_share": 0.0
+  },
+  "pooled_increments": {
+   "own": -0.0631,
+   "null_n": 200,
+   "null_median": -0.0054,
+   "null_p5": -0.0238,
+   "null_p95": 0.0155,
+   "own_position": 0.0,
+   "distinguishable": true,
+   "null_at_or_below_own_share": 0.0
+  },
+  "day_median_levels": {
+   "own": -0.5106,
+   "null_n": 200,
+   "null_median": -0.0895,
+   "null_p5": -0.1527,
+   "null_p95": -0.0119,
+   "own_position": 0.0,
+   "distinguishable": true,
+   "null_at_or_below_own_share": 0.0
+  },
+  "day_median_increments": {
+   "own": -0.0508,
+   "null_n": 200,
+   "null_median": -0.0064,
+   "null_p5": -0.0282,
+   "null_p95": 0.0177,
+   "own_position": 0.005,
+   "distinguishable": true,
+   "null_at_or_below_own_share": 0.005
+  },
+  "layer_median_levels": {
+   "own": -0.1576,
+   "null_n": 200,
+   "null_median": -0.0001,
+   "null_p5": -0.0794,
+   "null_p95": 0.0534,
+   "own_position": 0.0,
+   "distinguishable": true,
+   "null_at_or_below_own_share": 0.0
+  },
+  "layer_median_increments": {
+   "own": 0.0052,
+   "null_n": 200,
+   "null_median": -0.002,
+   "null_p5": -0.026,
+   "null_p95": 0.0198,
+   "own_position": 0.69,
+   "distinguishable": false,
+   "null_at_or_below_own_share": 0.69
+  }
+ },
+ "layer_points_dropped_no_series_record": 0,
+ "null_refusals": {
+  "permutations": 200,
+  "permutations_missing_a_statistic": 0,
+  "statistics_dropped_total": 0
+ },
+ "provenance": {
+  "artifact": {
+   "schema": "clouds.reference-null/1",
+   "path": "/home/iustimov/clouds/experiments/v2/reference_null_test.json",
+   "content_sha256": "65a30357d1d2a4342e827524cdcd6d6a44d77a6ee8b5c3f1165b11e82d248fc1"
+  },
+  "produced_by": {
+   "script": "experiments/v2/reference_null_test.py",
+   "entry_point": "main()",
+   "command": "python3 experiments/v2/reference_null_test.py",
+   "cwd": "/home/iustimov/clouds",
+   "git_revision": "66ae6f948e1bca882ac7cc9a90f6d7437d8dccf9",
+   "tree_dirty": true,
+   "code_sha256": {
+    "experiments/v2/series_23days_v2.json": "da5829a11cc737904353698e1dc0a18e35d8b80e5d09d34b044675d77e53e845",
+    "experiments/v2/layer_tracking_real.json": "6ad8f582149525d73cbf5865b7b10184ea5ed874460f845f43bf0e7a8777bb1b",
+    "experiments/v2/inversion_decomposition.json": "cd7d776325f130b72dc3a15aad707cd2b8d88daf765e156aa878f3abf9c9530d",
+    "src/cbh/reference/layers.py": "037481b5827d78d54b404388aeb2794c52cc25dc986e4bb31ad4ea8c7757c742",
+    "experiments/v2/reference_null_test.py": "3473fc3b6e9ad21a39a047c1f49267c5e9c042994e2c9ca0d8de5864d245b172",
+    "archive/v1/configs/calib/2023-05-29_rig_2023.json": "957b238b84f733396fe4089b07b2645c17abcb9e22a2bb89bb7b1b7c3609d297",
+    "archive/v1/configs/calib/2025-05-22_affine_new.json": "547a57f2ec96f11324134be962d84bf9215b68d6a9b5ac4e10ab65a362012eda",
+    "archive/v1/configs/calib/2025-05-22_affine_old.json": "2e1fcfaafdb0fc9edbd38ea7b4e3a644e51f2ebc337be3db856ca10aecd3fcc9"
+   },
+   "environment": {
+    "python": "3.11.5",
+    "numpy": "2.0.2"
+   },
+   "seed": 20261127,
+   "parameters": {
+    "null": "a foreign day for day D is another day of the same series (a derangement, no day paired with itself), and the reference value of a frame is that foreign day's series read at the SAME time of day by linear interpolation on the day's own frame times; a time outside the foreign day's coverage is dropped, not extrapolated (numpy.interp clamps outside the range, so the bounds are checked before the call)",
+    "same_rule": "the own pair and every foreign pair use the same frames, the same interpolation and the same statistic; nothing is recomputed per arm",
+    "clock": "a layer's own t is on the raw camera clock, while the series stores t + 3 h (MSK); the reference is therefore read at the SERIES frame's time of the same stamp, so own, foreign and shifted arms share one clock",
+    "n_perm": 200,
+    "seed": 20261127,
+    "decision": "the own pair is DISTINGUISHABLE from the null when its Spearman lies below p5 or above p95 of the 200 foreign-day values of the same statistic; the position is reported as the share of null values at or below the own one",
+    "statistics": [
+     "pooled series, levels",
+     "pooled series, increments",
+     "median over days, levels",
+     "median over days, increments",
+     "median over single tracked planes, levels",
+     "median over single tracked planes, increments"
+    ],
+    "min_pairs": 3,
+    "min_day_frames": 30,
+    "min_layer_frames": 30,
+    "max_increment_dt_s": 180.0,
+    "layer_set": "the layers of experiments/v2/layer_tracking_real.json whose correlation status is ok (they cross the beam and carry >= 30 frames with a reference)",
+    "within_day_shift": "the reference is read at t + delta for delta = +-1..+-10 frame steps (60 s each, so +-1..+-10 min) inside the SAME day; pairs outside the day are dropped; the own pair is at delta = 0 and must lie outside [p5, p95] of the shifted values to be called distinguishable from a shared diurnal shape",
+    "refusals": "every dropped pair, every day and every layer left out is counted and reported"
+   }
+  },
+  "inputs": [
+   {
+    "role": "series_and_reference",
+    "path": "/home/iustimov/clouds/experiments/v2/series_23days_v2.json",
+    "sha256": "da5829a11cc737904353698e1dc0a18e35d8b80e5d09d34b044675d77e53e845"
+   },
+   {
+    "role": "layer_run",
+    "path": "/home/iustimov/clouds/experiments/v2/layer_tracking_real.json",
+    "sha256": "6ad8f582149525d73cbf5865b7b10184ea5ed874460f845f43bf0e7a8777bb1b"
+   },
+   {
+    "role": "decomposition",
+    "path": "/home/iustimov/clouds/experiments/v2/inversion_decomposition.json",
+    "sha256": "cd7d776325f130b72dc3a15aad707cd2b8d88daf765e156aa878f3abf9c9530d"
+   },
+   {
+    "role": "dumps",
+    "path": "/home/iustimov/.cache/cbh/v2/dumps/2025-05-15_kornia_loftr.npz",
+    "sha256": "06a31e7d4de5f2f2537fbc88a10a11f73cc11db8be3c5e925d17062f9696e834"
+   },
+   {
+    "role": "dumps",
+    "path": "/home/iustimov/.cache/cbh/v2/dumps/2025-05-16_kornia_loftr.npz",
+    "sha256": "0b1958ac4d27c077bdf61ee735960407c9afcd694e53f7ae8c406f96d374c8f2"
+   },
+   {
+    "role": "dumps",
+    "path": "/home/iustimov/.cache/cbh/v2/dumps/2025-05-17_kornia_loftr.npz",
+    "sha256": "86cd1b00493e16900dd002c025e544c902e1121b31167a969af4076b734e68e9"
+   },
+   {
+    "role": "dumps",
+    "path": "/home/iustimov/.cache/cbh/v2/dumps/2025-05-18_kornia_loftr.npz",
+    "sha256": "4184329408970f08ba66f228102c6174036d90e54848e2da91ddcd1e2ed7e430"
+   },
+   {
+    "role": "dumps",
+    "path": "/home/iustimov/.cache/cbh/v2/dumps/2025-05-19_kornia_loftr.npz",
+    "sha256": "5d4b49d72160803877ac8f2d4d96806320cb236459f933c107ec0c0599cfd6a9"
+   },
+   {
+    "role": "dumps",
+    "path": "/home/iustimov/.cache/cbh/v2/dumps/2025-05-20_kornia_loftr.npz",
+    "sha256": "14d1a4204e4487fb19053f2961c8c7beb994f614f6848ac2e4b14041f8d7a621"
+   },
+   {
+    "role": "dumps",
+    "path": "/home/iustimov/.cache/cbh/v2/dumps/2025-05-21_kornia_loftr.npz",
+    "sha256": "7e60e5e09265d8d019af53c40f832e577f24e51cae2c740fd8ad63f6e5c68c5c"
+   },
+   {
+    "role": "dumps",
+    "path": "/home/iustimov/.cache/cbh/v2/dumps/2025-05-22_kornia_loftr.npz",
+    "sha256": "8fefa313278683213d4a463d42bad0b7cdd54147177a298f1266c84fb10ed046"
+   },
+   {
+    "role": "dumps",
+    "path": "/home/iustimov/.cache/cbh/v2/dumps/2025-05-23_kornia_loftr.npz",
+    "sha256": "0622d25a37a9133f1102ec5e6d30f13cc179f218d2d08056b8386cc8690974e4"
+   },
+   {
+    "role": "dumps",
+    "path": "/home/iustimov/.cache/cbh/v2/dumps/2025-05-24_kornia_loftr.npz",
+    "sha256": "fbaded8c9623ae31b49b5013cac0a83b978b6880b37a1740d9b83da1b17e0b9e"
+   },
+   {
+    "role": "dumps",
+    "path": "/home/iustimov/.cache/cbh/v2/dumps/2025-05-28_kornia_loftr.npz",
+    "sha256": "213e80e623ed733ba724627e2f1014cdf2d9a1243ec42f9665800f797e5d1df0"
+   },
+   {
+    "role": "dumps",
+    "path": "/home/iustimov/.cache/cbh/v2/dumps/2025-05-29_kornia_loftr.npz",
+    "sha256": "b8007439343f1c2a532efc1f1964921a0d13f6f803b90a1545bd77cabbb93f90"
+   },
+   {
+    "role": "dumps",
+    "path": "/home/iustimov/.cache/cbh/v2/dumps/2025-05-30_kornia_loftr.npz",
+    "sha256": "4f445f412daecdc7d32a77e6770aeef1445f4d9f7e8127a7e51cb86c10231193"
+   },
+   {
+    "role": "dumps",
+    "path": "/home/iustimov/.cache/cbh/v2/dumps/2025-05-31_kornia_loftr.npz",
+    "sha256": "40f83c792995c82bf336881ddceaf14e95ddd8ef1b33adc58deb857180a4f110"
+   },
+   {
+    "role": "dumps",
+    "path": "/home/iustimov/.cache/cbh/v2/dumps/2025-06-01_kornia_loftr.npz",
+    "sha256": "85792fc65f4b7d6a73bfeceabfe5ae90d1eeea9538fdbed8855fad1036bf9ec3"
+   },
+   {
+    "role": "dumps",
+    "path": "/home/iustimov/.cache/cbh/v2/dumps/2025-06-02_kornia_loftr.npz",
+    "sha256": "3bb6469c6668a09048ee53a30fbeceeb218518e29a5f9f78dd20e68f138296ad"
+   },
+   {
+    "role": "dumps",
+    "path": "/home/iustimov/.cache/cbh/v2/dumps/2025-06-03_kornia_loftr.npz",
+    "sha256": "19fcdb7e4661c27112c2ddb0bb529773c1267d81620da6f8de4c4d4fc6c390ad"
+   },
+   {
+    "role": "dumps",
+    "path": "/home/iustimov/.cache/cbh/v2/dumps/2025-06-04_kornia_loftr.npz",
+    "sha256": "67865468dd900c78196e8e5ed256820953964c11df9458a50324b4859dbb7098"
+   },
+   {
+    "role": "dumps",
+    "path": "/home/iustimov/.cache/cbh/v2/dumps/2025-06-05_kornia_loftr.npz",
+    "sha256": "a4d9581c73fdd7a8c3aeecf23f0234153a2b17d85075aa13516db6283cff97e5"
+   },
+   {
+    "role": "dumps",
+    "path": "/home/iustimov/.cache/cbh/v2/dumps/2025-06-06_kornia_loftr.npz",
+    "sha256": "96b479b1d087803ca8467779d5a2834603b539184f19532546d28721fd2975c7"
+   },
+   {
+    "role": "dumps",
+    "path": "/home/iustimov/.cache/cbh/v2/dumps/2025-06-07_kornia_loftr.npz",
+    "sha256": "896f7c13c14d4ebb06c72972ed74075cbec834afd7b9af99c756b21dcbcb665c"
+   },
+   {
+    "role": "dumps",
+    "path": "/home/iustimov/.cache/cbh/v2/dumps/2025-06-08_kornia_loftr.npz",
+    "sha256": "dc837efdd9d6f56fcc9a15ec64e1a702bca0c1597b60028fce3c03d6e81e5cc0"
+   },
+   {
+    "role": "dumps",
+    "path": "/home/iustimov/.cache/cbh/v2/dumps/2025-06-09_kornia_loftr.npz",
+    "sha256": "c73ab229fe5da1118471549c861aa1cee2565d1362623e0ed2fc0ba076c84d55"
+   },
+   {
+    "role": "calibration",
+    "path": "archive/v1/configs/calib/2023-05-29_rig_2023.json",
+    "sha256": "957b238b84f733396fe4089b07b2645c17abcb9e22a2bb89bb7b1b7c3609d297"
+   },
+   {
+    "role": "calibration",
+    "path": "archive/v1/configs/calib/2025-05-22_affine_new.json",
+    "sha256": "547a57f2ec96f11324134be962d84bf9215b68d6a9b5ac4e10ab65a362012eda"
+   },
+   {
+    "role": "calibration",
+    "path": "archive/v1/configs/calib/2025-05-22_affine_old.json",
+    "sha256": "2e1fcfaafdb0fc9edbd38ea7b4e3a644e51f2ebc337be3db856ca10aecd3fcc9"
+   }
+  ],
+  "on_what": {
+   "selection_rule_id": "reference-null/own-pair-vs-foreign-day/1",
+   "observation_unit": "one frame = (day, DCIM stamp) with a height and a reference value",
+   "selection_id": "sel-85ecc4381b4bf210",
+   "key_list": {
+    "canonical_form": "day|stamp",
+    "count": 7201,
+    "sha256": "85ecc4381b4bf210a298b9ecb159ed1a86af5626c7c475d151bbd268f2592438",
+    "stored_in": "frames[].day + frames[].stamp, in this order"
+   },
+   "n_inputs": 7201,
+   "denominator": {
+    "frames_in_series": 11060,
+    "frames_with_height_and_reference": 7201,
+    "days": 22,
+    "layers_used": 106,
+    "permutations": 200,
+    "shift_offsets": 20
+   },
+   "exclusions_by_reason": {
+    "frames without a height or a reference": 3859,
+    "layers without a beam-crossing correlation": 192,
+    "statistics dropped in the null": 0
+   },
+   "note": "the own pair and every foreign pair use the same frames, interpolation and statistic"
+  }
+ },
+ "within_day_shift": {
+  "shifts_minutes": [
+   -10,
+   -9,
+   -8,
+   -7,
+   -6,
+   -5,
+   -4,
+   -3,
+   -2,
+   -1,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "by_statistic": {
+   "pooled_levels": {
+    "own": -0.6885,
+    "shifts_n": 20,
+    "shifted_median": -0.6069,
+    "shifted_p5": -0.711,
+    "shifted_p95": -0.5233,
+    "own_position": 0.15,
+    "distinguishable_from_a_shared_shape": false
+   },
+   "pooled_increments": {
+    "own": -0.0631,
+    "shifts_n": 20,
+    "shifted_median": 0.0089,
+    "shifted_p5": -0.0859,
+    "shifted_p95": 0.0248,
+    "own_position": 0.1,
+    "distinguishable_from_a_shared_shape": false
+   },
+   "day_median_levels": {
+    "own": -0.5106,
+    "shifts_n": 20,
+    "shifted_median": -0.3474,
+    "shifted_p5": -0.5498,
+    "shifted_p95": -0.2164,
+    "own_position": 0.15,
+    "distinguishable_from_a_shared_shape": false
+   },
+   "day_median_increments": {
+    "own": -0.0508,
+    "shifts_n": 20,
+    "shifted_median": 0.0036,
+    "shifted_p5": -0.0726,
+    "shifted_p95": 0.0338,
+    "own_position": 0.15,
+    "distinguishable_from_a_shared_shape": false
+   },
+   "layer_median_levels": {
+    "own": -0.1576,
+    "shifts_n": 20,
+    "shifted_median": -0.0883,
+    "shifted_p5": -0.1359,
+    "shifted_p95": -0.0307,
+    "own_position": 0.0,
+    "distinguishable_from_a_shared_shape": true
+   },
+   "layer_median_increments": {
+    "own": 0.0052,
+    "shifts_n": 20,
+    "shifted_median": -0.0092,
+    "shifted_p5": -0.027,
+    "shifted_p95": 0.017,
+    "own_position": 0.8,
+    "distinguishable_from_a_shared_shape": false
+   }
+  },
+  "rule": "the reference is read at t + delta for delta = +-1..+-10 frame steps (60 s each, so +-1..+-10 min) inside the SAME day; pairs outside the day are dropped; the own pair is at delta = 0 and must lie outside [p5, p95] of the shifted values to be called distinguishable from a shared diurnal shape"
+ },
+ "verdict": {
+  "pooled_levels": {
+   "own": -0.6885,
+   "null_n": 200,
+   "null_median": -0.0273,
+   "null_p5": -0.1713,
+   "null_p95": 0.1149,
+   "own_position": 0.0,
+   "distinguishable": true,
+   "null_at_or_below_own_share": 0.0
+  },
+  "day_median_levels": {
+   "own": -0.5106,
+   "null_n": 200,
+   "null_median": -0.0895,
+   "null_p5": -0.1527,
+   "null_p95": -0.0119,
+   "own_position": 0.0,
+   "distinguishable": true,
+   "null_at_or_below_own_share": 0.0
+  },
+  "layer_median_levels": {
+   "own": -0.1576,
+   "null_n": 200,
+   "null_median": -0.0001,
+   "null_p5": -0.0794,
+   "null_p95": 0.0534,
+   "own_position": 0.0,
+   "distinguishable": true,
+   "null_at_or_below_own_share": 0.0
+  },
+  "increments": {
+   "pooled_increments": {
+    "own": -0.0631,
+    "null_n": 200,
+    "null_median": -0.0054,
+    "null_p5": -0.0238,
+    "null_p95": 0.0155,
+    "own_position": 0.0,
+    "distinguishable": true,
+    "null_at_or_below_own_share": 0.0
+   },
+   "day_median_increments": {
+    "own": -0.0508,
+    "null_n": 200,
+    "null_median": -0.0064,
+    "null_p5": -0.0282,
+    "null_p95": 0.0177,
+    "own_position": 0.005,
+    "distinguishable": true,
+    "null_at_or_below_own_share": 0.005
+   },
+   "layer_median_increments": {
+    "own": 0.0052,
+    "null_n": 200,
+    "null_median": -0.002,
+    "null_p5": -0.026,
+    "null_p95": 0.0198,
+    "own_position": 0.69,
+    "distinguishable": false,
+    "null_at_or_below_own_share": 0.69
+   }
+  },
+  "within_day_shift": {
+   "pooled_levels": {
+    "own": -0.6885,
+    "shifts_n": 20,
+    "shifted_median": -0.6069,
+    "shifted_p5": -0.711,
+    "shifted_p95": -0.5233,
+    "own_position": 0.15,
+    "distinguishable_from_a_shared_shape": false
+   },
+   "pooled_increments": {
+    "own": -0.0631,
+    "shifts_n": 20,
+    "shifted_median": 0.0089,
+    "shifted_p5": -0.0859,
+    "shifted_p95": 0.0248,
+    "own_position": 0.1,
+    "distinguishable_from_a_shared_shape": false
+   },
+   "day_median_levels": {
+    "own": -0.5106,
+    "shifts_n": 20,
+    "shifted_median": -0.3474,
+    "shifted_p5": -0.5498,
+    "shifted_p95": -0.2164,
+    "own_position": 0.15,
+    "distinguishable_from_a_shared_shape": false
+   },
+   "day_median_increments": {
+    "own": -0.0508,
+    "shifts_n": 20,
+    "shifted_median": 0.0036,
+    "shifted_p5": -0.0726,
+    "shifted_p95": 0.0338,
+    "own_position": 0.15,
+    "distinguishable_from_a_shared_shape": false
+   },
+   "layer_median_levels": {
+    "own": -0.1576,
+    "shifts_n": 20,
+    "shifted_median": -0.0883,
+    "shifted_p5": -0.1359,
+    "shifted_p95": -0.0307,
+    "own_position": 0.0,
+    "distinguishable_from_a_shared_shape": true
+   },
+   "layer_median_increments": {
+    "own": 0.0052,
+    "shifts_n": 20,
+    "shifted_median": -0.0092,
+    "shifted_p5": -0.027,
+    "shifted_p95": 0.017,
+    "own_position": 0.8,
+    "distinguishable_from_a_shared_shape": false
+   }
+  },
+  "distinguishable_on_levels": true,
+  "layer_levels_distinguishable": true,
+  "text": "own levels: pooled -0.6885 against a foreign-day null of -0.0273 [p5 -0.1713, p95 0.1149]; median over days -0.5106 (null -0.0895); median over single planes -0.1576 (null -0.0001). the own pair is distinguishable from the foreign-day null on at least one level statistic",
+  "what_it_means": "if a foreign day reproduces the own pair's anti-correlation, the negative level link is not a relation between the two instruments but a property shared by any two series of this campaign - a slow diurnal shape; the within-day shift says the same from the other side: shifting the reference inside the day leaves the correlation where it was"
+ }
+}

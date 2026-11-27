@@ -1,0 +1,1300 @@
+{
+ "schema": "clouds.reference-constructions/1",
+ "declared": {
+  "question": "does the -0.158 level link over single tracked planes belong to the reference tracker (cbh.reference.layers.track_day, 150 m physical gate) or to the instrument",
+  "constructions": {
+   "track": "the pipeline's own construction: track_day(samples, physical_gate()) with the 150 m gate; the QUANTITY it returns is the raw H1 of the slot (track_h is the same number after assignment), so this arm reproduces h_ref of the series artifact",
+   "first": "raw H1 of every parsed slot, no tracker, no gate",
+   "lowest": "min(H1, H2) of every parsed slot (the instrument's own 'lowest layer'), no tracker",
+   "highest": "H2 of every slot where it exists, no tracker - the second, higher return",
+   "strong_q": "the lowest return of the slots whose quality Q is at or above that day's 90th percentile of Q: the closest available strength proxy, because the backscatter field L is 9999 (empty) on every line of these logs"
+  },
+  "statistic": "median over the tracked planes of the per-layer Spearman between the plane's height series and the reference (levels); the layer set is the one of experiments/v2/layer_tracking_real.json with a beam-crossing correlation and >= 30 frames; the frames are identical in every arm",
+  "same_inputs": "every construction reads the same raw files and the same frames; only the rule that turns returns into a height differs",
+  "clock": "the reference is read at the SERIES frame's time of the same stamp (the series stores t + 3 h, the layer series the raw camera clock)",
+  "within_day_shift": "the reference is read at t + delta for delta = +-1..+-10 frame steps (60 s) inside the SAME day; the own pair is called distinguishable when it lies outside [p5, p95] of the 20 shifted values",
+  "verdict_rule": "the link is the TRACKER's when it is distinguishable from the shift for the current construction only; it is the INSTRUMENT's when it is distinguishable for the constructions that have no tracker (first, lowest, highest, strong_q) as well",
+  "refusals": "every day without a log, every layer without enough frames and every dropped pair is counted and reported",
+  "days": 22,
+  "layers": 111,
+  "frames": 7201,
+  "shift_offsets": 20,
+  "q_threshold_by_day": {
+   "2025-05-15": 99.0,
+   "2025-05-16": 99.0,
+   "2025-05-17": 99.0,
+   "2025-05-18": 99.0,
+   "2025-05-19": 99.0,
+   "2025-05-20": 99.0,
+   "2025-05-21": 99.0,
+   "2025-05-22": 99.0,
+   "2025-05-23": 99.0,
+   "2025-05-24": 99.0,
+   "2025-05-29": 99.0,
+   "2025-05-30": 99.0,
+   "2025-05-31": 99.0,
+   "2025-06-01": 99.0,
+   "2025-06-02": 99.0,
+   "2025-06-03": 99.0,
+   "2025-06-04": 99.0,
+   "2025-06-05": 15.0,
+   "2025-06-06": 99.0,
+   "2025-06-07": 91.0,
+   "2025-06-08": 99.0,
+   "2025-06-09": 99.0
+  }
+ },
+ "anchor": {
+  "track_arm_vs_series_h_ref_spearman": 1.0,
+  "pairs": 7201,
+  "note": "the 'track' arm must reproduce h_ref; anything below 1.0 means the reconstruction is not the pipeline's own"
+ },
+ "constructions": {
+  "track": {
+   "median_spearman": -0.1576,
+   "layers_used": 106,
+   "layers_negative": 75,
+   "layers_positive": 31,
+   "shift": {
+    "shifts_n": 20,
+    "shifted_median": -0.0842,
+    "shifted_p5": -0.1455,
+    "shifted_p95": -0.0239,
+    "own_position": 0.0,
+    "distinguishable": true
+   }
+  },
+  "track_h": {
+   "median_spearman": -0.1576,
+   "layers_used": 106,
+   "layers_negative": 75,
+   "layers_positive": 31,
+   "shift": {
+    "shifts_n": 20,
+    "shifted_median": -0.0842,
+    "shifted_p5": -0.1455,
+    "shifted_p95": -0.0239,
+    "own_position": 0.0,
+    "distinguishable": true
+   }
+  },
+  "first": {
+   "median_spearman": -0.1576,
+   "layers_used": 106,
+   "layers_negative": 75,
+   "layers_positive": 31,
+   "shift": {
+    "shifts_n": 20,
+    "shifted_median": -0.0842,
+    "shifted_p5": -0.1455,
+    "shifted_p95": -0.0239,
+    "own_position": 0.0,
+    "distinguishable": true
+   }
+  },
+  "lowest": {
+   "median_spearman": -0.1576,
+   "layers_used": 106,
+   "layers_negative": 75,
+   "layers_positive": 31,
+   "shift": {
+    "shifts_n": 20,
+    "shifted_median": -0.0842,
+    "shifted_p5": -0.1455,
+    "shifted_p95": -0.0239,
+    "own_position": 0.0,
+    "distinguishable": true
+   }
+  },
+  "highest": {
+   "median_spearman": -0.1482,
+   "layers_used": 94,
+   "layers_negative": 62,
+   "layers_positive": 32,
+   "shift": {
+    "shifts_n": 20,
+    "shifted_median": -0.0881,
+    "shifted_p5": -0.1468,
+    "shifted_p95": 0.0048,
+    "own_position": 0.05,
+    "distinguishable": true
+   }
+  },
+  "strong_q": {
+   "median_spearman": -0.1839,
+   "layers_used": 82,
+   "layers_negative": 55,
+   "layers_positive": 26,
+   "shift": {
+    "shifts_n": 20,
+    "shifted_median": -0.1841,
+    "shifted_p5": -0.2855,
+    "shifted_p95": -0.0995,
+    "own_position": 0.5,
+    "distinguishable": false
+   }
+  }
+ },
+ "refusals": {
+  "days_without_a_log": [],
+  "days_without_a_log_count": 0,
+  "layer_points_dropped_no_series_record": 0,
+  "layers_in_artifact": 303,
+  "layers_used": 111,
+  "layers_refused_no_beam_correlation": 192
+ },
+ "provenance": {
+  "artifact": {
+   "schema": "clouds.reference-constructions/1",
+   "path": "/home/iustimov/clouds/experiments/v2/reference_construction_test.json",
+   "content_sha256": "356a759ace1b32a2ba4b254fc0f406751e80401811841823e7283d3833075f6f"
+  },
+  "produced_by": {
+   "script": "experiments/v2/reference_construction_test.py",
+   "entry_point": "main()",
+   "command": "python3 experiments/v2/reference_construction_test.py",
+   "cwd": "/home/iustimov/clouds",
+   "git_revision": "66ae6f948e1bca882ac7cc9a90f6d7437d8dccf9",
+   "tree_dirty": true,
+   "code_sha256": {
+    "experiments/v2/series_23days_v2.json": "da5829a11cc737904353698e1dc0a18e35d8b80e5d09d34b044675d77e53e845",
+    "experiments/v2/layer_tracking_real.json": "6ad8f582149525d73cbf5865b7b10184ea5ed874460f845f43bf0e7a8777bb1b",
+    "experiments/v2/reference_null_test.json": "7ddce6ea65ea1b4b2b059510b94a8c1a46b637ce56315a1a0d39c02489b4b54d",
+    "src/cbh/reference/layers.py": "037481b5827d78d54b404388aeb2794c52cc25dc986e4bb31ad4ea8c7757c742",
+    "src/cbh/sources/ceilometer.py": "abd6c9897ed9fef7980ca4258f0c10f306f7a0e19502f4585389e7f39e5e0886",
+    "experiments/v2/reference_construction_test.py": "d27b06634528e10127011467bbe29b4372828bc665a2f3b6d61fe0a16b5289e2",
+    "archive/v1/configs/calib/2023-05-29_rig_2023.json": "957b238b84f733396fe4089b07b2645c17abcb9e22a2bb89bb7b1b7c3609d297",
+    "archive/v1/configs/calib/2025-05-22_affine_new.json": "547a57f2ec96f11324134be962d84bf9215b68d6a9b5ac4e10ab65a362012eda",
+    "archive/v1/configs/calib/2025-05-22_affine_old.json": "2e1fcfaafdb0fc9edbd38ea7b4e3a644e51f2ebc337be3db856ca10aecd3fcc9"
+   },
+   "environment": {
+    "python": "3.11.5",
+    "numpy": "2.0.2"
+   },
+   "parameters": {
+    "question": "does the -0.158 level link over single tracked planes belong to the reference tracker (cbh.reference.layers.track_day, 150 m physical gate) or to the instrument",
+    "constructions": {
+     "track": "the pipeline's own construction: track_day(samples, physical_gate()) with the 150 m gate; the QUANTITY it returns is the raw H1 of the slot (track_h is the same number after assignment), so this arm reproduces h_ref of the series artifact",
+     "first": "raw H1 of every parsed slot, no tracker, no gate",
+     "lowest": "min(H1, H2) of every parsed slot (the instrument's own 'lowest layer'), no tracker",
+     "highest": "H2 of every slot where it exists, no tracker - the second, higher return",
+     "strong_q": "the lowest return of the slots whose quality Q is at or above that day's 90th percentile of Q: the closest available strength proxy, because the backscatter field L is 9999 (empty) on every line of these logs"
+    },
+    "statistic": "median over the tracked planes of the per-layer Spearman between the plane's height series and the reference (levels); the layer set is the one of experiments/v2/layer_tracking_real.json with a beam-crossing correlation and >= 30 frames; the frames are identical in every arm",
+    "same_inputs": "every construction reads the same raw files and the same frames; only the rule that turns returns into a height differs",
+    "clock": "the reference is read at the SERIES frame's time of the same stamp (the series stores t + 3 h, the layer series the raw camera clock)",
+    "within_day_shift": "the reference is read at t + delta for delta = +-1..+-10 frame steps (60 s) inside the SAME day; the own pair is called distinguishable when it lies outside [p5, p95] of the 20 shifted values",
+    "verdict_rule": "the link is the TRACKER's when it is distinguishable from the shift for the current construction only; it is the INSTRUMENT's when it is distinguishable for the constructions that have no tracker (first, lowest, highest, strong_q) as well",
+    "refusals": "every day without a log, every layer without enough frames and every dropped pair is counted and reported"
+   }
+  },
+  "inputs": [
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_241206.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_241206.txt",
+    "sha256": "5a5e0636c2edcd6cabc0648791a1218246832ff0a86e60574216a6a8e1c49484"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_241209.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_241209.txt",
+    "sha256": "630b1f391ca7a6f6c47444df8f2e028f128444fff8b5c768d78faa88a317ce0d"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_241210.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_241210.txt",
+    "sha256": "cc1e984ed8f080a9a7b23b0f9002b577b145a0292fe85a38be5313289666e949"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_241211.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_241211.txt",
+    "sha256": "d53bdfe0acaa97170af4b0951620997f92c79b25af741854619e73374e09017b"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_241212.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_241212.txt",
+    "sha256": "49cefd91fe923745358d90ebee9040218488d2c317e72a2f63cc96d0b10d76a0"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_241213.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_241213.txt",
+    "sha256": "4418baeea732f8adde26ae16306fc78189c208b0de2d59724c73f67c63875ae9"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_241214.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_241214.txt",
+    "sha256": "e1f6e34fdbba9ac4e14901c00a54d1fab2b2421646e8f1c6cf7add969508189c"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_241215.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_241215.txt",
+    "sha256": "fb31e51acc29accc2a07b6c4e292a83162d8915cb519c098d63e376382fa5fa5"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_241216.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_241216.txt",
+    "sha256": "a099389cd512d618be5ee3637b90191d5b817be116cc70817da48a243d4287cb"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_241217.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_241217.txt",
+    "sha256": "8f7c21994b3c47cbdfab9b36a9d1d561ad4b884f26f7e30f7ab9ceac7cdead85"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_241218.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_241218.txt",
+    "sha256": "f89445fe4ffff9759474d30094c0fdbdac9b61b532719ab70a55c4d6000f9110"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_241219.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_241219.txt",
+    "sha256": "4ff7063da7cf9c540411a62de02812dc26eeac0690d24878465733a93c5d0988"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_241220.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_241220.txt",
+    "sha256": "79f9581ee4fb61e81aca258ef63f5d624efb6ea834db62d436b060c3e44d8cb5"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_241221.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_241221.txt",
+    "sha256": "388a0fab65163d98e3366eebb818277b1ac280f1f3c588e061ddf47b9bfa6509"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_241222.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_241222.txt",
+    "sha256": "c8a29c3ab2e82b642305be8f688006d36be34a16a8b06a512c98b94d552961b9"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_241223.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_241223.txt",
+    "sha256": "eaa26f90477b8d35c54fbc3574d8f04d2d228925a71dd78ba5fd394b5ea9043b"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_241224.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_241224.txt",
+    "sha256": "d41c99bcd219e061ea70a0f83357c72d96ec40ec53dafb9b62be9cf00d94bb8e"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_241225.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_241225.txt",
+    "sha256": "bbde92930b4a1e492dd981f39292f4610f465ec8a8c9fc549d30cc705f8bd4cf"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_241226.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_241226.txt",
+    "sha256": "25c18092b4f5ff640f2a487b7bd52cbcf234b36b412c7fd0e5a2bdab6f042eb1"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_241227.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_241227.txt",
+    "sha256": "142dd0b104a9d7001df4971c41c87d831bafd76976757c9842c00314c885e12b"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_241228.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_241228.txt",
+    "sha256": "6001019578b49a52f8338610310eb0b9475b252af6bd610e72a9c073456384dd"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_241229.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_241229.txt",
+    "sha256": "68350036bfda98ef6404da6b079c84896924a6a39d2903685c2f7943fd0f6677"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_241230.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_241230.txt",
+    "sha256": "d648fb93e698568b56c09f3e18d6a17065d00c7c60e60cb3b54b60d9a33b25aa"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_241231.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_241231.txt",
+    "sha256": "9d9d784b3caa0ddd831f0136e0f823127d239585ebf1b00bf9867a7c5bc23929"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250101.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250101.txt",
+    "sha256": "974f90d57e449ad2b201ae2587ab63539e206e620e11d5d4b0e5bc80a419e8b4"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250102.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250102.txt",
+    "sha256": "ae54a28455db163c8dd8860dda8afccd6be4bf4ba10d528b4cac455de272eacc"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250103.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250103.txt",
+    "sha256": "0d3abbfb88b0496b6ce3d6302d201e1bfed2d3becb5b42769bafb64ec5caf3b4"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250104.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250104.txt",
+    "sha256": "c24acd1d6ab96072e6627c6c12e94410b7d9b429e4000224342486661eea33f1"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250105.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250105.txt",
+    "sha256": "0e64621dfb6da0e415b3643e6db1a9356e5d167918c2d789bbcbdd8d6a60287d"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250106.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250106.txt",
+    "sha256": "e3e0239b48b9e00717e9e7109d1a57566686e9eb8029a7c900a7735081854e78"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250107.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250107.txt",
+    "sha256": "40667abbff80341d5220e1531e2657a2c527242ddf0d8c44b9d52dde7e8f529e"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250108.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250108.txt",
+    "sha256": "8fc9214f11c62b2407a7bc9ac71e0d51f158395d60a1b4c79fb2cda4a838fb2e"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250109.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250109.txt",
+    "sha256": "bf2a54a46f5182b519d38db21135709a9126dd3d235b3491b037b181f0dd0e97"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250110.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250110.txt",
+    "sha256": "1ddb7c8b66feee07f390d49c5b4bc2f03218906c03686e143c034984bf9d2ee3"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250111.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250111.txt",
+    "sha256": "2568cbd9418aaa7c31ff6d527ca74d6e1d054c1044803001edc02d88a577a1b5"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250112.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250112.txt",
+    "sha256": "8312eaf24e44ffb70a728aa62fe9b50e062ce500b3ab9a6156cb2aef4239d11e"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250113.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250113.txt",
+    "sha256": "b49ef181d33ebd71c382a939e6bbcd9c32408e34813b89ceee1869a3cccf1779"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250114.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250114.txt",
+    "sha256": "98d4b6b668737ed477d8414ab3de4949c121255603a7f740b9c255411a77049a"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250115.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250115.txt",
+    "sha256": "5d60fb1bffdffd499546a7002d72f008b6ed07e783afd9734fbef69036ae0103"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250116.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250116.txt",
+    "sha256": "54828dadc23d739f91e4568a4184aeeb197dec9b39e9eb16783e0b536ed91ac0"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250117.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250117.txt",
+    "sha256": "e0642e352248950e177db098168de63c5ce08094b800618435b374f39dcf58a2"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250118.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250118.txt",
+    "sha256": "c6336f058faf5dcc093450fef4c7f961966998e275a5154abcc7a6809c62277e"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250119.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250119.txt",
+    "sha256": "331b8e898c822bb242cfb476b9f6ebd19512bc4aa6cb7bd3fb9a4c88f798a70e"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250120.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250120.txt",
+    "sha256": "fda00ffa5d610cf218b22753947f81a541afdf4c7432059616862ca00410e43f"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250121.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250121.txt",
+    "sha256": "ebb1582db712ef60319a904e6b06b425f18fee7c918d44fc7812dcf7484d4a4d"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250122.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250122.txt",
+    "sha256": "7643e338c1b3b802741265e06342f82f0e9dfa2645eb5dba9c32b48b032207d2"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250304.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250304.txt",
+    "sha256": "7c07f934c010a16c32b23b2654fe0aa4546766b666cc7b6ad1ecd1c62486357f"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250305.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250305.txt",
+    "sha256": "250963ef9f2ed82beb996f167c34cc21886daa89a711963b1281c5b787f887b0"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250306.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250306.txt",
+    "sha256": "dfb5fb17099f0744f9082438a30b883e9dac684a379e630ec2924d29a66a4173"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250307.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250307.txt",
+    "sha256": "be6b1d70eb65abea92fce8ff6ec334a111137897a11c9908819fffb8c8825886"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250308.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250308.txt",
+    "sha256": "778f2c619245595245cd8a8057934ad3efdce90c2034db5ad8260b25b73bc27e"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250309.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250309.txt",
+    "sha256": "eb298aca8ce61c6692c4539eaf109300ccf48417693d53152b7812a7daaf886f"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250310.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250310.txt",
+    "sha256": "fceb8e085ea6534243bbcdf0a913ed9cd78d7a7a0348a5ee83b68c3ba465aa50"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250311.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250311.txt",
+    "sha256": "e9744948bbb8f8699f1527d1ff3ed432be945bf847f2919308ec8f2fcd648063"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250312.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250312.txt",
+    "sha256": "d740f8b99d9f92be1be166de841bafdb7e2637c42c564442871c46c5d69dabac"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250313.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250313.txt",
+    "sha256": "f691bc97055f98b0962913f9e29e8a86197cf9b85a2df2db61d3fcbb8c8b1147"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250314.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250314.txt",
+    "sha256": "5e340228ce02e78e32768e83620007d1afa24aebe13327e4f96bb90b950feea3"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250315.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250315.txt",
+    "sha256": "deb8a2087fb0f373fb3481c2517bfa15adc0e2a9ba150fdcc5abe58102866bbd"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250316.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250316.txt",
+    "sha256": "8e522bae18d557ff6264d4c7648c1c3967ce4a973a9e0d8d1bc2580109d9216b"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250317.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250317.txt",
+    "sha256": "7f5e86dab01edacfa2699bd5eb4531fb8dc92802fc81d52384744541416a4567"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250318.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250318.txt",
+    "sha256": "399384c87321d8f28f61be9fc9715f09ee5d531878d1e16cca6d34fe484abfa8"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250319.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250319.txt",
+    "sha256": "bed8d6b39449c0b0c99656532bf7b7d37b1af4558b06de5a6154a1503319f338"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250320.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250320.txt",
+    "sha256": "4dbc4588f6e2297b51fc6bfa7ca361920b59edfe0cd82cdd40b177852fe31ad7"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250321.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250321.txt",
+    "sha256": "6b827208bc7fff45dd84ed6f807310ed562b7f6e3509eb691da3c31b469f10cb"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250322.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250322.txt",
+    "sha256": "3f63752e306f9388e701077b94616c5ac89673d0ecc8f06cf55949995126568e"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250323.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250323.txt",
+    "sha256": "28198783c205504ad406f5da3318e9c5de0a9fa93ce25c5da5577b867e02ec57"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250324.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250324.txt",
+    "sha256": "e893d5552ae1bc69554a5ff8daa96a1d49337447d3d7fcaf21954810ed303169"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250325.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250325.txt",
+    "sha256": "af61fa3916c829a12888b0a71e5466eace880b63157c66b78be24224e1badf63"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250326.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250326.txt",
+    "sha256": "5347aa5dced99111bc08a3f86e4feed8b7b924230c5f496cccc739d812c48109"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250327.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250327.txt",
+    "sha256": "2d0dce6784491a0a366e91137a1023531f8db274c0023fd92c76ecb323844708"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250328.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250328.txt",
+    "sha256": "816c1f819a42416228a6f358e33b46d86ac1b6b569dfc9a02aa07d442147e682"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250329.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250329.txt",
+    "sha256": "9101cc4f770b9a0b2e2a278e92008cca30864943812a0fdebc14f9fda118aa70"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250330.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250330.txt",
+    "sha256": "547591d3217e7b8af12293be104795ed572bab574957c9d809a4939c71391694"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250331.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250331.txt",
+    "sha256": "5d11d523f98026b405b60da93bed59bd653f3f34843bd611aef849fcb079a1ef"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250401.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250401.txt",
+    "sha256": "16cb1eb122256af0ce3fd0455dd77b811f67dd6a95746d33bbbd3753a96dddd7"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250402.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250402.txt",
+    "sha256": "b4c71e838402dbd62fc020a30af811ec5a25f8d65d02340509d30584f84499d1"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250403.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250403.txt",
+    "sha256": "cdb6fb155de6c271c32ba9aaf7451efda219a73a34ddb8a83d2a608387a450d7"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250404.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250404.txt",
+    "sha256": "b6651ddcee74279ed5f0081ce28d38308cca04eb1740c1fe7dfa9f6e385944cc"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250405.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250405.txt",
+    "sha256": "d57831e7471079c82535b7670a7706c95d171d2787dbc5ff996963110d86a002"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250406.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250406.txt",
+    "sha256": "ae46e2b2b031cd74713d279a155697348a130cb29c9e8b43514709cc94f1a663"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250421.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250421.txt",
+    "sha256": "0e4ecb742bb43755d11e879ff9cb4b216cbce104dc5d2245dfa55d55bd52a5c3"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250422.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250422.txt",
+    "sha256": "5a79f3806f136adefc9c1323e258235d409570ebe9dc2fbbc34c38fcd0586327"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250423.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250423.txt",
+    "sha256": "585de6f0ed217b5daf5ad7f968849ef9614dfa2a4ca58bf1c431785b2088a1e8"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250424.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250424.txt",
+    "sha256": "12a1ccb04d9ce3cef5320c11cfdd7fef799177a03f5b817b5c328a4c902a1562"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250425.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250425.txt",
+    "sha256": "51b87d4a5b781679f4088e05364e63156b80c663b4a4ed4f8295e5782a58c26f"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250426.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250426.txt",
+    "sha256": "f08141bd0138d2157f737757e034fc826d11b978fb5f4d8ad45d698fd7710bb3"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250427.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250427.txt",
+    "sha256": "21d387fde15e058348148296821b3a61e3df74f99af62d74ea4da54c823f5da1"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250428.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250428.txt",
+    "sha256": "f87b505b926d7e82d70f31e668248067a819ff35632c0f67546fbeb76f587884"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250429.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250429.txt",
+    "sha256": "c2ccd21494c4c1cc834d316b8067d2c741cb655a8b4bf6692a0cec482b5ba3be"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250430.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250430.txt",
+    "sha256": "976c83f125699b578f149cd36779fde77e86f91ab9730de29ae6175213ab0158"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250501.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250501.txt",
+    "sha256": "5afd50663d2a22c09a5cadabebc05101afc0ef80019c7690a87ed6029fd0bd1d"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250502.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250502.txt",
+    "sha256": "46553aeca2c489ff32e8f57aa702c28381e4ba8341f0aa619a5ffd53c3353b58"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250503.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250503.txt",
+    "sha256": "4d3f1e3f326595f3b89de840f5bdc3f1f5f0c1157beb8e3a65e4956e3ab98f53"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250504.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250504.txt",
+    "sha256": "8af5a0caeb4fd5c05632e39c962fa7c4e8a3e62b16d8540c92843b43e49bebc1"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250505.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250505.txt",
+    "sha256": "f9bcb14282ddf7400df6089de7402711a298e0a7d492247b62a271e553a32633"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250506.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250506.txt",
+    "sha256": "669054c932ab390472523772ea563f96897d7ddfc3e7884ad323bf01dcfb641d"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250507.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250507.txt",
+    "sha256": "6a7ec1c86962f514bd7b5464b982533630d2da2aadc2ee363b9f7dccb91b8221"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250508.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250508.txt",
+    "sha256": "25c202d6991050eb0b5011d1461465aed5c1ae7711a281714cb80bba0c489c0a"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250509.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250509.txt",
+    "sha256": "3b7e4414fbbfbb1edd8b5de8db839d614079b84899e3678e2060200d24434937"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250510.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250510.txt",
+    "sha256": "98dd52dfebf90cfbf0e8e4bac2e740657ae16f5cbc0b6bf334faa9dbc9c8dafd"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250511.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250511.txt",
+    "sha256": "7cd859f8c64a553c09cb07e66f71b3769aa4d10b360c29c71e5d4fd2676d505c"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250512.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250512.txt",
+    "sha256": "b244880e7598cdc84eb9e68a0439b4392f9966fb936be8f41bb33506d80c6e6c"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250514.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250514.txt",
+    "sha256": "a1cf07107c58cb370a062658f4fe40f94573338c8976a22556206cae199b2a80"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250515.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250515.txt",
+    "sha256": "7e09c3fbd1a54036a355a2041b1e8c85fc1cb4201226ec3f00f5280eba5f1e9b"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250516.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250516.txt",
+    "sha256": "7e5509fab17fe62f3d4daddac4e95a05d8a45fc8f5940d0d13cacf2b1c45dfa9"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250517.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250517.txt",
+    "sha256": "8dde1b53128de5fb8c5333e415810c7d2d29cab69ed60781e65bbee9b1e4c56e"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250518.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250518.txt",
+    "sha256": "c024b1762e1a8dc52c81b7298190e0eba97a9f4c9c61f3957cec4cfbb5ddbe9a"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250519.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250519.txt",
+    "sha256": "5e84c091f8a6348422accb98f2b073b7d5a469dfd3c045ee63c60ad21fa7ed21"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250520.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250520.txt",
+    "sha256": "94509385295c1ef5a839b1c2494e63e8f65d88f63d4385061362908ea33948a7"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250521.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250521.txt",
+    "sha256": "9be806f627ab8a186b300cdbde07ec7037c0055391fdfc6191ab9e5495d86fa5"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250522.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250522.txt",
+    "sha256": "a133819a8c13ccd03397a9957ab8bc2afc6e0b4a1019003e532b0e67072d3400"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250523.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250523.txt",
+    "sha256": "e3363084836b99cdfc887ea121d3796d244f2e41aa85db8155a72650fdcc0e69"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250524.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250524.txt",
+    "sha256": "8d80e261cb4caafc3776e9543e26da6a7652c33fcfb6ebd74b316d7d8018e58a"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250525.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250525.txt",
+    "sha256": "c1610241243d812849551873f7b157d6135e93dbda7b089c31896be9870cae71"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250526.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250526.txt",
+    "sha256": "2ed65ac6047a4e438574338be61df68c3e7d9589781dca1ae1552f0819c0dcda"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250527.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250527.txt",
+    "sha256": "ad519522ac668d896553a5ab64b0bb6bd0cb33c9542cabfdec1187e4ad6e9829"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250528.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250528.txt",
+    "sha256": "aa554280aadf860d58af06a9efdf202711403c8f3cf880fa48ad1db14011b3ee"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250529.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250529.txt",
+    "sha256": "b699ad9a9792550397a96915d62c5ff9d9e7f7899d4458942cc812eea96b2f01"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250530.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250530.txt",
+    "sha256": "9e397a99c18c5697102ac392170ef7f5bdac753d7face7931a4feda5b27b9074"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250531.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250531.txt",
+    "sha256": "c67f25e1111aefc0762f892b6b8bfdfa94756f23f5fc0a52178f9c5908cd1bf5"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250601.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250601.txt",
+    "sha256": "e883f262cf501f825053dea6442a7d38724d5590ad75575063a391730e81c967"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250602.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250602.txt",
+    "sha256": "a9c39964aeda96fba6b5bfce5f455a9e5a1c24de7b8595483649d795b388bd3f"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250603.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250603.txt",
+    "sha256": "84ecf27d9695269e9c3c676f86f78f2e23250075cfa4a3455048015a58b27f8b"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250604.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250604.txt",
+    "sha256": "50659c372af541556809d7d62bdae187a42d2830d0a026e06bc5d864401c8694"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250605.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250605.txt",
+    "sha256": "a0d56960e1ff893659920d856ecb1626830864ff6beeab346fe1555b62b08588"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250606.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250606.txt",
+    "sha256": "d488b2679b6686b24599acace0a2c60f42a0c3aa792c778725203ba64d63b13a"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250607.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250607.txt",
+    "sha256": "3ad68b055cb4cc6834144648dcdc8237cf368399250b80e043bca1adb8443d62"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250608.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250608.txt",
+    "sha256": "778933d7ec0d77c7df9ca3377c9c86f74263a02877253d9795228dff2213bd85"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250609.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250609.txt",
+    "sha256": "abe8f3994b64dec7ad1021ea2671df138fe0fabbb0a1fc72e1ad8ef65bc2b500"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250610.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250610.txt",
+    "sha256": "18113719ea2885e347ab08f44b75c74025c63605be81244e54912a170b10bc43"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250611.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250611.txt",
+    "sha256": "a80adec81b9066c824acfd6ab0d5ed6c05fa3b1f8b102f448a2c3eec82248d7f"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250612.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250612.txt",
+    "sha256": "91e21de44c4003a3f05aab085ce435887f30cc52352494966344f6f6cb222c05"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250613.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250613.txt",
+    "sha256": "becf77ca7cb79e40b0d9be76ecdda5c26fbc7da4d94c30d8b96fc2aab4b8a8db"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250614.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250614.txt",
+    "sha256": "00ec90111ff9fd96e0294fd7f016f751a84e2ba8686ae12860bca24532867d50"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250615.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250615.txt",
+    "sha256": "c0c1461b43386e25288d39447a5e43030799e922fd3b9ba0209dd23921aa3047"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250616.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250616.txt",
+    "sha256": "2177c9b728aa9ee57850b13a949150e52e1bb773ec3012f93a3d81f6900d3f3e"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250617.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250617.txt",
+    "sha256": "c84d0377f4d5478d2127daafc4107bc9936fd9ada7b8cdb6c8f2d3900d1423a0"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250618.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250618.txt",
+    "sha256": "307458de141e05840535ac13f19eda79c46401df16d0069279641d0ce8446713"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250619.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250619.txt",
+    "sha256": "fba8b4471fdec47adcc4a5ac23662e40704ff66ceb2eda58658b748a36cf6871"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250620.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250620.txt",
+    "sha256": "4ef1274c43d05534138497cf177de31a8917d5b441b92bed182b96d94716ce9d"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250621.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250621.txt",
+    "sha256": "14bdb41355982bfde6d3ac669285a838ccc7e7211d7a6c66d4e76c4622fa73ef"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250622.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250622.txt",
+    "sha256": "60e5f4ef1b048a411b32c43170b46811ac0015c3c9dd451c77c968eec6cabaf6"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250623.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250623.txt",
+    "sha256": "52c7624f2a71107e1104ac51fb49c43f880263479583d28d9aee0aec08e32131"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250624.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250624.txt",
+    "sha256": "1424e002ad6ff88190d7698e1c3a79b6f673dd3dd9a32b9844fbbec5ca7c120c"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250625.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250625.txt",
+    "sha256": "bed58ed375569c8f30cba080c5ce41009b0760e03cce17a2f4511cd5402b2f75"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250626.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250626.txt",
+    "sha256": "2f4c50c40b42e5731100e763288c50483cb73e5d7876248320f55dc06c588a7f"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250627.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250627.txt",
+    "sha256": "359ab767779db629b4cd73cec97b23b6be39f05d3dd32ff0e6a8392515d9fc79"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250628.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250628.txt",
+    "sha256": "1bf580602578faa660dccfd5650784b77d6b77fc9184c1a4bf546eb12cef7e03"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250629.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250629.txt",
+    "sha256": "8a806de53cafae70b9a7351f8031d9deec37645714662fb3ca5d09b02a337daa"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250630.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250630.txt",
+    "sha256": "fd64f7911e688f9a36feb00b8d32326484648824de7288f8ab63c30320a2e918"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250701.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250701.txt",
+    "sha256": "9820921cc8540e04cd5632acf9ed9c9c48e91d2c2fe8199540cf8217c0d28c48"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250702.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250702.txt",
+    "sha256": "ed34ec61bbb0e83f38112f8138c49103e340f830137a441466c39514dcf57e4b"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250703.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250703.txt",
+    "sha256": "197b294412efef0c46e82470c80b19e8a094e9420a15077cae06cbb0fd9e62b8"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250704.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250704.txt",
+    "sha256": "2336b23bf0a35d8e6fbe2eb41db9fe6d1ef1bd79b48530f01d77aec525bf433f"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250705.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250705.txt",
+    "sha256": "727df7a528bb53c3fde66854b36f7d3f9c48377f8ba45ba0a48099f1eeef180c"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250706.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250706.txt",
+    "sha256": "1e2f26c53e829146a39824c16836d00f90b0c010a0d7f45fb42eb8aa0034fbec"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250707.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250707.txt",
+    "sha256": "28e5ed460126b65b666e7de5a0debf66e16635c66a8f003466497897ab6beb0f"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250708.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250708.txt",
+    "sha256": "9738949e295a86559719a5f01fb1bcea1e8900247c32792255b3f8ea712eebba"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250709.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250709.txt",
+    "sha256": "6afe18a6b48c46aeade1f0966e8b6b9d58716a625f08f87ebe9ae7693627c98e"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250710.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250710.txt",
+    "sha256": "6d9f989081c5d66e82257991b221990253086b70ea9ad3344fc44b0b66531089"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250711.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250711.txt",
+    "sha256": "06076d09d0fa54ad352c2a0d4e1e85f2734277e758dd9b83bc5228081321d20f"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250712.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250712.txt",
+    "sha256": "a28f0a97885ea338dfbc9d5435164e29748bc5dda1cf1f961c327946149840cc"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250713.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250713.txt",
+    "sha256": "ff3e28648c3f41a5eee694eaaa4c6f37cd4195c871fb2477c7d2e3d10856372b"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250714.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250714.txt",
+    "sha256": "a19431752b06340befa995eacf8938b5cfeab891b25532bd7e64e95e6e22af94"
+   },
+   {
+    "role": "raw_returns",
+    "day": "Zve_Sci_250715.txt",
+    "path": "/home/iustimov/clouds_data/Звенигород/scilometer/Zve_Sci_250715.txt",
+    "sha256": "0f1f8579358ba6f816cf7ec76ef7a466aad4815c148e6abb30396297e8133479"
+   },
+   {
+    "role": "series_and_reference",
+    "path": "/home/iustimov/clouds/experiments/v2/series_23days_v2.json",
+    "sha256": "da5829a11cc737904353698e1dc0a18e35d8b80e5d09d34b044675d77e53e845"
+   },
+   {
+    "role": "layer_run",
+    "path": "/home/iustimov/clouds/experiments/v2/layer_tracking_real.json",
+    "sha256": "6ad8f582149525d73cbf5865b7b10184ea5ed874460f845f43bf0e7a8777bb1b"
+   },
+   {
+    "role": "null_test",
+    "path": "/home/iustimov/clouds/experiments/v2/reference_null_test.json",
+    "sha256": "7ddce6ea65ea1b4b2b059510b94a8c1a46b637ce56315a1a0d39c02489b4b54d"
+   },
+   {
+    "role": "calibration",
+    "path": "archive/v1/configs/calib/2023-05-29_rig_2023.json",
+    "sha256": "957b238b84f733396fe4089b07b2645c17abcb9e22a2bb89bb7b1b7c3609d297"
+   },
+   {
+    "role": "calibration",
+    "path": "archive/v1/configs/calib/2025-05-22_affine_new.json",
+    "sha256": "547a57f2ec96f11324134be962d84bf9215b68d6a9b5ac4e10ab65a362012eda"
+   },
+   {
+    "role": "calibration",
+    "path": "archive/v1/configs/calib/2025-05-22_affine_old.json",
+    "sha256": "2e1fcfaafdb0fc9edbd38ea7b4e3a644e51f2ebc337be3db856ca10aecd3fcc9"
+   }
+  ],
+  "on_what": {
+   "selection_rule_id": "reference-constructions/one-link-vs-six-constructions/1",
+   "observation_unit": "one frame = (day, DCIM stamp) with a height and a reference value",
+   "selection_id": "sel-85ecc4381b4bf210",
+   "key_list": {
+    "canonical_form": "day|stamp",
+    "count": 7201,
+    "sha256": "85ecc4381b4bf210a298b9ecb159ed1a86af5626c7c475d151bbd268f2592438",
+    "stored_in": "frames[].day + frames[].stamp, in this order"
+   },
+   "n_inputs": 7201,
+   "denominator": {
+    "frames_in_series": 11060,
+    "frames_with_a_reference": 7201,
+    "days": 22,
+    "layers_used": 106,
+    "constructions": 6,
+    "shift_offsets": 20
+   },
+   "exclusions_by_reason": {
+    "frames without a reference": 3859,
+    "layers without a beam-crossing correlation": 192,
+    "days without a raw log": 0
+   },
+   "note": "every construction uses the same frames and the same layer set; only the rule that turns raw returns into a height differs"
+  }
+ },
+ "verdict": {
+  "distinguishable_by_construction": {
+   "track": true,
+   "track_h": true,
+   "first": true,
+   "lowest": true,
+   "highest": true,
+   "strong_q": false
+  },
+  "constructions_without_a_tracker_that_keep_the_link": [
+   "first",
+   "lowest",
+   "highest"
+  ],
+  "belongs_to": "the instrument (a tracker-free construction keeps the time-locked link)",
+  "numbers": {
+   "track": {
+    "spearman": -0.1576,
+    "shift_p5": -0.1455,
+    "shift_p95": -0.0239,
+    "distinguishable": true,
+    "layers": 106
+   },
+   "track_h": {
+    "spearman": -0.1576,
+    "shift_p5": -0.1455,
+    "shift_p95": -0.0239,
+    "distinguishable": true,
+    "layers": 106
+   },
+   "first": {
+    "spearman": -0.1576,
+    "shift_p5": -0.1455,
+    "shift_p95": -0.0239,
+    "distinguishable": true,
+    "layers": 106
+   },
+   "lowest": {
+    "spearman": -0.1576,
+    "shift_p5": -0.1455,
+    "shift_p95": -0.0239,
+    "distinguishable": true,
+    "layers": 106
+   },
+   "highest": {
+    "spearman": -0.1482,
+    "shift_p5": -0.1468,
+    "shift_p95": 0.0048,
+    "distinguishable": true,
+    "layers": 94
+   },
+   "strong_q": {
+    "spearman": -0.1839,
+    "shift_p5": -0.2855,
+    "shift_p95": -0.0995,
+    "distinguishable": false,
+    "layers": 82
+   }
+  }
+ }
+}
