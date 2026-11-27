@@ -1,0 +1,461 @@
+{
+  "schemaVersion": 1,
+  "id": "cbh-unified-layer-model",
+  "rev": 4,
+  "status": "ready",
+  "createdAt": "2026-11-27T20:40:19.897Z",
+  "updatedAt": "2026-11-27T20:42:30.799Z",
+  "updatedBy": "agent",
+  "title": "Unified layered cloud model with temporal dynamics, tracking and a noise model",
+  "requestedSolution": "Build one probabilistic model that binds the stereo height, the temporal advection, the layer structure and the noise into a single state, instead of three separate experiments that disagree.",
+  "businessOutcome": {
+    "problem": "The repository has a single-plane stereo fit, a separate advection estimate and a separate layer detector. They disagree: the motion scale is 1.73-1.99x off, the 60 s series jumps 221 m median, rings spread 1 313 m and azimuth sectors 3 663 m, and no single model says which part is signal, which is layer structure and which is matcher noise.",
+    "outcome": "One state per time (layers with height, wind, thickness, occupancy; per-frame noise scale and outlier fraction; static image nuisance), inferred jointly from stereo disparity, temporal displacement, texture and uniqueness, with physical priors and reported diagnostics. The model must reproduce the single-plane result as its one-layer limit and must state what is not identifiable.",
+    "successMetrics": [
+      "Synthetic two-layer scenes with wind shear and injected outliers recover heights, winds and intervals within the declared coverage.",
+      "Null controls (time-shuffled frames, static-field-only input) destroy the temporal predictive power and collapse the layer count.",
+      "One real textured hour passes the pre-registered 10 s test (median |dH| <= 35 m) or fails at >= 186 m; both outcomes are reported.",
+      "Residual maps against radius, azimuth and time show no unexplained structure beyond the calibrated budget, or the unexplained part is quantified."
+    ]
+  },
+  "process": {
+    "current": [
+      {
+        "id": "fragmented",
+        "name": "Three separate estimators",
+        "actors": [
+          "BACKEND",
+          "TESTER"
+        ],
+        "steps": [
+          "Fit one plane per frame from stereo matches, with a radial nuisance.",
+          "Estimate one lag and one angular velocity per hour, then H = B/(omega*dt).",
+          "Detect disparity modes separately and track layers with a separate routine.",
+          "Report the three sets of numbers side by side; nothing forces them to agree."
+        ]
+      }
+    ],
+    "target": [
+      {
+        "id": "design",
+        "name": "Specify the joint state and likelihood",
+        "actors": [
+          "Orchestrator",
+          "ARCHITECT"
+        ],
+        "steps": [
+          "Write the state, observation model, priors, inference and identifiability analysis.",
+          "Declare which parameters are identifiable and which must be reported as unknown."
+        ]
+      },
+      {
+        "id": "synthetic",
+        "name": "Prove identifiability on known scenes",
+        "actors": [
+          "BACKEND",
+          "TESTER"
+        ],
+        "steps": [
+          "Generate two-layer scenes with shear, outliers, a camera-fixed nuisance and known truth.",
+          "Recover parameters and intervals; run the null controls."
+        ]
+      },
+      {
+        "id": "real",
+        "name": "One real hour, then the archive",
+        "actors": [
+          "BACKEND",
+          "TESTER",
+          "REVIEWER"
+        ],
+        "steps": [
+          "Run 2025-05-15 11:00-12:00 UTC at 10 s and apply the pre-registered 10 s test.",
+          "Extend to the 23-day archive only if the hour passes, with per-day diagnostics."
+        ]
+      }
+    ]
+  },
+  "requirements": [
+    {
+      "id": "unified-state",
+      "kind": "FR",
+      "text": "A single probabilistic state describes every observed layer at a time: height, vertical extent, horizontal wind, occupancy and tilt, plus the per-frame noise scale, outlier fraction and static image nuisance.",
+      "acceptance": [
+        "AC-1: On synthetic scenes with one and with two known layers the state returns the same number of layers and each layer's height and wind within the declared interval, and the one-layer case reduces to the current single-plane estimate.",
+        "AC-2: Every inferred quantity carries an interval or an explicit non-identifiable status; no parameter is reported as a point value whose interval was not computed."
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "temporal-dynamics",
+      "kind": "FR",
+      "text": "Layer height and wind evolve under declared smoothness priors, and the same state predicts both the stereo disparity field and the temporal displacement field.",
+      "acceptance": [
+        "AC-1: The state fitted at t predicts the observed displacement to t+10 s within a pre-registered tolerance, and a time-shuffled control fails to predict it.",
+        "AC-2: The motion-scale residual is localised to a named block (stereo height, temporal displacement or calibration) rather than reported as a single unexplained factor."
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "layer-tracking",
+      "kind": "FR",
+      "text": "Layers are tracked across time with explicit identity, births, deaths and switches, and the tracking quality is measured rather than assumed.",
+      "acceptance": [
+        "AC-1: Tracks over one hour expose per-layer lifetime, birth and death times, and the switch rate, with the null control's switch rate reported for comparison.",
+        "AC-2: A layer that disappears from the field is closed with a reason, not silently merged into a neighbour."
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "noise-model",
+      "kind": "FR",
+      "text": "Each correspondence carries an inlier probability derived from texture, uniqueness and residual consistency, and the outlier component is explicit.",
+      "acceptance": [
+        "AC-1: Injecting a known outlier fraction recovers that fraction within the declared interval, and removing the outlier model worsens the height estimate by a measurable margin.",
+        "AC-2: The per-frame outlier fraction and its correlation with texture are published; uniqueness is used as a weight, since a matcher-independent audit showed it does not separate matchers on smooth cloud."
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "identifiability",
+      "kind": "FR",
+      "text": "The model states which parameters are identifiable from which observations, and separates a world-frame dependence from a camera-fixed one or declares the separation unknown.",
+      "acceptance": [
+        "AC-1: The azimuth and elevation dependence is decomposed into a world-frame tilt and an image-frame nuisance; the model reports which explains it, with a decision rule fixed before the fit.",
+        "AC-2: Residual maps against radius, azimuth and time are published with the calibrated budget; any structure beyond it is quantified, not smoothed away."
+      ],
+      "status": "planned"
+    },
+    {
+      "id": "physical-priors",
+      "kind": "NFR",
+      "text": "Physical constraints are prior and diagnostic: positive heights, non-negative thickness, winds within a stated range, bounded diurnal evolution; violations are counted and reported, never clipped silently.",
+      "acceptance": [
+        "AC-1: Prior predictive simulation produces scenes inside the declared ranges, and the fit reports the number and location of prior violations per day.",
+        "AC-2: No fit output is silently clipped or floored; the raw estimate and the constrained estimate are both available."
+      ],
+      "status": "planned"
+    }
+  ],
+  "architecture": {
+    "contractImpact": "additive",
+    "components": [
+      {
+        "id": "model",
+        "name": "Joint state and likelihood",
+        "responsibility": "Define the layered state, the stereo and temporal observation models, the mixture noise model and the priors; expose the one-layer limit.",
+        "owner": "BACKEND",
+        "owns": [
+          "state-spec",
+          "likelihood"
+        ],
+        "dependsOn": []
+      },
+      {
+        "id": "inference",
+        "name": "Assignment, update and smoothing",
+        "responsibility": "Alternate layer assignment, weighted robust parameter update and temporal smoothing; declare convergence and identifiability.",
+        "owner": "BACKEND",
+        "owns": [
+          "posterior"
+        ],
+        "dependsOn": [
+          "model"
+        ]
+      },
+      {
+        "id": "tracker",
+        "name": "Layer identity over time",
+        "responsibility": "Track layers with births, deaths and switches; report track quality.",
+        "owner": "BACKEND",
+        "owns": [
+          "tracks"
+        ],
+        "dependsOn": [
+          "inference"
+        ]
+      },
+      {
+        "id": "diagnostics",
+        "name": "Residual and control diagnostics",
+        "responsibility": "Residual maps by radius, azimuth and time; null controls; prior violations.",
+        "owner": "BACKEND",
+        "owns": [
+          "diagnostics"
+        ],
+        "dependsOn": [
+          "inference"
+        ]
+      }
+    ]
+  },
+  "data": [
+    {
+      "id": "state-spec",
+      "name": "Declared state and priors",
+      "owner": "BACKEND",
+      "ownerComponentId": "model",
+      "description": "The parameter list, units, bounds, priors and the identifiability statement."
+    },
+    {
+      "id": "likelihood",
+      "name": "Observation model",
+      "owner": "BACKEND",
+      "ownerComponentId": "model",
+      "description": "Stereo disparity and temporal displacement predictors, mixture noise with texture and uniqueness weights."
+    },
+    {
+      "id": "posterior",
+      "name": "Per-time posterior",
+      "owner": "BACKEND",
+      "ownerComponentId": "inference",
+      "description": "Layer heights, winds, thickness, occupancy, tilt, noise scale, outlier fraction with intervals."
+    },
+    {
+      "id": "tracks",
+      "name": "Layer tracks",
+      "owner": "BACKEND",
+      "ownerComponentId": "tracker",
+      "description": "Identity, lifetime, birth, death and switch records."
+    },
+    {
+      "id": "diagnostics",
+      "name": "Residuals and controls",
+      "owner": "BACKEND",
+      "ownerComponentId": "diagnostics",
+      "description": "Residual maps, null-control outcomes, prior violations, held-out predictions."
+    }
+  ],
+  "contracts": [
+    {
+      "id": "model-v1",
+      "name": "Unified model state and output schema",
+      "between": [
+        "model",
+        "inference",
+        "tracker",
+        "diagnostics"
+      ],
+      "change": "additive",
+      "description": "Versioned record: per-time layers with intervals, noise parameters, outlier fraction, nuisance field, identifiability flags, and the one-layer limit. The schema names units and datum; no DOL-2 height may appear in it."
+    },
+    {
+      "id": "validation-v1",
+      "name": "Synthetic and null-control validation contract",
+      "between": [
+        "inference",
+        "diagnostics"
+      ],
+      "change": "additive",
+      "description": "Synthetic scenes with known truth, injected outlier fractions and camera-fixed nuisances; time-shuffled and static-field-only nulls; pre-registered tolerances fixed before the first real fit."
+    }
+  ],
+  "invariants": [
+    {
+      "id": "no-dol2-in-fit",
+      "text": "No DOL-2 height may enter fitting, selection, calibration or a threshold.",
+      "scope": "Model and validation"
+    },
+    {
+      "id": "no-single-plane",
+      "text": "A single plane is a special case, not the model; the fit must be able to return more than one layer or say why not.",
+      "scope": "Model"
+    },
+    {
+      "id": "no-silent-clipping",
+      "text": "Prior violations are counted and published; no value is silently floored, clipped or discarded.",
+      "scope": "Inference and diagnostics"
+    },
+    {
+      "id": "noise-separated",
+      "text": "Matcher pseudo-matches are an explicit background component, never averaged into a layer.",
+      "scope": "Likelihood"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "mixture-robust",
+      "decision": "Use a mixture likelihood with a Student-t inlier term and a uniform background, weighted by texture and uniqueness.",
+      "rationale": "The audit showed uniqueness alone does not separate matchers on smooth cloud; a hard gate would discard real matches and admit pseudo-matches.",
+      "alternatives": [
+        "Hard texture gate",
+        "Trimmed least squares"
+      ]
+    },
+    {
+      "id": "per-layer-wind",
+      "decision": "Each layer carries its own wind, with a smoothness prior in time; no shared-wind assumption is imposed, but a shared-wind test is reported.",
+      "rationale": "Wind shear between layers is physical; imposing one wind would manufacture the very disagreement the model is meant to expose.",
+      "alternatives": [
+        "One wind for all layers",
+        "No wind at all"
+      ]
+    },
+    {
+      "id": "tilt-vs-nuisance",
+      "decision": "Fit a world-frame tilt and an image-frame nuisance simultaneously; report which explains the azimuth dependence.",
+      "rationale": "The 1 313-3 663 m azimuth/elevation spread is the largest unexplained signal and could be scene or instrument.",
+      "alternatives": [
+        "Assume scene",
+        "Assume instrument"
+      ]
+    },
+    {
+      "id": "numpy-scipy",
+      "decision": "Implement inference with numpy and scipy only, no new dependency.",
+      "rationale": "The existing stack is numpy/scipy; a probabilistic-programming dependency would add an unproven component to a model whose whole purpose is to be checkable.",
+      "alternatives": [
+        "PyMC",
+        "NumPyro"
+      ]
+    },
+    {
+      "id": "synthetic-first",
+      "decision": "All parameters and tolerances are frozen on synthetic scenes before the first real fit.",
+      "rationale": "Otherwise a real-data result cannot be distinguished from a fitted threshold.",
+      "alternatives": [
+        "Fit real data first"
+      ]
+    },
+    {
+      "id": "matcher-loftr",
+      "decision": "LoFTR is the matcher of record; RoMa is dropped. The 8 px camera-1 lattice is the transformer's own coarse-to-fine resolution, so the 8-9 px structure and low peak-to-sidelobe ratios are a resolution floor, not a pseudo-match signature; only 2.6 % of LoFTR matches sit on texture with variance below 1.",
+      "rationale": "The matcher-independent audit found every LoFTR u1 on the 8 px lattice (mod-8 share 1.000) and no evidence for the textureless-sky story; the disparity observation keeps a ±4 px quantisation floor in its noise term. Conclusions resting on RoMa's sky share or smoother flow are retired.",
+      "alternatives": [
+        "RoMa as the matcher of record",
+        "Use both matchers"
+      ]
+    }
+  ],
+  "openQuestions": [],
+  "sizing": {
+    "class": "L2",
+    "reasons": [
+      "A new model spans geometry, temporal dynamics, tracking and statistics.",
+      "The validation contract is independent evidence, not a local fix."
+    ]
+  },
+  "designRef": null,
+  "goalId": "goal-03bac9e0-4bee-4113-897c-8277d3cb28df",
+  "goalHistory": [],
+  "trace": [
+    {
+      "requirementId": "unified-state",
+      "processId": "design",
+      "componentId": "model",
+      "contractIds": [
+        "model-v1"
+      ],
+      "dataIds": [
+        "state-spec",
+        "posterior"
+      ],
+      "status": "planned",
+      "tasks": []
+    },
+    {
+      "requirementId": "temporal-dynamics",
+      "processId": "synthetic",
+      "componentId": "inference",
+      "contractIds": [
+        "model-v1",
+        "validation-v1"
+      ],
+      "dataIds": [
+        "likelihood",
+        "posterior"
+      ],
+      "status": "planned",
+      "tasks": []
+    },
+    {
+      "requirementId": "layer-tracking",
+      "processId": "real",
+      "componentId": "tracker",
+      "contractIds": [
+        "model-v1"
+      ],
+      "dataIds": [
+        "tracks"
+      ],
+      "status": "planned",
+      "tasks": []
+    },
+    {
+      "requirementId": "noise-model",
+      "processId": "synthetic",
+      "componentId": "model",
+      "contractIds": [
+        "model-v1",
+        "validation-v1"
+      ],
+      "dataIds": [
+        "likelihood"
+      ],
+      "status": "planned",
+      "tasks": []
+    },
+    {
+      "requirementId": "identifiability",
+      "processId": "design",
+      "componentId": "diagnostics",
+      "contractIds": [
+        "validation-v1"
+      ],
+      "dataIds": [
+        "diagnostics"
+      ],
+      "status": "planned",
+      "tasks": []
+    },
+    {
+      "requirementId": "physical-priors",
+      "processId": "design",
+      "componentId": "model",
+      "contractIds": [
+        "model-v1"
+      ],
+      "dataIds": [
+        "state-spec"
+      ],
+      "status": "planned",
+      "tasks": []
+    }
+  ],
+  "pendingImpacts": [],
+  "fingerprint": "26275c9c368a2b02c3cbfb17985af4605c61976d2e3543c52ee40edfea63a411",
+  "history": [
+    {
+      "revision": 1,
+      "at": "2026-11-27T20:40:19.897Z",
+      "editedBy": "agent",
+      "action": "create",
+      "status": "draft",
+      "summary": ""
+    },
+    {
+      "revision": 2,
+      "at": "2026-11-27T20:40:26.264Z",
+      "editedBy": "agent",
+      "action": "upsert",
+      "status": "ready",
+      "summary": ""
+    },
+    {
+      "revision": 3,
+      "at": "2026-11-27T20:42:26.997Z",
+      "editedBy": "agent",
+      "action": "upsert",
+      "status": "draft",
+      "summary": "impacts: 1"
+    },
+    {
+      "revision": 4,
+      "at": "2026-11-27T20:42:30.799Z",
+      "editedBy": "agent",
+      "action": "upsert",
+      "status": "ready",
+      "summary": ""
+    }
+  ]
+}

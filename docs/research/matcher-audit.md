@@ -51,6 +51,21 @@ Two findings matter more than the table.
 - Anything about the seven RoMa days beyond the two sampled, or about the
   23-day LoFTR cache beyond six keys.
 
+## Decision after the audit (2026-11-27)
+
+**LoFTR is the matcher of record; RoMa is dropped.** The 8 px lattice is the
+transformer's own resolution: the audit found every LoFTR `u1` on it (mod-8
+share 1.000), so the 8–9 px structure and the low peak-to-sidelobe ratios are a
+resolution floor rather than a pseudo-match signature. The measured sky share
+(2.6 % below variance 1) removes the "on textureless sky" attribution, which
+was the weakest part of the old story. RoMa is not used further, and the
+conclusions that rested on its sky share or its smoother flow are retired.
+
+What the audit does *not* license: reading PSR < 3 as proof of a false match,
+or reading the 8 px grid as proof of a correct one. The grid explains the
+quantisation; it does not validate the correspondence. That validation is now
+the job of the unified model's observation noise and its null controls.
+
 ## Consequence for the plan
 
 A matcher cannot be chosen on these numbers. What the audit does establish is
